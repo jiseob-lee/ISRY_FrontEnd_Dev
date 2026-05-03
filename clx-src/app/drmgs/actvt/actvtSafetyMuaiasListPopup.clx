@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-57e6ed32" version="1.0.3388">
+  <head std:sid="head-cbb49031">
+    <std:metadata>
+      <std:property key="template-file" value="templates/팝업/기본 팝업(940x760)/기본/01_기본팝업_프레임_스크롤.clx"/>
+    </std:metadata>
+    <screen std:sid="screen-31ccf842" id="default" name="default" minwidth="1280px" width="1280px" height="602px" useCustomWidth="true" useCustomHeight="true" customHeight="760" customWidth="940"/>
+    <screen std:sid="screen-1f8945b0" id="tablet" name="tablet" minwidth="700px" maxwidth="1279px" width="700px" height="667px"/>
+    <screen std:sid="screen-408fbab5" id="mobile" name="mobile" maxwidth="699px" width="350px" height="525px"/>
+    <cl:model std:sid="model-4c759e06">
+      <cl:dataset comment="활동안전공제회이력" std:sid="d-set-edbf7031" id="dsList">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="사례관리번호" std:sid="d-column-c5388bea" name="CASE_MNG_NO"/>
+          <cl:datacolumn comment="사례관리차수" std:sid="d-column-c76d22ac" name="CASE_MNG_ODRNO"/>
+          <cl:datacolumn comment="일련번호" std:sid="d-column-74a056da" name="INDEX_SN"/>
+          <cl:datacolumn comment="등록일자" std:sid="d-column-862a069a" name="FRST_REG_DT"/>
+          <cl:datacolumn comment="가입여부" std:sid="d-column-a6503ec6" name="JOIN_YN"/>
+          <cl:datacolumn comment="가입일자" std:sid="d-column-f5194962" name="JOIN_YMD"/>
+          <cl:datacolumn comment="삭제여부" std:sid="d-column-db827b3c" name="DEL_YN"/>
+          <cl:datacolumn comment="활동안전공제회제외대상사유구분코드" std:sid="d-column-43efc4d7" name="ACTVT_SAFETY_MUAIAS_EXCL_TRGT_CS_SE_CD"/>
+          <cl:datacolumn comment="활동안전공제회제외대상사유구분명" std:sid="d-column-9a26dfb3" name="ACTVT_SAFETY_MUAIAS_EXCL_TRGT_CS_SE_NM"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:datamap std:sid="d-map-9f61ee08" id="dmSearch">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="사례관리번호" std:sid="d-column-315e2b7b" name="CASE_MNG_NO"/>
+          <cl:datacolumn comment="사례관리차수" std:sid="d-column-876801fb" name="CASE_MNG_ODRNO"/>
+          <cl:datacolumn comment="개인식별번호" std:sid="d-column-cf19e896" name="INDV_IDNTFC_NO"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:submission std:sid="submission-dbc0b0ac" id="subOnload" action="/isry/drmgs/actvt/selectActvtSafetyMuaiasPopupList.do">
+        <cl:requestdata dataid="dmSearch"/>
+        <cl:responsedata dataid="dsList"/>
+      </cl:submission>
+    </cl:model>
+    <cl:appspec dev-comment="1. 구성정보&#xD;&#xA; 1) 컨텐츠에 스크롤이 필요할 경우 적용되는 팝업 템플릿 입니다.    &#xD;&#xA; 2) 호출하는 화면에서 width : 940px, height: 760px 적용하며&#xD;&#xA;      팝업화면 구성에 따라 팝업 크기 변경은 가능하지만 UI 통일성을 위해 권장하지 않습니다.&#xD;&#xA; 3) 앱 헤더 영역은 hidden : true로 설정되어 숨김처리 되어있으며 추후 공통 동작을 위해 필수로 구성합니다.&#xD;&#xA; &#xD;&#xA;2. 영역 아이디 고정적용    &#xD;&#xA; 1) 컨텐츠 그룹(버티컬 레이아웃) : grpData &#xD;&#xA; 2) 하단 플로팅 적용할 버튼 그룹(버티컬 레이아웃) : grpFltBtns&#xD;&#xA;" title="활동안전공제회현황팝업"/>
+  </head>
+  <body std:sid="body-a68d911f">
+    <cl:listener std:sid="listener-77270128" name="load" handler="onBodyLoad"/>
+    <cl:udc comment="숨김" std:sid="ud-control-b274e03f" id="appheader" visible="false" type="udc.com.appHeader">
+      <cl:verticaldata std:sid="v-data-45c82f8f" width="900px" height="30px" autosize="none"/>
+    </cl:udc>
+    <cl:group std:sid="group-9333a255" id="grpData" readonly="true">
+      <cl:verticaldata std:sid="v-data-67eca45a" width="900px" height="199px" autosize="both"/>
+      <cl:group std:sid="group-ae0e9079" id="grp2">
+        <std:metadata>
+          <std:property key="template-uuid" value="c674d519-2031-494e-9486-eff45554cf57"/>
+          <std:property key="template-rev" value="1"/>
+        </std:metadata>
+        <cl:verticaldata std:sid="v-data-29bff92c" width="880px" height="130px" autosize="width"/>
+        <cl:group std:sid="group-8c341d09" id="grp6">
+          <cl:formdata std:sid="f-data-85327f56" row="0" col="0" rowspan="1" colspan="1"/>
+          <cl:udc std:sid="ud-control-53b5d054" id="comGridTitle2" type="udc.com.comTitle">
+            <cl:formdata std:sid="f-data-17f1d044" row="0" col="0"/>
+            <cl:property name="ctrl" value="grd1" type="control"/>
+            <cl:property name="exportExcelTitle" value="활동안전공제회 이력" type="string"/>
+          </cl:udc>
+          <cl:formlayout std:sid="f-layout-a9cf37fd">
+            <cl:rows length="1" unit="FRACTION" autoSizing="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="1" unit="FRACTION" autoSizing="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          </cl:formlayout>
+        </cl:group>
+        <cl:grid std:sid="grid-272d9b95" id="grd1" fieldLabel="활동안전공제회이력" datasetid="dsList">
+          <cl:formdata std:sid="f-data-f574a6e7" row="1" col="0" rowspan="1" colspan="1"/>
+          <cl:gridcolumn std:sid="g-column-97f88ae2" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-68598f38" width="120px"/>
+          <cl:gridcolumn std:sid="g-column-0124ab02" width="85px"/>
+          <cl:gridcolumn std:sid="g-column-67a71c94" width="120px"/>
+          <cl:gridcolumn std:sid="g-column-6f905ea6" width="150px"/>
+          <cl:gridheader std:sid="gh-band-4f7fb359">
+            <cl:gridrow std:sid="g-row-29329749" height="26px"/>
+            <cl:gridcell std:sid="gh-cell-492785a4" rowindex="0" colindex="3" text="가입일자"/>
+            <cl:gridcell std:sid="gh-cell-25d17503" rowindex="0" colindex="1" rowspan="1" colspan="1" text="등록일자"/>
+            <cl:gridcell std:sid="gh-cell-f8a7cad9" rowindex="0" colindex="0" text="번호"/>
+            <cl:gridcell std:sid="gh-cell-28a92dfd" rowindex="0" colindex="2" text="가입여부"/>
+            <cl:gridcell std:sid="gh-cell-75b3d1c3" rowindex="0" colindex="4" text="제외사유"/>
+          </cl:gridheader>
+          <cl:griddetail std:sid="gd-band-caad2019">
+            <cl:gridrow std:sid="g-row-b2bee251" height="26px"/>
+            <cl:gridcell std:sid="gd-cell-b233b4cc" rowindex="0" colindex="3" columnname="JOIN_YMD">
+              <cl:dateinput std:sid="d-input-42ba0fe8" id="dti3">
+                <cl:celldata std:sid="c-data-25feef51"/>
+              </cl:dateinput>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-cfb17643" rowindex="0" colindex="1" columntype="normal" columnname="FRST_REG_DT">
+              <cl:dateinput std:sid="d-input-1e96f483" id="dti4">
+                <cl:celldata std:sid="c-data-cd39a747"/>
+              </cl:dateinput>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-886c60f5" rowindex="0" colindex="0" columntype="rowindex" suppressible="false" suppressref="-1" keepmerged="false"/>
+            <cl:gridcell std:sid="gd-cell-054c9ca8" rowindex="0" colindex="2" columnname="JOIN_YN"/>
+            <cl:gridcell std:sid="gd-cell-f8ed0ca9" rowindex="0" colindex="4" columnname="ACTVT_SAFETY_MUAIAS_EXCL_TRGT_CS_SE_NM"/>
+          </cl:griddetail>
+        </cl:grid>
+        <cl:formlayout std:sid="f-layout-90f7a111">
+          <cl:rows length="25" unit="PIXEL" autoSizing="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:rows length="1" unit="FRACTION" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="75"/>
+          <cl:columns length="1" unit="FRACTION" autoSizing="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:verticallayout std:sid="v-layout-839037c0"/>
+    </cl:group>
+    <cl:group std:sid="group-9f0f2c0b" id="grpFltBtns" class="floating-form-box pop-innr">
+      <std:metadata>
+        <std:property key="template-uuid" value="5f3ebda0-4d04-4693-9eeb-d9785603ca09"/>
+        <std:property key="template-rev" value="2"/>
+      </std:metadata>
+      <cl:verticaldata std:sid="v-data-3ef8f0d5" width="900px" height="48px" autosize="height"/>
+      <cl:group std:sid="group-476a18fc" id="grp3">
+        <cl:verticaldata std:sid="v-data-ee1f34a8" width="1220px" height="28px" autosize="none"/>
+        <cl:group std:sid="group-258738f7" id="grp4">
+          <cl:formdata std:sid="f-data-0fc23eed" row="0" col="0"/>
+          <cl:flowlayout std:sid="f-layout-416725dd" scrollable="false" vspacing="0" valign="middle"/>
+        </cl:group>
+        <cl:group std:sid="group-bfec6b20" id="grp5">
+          <cl:formdata std:sid="f-data-df93a3a3" row="0" col="1"/>
+          <cl:button std:sid="button-ca809764" id="btn8" value="닫기">
+            <cl:listener std:sid="listener-e425369e" name="click" handler="onBtn8Click"/>
+            <cl:flowlayoutdata std:sid="f-data-960f5982" width="70px" height="28px" autosize="none"/>
+          </cl:button>
+          <cl:flowlayout std:sid="f-layout-cf77ec8c" scrollable="false" vspacing="0" halign="right" valign="middle"/>
+        </cl:group>
+        <cl:formlayout std:sid="f-layout-347b95d4" scrollable="false">
+          <cl:rows length="1" unit="FRACTION"/>
+          <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:verticallayout std:sid="v-layout-b693f6e1" scrollable="false" leftmargin="20" rightmargin="20" topmargin="10" bottommargin="10"/>
+    </cl:group>
+    <cl:verticallayout std:sid="v-layout-fa1c0ee0" spacing="20" leftmargin="20" rightmargin="20" topmargin="15" bottommargin="10"/>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

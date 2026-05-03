@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-8202915e" version="1.0.0.0">
+  <head std:sid="head-54f33681">
+    <title>gridbuttons</title>
+    <screen std:sid="screen-5751d7a5" id="default" name="default" minwidth="1280px" width="1280px" height="620px" customHeight="600" customWidth="800"/>
+    <screen std:sid="screen-e5a4fb37" id="tablet" name="tablet" minwidth="700px" maxwidth="1279px" width="700px" height="667px"/>
+    <screen std:sid="screen-a0bebf9c" id="mobile" name="mobile" maxwidth="699px" width="350px" height="525px"/>
+    <cl:model std:sid="model-13ed5523"/>
+    <cl:appspec dev-description="그리드 신규/삭제/취소/저장 버튼 컴포넌트" title="그리드 신규/삭제/취소/저장 버튼 컴포넌트">
+      <cl:property name="grid" type="control" std:desc="그리드(선택행 바인딩시 프리폼 컨트롤)"/>
+      <cl:property name="enableMultiForm" type="boolean" default="false" bindable="true" std:desc="프리폼 다건 신규/삭제 가능여부(true/false)"/>
+      <cl:property name="focusColumnName" type="string" std:desc="신규 후 최초 포커스(focus)할 컬럼명(ex: CD_NM)"/>
+      <cl:property name="forceDelete" type="boolean" default="false" std:desc="삭제 저장액션 여부(true인 경우 디폴트 삭제 액션 수행하지 않음) - 프리폼만 있는 경우의 삭제 처리시"/>
+      <cl:property name="ignoreDefaultNewAction" type="boolean" default="false" std:desc="디폴트 신규 액션을 무시할지여부(true/false)"/>
+      <cl:property name="ignoreDefaultDeleteAction" type="boolean" default="false" std:desc="디폴트 삭제 액션을 무시할지여부(true/false)"/>
+      <cl:property name="ignoreDefaultRestoreAction" type="boolean" default="false" std:desc="디폴트 취소 액션을 무시할지여부(true/false)"/>
+      <cl:property name="buttonNewLabel" type="string" default="행추가" bindable="true" std:desc="신규 버튼 라벨"/>
+      <cl:property name="buttonDelLabel" type="string" default="행삭제" bindable="true" std:desc="삭제 버튼 라벨"/>
+      <cl:property name="buttonRestoreLable" type="string" default="취소" bindable="true" std:desc="취소 버튼 라벨"/>
+      <cl:property name="buttonSaveLabel" type="string" default="저장" bindable="true" std:desc="저장 버튼 라벨"/>
+      <cl:property name="visibleNewButton" type="boolean" default="true" bindable="true" std:desc="신규버튼 보이기 여부(true/false)"/>
+      <cl:property name="visibleDeleteButton" type="boolean" default="true" bindable="true" std:desc="삭제버튼 보이기 여부(true/false)"/>
+      <cl:property name="visibleRestoreButton" type="boolean" default="true" bindable="true" std:desc="취소버튼 보이기 여부(true/false)"/>
+      <cl:property name="visibleSaveButton" type="boolean" default="true" bindable="true" std:desc="저장버튼 보이기 여부(true/false)"/>
+      <cl:event name="insert" type="cpr.events.CUIEvent" std:desc="신규 클릭 이벤트"/>
+      <cl:event name="delete" type="cpr.events.CUIEvent" std:desc="삭제 클릭 이벤트"/>
+      <cl:event name="restore" type="cpr.events.CUIEvent" std:desc="취소 클릭 이벤트"/>
+      <cl:event name="save" type="cpr.events.CUIEvent" std:desc="저장 클릭 이벤트"/>
+      <cl:event name="beforeInsert" type="cpr.events.CUIEvent" std:desc="신규버튼 클릭전 호출 이벤트(신규 행 추가전에 체크할 비지니스 로직이 있는 경우 사용)"/>
+      <cl:event name="beforeDelete" type="cpr.events.CUIEvent" std:desc="삭제버튼 클릭전 호출 이벤트(행 삭제전에 체크할 비지니스 로직이 있는 경우 사용)"/>
+      <cl:event name="beforeRestore" type="cpr.events.CUIEvent" std:desc="취소버튼 클릭전 호출 이벤트(행 취소전에 체크할 비지니스 로직이 있는 경우 사용)"/>
+      <cl:event name="commonEvent" type="cpr.events.CUIEvent" std:desc="신규, 삭제, 취소 클릭 공통 이벤트(e.status 로 구분가능)"/>
+    </cl:appspec>
+  </head>
+  <body comment="grpCudBtns" std:sid="body-069f3a47" style="top:0px; left:0px; width:225px; height:25px;">
+    <cl:listener std:sid="listener-901ee3ab" name="property-change" handler="onBodyPropertyChange"/>
+    <cl:listener std:sid="listener-5bf77fbe" name="before-draw" handler="onBodyBeforeDraw"/>
+    <cl:button std:sid="button-e6c5cb4d" id="btnNew" style="padding-left:19px;" class="btn-title-add">
+      <cl:listener std:sid="listener-e7321d13" name="click" handler="onBtnInsertClick"/>
+      <cl:apppropbind property="value" category="PROPERTY" app-property="buttonNewLabel"/>
+      <cl:apppropbind property="visible" category="PROPERTY" app-property="visibleNewButton"/>
+      <cl:flowlayoutdata std:sid="f-data-731de1cb" width="55px" height="25px" syncminwidth="true" autosize="width"/>
+    </cl:button>
+    <cl:button std:sid="button-34210bff" id="btnDelete" style="padding-left:19px;" class="btn-title-delete" iconalign="left">
+      <cl:listener std:sid="listener-d3eadf3f" name="click" handler="onBtnDelClick"/>
+      <cl:apppropbind property="value" category="PROPERTY" app-property="buttonDelLabel"/>
+      <cl:apppropbind property="visible" category="PROPERTY" app-property="visibleDeleteButton"/>
+      <cl:flowlayoutdata std:sid="f-data-a32d127c" width="55px" height="25px" syncminwidth="true" autosize="width"/>
+    </cl:button>
+    <cl:button std:sid="button-024b1df6" id="btnRestore" style="padding-left:5px; padding-right:5px;" class="btn-title">
+      <cl:listener std:sid="listener-ffdd5adc" name="click" handler="onBtnRestoreClick"/>
+      <cl:apppropbind property="value" category="PROPERTY" app-property="buttonRestoreLable"/>
+      <cl:apppropbind property="visible" category="PROPERTY" app-property="visibleRestoreButton"/>
+      <cl:flowlayoutdata std:sid="f-data-18369f25" width="40px" height="25px" syncminwidth="true" autosize="width"/>
+    </cl:button>
+    <cl:button std:sid="button-b2910a2a" id="btnSave" style="padding-left:5px; padding-right:5px;" class="btn-title">
+      <cl:listener std:sid="listener-c1b8e997" name="click" handler="onBtnSaveClick"/>
+      <cl:apppropbind property="value" category="PROPERTY" app-property="buttonSaveLabel"/>
+      <cl:apppropbind property="visible" category="PROPERTY" app-property="visibleSaveButton"/>
+      <cl:flowlayoutdata std:sid="f-data-d5516115" width="40px" height="25px" syncminwidth="true" autosize="width"/>
+    </cl:button>
+    <cl:flowlayout std:sid="f-layout-ebe75d7f" scrollable="false" valign="middle"/>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

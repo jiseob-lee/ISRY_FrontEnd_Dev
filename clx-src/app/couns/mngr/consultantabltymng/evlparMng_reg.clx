@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-57e6ed32" version="1.0.3388">
+  <head std:sid="head-cbb49031">
+    <screen std:sid="screen-72b95dd3" id="default" name="default" minwidth="1280px" width="1280px" height="602px" useCustomWidth="true" useCustomHeight="true" customHeight="540" customWidth="440"/>
+    <screen std:sid="screen-861a79b5" id="tablet" name="tablet" minwidth="700px" maxwidth="1279px" width="700px" height="667px"/>
+    <screen std:sid="screen-fe3e0cac" id="mobile" name="mobile" maxwidth="699px" width="350px" height="525px"/>
+    <cl:model std:sid="model-4c759e06">
+      <cl:dataset std:sid="d-set-3beefc06" id="dsList"/>
+      <cl:datamap comment="평가지추가" std:sid="d-map-8d7ac1d3" id="dmEvfoAdding">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="선택1" std:sid="d-column-e9900205" name="chk1"/>
+          <cl:datacolumn comment="선택2" std:sid="d-column-c3d8eabb" name="chk2"/>
+          <cl:datacolumn comment="선택3" std:sid="d-column-1e5e94c0" name="chk3"/>
+          <cl:datacolumn comment="항목명" std:sid="d-column-d88d5288" name="PRVSON_NM"/>
+          <cl:datacolumn comment="채팅시작일자" std:sid="d-column-5213e68e" name="CHTT_BGNG_YMD"/>
+          <cl:datacolumn comment="채팅종료일자" std:sid="d-column-0ad39faf" name="CHTT_END_YMD"/>
+          <cl:datacolumn comment="게시판시작일자" std:sid="d-column-d8a48e9d" name="NTABRD_BGNG_YMD"/>
+          <cl:datacolumn comment="게시판종료일자" std:sid="d-column-e18261f2" name="NTABRD_END_YMD"/>
+          <cl:datacolumn comment="메신저시작일자" std:sid="d-column-f3a445c7" name="MSNGR_BGNG_YMD"/>
+          <cl:datacolumn comment="메신저종료일자" std:sid="d-column-776a2ba4" name="MSNGR_END_YMD"/>
+          <cl:datacolumn comment="해당연도" std:sid="d-column-2cb4c3f9" name="RLVT_YR"/>
+          <cl:datacolumn comment="평가회차구분코드" std:sid="d-column-c6cf7523" name="EVL_TME_SE_CD"/>
+          <cl:datacolumn comment="평가그룹구분코드" std:sid="d-column-58214340" name="EVL_GROUP_SE_CD" datatype="string"/>
+          <cl:datacolumn comment="평가지관리일련번호" std:sid="d-column-2a50ef47" name="EVFO_MNG_SN"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:submission std:sid="submission-cd95c33d" id="subSaveEvfoAdding" action="/isry/couns/mngr/consultantabltymng/subSaveEvfoAdding.do">
+        <cl:requestdata dataid="dmEvfoAdding"/>
+      </cl:submission>
+      <cl:submission std:sid="submission-5f3d6b03" id="subOnload" action="/isry/couns/mngr/consultantabltymng/subSaveEvfoAddingInq.do">
+        <cl:requestdata dataid="dmEvfoAdding"/>
+        <cl:responsedata dataid="dmEvfoAdding"/>
+      </cl:submission>
+    </cl:model>
+    <cl:appspec dev-comment="templates/팝업/소형 팝업(440x540)/01_소형팝업_빈페이지.clx 템플릿 사용하여 작성 함.&#xA;1. 구성정보&#xD;&#xA; 1) 소형 팝업의 경우 폼 레이아웃으로 구성하며 팝업화면 자체의 스크롤 사용은 권장하지 않습니다.&#xD;&#xA; 2) 추가해야할 컨텐츠가 있을경우 레이아웃의 행추가 기능을 사용하여 컨텐츠 영역을 고정으로 작성합니다.&#xD;&#xA; 3) 호출하는 화면에서 width : 440px, height: 550px 적용하며 팝업화면 구성에따라 팝업 크기는 변경 가능합니다.&#xD;&#xA; 4) 앱 헤더 영역은 hidden : true로 설정되어 숨김처리 되어있으며 추후 공통 동작을 위해 필수로 구성합니다." title="평가지 추가"/>
+  </head>
+  <body std:sid="body-a68d911f">
+    <cl:listener std:sid="listener-77270128" name="load" handler="onBodyLoad"/>
+    <cl:udc comment="숨김" std:sid="ud-control-596c648b" id="appheader" visible="false" type="udc.com.appHeader">
+      <cl:formdata std:sid="f-data-d74bf23f" row="0" col="0"/>
+    </cl:udc>
+    <cl:group std:sid="group-ebfd8762" id="grpData">
+      <cl:formdata std:sid="f-data-e08cf13a" row="1" col="0"/>
+      <cl:group std:sid="group-dec9379e" id="grp2" class="form-box" fieldLabel="학생상세">
+        <std:metadata>
+          <std:property key="template-uuid" value="09c35915-f335-45f5-825f-664ecfc3d929"/>
+          <std:property key="template-rev" value="1"/>
+        </std:metadata>
+        <cl:verticaldata std:sid="v-data-063d37a9" width="400px" height="134px" autosize="height"/>
+        <cl:output std:sid="output-b19d83f7" id="opt1" style="padding-top:0px; padding-left:0px; padding-bottom:0px; text-align:center; padding-right:0px;" class="label" value="선택">
+          <cl:formdata std:sid="f-data-a98011b4" row="0" col="0" rowspan="1" colspan="1"/>
+        </cl:output>
+        <cl:output std:sid="output-7c7a725e" id="opt2" style="padding-top:0px; padding-left:0px; padding-bottom:0px; text-align:center; padding-right:0px;" class="label" value="평가항목">
+          <cl:formdata std:sid="f-data-60af4d97" row="0" col="1"/>
+        </cl:output>
+        <cl:output std:sid="output-b226595f" id="opt3" style="padding-top:0px; padding-left:0px; padding-bottom:0px; text-align:center; padding-right:0px;" class="label" value="평가기간">
+          <cl:formdata std:sid="f-data-ee2c71d9" row="0" col="2"/>
+        </cl:output>
+        <cl:checkbox std:sid="c-box-28eb78c4" id="cbx1" style="text-align:center;" truevalue="Y" text="">
+          <cl:listener std:sid="listener-93615d0a" name="value-change" handler="onCbx1ValueChange"/>
+          <cl:datamapbind property="value" datacontrolid="dmEvfoAdding" columnname="chk1"/>
+          <cl:formdata std:sid="f-data-6b6d55ab" row="1" col="0"/>
+        </cl:checkbox>
+        <cl:output std:sid="output-f74f5019" id="opt4" style="text-align:center;" value="채팅">
+          <cl:formdata std:sid="f-data-1cf8d249" row="1" col="1"/>
+        </cl:output>
+        <cl:group std:sid="group-48e01ec9" id="grp1">
+          <cl:formdata std:sid="f-data-4fdc611d" row="1" col="2"/>
+          <cl:output std:sid="output-4d06e787" id="opt8" style="padding-top:0px; padding-left:0px; padding-bottom:0px; padding-right:0px; text-align:center;" value="~">
+            <cl:formdata std:sid="f-data-b0c04af9" row="0" col="1"/>
+          </cl:output>
+          <cl:dateinput std:sid="d-input-d3a89ecc" id="dti1">
+            <cl:datamapbind property="value" datacontrolid="dmEvfoAdding" columnname="CHTT_BGNG_YMD"/>
+            <cl:formdata std:sid="f-data-58cc06db" row="0" col="0"/>
+          </cl:dateinput>
+          <cl:dateinput std:sid="d-input-0437684a" id="dti2">
+            <cl:datamapbind property="value" datacontrolid="dmEvfoAdding" columnname="CHTT_END_YMD"/>
+            <cl:formdata std:sid="f-data-72c416d8" row="0" col="2"/>
+          </cl:dateinput>
+          <cl:formlayout std:sid="f-layout-b60ad46f" scrollable="false" hspace="0px" vspace="0px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px">
+            <cl:rows length="1" unit="FRACTION"/>
+            <cl:columns length="1" unit="FRACTION" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="22" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="1" unit="FRACTION" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          </cl:formlayout>
+        </cl:group>
+        <cl:checkbox std:sid="c-box-8eb0f4fd" id="cbx2" style="text-align:center;" truevalue="Y" text="">
+          <cl:listener std:sid="listener-b29a0585" name="value-change" handler="onCbx2ValueChange"/>
+          <cl:datamapbind property="value" datacontrolid="dmEvfoAdding" columnname="chk2"/>
+          <cl:formdata std:sid="f-data-69d7ef00" row="2" col="0"/>
+        </cl:checkbox>
+        <cl:output std:sid="output-70e95276" id="opt5" style="text-align:center;" value="게시판">
+          <cl:formdata std:sid="f-data-b9364a17" row="2" col="1"/>
+        </cl:output>
+        <cl:group std:sid="group-b9d54629" id="grp3">
+          <cl:formdata std:sid="f-data-ec9332fb" row="2" col="2"/>
+          <cl:output std:sid="output-ead3adfd" id="opt11" style="padding-top:0px; padding-left:0px; padding-bottom:0px; padding-right:0px; text-align:center;" value="~">
+            <cl:formdata std:sid="f-data-b7ce7e4c" row="0" col="1"/>
+          </cl:output>
+          <cl:dateinput std:sid="d-input-c52ad9d7" id="dti3">
+            <cl:datamapbind property="value" datacontrolid="dmEvfoAdding" columnname="NTABRD_BGNG_YMD"/>
+            <cl:formdata std:sid="f-data-22709814" row="0" col="0"/>
+          </cl:dateinput>
+          <cl:dateinput std:sid="d-input-0bfbc5f2" id="dti4">
+            <cl:datamapbind property="value" datacontrolid="dmEvfoAdding" columnname="NTABRD_END_YMD"/>
+            <cl:formdata std:sid="f-data-de1e7a55" row="0" col="2"/>
+          </cl:dateinput>
+          <cl:formlayout std:sid="f-layout-f2e9229a" scrollable="false" hspace="0px" vspace="0px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px">
+            <cl:rows length="1" unit="FRACTION"/>
+            <cl:columns length="1" unit="FRACTION" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="22" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="1" unit="FRACTION" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          </cl:formlayout>
+        </cl:group>
+        <cl:checkbox std:sid="c-box-fcacd366" id="cbx3" style="text-align:center;" truevalue="Y" text="">
+          <cl:listener std:sid="listener-ed465665" name="value-change" handler="onCbx3ValueChange"/>
+          <cl:datamapbind property="value" datacontrolid="dmEvfoAdding" columnname="chk3"/>
+          <cl:formdata std:sid="f-data-dce60d17" row="3" col="0"/>
+        </cl:checkbox>
+        <cl:output std:sid="output-b4ae2844" id="opt6" style="text-align:center;" value="메신저">
+          <cl:formdata std:sid="f-data-af8925de" row="3" col="1"/>
+        </cl:output>
+        <cl:group std:sid="group-8f1de4d5" id="grp4">
+          <cl:formdata std:sid="f-data-5eedbad7" row="3" col="2"/>
+          <cl:output std:sid="output-2ee380ce" id="opt14" style="padding-top:0px; padding-left:0px; padding-bottom:0px; padding-right:0px; text-align:center;" value="~">
+            <cl:formdata std:sid="f-data-a385b026" row="0" col="1"/>
+          </cl:output>
+          <cl:dateinput std:sid="d-input-8ef5d832" id="dti5">
+            <cl:datamapbind property="value" datacontrolid="dmEvfoAdding" columnname="MSNGR_BGNG_YMD"/>
+            <cl:formdata std:sid="f-data-3c77f0bd" row="0" col="0"/>
+          </cl:dateinput>
+          <cl:dateinput std:sid="d-input-1a9543b8" id="dti6">
+            <cl:datamapbind property="value" datacontrolid="dmEvfoAdding" columnname="MSNGR_END_YMD"/>
+            <cl:formdata std:sid="f-data-76377a36" row="0" col="2"/>
+          </cl:dateinput>
+          <cl:formlayout std:sid="f-layout-9ac90ac9" scrollable="false" hspace="0px" vspace="0px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px">
+            <cl:rows length="1" unit="FRACTION"/>
+            <cl:columns length="1" unit="FRACTION" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="22" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="1" unit="FRACTION" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          </cl:formlayout>
+        </cl:group>
+        <cl:formlayout std:sid="f-layout-f09224eb" hspace="10px" vspace="8px" top-margin="4px" right-margin="4px" bottom-margin="4px" left-margin="4px" hseparatorwidth="1" hseparatortype="BY_CLASS" vseparatorwidth="1" vseparatortype="BY_CLASS">
+          <cl:rows length="25" unit="PIXEL" autoSizing="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+          <cl:rows length="25" unit="PIXEL" autoSizing="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:rows length="25" unit="PIXEL" autoSizing="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:rows length="25" unit="PIXEL" autoSizing="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="50" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="100" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:verticallayout std:sid="v-layout-e262597d"/>
+    </cl:group>
+    <cl:group std:sid="group-7c182a93" id="grpBtns">
+      <cl:formdata std:sid="f-data-00212fa1" row="2" col="0"/>
+      <cl:button std:sid="button-35b1a65f" id="btn1" class="btn-primary" value="저장">
+        <cl:listener std:sid="listener-4258b789" name="click" handler="onBtn1Click"/>
+        <cl:flowlayoutdata std:sid="f-data-2a35765e" width="70px" height="28px"/>
+      </cl:button>
+      <cl:button std:sid="button-eb674d81" id="btn2" value="닫기">
+        <cl:listener std:sid="listener-95867ddb" name="click" handler="onBtn2Click"/>
+        <cl:flowlayoutdata std:sid="f-data-998c5052" width="70px" height="28px" autosize="none"/>
+      </cl:button>
+      <cl:flowlayout std:sid="f-layout-16997727" scrollable="false" halign="right"/>
+    </cl:group>
+    <cl:formlayout std:sid="f-layout-c038cdb6" scrollable="true" hspace="10px" vspace="10px" top-margin="15px" right-margin="20px" bottom-margin="10px" left-margin="20px">
+      <cl:rows length="30" unit="PIXEL" autoSizing="false" hidden="true" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+      <cl:rows length="1" unit="FRACTION"/>
+      <cl:rows length="28" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+      <cl:columns length="1" unit="FRACTION"/>
+    </cl:formlayout>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

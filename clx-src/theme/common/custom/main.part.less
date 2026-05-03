@@ -1,0 +1,824 @@
+@import "../custom-settings.part.less";
+
+/************************************************
+ * 메인
+ ************************************************/
+.cl-container.root {
+	background-color: @root-background-color;
+}
+
+/************************************************
+ * 헤더
+ ************************************************/
+.cl-container.header {
+	background-color: @header-background-color;
+	
+	/* 메가 메뉴 스타일 */
+	.cl-navigationbar.top-menu {
+		background-color: transparent;
+		font-size: 15px;
+		font-weight: @font-weight-medium;
+		border: none;
+		border-radius: 0px;
+		height: 50px;
+		
+		.cl-navigationbar-item {
+			color: @white;
+			padding-left: 20px;
+			padding-right: 20px;
+			
+			.cl-navigationbar-icon {
+				width: 0px;
+			}
+			
+			&:not(.cl-disabled):not(.cl-selected):hover,
+			&:not(.cl-disabled).cl-hover,
+			&.cl-hover {
+				color: @white;
+				background-color: @header-selected-color;
+			}
+			
+			&.cl-selected {
+				color: @white;
+				background-color: @header-selected-color;
+				
+				.cl-text {
+					border-bottom: 2px solid @white;
+				}
+			}
+		}
+	}
+	
+	.cl-container.user-info {
+		background-color: #2566c1;
+		cursor: pointer;
+		
+		.user-info {
+			background-image: url("../images/com/main/icon_person.svg");
+			background-position: left;
+			background-repeat: no-repeat;
+			background-size: 15px;
+			
+			.cl-text {
+				font-size: 14px;
+				font-weight: bold;
+				padding-left: 20px;
+				color: @white;
+			}
+		}
+	}
+	
+	.cl-button.logout {
+		background-color: @transparent;
+		border: 1px solid @component-background-gray-E;
+		color: @component-background-gray-E;
+		font-size: 12px;
+		
+		&:not(.cl-disabled):hover {
+			color: @white;
+			background-color: @header-background-color;
+		}
+		
+		&:focus,
+		&.cl-focus {
+			background-color: @header-background-color;
+		}
+		
+		&:not(.cl-disabled).cl-activated,
+		&:not(.cl-disabled):active {
+			background-color: @header-background-color;
+			opacity: 0.8;
+		}
+		
+		&.cl-disabled {
+			opacity: 0.8;
+		}
+	}
+	
+	.cl-output.toogle-theme-icon {
+		background-image: url(../images/com/main/icon-theme-switch.svg);
+		background-repeat: no-repeat;
+		background-size: 15px;
+		background-position: 15px 17px;
+		border-left: 1px solid @indigo;
+		
+		.cl-text {
+			color: @white;
+			padding-left: 37px;
+		}
+		cursor: pointer;
+	}
+}
+
+/************************************************
+ * 사이드
+ ************************************************/
+.cl-container.aside {
+	background-color: @aside-background-color;
+	box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+	
+	.cl-container.grp-logo {
+		background-image: linear-gradient(to right, #0b9cf5, @header-background-color);
+	}
+	
+	.cl-output.aside-logo {
+		background-color: @transparent;
+		background-image: url("../images/com/main/logo_main.png");
+		background-repeat: no-repeat;
+		background-position: 40px center;
+		background-size: 160px 27px;
+		border-right: 1px solid @header-selected-color;
+		
+		&.dev {
+			background-color: @red;
+			background-image: none;
+						
+			.cl-text {
+				text-align: center;
+				color: @white;
+				&:after {
+					content: "테스트";
+					font-size: 20px;
+					font-weight: bold;
+					width: 100px;
+				}
+			}
+		}
+	}
+	
+	.cl-container.user-sys-cd {
+		background-color: @component-background-gray-F4;
+		border-bottom: 3px solid @indigo;
+		box-shadow: 0 3px 3px rgba(0, 0, 0, 0.1);
+		
+		.cl-combobox {
+			.cl-text {
+				color: #333333;
+				font-size: 13px;
+				font-weight: @font-weight-medium;
+			}
+			
+			/* 콤보 박스 펼침 버튼 */
+			.cl-combobox-button {
+				background-image: url("../images/com/main/icon_arraw_down.png");
+				background-size: 11px;
+				background-position: left center;
+				padding-left: 0px;
+			}
+		}
+	}
+	
+	.cl-container.quick-open {
+		.cl-output {
+			&.icon {
+				background-image: url(../images/com/main/icon_1D_folder_close.svg);
+				background-repeat: no-repeat;
+				background-position: center center;
+				background-size: 16px 16px;
+				cursor: pointer;
+			}
+			
+			&.contents {
+				color: @component-text-color-3;
+				font-weight: @font-weight-bold;
+				font-size: 15px;
+				//padding-left: 4px;
+				cursor: pointer;
+				//letter-spacing: -0.02em;
+			}
+		}
+		
+		.grp-cn {
+			border-bottom: 1px solid @component-border-gray-C;
+			
+			&.cl-hover,
+			&:hover {
+				.cl-output {
+					&.icon {
+						//background-image: url(../images/com/main/icon_1D_folder_open.svg);
+					}
+					
+					&.contents {
+						font-weight: @font-weight-bold;
+					}
+				}
+			}
+		}
+	}
+	
+	.cl-output.menu-title {
+		background-color: @white;
+		border-bottom: 1px solid @indigo;
+		padding-left: 18px;
+		
+		.cl-text {
+			text-align: left;
+			padding-bottom: 5px;
+			font-weight: @font-weight-bold;
+			font-size: 19px;
+			color: @indigo;
+		}
+	}
+	
+	/* 트리 메뉴 */
+	.cl-tree:not(.cl-disabled).sidebar {
+		background-color: @aside-background-color;
+		border: none;
+		border-radius: @border-radius-0;
+		color: @component-text-color-3;
+		font-weight: @font-weight-regular;
+		letter-spacing: -0.02em;
+		
+		/* 트리 아이템 공통 */
+		.cl-tree-item:not(.cl-disabled) {
+			height: 35px;
+			font-size: 14px;
+			padding: 3px 18px 3px 18px !important;
+			transition: @transition-base;
+			
+			.cl-tree-treeicon {
+				background-image: none;
+				width: 0px;
+			}
+			
+			.cl-tree-itemicon {
+			}
+			
+			.cl-text {
+				color: @component-text-color-3;
+				background-repeat: no-repeat;
+				background-position: right center;
+				font-weight: @font-weight-medium;
+			}
+			
+			&.cl-folder {
+				.cl-tree-itemicon {
+				}
+				
+				.cl-text {
+					//transition: background-image .35s ease-in;
+				}
+				
+				&.cl-expanded {
+					.cl-text {
+						color: @white;
+						background-image: url(../images/com/main/icon_left_minus.png);
+					}
+				}
+				
+				&.cl-collapsed {
+					.cl-text {
+						background-image: url(../images/com/main/icon_left_plus.png);
+					}
+				}
+			}
+			
+			&:not(.cl-selected).cl-hover,
+			&:not(.cl-selected):hover {
+				background-color: @white;
+				
+				.cl-text {
+					color: @component-text-color-3;
+					font-weight: @font-weight-bold;
+				}
+			}
+			
+			&.cl-selected {
+				background-color: @aside-selected-color;
+				
+				.cl-text {
+					color: @white;
+					font-weight: @font-weight-medium;
+				}
+			}
+		}
+		
+		.cl-tree-item.aria-level-1 {
+			border-bottom: 1px solid @component-border-gray-C;
+			
+			/* 트리 아이템 아이콘 영역 스타일 */
+			.cl-tree-itemicon {
+				background-image: none;
+				width: 0px;
+			}
+			
+			.cl-text {
+				padding-left: 0px;
+				font-weight: @font-weight-medium;
+				font-size: 15px;
+				color: @component-text-color-3;
+			}
+			
+			&:not(.cl-selected).cl-hover,
+			&:not(.cl-selected):hover {
+				> .cl-tree-itemicon {
+				}
+			}
+			
+			&.cl-folder {
+				&.cl-expanded {
+					background-color: @aside-selected-color;
+					
+					&:not(.cl-selected).cl-hover,
+					&:not(.cl-selected):hover {
+						.cl-text {
+							color: @white;
+						}
+					}
+					
+					> .cl-tree-itemicon {
+					}
+				}
+			}
+		}
+		
+		.cl-tree-item.aria-level-2 {
+			height: 30px;
+			background-color: @component-background-gray-F4;
+			padding-left: 15px !important;
+			
+			/* 트리 아이템 아이콘 영역 스타일 */
+			.cl-tree-itemicon {
+				&:before {
+					content: "·";
+					margin-right: 2px;
+					font-size: 17px;
+				}
+				background-image: none;
+				width: 5px;
+			}
+			
+			.cl-text {
+				padding-left: 8px;
+				font-size: 14px;
+			}
+			
+			&:not(.cl-selected).cl-hover,
+			&:not(.cl-selected):hover {
+				background-color: @component-background-gray-F4;
+			}
+			
+			&.cl-selected {
+				background-color: @component-background-gray-F4;
+				
+				.cl-text {
+					color: @aside-selected-color;
+				}
+			}
+			
+			&.cl-folder {
+				&.cl-expanded {
+					.cl-text {
+						color: @aside-selected-color;
+					}
+					
+					> .cl-tree-itemicon {
+					}
+					
+					&:not(.cl-selected).cl-hover,
+					&:not(.cl-selected):hover {
+						> .cl-tree-itemicon {
+						}
+					}
+					
+					&.cl-selected {
+						&.cl-expanded {
+							> .cl-tree-itemicon {
+							}
+						}
+						
+						&.cl-collapsed {
+							> .cl-tree-itemicon {
+							}
+						}
+					}
+				}
+			}
+		}
+		
+		.cl-tree-item.aria-level-3 {
+			height: 26px;
+			padding-left: 20px !important;
+			
+			/* 트리 아이템 아이콘 영역 스타일 */
+			.cl-tree-itemicon {
+				&:before {
+					content: "-";
+					color: @component-text-color-5;
+					margin-right: 2px;
+					font-size: 12px;
+				}
+				background-image: none;
+				width: 5px;
+			}
+			
+			.cl-text {
+				padding-left: 8px;
+				color: @component-text-color-5;
+				font-size: 13px;
+				font-weight: @font-weight-regular;
+				align-self: normal !important;
+			}
+			
+			&.cl-selected {
+				background-color: @white;
+				
+				.cl-text {
+					color: @component-text-color-3;
+					font-weight: @font-weight-medium;
+					text-decoration: underline;
+					text-underline-position: under;
+				}
+			}
+		}
+	}
+}
+
+// 메뉴 토클 버튼 스타일
+.cl-button.main-toggle {
+	background-image: url("../images/com/main/icon_triangle_right.png");
+	background-position: center center;
+	background-size: 5px;
+	background-color: #1c4293;
+	border: 1px solid #1c4293;
+	border-radius: 0px 4px 4px 0px;
+	
+	&.cl-selected {
+		background-image: url("../images/com/main/icon_triangle_left.png");
+		background-position: 4px center;
+		
+		&:not(.cl-disabled).cl-activated,
+		&:not(.cl-disabled).active {
+			background-image: url("../images/com/main/icon_triangle_left.png");
+		}
+	}
+	
+	&:not(.cl-disabled).cl-activated,
+	&:not(.cl-disabled).active {
+		background-image: url("../images/com/main/icon_triangle_right.png");
+	}
+}
+
+/************************************************
+ * 컨텐츠
+ ************************************************/
+.cl-mdifolder.content {
+	box-shadow: -3px 5px 5px rgba(0, 0, 0, 0.1);
+	
+	.content {
+		> .cl-tabfolder-header.content {
+			border: none;
+			padding: 0px;
+			height: 32px;
+			background-color: @contents-background-color;
+			background-image: none;
+			
+			.cl-tabfolder-header-viewport {
+				//padding-top: 5px;
+			}
+			
+			.cl-tabfolder-prev,
+			.cl-tabfolder-next {
+				background-color: @white;
+				background-position: center;
+				border: none;
+				border-radius: 0px;
+				width: 25px;
+				height: 25px;
+				margin: 3px 0px 0px 5px;
+				
+				&.cl-disabled {
+					background-color: @component-disabled-background-color;
+				}
+			}
+			
+			.cl-tabfolder-next {
+				background-image: url("../images/icon/icon_pageNation_right.svg");
+			}
+			
+			.cl-tabfolder-prev {
+				background-image: url("../images/icon/icon_pageNation_left.svg");
+			}
+			
+			/* 탭 헤더 아이템 닫기 버튼 */
+			.cl-tabfolder-button {
+				background-image: url(../images/com/main/icon_close.svg);
+				background-size: 11px;
+			}
+			
+			.cl-tabfolder-item {
+				padding: 5px 10px 5px 15px;
+				border: 1px solid @component-border-gray-D !important;
+				background-color: #d2d2d6;
+				border-radius: 0px;
+				color: @component-text-color-3;
+				font-size: 14px;
+				//min-width: 200px;
+				font-weight: @font-weight-medium;
+				
+				.cl-text {
+					padding-right: 10px;
+					margin-bottom: 1px;
+					text-decoration: unset;
+				}
+				
+				&.cl-selected {
+					color: @component-text-color-3;
+					border-bottom: none !important;
+					background-color: @white;
+				}
+			}
+		}
+		
+		> .cl-tabfolder-body {
+			background-color: @white;
+			border: none;
+			border-radius: 0px;
+			
+			.cl-embeddedapp {
+				overflow: auto !important;
+			}
+		}
+	}
+}
+
+/* 컨텐츠 헤더 아이템*/
+.cl-container.btn-nav-group {
+	.cl-button {
+		background-color: @white;
+		background-size: 13px;
+		background-repeat: no-repeat;
+		border: none;
+	}
+	
+	.cl-button.btn-reset-screen {
+		background-image: url("../images/com/main/icon-restore.svg");
+		background-position: center;
+		
+		&:not(.cl-disabled):hover,
+		&:not(.cl-disabled).cl-hover,
+		&:not(.cl-disabled):active,
+		&:not(.cl-disabled).cl-activated {
+			background-image: url("../images/com/main/icon-restore.svg");
+		}
+	}
+	
+	.cl-button.btn-nav-zoom {
+		background-image: url("../images/com/main/icon_content_maximize.svg");
+		background-position: center;
+		background-size: 28px;
+		
+		&.cl-selected {
+			background-image: url("../images/com/main/icon_content_minimize.svg");
+		}
+		
+		&:not(.cl-disabled):hover,
+		&:not(.cl-disabled).cl-hover,
+		&:not(.cl-disabled):active,
+		&:not(.cl-disabled).cl-activated {
+			background-image: url("../images/com/main/icon_content_maximize.svg");
+			
+			&.cl-selected {
+				background-image: url("../images/com/main/icon_content_minimize.svg");
+			}
+		}
+	}
+	
+	.cl-button.btn-nav-refresh {
+		background-image: url(../images/com/main/icon-rotate-cw.svg);
+		background-size: 11px;
+		background-position: 7px 6px;
+		
+		&:not(.cl-disabled):hover,
+		&:not(.cl-disabled).cl-hover,
+		&:not(.cl-disabled):active,
+		&:not(.cl-disabled).cl-activated {
+			background-image: url(../images/com/main/icon-rotate-cw.svg);
+		}
+	}
+	
+	.cl-button.btn-nav-close {
+		background-image: url(../images/com/main/icon-tab-all-close.svg);
+		background-size: 11px;
+		background-position: 7px 8px;
+		
+		&:not(.cl-disabled):hover,
+		&:not(.cl-disabled).cl-hover,
+		&:not(.cl-disabled):active,
+		&:not(.cl-disabled).cl-activated {
+			background-image: url(../images/com/main/icon-tab-all-close.svg);
+		}
+	}
+	
+	.cl-container.grp-zoom {
+		background: @white;
+		border-radius: 20px;
+		cursor: pointer;
+		
+		.cl-output {
+			background-size: 13px;
+			
+			&.zoom-in {
+				background-image: url(../images/com/main/icon-zoom-in.svg);
+				background-position: 1px;
+			}
+			
+			&.zoom-out {
+				background-image: url(../images/com/main/icon-zoom-out.svg);
+				background-position: right;
+			}
+		}
+		
+		.cl-combobox {
+			cursor: pointer;
+			border: none;
+			
+			/* 콤보 박스 펼침 버튼 */
+			.cl-combobox-button {
+				padding: 0px;
+				width: 0px;
+			}
+			
+			.cl-text {
+				text-align: center;
+				font-size: 12px;
+			}
+		}
+	}
+}
+
+// 메인 홈 아이콘
+.cl-button.default-tabfolder-item {
+	background-color: #d2d2d6;
+	background-image: url(../images/com/main/icon_home.svg);
+	background-repeat: no-repeat;
+	background-position: center;
+	border: 1px solid @component-border-gray-D;
+	border-left: 0px;
+	border-radius: 0px;
+	transition: none;
+	
+	&.cl-selected {
+		background-color: @tab-item-selected-background-color;
+		background-image: url(../images/com/main/icon_home.svg);
+		background-repeat: no-repeat;
+		border-bottom-color: @white;
+		border: none;
+		
+		&:not(.cl-disabled):active,
+		&:not(.cl-disabled).cl-activated,
+		&:not(.cl-disabled):hover,
+		&:not(.cl-disabled).cl-hover {
+			background-color: @tab-item-selected-background-color;
+			background-image: url(../images/com/main/icon_home.svg);
+			background-repeat: no-repeat;
+			border-bottom-color: @white;
+		}
+	}
+	
+	&:not(.cl-disabled):active,
+	&:not(.cl-disabled).cl-activated,
+	&:not(.cl-disabled):hover,
+	&:not(.cl-disabled).cl-hover {
+		background-image: url(../images/com/main/icon_home.svg);
+		background-repeat: no-repeat;
+	}
+}
+
+.cl-combobox.change-layout {
+	background-color: @white;
+	border: none;
+	cursor: pointer;
+	
+	.cl-icon {
+		background-size: 13px;
+		width: 25px;
+	}
+	
+	.cl-text {
+		font-size: 0px;
+		padding: 0px;
+	}
+	
+	&.default {
+		.cl-icon {
+			background-image: url(../images/com/main/icon-layout-default.png);
+		}
+	}
+	
+	&.horizontal {
+		.cl-icon {
+			background-image: url(../images/com/main/icon-layout-horizontal.png);
+		}
+	}
+	
+	&.vertical {
+		.cl-icon {
+			background-image: url(../images/com/main/icon-layout-vertical.png);
+		}
+	}
+	
+	&.division {
+		.cl-icon {
+			background-image: url(../images/com/main/icon-layout-division.png);
+		}
+	}
+	
+	&.window {
+		.cl-icon {
+			background-image: url(../images/com/main/icon-layout-window.png);
+		}
+	}
+}
+
+.cl-combobox-list.change-layout {
+	border: none;
+	border-radius: @border-radius;
+	padding: 8px 0px;
+	width: 40px !important;
+	
+	&.cl-popup {
+		box-shadow: 0 3px 12px 1px rgba(44, 55, 130, 0.15);
+	}
+	
+	&.cl-bottom {
+		margin-top: 5px;
+		margin-left: -5px;
+	}
+	
+	.cl-combobox-item {
+		height: 30px;
+		padding: 3px 10px;
+		font-size: 0px;
+		
+		.cl-icon {
+			background-size: 16px;
+			width: 20px;
+		}
+		
+		.cl-text {
+			padding-left: 0px;
+		}
+		
+		&.cl-selected {
+			background-color: @menu-item-background-color;
+			color: @menu-item-selected-text-color;
+		}
+		
+		&.cl-selected.cl-hover,
+		&.cl-selected:hover {
+			background-color: @list-item-hover-background-color;
+			color: @menu-item-selected-text-color;
+		}
+	}
+	
+	.cl-combobox-item.default {
+		.cl-icon {
+			background-image: url(../images/com/main/icon-layout-default.png);
+		}
+	}
+	
+	.cl-combobox-item.horizontal {
+		.cl-icon {
+			background-image: url(../images/com/main/icon-layout-horizontal.png);
+		}
+	}
+	
+	.cl-combobox-item.vertical {
+		.cl-icon {
+			background-image: url(../images/com/main/icon-layout-vertical.png);
+		}
+	}
+	
+	.cl-combobox-item.division {
+		.cl-icon {
+			background-image: url(../images/com/main/icon-layout-division.png);
+		}
+	}
+	
+	.cl-combobox-item.window {
+		.cl-icon {
+			background-image: url(../images/com/main/icon-layout-window.png);
+		}
+	}
+}
+
+/************************************************
+ * 푸터
+ ************************************************/
+.cl-container.footer {
+	background-color: @transparent;
+	
+	.cl-output {
+		font-size: 11px;
+		font-weight: @font-weight-regular;
+		color: #999999;
+		
+		&.footer-logo {
+			background-image: url(../images/com/main/logo_main_footer.png);
+			background-repeat: no-repeat;
+			background-size: 130px 20px;
+			background-position: center;
+		}
+	}
+}

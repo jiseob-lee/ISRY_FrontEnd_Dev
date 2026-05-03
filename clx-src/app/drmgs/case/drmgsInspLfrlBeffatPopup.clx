@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-57e6ed32" version="1.0.3388">
+  <head std:sid="head-cbb49031">
+    <std:metadata>
+      <std:property key="template-file" value="templates/팝업/기본 팝업(940x760)/기본/01_기본팝업_프레임_스크롤.clx"/>
+    </std:metadata>
+    <screen std:sid="screen-31ccf842" id="default" name="default" minwidth="1280px" width="1280px" height="602px" useCustomWidth="true" useCustomHeight="true" customHeight="760" customWidth="940"/>
+    <screen std:sid="screen-1f8945b0" id="tablet" name="tablet" minwidth="700px" maxwidth="1279px" width="700px" height="667px"/>
+    <screen std:sid="screen-408fbab5" id="mobile" name="mobile" maxwidth="699px" width="350px" height="525px"/>
+    <cl:model std:sid="model-4c759e06">
+      <cl:dataset std:sid="d-set-3beefc06" id="dsList">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="번호" std:sid="d-column-7b4d6532" name="column1"/>
+          <cl:datacolumn comment="문항" std:sid="d-column-f06993c6" name="column2"/>
+          <cl:datacolumn comment="답" std:sid="d-column-594e819a" name="column3"/>
+          <cl:datacolumn comment="직접입력" std:sid="d-column-479e50eb" name="column4"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:submission std:sid="submission-1f51737d" id="subList" method="get" action="app/drmgs/case/qesitm/slfrlBeffat.json">
+        <cl:responsedata dataid="dsList" alias="List"/>
+      </cl:submission>
+      <cl:submission std:sid="submission-cd95c33d" id="subSave"/>
+    </cl:model>
+    <cl:appspec dev-comment="1. 구성정보&#xD;&#xA; 1) 컨텐츠에 스크롤이 필요할 경우 적용되는 팝업 템플릿 입니다.    &#xD;&#xA; 2) 호출하는 화면에서 width : 940px, height: 760px 적용하며&#xD;&#xA;      팝업화면 구성에 따라 팝업 크기 변경은 가능하지만 UI 통일성을 위해 권장하지 않습니다.&#xD;&#xA; 3) 앱 헤더 영역은 hidden : true로 설정되어 숨김처리 되어있으며 추후 공통 동작을 위해 필수로 구성합니다.&#xD;&#xA; &#xD;&#xA;2. 영역 아이디 고정적용    &#xD;&#xA; 1) 컨텐츠 그룹(버티컬 레이아웃) : grpData &#xD;&#xA; 2) 하단 플로팅 적용할 버튼 그룹(버티컬 레이아웃) : grpFltBtns&#xD;&#xA;" title="자립준비도 사전 설문"/>
+  </head>
+  <body std:sid="body-a68d911f">
+    <cl:listener std:sid="listener-77270128" name="load" handler="onBodyLoad"/>
+    <cl:udc comment="숨김" std:sid="ud-control-b274e03f" id="appheader" visible="false" type="udc.com.appHeader">
+      <std:metadata>
+        <std:property key="hidden" value="true"/>
+      </std:metadata>
+      <cl:verticaldata std:sid="v-data-d5d3619a" width="900px" height="30px" autosize="none"/>
+    </cl:udc>
+    <cl:group std:sid="group-9333a255" id="grpData">
+      <cl:verticaldata std:sid="v-data-b76e0e02" width="400px" height="327px" autosize="height"/>
+      <cl:udc std:sid="ud-control-f7ff9bb9" id="comFormTitle1" type="udc.com.comFormTitle">
+        <cl:verticaldata std:sid="v-data-fd7de2a4" width="900px" height="25px" autosize="none"/>
+        <cl:property name="title" value="자립준비도 사전 설문" type="string"/>
+      </cl:udc>
+      <cl:grid std:sid="grid-1d6ca8f3" id="grd1" datasetid="dsList" autorowheight="all">
+        <cl:verticaldata std:sid="v-data-2032b549" width="400px" height="95px" autosize="height"/>
+        <cl:gridcolumn std:sid="g-column-6efb411c" width="60px"/>
+        <cl:gridcolumn std:sid="g-column-100741fd" width="300px"/>
+        <cl:gridcolumn std:sid="g-column-346f670c" width="70px"/>
+        <cl:gridcolumn std:sid="g-column-f2013187" width="70px"/>
+        <cl:gridcolumn std:sid="g-column-c8517a6c" width="70px"/>
+        <cl:gridcolumn std:sid="g-column-02635874" width="70px"/>
+        <cl:gridcolumn std:sid="g-column-8c2dd7ab" width="70px"/>
+        <cl:gridheader std:sid="gh-band-547ada6f">
+          <cl:gridrow std:sid="g-row-7112abcb" height="26px"/>
+          <cl:gridrow std:sid="g-row-5e151b9e" height="26px"/>
+          <cl:gridcell std:sid="gh-cell-95bea381" rowindex="0" colindex="0" rowspan="2" colspan="1" text="번호"/>
+          <cl:gridcell std:sid="gh-cell-3bfb047c" rowindex="0" colindex="1" rowspan="2" colspan="1" text="문항"/>
+          <cl:gridcell std:sid="gh-cell-817560df" rowindex="0" colindex="2" text="전혀아니다"/>
+          <cl:gridcell std:sid="gh-cell-82fe6e37" rowindex="0" colindex="3" text="아니다"/>
+          <cl:gridcell std:sid="gh-cell-1b6f968d" rowindex="0" colindex="4" text="보통이다"/>
+          <cl:gridcell std:sid="gh-cell-90644167" rowindex="0" colindex="5" sortable="false" filterable="false" columntype="normal" text="그렇다" emptyvaluesort="emptyString"/>
+          <cl:gridcell std:sid="gh-cell-98427358" rowindex="0" colindex="6" rowspan="1" colspan="1" sortable="false" filterable="false" columntype="normal" text="매우그렇다" emptyvaluesort="emptyString"/>
+          <cl:gridcell std:sid="gh-cell-55e883c1" rowindex="1" colindex="2" text="(1)"/>
+          <cl:gridcell std:sid="gh-cell-fd45b7e8" rowindex="1" colindex="3" text="(2)"/>
+          <cl:gridcell std:sid="gh-cell-b6e42ecd" rowindex="1" colindex="4" text="(3)"/>
+          <cl:gridcell std:sid="gh-cell-cfc996b6" rowindex="1" colindex="5" text="(4)"/>
+          <cl:gridcell std:sid="gh-cell-c5bf18a1" rowindex="1" colindex="6" text="(5)"/>
+        </cl:gridheader>
+        <cl:griddetail std:sid="gd-band-93256d85">
+          <cl:gridrow std:sid="g-row-23d73d28" height="26px"/>
+          <cl:gridcell std:sid="gd-cell-30e5b757" rowindex="0" colindex="0" columnname="column1"/>
+          <cl:gridcell std:sid="gd-cell-3134ad18" rowindex="0" colindex="1" style="text-align:left;" columnname="column2"/>
+          <cl:gridcell std:sid="gd-cell-85cb4463" rowindex="0" colindex="2" rowspan="1" colspan="5" columnname="column3">
+            <cl:radiobutton std:sid="r-button-946c06f4" id="rdb1" style="text-align:center;">
+              <cl:celldata std:sid="c-data-86c75cdf"/>
+              <cl:item std:sid="item-225b6c8f" label="" value="1"/>
+              <cl:item std:sid="item-a95f0b2a" label="" value="2"/>
+              <cl:item std:sid="item-8f382484" label="" value="3"/>
+              <cl:item std:sid="item-289bbb3f" label="" value="4"/>
+              <cl:item std:sid="item-8588f45c" label="" value="5"/>
+            </cl:radiobutton>
+          </cl:gridcell>
+        </cl:griddetail>
+      </cl:grid>
+      <cl:verticallayout std:sid="v-layout-32dfedf3" spacing="20"/>
+    </cl:group>
+    <cl:group std:sid="group-ba4de92b" id="grpFltBtns" class="floating-form-box pop-innr">
+      <std:metadata>
+        <std:property key="template-uuid" value="5f3ebda0-4d04-4693-9eeb-d9785603ca09"/>
+        <std:property key="template-rev" value="2"/>
+      </std:metadata>
+      <cl:verticaldata std:sid="v-data-bae0f136" width="1260px" height="48px" autosize="none"/>
+      <cl:group std:sid="group-fc4030f6" id="grp2">
+        <cl:verticaldata std:sid="v-data-7bf357ea" width="1220px" height="28px" autosize="none"/>
+        <cl:group std:sid="group-0ffd1e9b" id="grp4">
+          <cl:formdata std:sid="f-data-674b5a44" row="0" col="0"/>
+          <cl:button std:sid="button-69b1f47a" id="btnSave" class="btn-primary" value="저장">
+            <cl:flowlayoutdata std:sid="f-data-d034dd69" width="70px" height="28px" autosize="none"/>
+          </cl:button>
+          <cl:button std:sid="button-f43d784e" id="btnInit" class="btn-primary" value="재작성">
+            <cl:flowlayoutdata std:sid="f-data-b7aa034a" width="70px" height="28px" autosize="none"/>
+          </cl:button>
+          <cl:button std:sid="button-ee676fe5" id="btn8" value="닫기">
+            <cl:flowlayoutdata std:sid="f-data-8609a698" width="70px" height="28px" autosize="none"/>
+          </cl:button>
+          <cl:flowlayout std:sid="f-layout-648c942f" scrollable="false" vspacing="0" halign="right" valign="middle"/>
+        </cl:group>
+        <cl:formlayout std:sid="f-layout-7b2a1287" scrollable="false">
+          <cl:rows length="1" unit="FRACTION"/>
+          <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:verticallayout std:sid="v-layout-fb3ff322" scrollable="false" leftmargin="20" rightmargin="20" topmargin="10" bottommargin="10"/>
+    </cl:group>
+    <cl:verticallayout std:sid="v-layout-fa1c0ee0" spacing="20" leftmargin="20" rightmargin="20" topmargin="15" bottommargin="10"/>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

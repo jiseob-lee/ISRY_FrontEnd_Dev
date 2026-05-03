@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-bacda2e6" version="1.0.3388">
+  <head std:sid="head-1efaff0f">
+    <screen std:sid="screen-645c8448" id="default" name="default" minwidth="1280px" width="1280px" height="602px" customHeight="600" customWidth="800"/>
+    <screen std:sid="screen-f7f2e498" id="tablet" name="tablet" minwidth="700px" maxwidth="1279px" width="700px" height="667px"/>
+    <screen std:sid="screen-aa457a13" id="mobile" name="mobile" maxwidth="699px" width="350px" height="525px"/>
+    <cl:model std:sid="model-b49a288c">
+      <cl:dataset std:sid="d-set-a2ccf9e1" id="dsFile" info="ATTC_FILE_NO,ATTC_SEQ">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-e37c7a80" name="ATFINO"/>
+          <cl:datacolumn std:sid="d-column-e6f0df71" name="MNG_SN"/>
+          <cl:datacolumn std:sid="d-column-b35f15e3" name="ATCMFL_CL_NM"/>
+          <cl:datacolumn std:sid="d-column-e9948c11" name="REAL_FILE_NM"/>
+          <cl:datacolumn std:sid="d-column-5f58725a" name="STRG_FILE_NM"/>
+          <cl:datacolumn std:sid="d-column-5eaab8bf" name="STRG_COURS_NM"/>
+          <cl:datacolumn std:sid="d-column-01ce097d" name="FILE_EXTN_NM"/>
+          <cl:datacolumn std:sid="d-column-50f25f3f" name="FILE_SZ"/>
+          <cl:datacolumn std:sid="d-column-4703d862" name="FILE_STTS_SE_CD"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:datamap std:sid="d-map-5ec0666c" id="dmParam">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-debde15b" name="strAtfino"/>
+          <cl:datacolumn std:sid="d-column-f6370263" name="strAtcmflClNm"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:datamap std:sid="d-map-b0ecf2f8" id="dmUpload">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-cbc7dad0" name="strAtfino"/>
+          <cl:datacolumn std:sid="d-column-19a03b86" name="strAtcmflClNm"/>
+          <cl:datacolumn std:sid="d-column-a5ebab2a" name="strFileNm"/>
+          <cl:datacolumn std:sid="d-column-9e42808d" name="strFileSize"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:datamap std:sid="d-map-3b230a00" id="dmDown">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-c49aa3e7" name="strFileNm"/>
+          <cl:datacolumn std:sid="d-column-c95c71ec" name="strAtfino"/>
+          <cl:datacolumn std:sid="d-column-4a4ae07e" name="strMngSn"/>
+          <cl:datacolumn std:sid="d-column-a645d97a" name="strServerFileNm"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:datamap std:sid="d-map-2dac5f71" id="dmMessage">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-4c0e5771" name="msg"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:datamap std:sid="d-map-26f363e2" id="dmDownAll">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-11a2da1a" name="strAttcFileNo"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:submission std:sid="submission-fbea74fd" id="subList" action="/isry/itgcm/sysmgmt/file/webList.do">
+        <cl:requestdata dataid="dmParam"/>
+        <cl:responsedata dataid="dsFile"/>
+      </cl:submission>
+      <cl:submission std:sid="submission-b6367767" id="subUpload" action="/isry/itgcm/sysmgmt/file/uploadWeb.do" mediatype="multipart/form-data">
+        <cl:requestdata dataid="dsFile"/>
+        <cl:requestdata dataid="dmParam"/>
+        <cl:responsedata dataid="dmUpload"/>
+      </cl:submission>
+      <cl:submission std:sid="submission-10ec637a" id="subDownLoad" action="/isry/itgcm/sysmgmt/file/downloadWeb.do" responsetype="filedownload">
+        <cl:requestdata dataid="dmDown"/>
+        <cl:responsedata dataid="dmMessage"/>
+      </cl:submission>
+      <cl:submission std:sid="submission-71ca7383" id="subCheckExist" action="/isry/itgcm/sysmgmt/file/checkFileExistWeb.do">
+        <cl:requestdata dataid="dmDown"/>
+      </cl:submission>
+      <cl:submission std:sid="submission-f7c48fe8" id="subDelete" action="/isry/itgcm/sysmgmt/file/deleteWeb.do">
+        <cl:requestdata dataid="dmParam"/>
+        <cl:requestdata dataid="dsFile" payload="all"/>
+      </cl:submission>
+      <cl:submission std:sid="submission-a82076b2" id="subDownloadAll" action="/isry/itgcm/sysmgmt/file/downloadAllWeb.do" responsetype="filedownload">
+        <cl:requestdata dataid="dmDownAll"/>
+      </cl:submission>
+    </cl:model>
+    <cl:appspec dev-description="공통 파일업로드 컴포넌트">
+      <cl:property name="atfino" type="string" bindable="true" std:desc="[String] 첨부파일번호"/>
+      <cl:property name="atcmflClNm" type="string" bindable="true" std:desc="[String] 첨부파일구분코드"/>
+      <cl:property name="limitFileSize" type="number" default="500" bindable="true" std:desc="[Number] 업로드 할 수 있는 파일들의 최대용량"/>
+      <cl:property name="useDownload" type="boolean" default="true" std:desc="[Boolean] 다운로드 허용 여부"/>
+      <cl:property name="showFileBtn" type="boolean" default="false" std:desc="[Boolean] 파일을 버튼 아이콘으로 표시"/>
+      <cl:property name="useButtonSet" type="enumeration" default="all" std:desc="[Enum] 파일업로드 버튼 사용 셋(전체 다운로드는 공통)">
+        <cl:available-value>all</cl:available-value>
+        <cl:available-value>add</cl:available-value>
+        <cl:available-value>remove</cl:available-value>
+        <cl:available-value>none</cl:available-value>
+      </cl:property>
+      <cl:event name="add-before-file" type="cpr.events.CFileUploadEvent" std:desc="파일을 추가 하기전에 발생하는 이벤트입니다. event.preventDefault()를 하면 파일을 삭제하지 않습니다."/>
+      <cl:event name="add-file" type="cpr.events.CFileUploadEvent" std:desc="파일 추가 후 발생하는 이벤트입니다."/>
+      <cl:event name="remove-before-file" type="cpr.events.CFileUploadEvent" std:desc="파일을 삭제 하기 전에 발생하는 이벤트 입니다. event.preventDefault()를 하면 파일을 삭제하지 않습니다."/>
+      <cl:event name="remove-file" type="cpr.events.CFileUploadEvent" std:desc="파일을 삭제 후 발생하는 이벤트입니다."/>
+      <cl:event name="before-selection-change" type="cpr.events.CSelectionEvent" std:desc="선택이 변경되기 전에 발생하는 이벤트. 다음 이벤트로 selection-change를 발생합니다."/>
+      <cl:event name="selection-change" type="cpr.events.CSelectionEvent" std:desc="선택이 변경된 후 발생하는 이벤트."/>
+      <cl:event name="item-click" type="cpr.events.CItemEvent" std:desc="아이템 클릭시 발생하는 이벤트."/>
+    </cl:appspec>
+  </head>
+  <body std:sid="body-ffb8b1aa" style="top:0px; left:0px; width:800px; height:100px;">
+    <cl:listener std:sid="listener-96fd4a8a" name="property-change" handler="onBodyPropertyChange"/>
+    <cl:listener std:sid="listener-b26c8a4a" name="before-draw" handler="onBodyBeforeDraw"/>
+    <cl:fileupload std:sid="f-upload-bc747c11" id="fld" buttons="" sendlabel="전체 다운로드" limitfileunit="mb">
+      <cl:listener std:sid="listener-ccc1b978" name="download-click" handler="onFldDownloadClick"/>
+      <cl:listener std:sid="listener-540e8deb" name="removebutton-click" handler="onFldRemovebuttonClick"/>
+      <cl:listener std:sid="listener-50fd0c89" name="add-file" handler="onFldAddFile"/>
+      <cl:listener std:sid="listener-e95dd1db" name="add-before-file" handler="onFldAddBeforeFile"/>
+      <cl:listener std:sid="listener-d3f0aabb" name="remove-before-file" handler="onFldRemoveBeforeFile"/>
+      <cl:listener std:sid="listener-4b9b276b" name="remove-file" handler="onFldRemoveFile"/>
+      <cl:listener std:sid="listener-6a324f5b" name="selection-change" handler="onFldSelectionChange"/>
+      <cl:listener std:sid="listener-98781a60" name="before-selection-change" handler="onFldBeforeSelectionChange"/>
+      <cl:listener std:sid="listener-fa87721e" name="item-click" handler="onFldItemClick"/>
+      <cl:listener std:sid="listener-0f8cce03" name="sendbutton-click" handler="onFldSendbuttonClick"/>
+      <cl:apppropbind property="limitFileSize" category="PROPERTY" app-property="limitFileSize"/>
+      <cl:formdata std:sid="f-data-5cd428b1" row="0" col="0"/>
+    </cl:fileupload>
+    <cl:group std:sid="group-4e4b819a" id="grpFileBtn">
+      <cl:formdata std:sid="f-data-726c7dec" row="1" col="0"/>
+      <cl:flowlayout std:sid="f-layout-2924b4e5" scrollable="false"/>
+    </cl:group>
+    <cl:formlayout std:sid="f-layout-8a5c7a9c" scrollable="false" hspace="0px" vspace="0px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px">
+      <cl:rows length="1" unit="FRACTION"/>
+      <cl:rows length="1" unit="FRACTION" autoSizing="false" hidden="true" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+      <cl:columns length="1" unit="FRACTION"/>
+    </cl:formlayout>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

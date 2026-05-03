@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-57e6ed32" version="1.0.3388">
+  <head std:sid="head-cbb49031">
+    <screen std:sid="screen-31ccf842" id="default" name="default" minwidth="1280px" width="1280px" height="602px" useCustomWidth="true" useCustomHeight="true" customHeight="760" customWidth="940"/>
+    <screen std:sid="screen-1f8945b0" id="tablet" name="tablet" minwidth="700px" maxwidth="1279px" width="700px" height="667px"/>
+    <screen std:sid="screen-408fbab5" id="mobile" name="mobile" maxwidth="699px" width="350px" height="525px"/>
+    <cl:model std:sid="model-4c759e06">
+      <cl:dataset comment="체크리스트구분코드_평가방식" std:sid="d-set-e2d5d324" id="dsChklstSeCd">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-e4d13eea" name="CMMNS_CD_ID"/>
+          <cl:datacolumn std:sid="d-column-1af3f737" name="CMMNS_CD_VALUE"/>
+          <cl:datacolumn std:sid="d-column-4e02ae42" name="CMMNS_CD_VALUE_NM"/>
+          <cl:datacolumn std:sid="d-column-0733e88e" name="ADDTNG_MNG_VALUE1"/>
+          <cl:datacolumn std:sid="d-column-45775bc6" name="ADDTNG_MNG_VALUE2"/>
+          <cl:datacolumn std:sid="d-column-b8e94a36" name="ADDTNG_MNG_VALUE3"/>
+          <cl:datacolumn std:sid="d-column-7abc7d41" name="ADDTNG_MNG_VALUE4"/>
+          <cl:datacolumn std:sid="d-column-b7e4b316" name="ADDTNG_MNG_VALUE5"/>
+          <cl:datacolumn std:sid="d-column-4d5f8a55" name="USE_YN"/>
+          <cl:datacolumn std:sid="d-column-bf50c9d4" name="SRTNG_SQNCE"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:datamap comment="평가지관리 역량관리 등록" std:sid="d-map-5e20a4de" id="dmEvfoAbilitMng">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="해당연도" std:sid="d-column-106b0ca5" name="RLVT_YR"/>
+          <cl:datacolumn comment="평가회차번호" std:sid="d-column-f305f514" name="EVL_TME_SE_CD"/>
+          <cl:datacolumn comment="그룹유형코드" std:sid="d-column-3b4c64d8" name="EVL_GROUP_SE_CD"/>
+          <cl:datacolumn comment="평가지일련번호" std:sid="d-column-7ee7f25a" name="EVFO_MNG_SN"/>
+          <cl:datacolumn comment="체크리스트관리일련번호" std:sid="d-column-06c2220d" name="CHKLST_MNG_SN"/>
+          <cl:datacolumn comment="항목명" std:sid="d-column-cee8aa0b" name="PRVSON_NM"/>
+          <cl:datacolumn comment="체크리스트그룹일련번호" std:sid="d-column-9433be02" name="CHKLST_GROUP_SN"/>
+          <cl:datacolumn comment="체크리스트구분코드" std:sid="d-column-f1e80592" name="CHKLST_SE_CD"/>
+          <cl:datacolumn comment="역량내용" std:sid="d-column-7a864e01" name="ABILIT_CN"/>
+          <cl:datacolumn comment="역량배점점수" std:sid="d-column-13dee499" name="ABILIT_ALLOT_SCORE"/>
+          <cl:datacolumn comment="가감구분여부" std:sid="d-column-8ce53e22" name="ADSBTR_SE_YN"/>
+          <cl:datacolumn comment="정렬순서" std:sid="d-column-ef2343c9" name="SRTNG_SQNCE"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:submission std:sid="submission-cd95c33d" id="subSaveEvfoAbilitMng" action="/isry/couns/mngr/consultantabltymng/subSaveEvfoAbilitMng.do">
+        <cl:requestdata dataid="dmEvfoAbilitMng"/>
+      </cl:submission>
+      <cl:submission std:sid="submission-dbc0b0ac" id="subOnload" action="/isry/couns/mngr/consultantabltymng/subCmmnsCd.do">
+        <cl:responsedata dataid="dsChklstSeCd"/>
+      </cl:submission>
+    </cl:model>
+    <cl:appspec dev-comment="templates/팝업/기본 팝업(940x760)/기본/01_기본팝업_프레임_스크롤.clx 템플릿 사용하여 작성 함.&#xA;1. 구성정보&#xD;&#xA; 1) 컨텐츠에 스크롤이 필요할 경우 적용되는 팝업 템플릿 입니다.    &#xD;&#xA; 2) 호출하는 화면에서 width : 940px, height: 760px 적용하며&#xD;&#xA;      팝업화면 구성에 따라 팝업 크기 변경은 가능하지만 UI 통일성을 위해 권장하지 않습니다.&#xD;&#xA; 3) 앱 헤더 영역은 hidden : true로 설정되어 숨김처리 되어있으며 추후 공통 동작을 위해 필수로 구성합니다.&#xD;&#xA; &#xD;&#xA;2. 영역 아이디 고정적용    &#xD;&#xA; 1) 컨텐츠 그룹(버티컬 레이아웃) : grpData &#xD;&#xA; 2) 하단 플로팅 적용할 버튼 그룹(버티컬 레이아웃) : grpFltBtns&#xD;&#xA;" title="평가지 역량 추가"/>
+  </head>
+  <body std:sid="body-a68d911f">
+    <cl:listener std:sid="listener-77270128" name="load" handler="onBodyLoad"/>
+    <cl:udc comment="숨김" std:sid="ud-control-b274e03f" id="appheader" visible="false" type="udc.com.appHeader">
+      <std:metadata>
+        <std:property key="hidden" value="true"/>
+      </std:metadata>
+      <cl:verticaldata std:sid="v-data-d5d3619a" width="900px" height="30px" autosize="none"/>
+    </cl:udc>
+    <cl:group std:sid="group-9333a255" id="grpData">
+      <cl:verticaldata std:sid="v-data-b76e0e02" width="400px" height="600px" autosize="height"/>
+      <cl:group std:sid="group-b9668445" id="grp1" class="form-box" fieldLabel="학생상세">
+        <std:metadata>
+          <std:property key="template-uuid" value="e0d3e4ed-e0a2-497d-8cfb-c8390165c0f8"/>
+          <std:property key="template-rev" value="4"/>
+        </std:metadata>
+        <cl:verticaldata std:sid="v-data-5e120320" width="1380px" height="134px" autosize="height"/>
+        <cl:output std:sid="output-e92439d9" id="optAbilit" style="padding-top:0px; padding-left:0px; padding-bottom:0px; padding-right:0px; text-align:center;" class="label require" value="역량">
+          <cl:formdata std:sid="f-data-1d5f9e99" row="0" col="0"/>
+        </cl:output>
+        <cl:group std:sid="group-7d2e5dd6" id="grp2">
+          <cl:formdata std:sid="f-data-0c352847" row="0" col="1"/>
+          <cl:inputbox std:sid="i-box-5f7e7cdc" id="ipbAbilit" fieldLabel="역량" lengthunit="utf8" maxlength="2000">
+            <cl:datamapbind property="value" datacontrolid="dmEvfoAbilitMng" columnname="ABILIT_CN"/>
+            <cl:formdata std:sid="f-data-ab68b3ad" row="0" col="0"/>
+          </cl:inputbox>
+          <cl:checkbox std:sid="c-box-12d6b7c5" id="cbxAbilit" fieldLabel="역량" truevalue="Y" falsevalue="N" text="감점항목">
+            <cl:datamapbind property="value" datacontrolid="dmEvfoAbilitMng" columnname="ADSBTR_SE_YN"/>
+            <cl:formdata std:sid="f-data-31f1ca7e" row="0" col="1"/>
+          </cl:checkbox>
+          <cl:formlayout std:sid="f-layout-8e079b2e" scrollable="false" hspace="10px" vspace="10px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px">
+            <cl:rows length="1" unit="FRACTION"/>
+            <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="100" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          </cl:formlayout>
+        </cl:group>
+        <cl:output std:sid="output-0685bba8" id="optAllot" style="padding-top:0px; padding-left:0px; padding-bottom:0px; padding-right:0px; text-align:center;" class="label require" value="배점">
+          <cl:formdata std:sid="f-data-e959ada3" row="1" col="0"/>
+        </cl:output>
+        <cl:numbereditor std:sid="n-editor-e3952690" id="nbeAllot" style="text-align:center;" fieldLabel="배점">
+          <cl:datamapbind property="value" datacontrolid="dmEvfoAbilitMng" columnname="ABILIT_ALLOT_SCORE"/>
+          <cl:formdata std:sid="f-data-7fd68cc8" halign="LEFT" width="200" row="1" col="1"/>
+        </cl:numbereditor>
+        <cl:output std:sid="output-2c570a70" id="optEvlMtd" style="padding-top:0px; padding-left:0px; padding-bottom:0px; padding-right:0px; text-align:center;" class="label require" value="평가방식">
+          <cl:formdata std:sid="f-data-b5d9ebe4" row="2" col="0"/>
+        </cl:output>
+        <cl:combobox std:sid="c-box-06018d80" id="cmbEvlMtd" style="text-align:center;" fieldLabel="평가방식" displayexp="label + &quot; (&quot; + getValue(&quot;ADDTNG_MNG_VALUE1&quot;) + &quot;)&quot;" preventinput="true">
+          <cl:datamapbind property="value" datacontrolid="dmEvfoAbilitMng" columnname="CHKLST_SE_CD"/>
+          <cl:formdata std:sid="f-data-2af76803" halign="LEFT" width="180" row="2" col="1"/>
+          <cl:itemset datasetid="dsChklstSeCd" label="CMMNS_CD_VALUE_NM" value="CMMNS_CD_VALUE"/>
+        </cl:combobox>
+        <cl:output std:sid="output-0e40e7ee" id="optSqnce" style="padding-top:0px; padding-left:0px; padding-bottom:0px; padding-right:0px; text-align:center;" class="label require" value="순서">
+          <cl:formdata std:sid="f-data-14930254" row="3" col="0"/>
+        </cl:output>
+        <cl:numbereditor std:sid="n-editor-cc010bbd" id="nbeSqnce" style="text-align:center;" fieldLabel="순서">
+          <cl:datamapbind property="value" datacontrolid="dmEvfoAbilitMng" columnname="SRTNG_SQNCE"/>
+          <cl:formdata std:sid="f-data-3e1b8265" halign="LEFT" width="200" row="3" col="1"/>
+        </cl:numbereditor>
+        <cl:formlayout std:sid="f-layout-83ec0a12" hspace="10px" vspace="8px" top-margin="4px" right-margin="5px" bottom-margin="4px" left-margin="5px" hseparatorwidth="1" hseparatortype="BY_CLASS">
+          <cl:rows length="25" unit="PIXEL" autoSizing="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:rows length="25" unit="PIXEL" autoSizing="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:rows length="25" unit="PIXEL" autoSizing="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:rows length="25" unit="PIXEL" autoSizing="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="63" unit="PIXEL" autoSizing="true" hidden="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="1" unit="FRACTION"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:verticallayout std:sid="v-layout-32dfedf3" spacing="20"/>
+    </cl:group>
+    <cl:group std:sid="group-ac9925b3" id="grpFltBtns" class="floating-form-box pop-innr">
+      <std:metadata>
+        <std:property key="template-uuid" value="5f3ebda0-4d04-4693-9eeb-d9785603ca09"/>
+        <std:property key="template-rev" value="2"/>
+      </std:metadata>
+      <cl:verticaldata std:sid="v-data-62df13ee" width="1260px" height="48px" autosize="height"/>
+      <cl:group std:sid="group-898b5f23" id="grp4">
+        <cl:verticaldata std:sid="v-data-41bf3350" width="1220px" height="28px" autosize="none"/>
+        <cl:group std:sid="group-018cbc65" id="grp5">
+          <cl:formdata std:sid="f-data-6bc2bb58" row="0" col="0"/>
+          <cl:flowlayout std:sid="f-layout-483863a0" scrollable="false" vspacing="0" valign="middle"/>
+        </cl:group>
+        <cl:group std:sid="group-6a8caa55" id="grp6">
+          <cl:formdata std:sid="f-data-c59596e0" row="0" col="1"/>
+          <cl:button std:sid="button-8db0aa40" id="btn3" class="btn-primary" value="저장">
+            <cl:listener std:sid="listener-2be26b23" name="click" handler="onBtn3Click"/>
+            <cl:flowlayoutdata std:sid="f-data-48a2345f" width="70px" height="28px" autosize="none"/>
+          </cl:button>
+          <cl:button std:sid="button-bcf7834d" id="btn8" value="닫기">
+            <cl:listener std:sid="listener-c007b7fd" name="click" handler="onBtn8Click"/>
+            <cl:flowlayoutdata std:sid="f-data-16b4509e" width="70px" height="28px" autosize="none"/>
+          </cl:button>
+          <cl:flowlayout std:sid="f-layout-ad0ef6bb" scrollable="false" vspacing="0" halign="right" valign="middle"/>
+        </cl:group>
+        <cl:formlayout std:sid="f-layout-7c654d8a" scrollable="false">
+          <cl:rows length="1" unit="FRACTION"/>
+          <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:verticallayout std:sid="v-layout-b7539fad" scrollable="false" leftmargin="20" rightmargin="20" topmargin="10" bottommargin="10"/>
+    </cl:group>
+    <cl:verticallayout std:sid="v-layout-fa1c0ee0" spacing="20" leftmargin="20" rightmargin="20" topmargin="15" bottommargin="10"/>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

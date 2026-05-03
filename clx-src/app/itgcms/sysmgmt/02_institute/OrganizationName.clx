@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-5bd21a28" version="1.0.3556">
+  <head std:sid="head-6e537d0e">
+    <screen std:sid="screen-120c2d0b" id="default" name="default" minwidth="1280px" width="1280px" height="602px"/>
+    <screen std:sid="screen-c2f00315" id="tablet" name="tablet" minwidth="700px" maxwidth="1279px" width="700px" height="667px"/>
+    <screen std:sid="screen-d44c8870" id="mobile" name="mobile" maxwidth="699px" width="350px" height="525px"/>
+    <cl:model std:sid="model-50878a02">
+      <cl:dataset std:sid="d-set-04d1cbc7" id="dsOrganization">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-891e3728" name="INST_NO"/>
+          <cl:datacolumn std:sid="d-column-7611cf0e" name="INST_NM"/>
+          <cl:datacolumn std:sid="d-column-71951ef0" name="INST_TYPE_SE_CD"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:datamap std:sid="d-map-0d215987" id="dmListParam">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-a2e48df3" name="unitSystem"/>
+          <cl:datacolumn std:sid="d-column-8780242e" name="engCtpvNm"/>
+          <cl:datacolumn std:sid="d-column-15ca783b" name="orgName"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:submission std:sid="submission-4b5917ae" id="subOrganization" action="/isry/itgcm/sysmgmt/userauth/selectOrg.do">
+        <cl:requestdata dataid="dmListParam"/>
+        <cl:responsedata dataid="dsOrganization"/>
+      </cl:submission>
+    </cl:model>
+    <cl:appspec title="기관 단위 시스템 관리"/>
+  </head>
+  <body std:sid="body-bd944764">
+    <cl:listener std:sid="listener-5e6c1a94" name="load" handler="onBodyLoad"/>
+    <cl:output std:sid="output-8d4b205b" id="opt1" class="label" value="기관명 검색">
+      <cl:xylayoutdata std:sid="xyl-data-c6aeff67" top="20px" left="20px" width="172px" height="28px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+    </cl:output>
+    <cl:button std:sid="button-562a6b1c" id="btn1" style="font-size:10pt;" value="검색">
+      <cl:listener std:sid="listener-c7db8f42" name="click" handler="onBtn1Click"/>
+      <cl:xylayoutdata std:sid="xyl-data-503e6345" top="68px" left="347px" width="73px" height="28px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+    </cl:button>
+    <cl:grid std:sid="grid-faeaadf3" id="grd1" datasetid="dsOrganization" autofit="2" resizablecolumns="all">
+      <cl:xylayoutdata std:sid="xyl-data-d583d0eb" top="106px" left="20px" width="400px" height="388px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+      <cl:gridcolumn std:sid="g-column-5043d46e" width="50px"/>
+      <cl:gridcolumn std:sid="g-column-572b8ba2" visible="false"/>
+      <cl:gridcolumn std:sid="g-column-77d06b90" width="213px"/>
+      <cl:gridcolumn std:sid="g-column-ff053968" visible="false"/>
+      <cl:gridcolumn std:sid="g-column-ce259afb" width="67px"/>
+      <cl:gridheader std:sid="gh-band-acf86094">
+        <cl:gridrow std:sid="g-row-1c5aed73" height="26px"/>
+        <cl:gridcell std:sid="gh-cell-1633e0f6" rowindex="0" colindex="0" style="font-size:10pt;" sortable="false" filterable="false" text="번호"/>
+        <cl:gridcell std:sid="gh-cell-5dd1939c" rowindex="0" colindex="1" style="font-size:10pt;" targetcolumnname="INST_NO" sortable="false" filterable="false" text="기관 번호"/>
+        <cl:gridcell std:sid="gh-cell-b1627f22" rowindex="0" colindex="2" style="font-size:10pt;" targetcolumnname="INST_NM" sortable="false" filterable="false" text="기관명"/>
+        <cl:gridcell std:sid="gh-cell-7c4b1b7b" rowindex="0" colindex="4" style="font-size:10pt;" sortable="false" filterable="false" text="선택"/>
+        <cl:gridcell std:sid="gh-cell-0b701d3b" rowindex="0" colindex="3" targetcolumnname="INST_TYPE_SE_CD" text="기관 유형"/>
+      </cl:gridheader>
+      <cl:griddetail std:sid="gd-band-60587182">
+        <cl:gridrow std:sid="g-row-ddd795ce" height="26px"/>
+        <cl:gridcell std:sid="gd-cell-06f8210a" rowindex="0" colindex="0" style="font-size:10pt;" columntype="rowindex"/>
+        <cl:gridcell std:sid="gd-cell-33e1ca16" rowindex="0" colindex="1" style="font-size:10pt;" columnname="INST_NO"/>
+        <cl:gridcell std:sid="gd-cell-0e7a05a4" rowindex="0" colindex="2" style="font-size:10pt;" columnname="INST_NM"/>
+        <cl:gridcell std:sid="gd-cell-54b4be4c" rowindex="0" colindex="4" style="font-size:10pt;">
+          <cl:button std:sid="button-6e8e86c2" id="btn3" style="font-size:10pt;" value="선택">
+            <cl:listener std:sid="listener-2c809dd0" name="click" handler="onBtn3Click"/>
+            <cl:celldata std:sid="c-data-bed8b2cd"/>
+          </cl:button>
+        </cl:gridcell>
+        <cl:gridcell std:sid="gd-cell-a5c444a1" rowindex="0" colindex="3" columnname="INST_TYPE_SE_CD"/>
+      </cl:griddetail>
+    </cl:grid>
+    <cl:output std:sid="output-c39a1049" id="opt4" style="font-size:10pt;" class="label" value="기관명">
+      <cl:xylayoutdata std:sid="xyl-data-3a208a39" top="68px" left="20px" width="55px" height="28px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+    </cl:output>
+    <cl:button std:sid="button-c405de08" id="btn2" style="font-size:10pt;" value="닫기">
+      <cl:listener std:sid="listener-fe197aa7" name="click" handler="onBtn2Click"/>
+      <cl:xylayoutdata std:sid="xyl-data-b3d66524" top="504px" left="320px" width="100px" height="28px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+    </cl:button>
+    <cl:inputbox std:sid="i-box-bf4ff7ad" id="ipb1" maxlength="300">
+      <cl:listener std:sid="listener-866df3a4" name="keydown" handler="onIpb1Keydown"/>
+      <cl:datamapbind property="value" category="PROPERTY" datacontrolid="dmListParam" columnname="orgName"/>
+      <cl:xylayoutdata std:sid="xyl-data-5f2d6353" top="68px" left="85px" width="252px" height="28px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+    </cl:inputbox>
+    <cl:xylayout std:sid="xylayout-16654972"/>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

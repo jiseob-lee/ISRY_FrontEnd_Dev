@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-36df8d65" version="1.0.3334">
+  <head std:sid="head-6f7da6ff">
+    <screen std:sid="screen-6aaced39" id="default" name="default" minwidth="1280px" width="1280px" height="622px" customHeight="600" customWidth="800"/>
+    <screen std:sid="screen-793fc499" id="tablet" name="tablet" minwidth="700px" maxwidth="1279px" width="700px" height="667px"/>
+    <screen std:sid="screen-37ef75f7" id="mobile" name="mobile" maxwidth="699px" width="350px" height="525px" customHeight="600" customWidth="800"/>
+    <cl:model std:sid="model-87e54bdf">
+      <cl:dataset std:sid="d-set-3beefc06" id="dsList" info="column1">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-cdf7dfa2" name="column1"/>
+          <cl:datacolumn std:sid="d-column-d9852d73" name="column2"/>
+          <cl:datacolumn std:sid="d-column-dff6cf4e" name="column3"/>
+          <cl:datacolumn std:sid="d-column-8285d302" name="column4"/>
+          <cl:datacolumn std:sid="d-column-83799fe2" name="column5"/>
+          <cl:datacolumn std:sid="d-column-d62538f0" name="column6"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:datamap std:sid="d-map-b4343b6b" id="dmSearch"/>
+      <cl:submission std:sid="submission-dbc0b0ac" id="subOnload" action="/sample/loadSample.do"/>
+      <cl:submission std:sid="submission-1f51737d" id="subList" action="/sample/loadSample.do"/>
+    </cl:model>
+    <cl:appspec dev-comment="templates/일반/확장/그리드/01_그리드_단순조회.clx 템플릿 사용하여 작성 함.&#xA;1. 영역 아이디 고정적용&#xD;&#xA;  1) 조회 그룹(버티컬 레이아웃) : grpSearch&#xD;&#xA;    - 조회버튼 그룹 : grpSearchBtn&#xD;&#xA;    - 초기화 버튼 : btnReset&#xD;&#xA;    - 조회버튼 : btnSearch&#xD;&#xA; &#xD;&#xA;  2) 컨텐츠 그룹(폼 레이아웃) : grpData&#xD;&#xA;" dev-description="이미지 뷰어 컴포넌트"/>
+  </head>
+  <body std:sid="body-0da808ad">
+    <cl:listener std:sid="listener-cb023675" name="load" handler="onBodyLoad2"/>
+    <cl:udc std:sid="ud-control-8b09f4bc" id="appheader" fieldLabel="화면 타이틀" type="udc.com.appHeader">
+      <cl:verticaldata std:sid="v-data-56107d50" width="500px" height="30px"/>
+    </cl:udc>
+    <cl:group std:sid="group-4ba19336" id="grpData">
+      <std:metadata>
+        <std:property key="template-uuid" value="295a8104-84b3-44f7-8d2b-923dfdb2d788"/>
+        <std:property key="template-rev" value="3"/>
+      </std:metadata>
+      <cl:attribute name="fillLayout" value="Y"/>
+      <cl:verticaldata std:sid="v-data-1fe60b06" width="1320px" height="554px" autosize="height"/>
+      <cl:group std:sid="group-0fcd68de" id="grp1" class="info-form-box">
+        <std:metadata>
+          <std:property key="template-uuid" value="a9405148-ff01-4e5d-8a4b-4da783afaf6a"/>
+          <std:property key="template-rev" value="3"/>
+        </std:metadata>
+        <cl:verticaldata std:sid="v-data-ced172bc" width="1260px" height="70px" autosize="height"/>
+        <cl:output std:sid="output-d887ae6b" id="opt1" class="info-title" value="안내">
+          <cl:formdata std:sid="f-data-0f4ff039" row="0" col="0"/>
+        </cl:output>
+        <cl:output std:sid="output-8cf9b264" id="opt2" class="info-contents" value="이미지 뷰어 컴포넌트는 조회된 업로드 파일, 혹은 저장전 업로드한 이미지 파일을 나열하고 이미지 클릭시 이미지를 플로팅하여 출력합니다.&#xD;&#xA;이미지를 한줄로 표현할 경우 Image Viewer 컴포넌트의 height 크기와 동일하게 viewImageSize(정사각형) 속성값을 조정하시기 바랍니다.&#xD;&#xA;&#xD;&#xA;파일 업로드 컴포넌트에 이미지 파일을 추가하여 테스트 하시기 바랍니다.">
+          <cl:formdata std:sid="f-data-3653dca3" row="0" col="1"/>
+        </cl:output>
+        <cl:formlayout std:sid="f-layout-b775b5e3" scrollable="false" hspace="0px" vspace="0px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px">
+          <cl:rows length="1" unit="FRACTION" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="90" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="1" unit="FRACTION"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:udc std:sid="ud-control-4c480c48" id="cmnimageviewer" type="udc.cmn.cmnImageViewer">
+        <cl:verticaldata std:sid="v-data-310ff161" width="1260px" height="300px" autosize="height"/>
+        <cl:property name="viewImageSize" value="300" type="number"/>
+      </cl:udc>
+      <cl:udc std:sid="ud-control-a3461c3e" id="cmnMultifileUpload1" type="udc.cmn.cmnMultiFileUpload">
+        <cl:listener std:sid="listener-6ebbba11" name="add-file" handler="onCmnMultifileUpload1AddFile"/>
+        <cl:verticaldata std:sid="v-data-016d3845" width="1260px" height="150px"/>
+        <cl:property name="atfino" value="450" type="string"/>
+      </cl:udc>
+      <cl:verticallayout std:sid="v-layout-7a62c9c9" spacing="20"/>
+    </cl:group>
+    <cl:udc std:sid="ud-control-070b18bc" id="cmnsinglefileupload1" type="udc.cmn.cmnSingleFileUpload">
+      <cl:listener std:sid="listener-1d1f7328" name="file-change" handler="onCmnsinglefileupload1FileChange"/>
+      <cl:verticaldata std:sid="v-data-16055303" width="770px" height="25px"/>
+      <cl:property name="atfino" value="455" type="string"/>
+    </cl:udc>
+    <cl:verticallayout std:sid="v-layout-78d3fdc0" spacing="20" leftmargin="10" rightmargin="10" topmargin="20" bottommargin="10"/>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

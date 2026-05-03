@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-889d5596" version="1.0.0.0">
+  <head std:sid="head-464d3caa">
+    <title>pageindexpolicy</title>
+    <screen std:sid="screen-d172a293" id="default" name="default" minwidth="1024px" width="1024px" height="768px" customHeight="600" customWidth="800"/>
+    <screen std:sid="screen-dd9086b7" id="tablet" name="tablet" minwidth="500px" maxwidth="1023px" width="500px" height="667px"/>
+    <screen std:sid="screen-47f426f5" id="mobile" name="mobile" maxwidth="499px" width="350px" height="525px"/>
+    <cl:model std:sid="model-c289c007"/>
+    <cl:appspec dev-description="페이지 인덱서 UDC">
+      <cl:property name="pageInfo" type="control" std:desc="페이징 처리 데이터 맵(totalCount : 총 건수, pageRowCount : 페이지 출력 건수, pageNo : 선택된 페이지 번호)"/>
+      <cl:property name="viewPageSize" type="number" default="10" bindable="false" std:desc="한번에 보여지는 페이지 수"/>
+      <cl:property name="cmbRowCount" type="string" default="20, 50, 100, 500" std:desc="페이지당 콤보박스의 아이템"/>
+      <cl:property name="pageRowCount" type="number" bindable="true"/>
+      <cl:property name="hasRealRowCount" type="boolean" default="false" std:desc="[Boolean] 게시판 형식에서 중요게시물 등 실제 표시하는 totalcount 와 페이징 처리하는 totalCount가 다를경우 사용(dmPageInfo 컬럼명 realTotalCount)"/>
+      <cl:event name="pagechange" type="cpr.events.CSelectionEvent" std:desc="페이지 변경 후 이벤트"/>
+      <cl:event name="before-pagechange" type="cpr.events.CSelectionEvent" std:desc="페이지 변경 전 이벤트"/>
+    </cl:appspec>
+  </head>
+  <body std:sid="body-ab560aa1" style="top:0px; left:0px; width:1000px; height:25px;">
+    <cl:listener std:sid="listener-497d5d94" name="load" handler="onBodyLoad"/>
+    <cl:listener std:sid="listener-877996a4" name="property-change" handler="onBodyPropertyChange"/>
+    <cl:group std:sid="group-b59629ed" id="grpPaging">
+      <cl:xylayoutdata std:sid="xyl-data-04b3deae" top="0px" right="0px" bottom="0px" left="0px" horizontalAnchor="BOTH" verticalAnchor="BOTH"/>
+      <cl:pageindexer std:sid="p-indexer-31b86270" id="pageIndexer" style="text-align:center;" viewpagecount="10" visibleprevbutton="true" visiblenextbutton="true" pageindexwidth="1fr">
+        <cl:listener std:sid="listener-c33e4804" name="selection-change" handler="onPageIndexSelectionChange"/>
+        <cl:listener std:sid="listener-39639243" name="before-selection-change" handler="onPageIndexBeforeSelectionChange"/>
+        <cl:formdata std:sid="f-data-a7b201bf" valign="FILL" height="32" row="0" col="2"/>
+      </cl:pageindexer>
+      <cl:group std:sid="group-16b7b3ab" id="grpRowCnt">
+        <cl:formdata std:sid="f-data-d35765fc" valign="FILL" row="0" col="3"/>
+        <cl:output std:sid="output-5fa35948" id="optTitle" style="font-size:12px; text-align:center;" value="페이지당">
+          <cl:formdata std:sid="f-data-8f7ace08" valign="FILL" row="0" col="0"/>
+        </cl:output>
+        <cl:combobox std:sid="c-box-64ec7afa" id="cmbRowCnt" style="font-size:12px;" preventinput="true">
+          <cl:listener std:sid="listener-6545c1de" name="selection-change" handler="onCmbRowCntSelectionChange"/>
+          <cl:listener std:sid="listener-a38e8090" name="before-selection-change" handler="onCmbRowCntBeforeSelectionChange"/>
+          <cl:apppropbind property="value" category="PROPERTY" app-property="pageRowCount"/>
+          <cl:formdata std:sid="f-data-c91c5cb4" valign="CENTER" height="24" row="0" col="1"/>
+          <cl:liststyle style="font-size:12px;"/>
+          <cl:buttonstyle style="width:12px;"/>
+          <cl:itemstyle style="font-size:12px;"/>
+        </cl:combobox>
+        <cl:formlayout std:sid="f-layout-2740229d" scrollable="false" hspace="4px" vspace="0px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px">
+          <cl:rows length="1" unit="FRACTION"/>
+          <cl:columns length="50" unit="PIXEL" autoSizing="true" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="70" unit="PIXEL" autoSizing="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:formlayout std:sid="f-layout-225cab98" scrollable="false" hspace="20px">
+        <cl:rows length="1" unit="FRACTION" shadetype="NONE" shadecolor="transparent"/>
+        <cl:columns length="5" unit="PIXEL" autoSizing="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        <cl:columns length="1" unit="FRACTION" autoSizing="true" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        <cl:columns length="160" unit="PIXEL" autoSizing="true" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        <cl:columns length="120" unit="PIXEL" autoSizing="true" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        <cl:columns length="1" unit="FRACTION" autoSizing="true" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+      </cl:formlayout>
+    </cl:group>
+    <cl:xylayout std:sid="xylayout-617b9262" scrollable="false"/>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-889d5596" version="1.0.0.0">
+  <head std:sid="head-464d3caa">
+    <title>pageindexpolicy</title>
+    <screen std:sid="screen-cc9ca3e1" id="edufis[default]" name="edufis[default]" width="1320px" height="720px" customHeight="600" customWidth="800"/>
+    <cl:model std:sid="model-c289c007">
+      <cl:dataset comment="공통코드조건 ds" std:sid="d-set-ae765f48" id="dsCommParam">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-f15e7b4d" name="CMMNS_ID"/>
+          <cl:datacolumn std:sid="d-column-a6f1b618" name="DS_NAME"/>
+          <cl:datacolumn std:sid="d-column-663b48c3" name="CMMNS_CD_VALUE" datatype="string" displayonly="false"/>
+          <cl:datacolumn std:sid="d-column-4306a32c" name="CMMNS_CD_VALUE_NM" datatype="string" displayonly="false"/>
+          <cl:datacolumn std:sid="d-column-8d94eae4" name="ADDTNG_MNG_VALUE1"/>
+          <cl:datacolumn std:sid="d-column-9844b4af" name="ADDTNG_MNG_VALUE2"/>
+          <cl:datacolumn std:sid="d-column-db8d6599" name="ADDTNG_MNG_VALUE3"/>
+          <cl:datacolumn std:sid="d-column-1834b16d" name="ADDTNG_MNG_VALUE4"/>
+          <cl:datacolumn std:sid="d-column-5c1e4a18" name="ADDTNG_MNG_VALUE5"/>
+          <cl:datacolumn std:sid="d-column-b83e9196" name="USE_YN"/>
+          <cl:datacolumn comment="단위업무구분코드" std:sid="d-column-8aab830b" name="UNT_TASKWK_SE_CD"/>
+        </cl:datacolumnlist>
+        <cl:datarowlist>
+          <cl:datarow>
+            <cl:datavalue columnname="CMMNS_ID">EMAIL_DOMAINS</cl:datavalue>
+            <cl:datavalue columnname="DS_NAME">dsEmailDomains</cl:datavalue>
+          </cl:datarow>
+        </cl:datarowlist>
+      </cl:dataset>
+      <cl:dataset comment="이메일도메인" std:sid="d-set-1f352512" id="dsEmailDomains">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="공통코드값명" std:sid="d-column-7bb11e8e" name="CMMNS_CD_VALUE_NM"/>
+          <cl:datacolumn comment="공통코드값" std:sid="d-column-4f15992e" name="CMMNS_CD_VALUE"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:datamap std:sid="d-map-6d979612" id="dmEmail">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-17fbb41b" name="emadr"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:submission std:sid="submission-54367148" id="subOnload" action="/isry/itgcms/common/commcode/selectCommCdAllList.do">
+        <cl:requestdata dataid="dsCommParam" payload="all"/>
+        <cl:responsedata dataid="dsEmailDomains"/>
+      </cl:submission>
+    </cl:model>
+    <cl:appspec title="이메일 컴포넌트">
+      <cl:property name="required" type="boolean" default="false" bindable="true" std:desc="[Boolen] 필수 값 여부"/>
+      <cl:property name="value" type="string" bindable="true" std:desc="[String] 전체 이메일 주소"/>
+      <cl:property name="isPopUp" type="boolean" default="false" std:desc="[Boolean] 팝업에서 사용시 스크롤 방지를 위해 width를 줄임"/>
+      <cl:property name="useCmnDomain" type="boolean" default="true" bindable="false" std:desc="[Boolean] 공통 도메인주소 사용여부(jsp에서 컴포넌트 사용시 적용)"/>
+      <cl:property name="dsDomain" type="control" std:desc="[Dataset] 도메인 공통코드 데이터셋(데이터를 조회해온 시점에 값을 입력하시기 바랍니다)"/>
+      <cl:event name="value-change" type="cpr.events.CValueChangeEvent" std:desc="메일 주소 값이 변경 되었을때 발생하는 이벤트"/>
+    </cl:appspec>
+  </head>
+  <body std:sid="body-ab560aa1" style="top:0px; left:0px; width:800px; height:24px;">
+    <cl:listener std:sid="listener-06cf373d" name="before-draw" handler="onBodyBeforeDraw"/>
+    <cl:listener std:sid="listener-349fc508" name="property-change" handler="onBodyPropertyChange"/>
+    <cl:listener std:sid="listener-33a4b5d7" name="load" handler="onBodyLoad"/>
+    <cl:group std:sid="group-238f8f05" id="grpCont">
+      <cl:formdata std:sid="f-data-9a46fe98" row="0" col="0"/>
+      <cl:inputbox std:sid="i-box-7bd470b7" id="ipbEmadrId" fieldLabel="이메일" maxlength="30">
+        <cl:listener std:sid="listener-2db22bc0" name="blur" handler="onBlur"/>
+        <cl:formdata std:sid="f-data-4ba85eb4" valign="FILL" row="0" col="0"/>
+      </cl:inputbox>
+      <cl:output std:sid="output-4deeb531" id="opt1" style="padding-top:0px; padding-left:0px; padding-bottom:0px; text-align:center; padding-right:0px;" value="＠">
+        <cl:formdata std:sid="f-data-5276d708" valign="FILL" row="0" col="1"/>
+      </cl:output>
+      <cl:inputbox std:sid="i-box-26c0ac59" id="ipbEmadrDmn" fieldLabel="이메일">
+        <cl:listener std:sid="listener-a2249a11" name="blur" handler="onBlur"/>
+        <cl:formdata std:sid="f-data-93cbfaa8" row="0" col="2"/>
+      </cl:inputbox>
+      <cl:combobox std:sid="c-box-52bfc0af" id="cmbEmadrDmn" fieldLabel="이메일" placeholder="선택하세요" preventinput="true">
+        <cl:listener std:sid="listener-bc9ebc48" name="selection-change" handler="onCmdEmadrDmnSelectionChange2"/>
+        <cl:listener std:sid="listener-9030db51" name="blur" handler="onBlur"/>
+        <cl:formdata std:sid="f-data-1d83ff2e" valign="FILL" row="0" col="3"/>
+        <cl:itemset datasetid="dsEmailDomains" label="CMMNS_CD_VALUE_NM" value="CMMNS_CD_VALUE"/>
+      </cl:combobox>
+      <cl:formlayout std:sid="f-layout-ae24a46e" hspace="2px" vspace="0px">
+        <cl:rows length="1" unit="FRACTION"/>
+        <cl:columns length="160" unit="PIXEL" shadetype="NONE" shadecolor="transparent"/>
+        <cl:columns length="16" unit="PIXEL" autoSizing="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        <cl:columns length="160" unit="PIXEL" autoSizing="false" hidden="true" shadetype="NONE" shadecolor="transparent" minlength="0"/>
+        <cl:columns length="125" unit="PIXEL" autoSizing="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        <cl:columns length="1" unit="FRACTION" autoSizing="false" minlength="0"/>
+      </cl:formlayout>
+    </cl:group>
+    <cl:output std:sid="output-4a0bd0bf" id="optEmailView" style="padding-left:5px;" value="" ellipsis="true">
+      <cl:formdata std:sid="f-data-4b2cea1b" row="0" col="1"/>
+    </cl:output>
+    <cl:formlayout std:sid="f-layout-2d95ea0a" hspace="0px" vspace="0px" vseparatorwidth="0">
+      <cl:rows length="1" unit="FRACTION"/>
+      <cl:columns length="1" unit="FRACTION" autoSizing="true" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+      <cl:columns length="1" unit="FRACTION" autoSizing="true" hidden="true" minlength="0"/>
+    </cl:formlayout>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

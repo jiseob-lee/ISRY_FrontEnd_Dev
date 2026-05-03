@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-57e6ed32" version="1.0.3388">
+  <head std:sid="head-cbb49031">
+    <std:metadata>
+      <std:property key="template-file" value="templates/팝업/기본 팝업(940x760)/기본/02_기본팝업_프레임_고정.clx"/>
+    </std:metadata>
+    <screen std:sid="screen-c01a2a58" id="default" name="default" minwidth="1280px" width="1280px" height="602px" useCustomWidth="true" useCustomHeight="true" customHeight="1000" customWidth="940"/>
+    <screen std:sid="screen-6e3c0b72" id="tablet" name="tablet" minwidth="700px" maxwidth="1279px" width="700px" height="667px"/>
+    <screen std:sid="screen-86ae089a" id="mobile" name="mobile" maxwidth="699px" width="350px" height="525px"/>
+    <cl:model std:sid="model-4c759e06">
+      <cl:dataset std:sid="d-set-67beb020" id="ds260">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-f0f63541" name="CHKLST_QUEST_SN"/>
+          <cl:datacolumn std:sid="d-column-903f6030" name="CHKLST_GROUP_SN"/>
+          <cl:datacolumn std:sid="d-column-f95c0c06" name="QUEST_NO"/>
+          <cl:datacolumn std:sid="d-column-477b6440" name="CHKLST_SCORE"/>
+          <cl:datacolumn std:sid="d-column-c97cf8cc" name="CHKLST_CN"/>
+          <cl:datacolumn std:sid="d-column-f6542104" name="ADDTNG_SCORE_YN"/>
+          <cl:datacolumn std:sid="d-column-6a4ac1a8" name="RM_CN"/>
+          <cl:datacolumn std:sid="d-column-d39b58ab" name="CRT_DT"/>
+          <cl:datacolumn std:sid="d-column-012c2618" name="CRT_ID"/>
+          <cl:datacolumn std:sid="d-column-236d83ee" name="DEL_YN"/>
+          <cl:datacolumn std:sid="d-column-61ffd44b" name="FRST_RGTR_ID"/>
+          <cl:datacolumn std:sid="d-column-9736c1a6" name="FRST_REG_DT"/>
+          <cl:datacolumn std:sid="d-column-58b3c023" name="LAST_MDFR_ID"/>
+          <cl:datacolumn std:sid="d-column-27f131e7" name="LAST_MDFCN_DT"/>
+        </cl:datacolumnlist>
+        <cl:dataview comment="" std:sid="d-view-9569f2bd" id="dv1" filtercondition="CHKLST_GROUP_SN == &quot;10&quot;"/>
+        <cl:dataview std:sid="d-view-b1831fae" id="dv2" filtercondition="CHKLST_GROUP_SN == &quot;11&quot;"/>
+        <cl:dataview std:sid="d-view-8138fa86" id="dv3" filtercondition="CHKLST_GROUP_SN == &quot;12&quot;"/>
+        <cl:dataview std:sid="d-view-b29b34a7" id="dv4" filtercondition="CHKLST_GROUP_SN == &quot;13&quot;"/>
+        <cl:dataview std:sid="d-view-e7e6b726" id="dv5" filtercondition="CHKLST_GROUP_SN == &quot;14&quot;"/>
+        <cl:dataview std:sid="d-view-08032498" id="dv6" filtercondition="CHKLST_GROUP_SN == &quot;15&quot;"/>
+        <cl:dataview std:sid="d-view-f7c921c5" id="dv7" filtercondition="CHKLST_GROUP_SN == &quot;16&quot;"/>
+      </cl:dataset>
+      <cl:datamap std:sid="d-map-b4343b6b" id="dmSearch">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-6e5fa517" name="GB" defaultvalue="2"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:datamap std:sid="d-map-f19eb957" id="dmReturn">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-f2533dfc" name="NTABRD_OVERAL_RELEVA_SCORE"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:submission std:sid="submission-dbc0b0ac" id="subOnload" action="/sample/loadSample.do"/>
+      <cl:submission std:sid="submission-1f51737d" id="subList" action="/isry/couns/taskwksprt/taskwkandatdmng/selectAYC260List.do">
+        <cl:requestdata dataid="dmSearch"/>
+        <cl:responsedata dataid="ds260"/>
+      </cl:submission>
+      <cl:submission std:sid="submission-cd95c33d" id="subSave"/>
+    </cl:model>
+    <cl:appspec dev-comment="1. 구성정보&#xD;&#xA; ※ 고정 컨텐츠의 경우 grpData의 height를 640으로 고정합니다.(940x760 기준)&#xD;&#xA; &#xD;&#xA; 1) 컨텐츠에 스크롤이 없이 고정크기로 적용되는 팝업 템플릿 입니다.&#xD;&#xA;    (브라우저 크기가 작을 경우 스크롤이 생성될 수 있습니다)&#xD;&#xA; 2) 호출하는 화면에서 width : 940px, height: 760px 적용하며&#xD;&#xA;       팝업화면 구성에 따라 팝업 크기 변경은 가능하지만 UI 통일성을 위해 권장하지 않습니다.&#xD;&#xA; 3) 앱 헤더 영역은 hidden : true로 설정되어 숨김처리 되어있으며 추후 공통 동작을 위해 필수로 구성합니다.&#xD;&#xA; &#xD;&#xA;2. 영역 아이디 고정적용    &#xD;&#xA; 1) 컨텐츠 그룹(버티컬 레이아웃) : grpData &#xD;&#xA; 2) 하단 플로팅 적용할 버튼 그룹(버티컬 레이아웃) : grpFltBtns&#xD;&#xA;&#xD;&#xA;" title="게시판 평가"/>
+  </head>
+  <body std:sid="body-a68d911f">
+    <cl:listener std:sid="listener-77270128" name="load" handler="onBodyLoad"/>
+    <cl:udc comment="숨김" std:sid="ud-control-b274e03f" id="appheader" visible="false" type="udc.com.appHeader">
+      <std:metadata>
+        <std:property key="hidden" value="true"/>
+      </std:metadata>
+      <cl:verticaldata std:sid="v-data-95bc2910" width="900px" height="28px"/>
+    </cl:udc>
+    <cl:group std:sid="group-9333a255" id="grpData">
+      <cl:verticaldata std:sid="v-data-22a85864" width="900px" height="1042px" autosize="height"/>
+      <cl:group std:sid="group-4aa4e5e5" id="grpDetail">
+        <std:metadata>
+          <std:property key="template-uuid" value="c7ded55c-c652-43a6-a709-ae7601eaab83"/>
+          <std:property key="template-rev" value="1"/>
+        </std:metadata>
+        <cl:formdata std:sid="f-data-b7d95950" row="0" col="0"/>
+        <cl:udc std:sid="ud-control-361e0bcb" id="comFormTitle1" type="udc.com.comFormTitle">
+          <cl:verticaldata std:sid="v-data-70859788" width="1260px" height="25px" autosize="none"/>
+          <cl:property name="title" value="프리폼 타이틀" type="string"/>
+          <cl:property name="ctrl" value="grp5" type="control"/>
+        </cl:udc>
+        <cl:group std:sid="group-77085d90" id="grp5" class="form-box" fieldLabel="채팅상담 평가입력">
+          <cl:verticaldata std:sid="v-data-29c51bee" width="878px" height="1002px" autosize="height"/>
+          <cl:output std:sid="output-18cb2380" id="opt1" style="padding-top:0px; padding-left:0px; padding-bottom:0px; text-align:center; padding-right:0px;" class="label" value="평가항목">
+            <cl:formdata std:sid="f-data-e0ffb9ef" row="0" col="0" rowspan="1" colspan="1"/>
+          </cl:output>
+          <cl:output std:sid="output-26ebdd95" id="opt2" style="padding-top:0px; padding-left:0px; padding-bottom:0px; text-align:center; padding-right:0px;" class="label" value="평가기준 2">
+            <cl:formdata std:sid="f-data-d0be8947" row="0" col="1"/>
+          </cl:output>
+          <cl:output std:sid="output-edcb502a" id="opt3" style="padding-top:0px; padding-left:0px; padding-bottom:0px; text-align:center; padding-right:0px;" class="label" value="선택">
+            <cl:formdata std:sid="f-data-d7ac621b" row="0" col="2"/>
+          </cl:output>
+          <cl:output std:sid="output-578a6a99" id="opt4" style="text-align:center;" value="호소문제 파악">
+            <cl:formdata std:sid="f-data-ba1d763f" row="1" col="0"/>
+          </cl:output>
+          <cl:radiobutton std:sid="r-button-7d574e31" id="rdb30" style="padding-left:10px;" class="button-rigth-align" colcount="1" vspacing="5" iconalign="right">
+            <cl:formdata std:sid="f-data-1f1446ba" row="1" col="1" rowspan="1" colspan="2"/>
+            <cl:item std:sid="item-ad10f54d" label="1. 적절한 탐색질문으로 내담자의 호소문제(의도)를 신속 정확하게 파악하고, 명료화하여 전달한 경우&#xD;&#xA;(ex. 내담자 말을 정확히 요약 정리하며 호소문제를 재확인하는 경우 포함)" value="value1"/>
+            <cl:item std:sid="item-2c4c6d1b" label="2. 호소문제를 파악하였으나, 명료화하여 전달이 되지 않은 경우" value="value2"/>
+            <cl:item std:sid="item-f1fe48ee" label="3. 상황에 맞지 않거나 불필요한 탐색질문을 하여 호소문제 파악이 지연됨" value="value3"/>
+            <cl:item std:sid="item-e6089579" label="4. 호소문제 파악이 전혀 되지 않음" value="value4"/>
+            <cl:itemset datasetid="dv1" label="CHKLST_CN" value="CHKLST_QUEST_SN"/>
+          </cl:radiobutton>
+          <cl:output std:sid="output-0839e034" id="opt7" style="text-align:center;" value="상담목표 설정">
+            <cl:formdata std:sid="f-data-cd456199" row="2" col="0"/>
+          </cl:output>
+          <cl:radiobutton std:sid="r-button-ecefbdaf" id="rdb2" style="padding-left:10px;" class="button-rigth-align" colcount="1" vspacing="5" iconalign="right">
+            <cl:formdata std:sid="f-data-2de31ae8" row="2" col="1" rowspan="1" colspan="2"/>
+            <cl:item std:sid="item-6ab42aac" label="1. 해당 회기에서 달성 가능한 목표를 설정하여 내담자와 합의한 경우" value="value1"/>
+            <cl:item std:sid="item-9f940ee7" label="2. 달성 가능한 목표, 내담자와의 합의 중 하나의 요소만 충족한 경우" value="value2"/>
+            <cl:item std:sid="item-aa54041d" label="3. 설정한 목표가 두루뭉술하거나 내담자와 합의가 되지 않은 채로 진행되는 경우" value="value3"/>
+            <cl:item std:sid="item-ba962cd5" label="4. 목표 설정을 전혀 하지 않은 경우" value="value4"/>
+            <cl:itemset datasetid="dv2" label="CHKLST_CN" value="CHKLST_QUEST_SN"/>
+          </cl:radiobutton>
+          <cl:output std:sid="output-1b8edd65" id="opt10" style="text-align:center;" value="설명력">
+            <cl:formdata std:sid="f-data-a75823e8" row="3" col="0"/>
+          </cl:output>
+          <cl:radiobutton std:sid="r-button-036dc80c" id="rdb3" style="padding-left:10px;" class="button-rigth-align" colcount="1" vspacing="5" iconalign="right">
+            <cl:formdata std:sid="f-data-2670f128" row="3" col="1" rowspan="1" colspan="2"/>
+            <cl:item std:sid="item-8fa66dce" label="1. 상담이 끊어지지 않도록 자주 메시지 전송(내담자 호소 후 1분 이내 답변)" value="value1"/>
+            <cl:item std:sid="item-23c20723" label="2. 내담자 호소 후 1분 초과 답변 지연" value="value2"/>
+            <cl:itemset datasetid="dv3" label="CHKLST_CN" value="CHKLST_QUEST_SN"/>
+          </cl:radiobutton>
+          <cl:output std:sid="output-36f94d74" id="opt13" style="text-align:center;" value="공감표현">
+            <cl:formdata std:sid="f-data-243fe0cf" row="4" col="0"/>
+          </cl:output>
+          <cl:radiobutton std:sid="r-button-c3088ad0" id="rdb4" style="padding-left:10px;" class="button-rigth-align" colcount="1" vspacing="5" iconalign="right">
+            <cl:formdata std:sid="f-data-4be595c3" row="4" col="1" rowspan="1" colspan="2"/>
+            <cl:item std:sid="item-53e1a6bc" label="1. 내담자의 특성에 맞는 알기 쉬운 설명과 부연 설명으로 내담자를 잘 이해시키는 경우" value="value1"/>
+            <cl:item std:sid="item-02df062c" label="2. 내담자 특성에 맞게 내용 이해에는 무리가 없으나 내담자 위주의 쉬운 설명이 부족 &#xD;&#xA;- 전문용어 혹은 내부 용어를 사용, 일방적인 내용안내" value="value2"/>
+            <cl:item std:sid="item-81dfc177" label="3. 문의내용에 단답형의 짧은 수동적인 응대 또는 산만하거나 머뭇거리는 등 설명력이 매끄럽지 못 할 경우" value="value3"/>
+            <cl:item std:sid="item-526852e9" label="4. 조급히 답변을 마무리하려는 태도로 성의 없이 설명" value="value4"/>
+            <cl:itemset datasetid="dv4" label="CHKLST_CN" value="CHKLST_QUEST_SN"/>
+          </cl:radiobutton>
+          <cl:output std:sid="output-f465f527" id="opt21" style="text-align:center;" value="대안제시">
+            <cl:formdata std:sid="f-data-66d076ee" row="5" col="0"/>
+          </cl:output>
+          <cl:radiobutton std:sid="r-button-95d73e3d" id="rdb5" style="padding-left:10px;" class="button-rigth-align" colcount="1" vspacing="5" iconalign="right">
+            <cl:formdata std:sid="f-data-beb353a4" row="5" col="1" rowspan="1" colspan="2"/>
+            <cl:item std:sid="item-dde1fe88" label="1. 내담자 호소문제에 적절하고 정확한 정보 및 대안이 제공된 경우" value="value1"/>
+            <cl:item std:sid="item-14817ffc" label="2. 내담자에게 필요한 정보 및 대안을 제공했으나 불충분한 경우" value="value2"/>
+            <cl:item std:sid="item-0ab61b85" label="3. 내담자의 호소문제에 맞지 않는 부적절한 정보 및 대안이 제공되었을 경우" value="value3"/>
+            <cl:item std:sid="item-1074e3f4" label="4. 정보 및 대안제시 없이 상담이 마무리된 경우" value="value4"/>
+            <cl:itemset datasetid="dv5" label="CHKLST_CN" value="CHKLST_QUEST_SN"/>
+          </cl:radiobutton>
+          <cl:output std:sid="output-33960056" id="opt22" style="text-align:center;" value="기관정보 제공">
+            <cl:formdata std:sid="f-data-e5146e15" row="6" col="0"/>
+          </cl:output>
+          <cl:radiobutton std:sid="r-button-e0ed282f" id="rdb6" style="padding-left:10px;" class="button-rigth-align" colcount="1" vspacing="5" iconalign="right">
+            <cl:formdata std:sid="f-data-0da560da" row="6" col="1" rowspan="1" colspan="2"/>
+            <cl:item std:sid="item-96d57c38" label="1. 내담자에게 필요한 기관정보를 정확하고 자세히 제공&#xD;&#xA;(예, 기관의 연락처, 위치, 홈페이지 주소, 서비스 이용 방법 등을 전반적인 안내)" value="value1"/>
+            <cl:item std:sid="item-4167f399" label="2. 내담자에게 필요한 기관정보를 제공하였으나 불충분한 경우&#xD;&#xA;(예, 기관의 연락처, 위치 등을 제공하였으나 서비스 이용 방법에 대한 안내가 없는 경우)&#xD;&#xA;상담 맥락상 기관 정보 제공이 필요하지 않은 경우" value="value2"/>
+            <cl:item std:sid="item-7be70d63" label="3. 부정확한 기관정보를 제공하거나 정보제공을 하면서 직접 관련기관 정보를 찾아보라고 하는 경우&#xD;&#xA;(예, 검색을 해보라는 등의 대응 등)" value="value3"/>
+            <cl:item std:sid="item-67da0f32" label="4. 내담자에게 필요한 기관정보가 있으나 전혀 제공되지 않은 경우" value="value4"/>
+            <cl:itemset datasetid="dv6" label="CHKLST_CN" value="CHKLST_QUEST_SN"/>
+          </cl:radiobutton>
+          <cl:output std:sid="output-1c4d4993" id="opt24" style="text-align:center;" value="마무리">
+            <cl:formdata std:sid="f-data-4b2307b2" row="7" col="0"/>
+          </cl:output>
+          <cl:radiobutton std:sid="r-button-ef4c5a3d" id="rdb8" style="padding-left:10px;" class="button-rigth-align" colcount="1" vspacing="5" iconalign="right">
+            <cl:formdata std:sid="f-data-c2982372" row="7" col="1" rowspan="1" colspan="2"/>
+            <cl:item std:sid="item-32626efe" label="1. 친절하고 적극적인 응대 및 상담재초대 포함&#xD;&#xA;(‘필요하면 언제든 다시 찾아오세요’ 등)" value="value1"/>
+            <cl:item std:sid="item-2098f9dc" label="2. 형식적인 인사로 끝맺음 / 상담 재초대 없음" value="value2"/>
+            <cl:item std:sid="item-2ac73ef5" label="3. 인사말 없음" value="value3"/>
+            <cl:item std:sid="item-bfc4878c" label="4. 목표 설정을 전혀 하지 않은 경우" value="value4"/>
+            <cl:itemset datasetid="dv7" label="CHKLST_CN" value="CHKLST_QUEST_SN"/>
+          </cl:radiobutton>
+          <cl:output std:sid="output-c0524b04" id="opt25" style="text-align:center;" value="전반적 적절성">
+            <cl:formdata std:sid="f-data-416f5a60" row="8" col="0"/>
+          </cl:output>
+          <cl:output std:sid="output-9b770cc1" id="opt48" value="상담 수행의 전반적 적절성">
+            <cl:formdata std:sid="f-data-7a936abe" row="8" col="1"/>
+          </cl:output>
+          <cl:combobox std:sid="c-box-16e8e1cb" id="cmb1" placeholder="선택" displayexp="label + &quot;점&quot;" preventinput="true">
+            <cl:datamapbind property="value" datacontrolid="dmReturn" columnname="NTABRD_OVERAL_RELEVA_SCORE"/>
+            <cl:formdata std:sid="f-data-fcdbad1e" row="8" col="2"/>
+            <cl:item std:sid="t-item-71618dcf" label="1" value="1"/>
+            <cl:item std:sid="t-item-b4d1e0c7" label="2" value="2"/>
+            <cl:item std:sid="t-item-a5cf72f9" label="3" value="3"/>
+            <cl:item std:sid="t-item-9a664caa" label="4" value="4"/>
+            <cl:item std:sid="t-item-fb35d6ae" label="5" value="5"/>
+            <cl:item std:sid="t-item-fa08b3f0" label="6" value="6"/>
+            <cl:item std:sid="t-item-e0110478" label="7" value="7"/>
+            <cl:item std:sid="t-item-6e86df2a" label="8" value="8"/>
+            <cl:item std:sid="t-item-081ffec8" label="9" value="9"/>
+            <cl:item std:sid="t-item-1218c359" label="10" value="10"/>
+          </cl:combobox>
+          <cl:formlayout std:sid="f-layout-dc3bddb6" hspace="10px" vspace="8px" top-margin="4px" right-margin="4px" bottom-margin="4px" left-margin="4px" hseparatorwidth="1" hseparatortype="BY_CLASS" vseparatorwidth="1" vseparatortype="BY_CLASS">
+            <cl:rows length="25" unit="PIXEL" autoSizing="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+            <cl:rows length="120" unit="PIXEL" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:rows length="100" unit="PIXEL" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:rows length="50" unit="PIXEL" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:rows length="120" unit="PIXEL" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:rows length="100" unit="PIXEL" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:rows length="170" unit="PIXEL" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:rows length="90" unit="PIXEL" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:rows length="25" unit="PIXEL" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="100" unit="PIXEL" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="1" unit="FRACTION" shadetype="NONE" shadecolor="transparent"/>
+            <cl:columns length="60" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          </cl:formlayout>
+        </cl:group>
+        <cl:verticallayout std:sid="v-layout-52ca1f19"/>
+      </cl:group>
+      <cl:formlayout std:sid="f-layout-bcc1fab2" scrollable="true" hspace="10px" vspace="20px">
+        <cl:rows length="1" unit="FRACTION"/>
+        <cl:columns length="1" unit="FRACTION"/>
+      </cl:formlayout>
+    </cl:group>
+    <cl:group std:sid="group-ba4de92b" id="grpFltBtns" class="floating-form-box pop-innr">
+      <std:metadata>
+        <std:property key="template-uuid" value="5f3ebda0-4d04-4693-9eeb-d9785603ca09"/>
+        <std:property key="template-rev" value="2"/>
+      </std:metadata>
+      <cl:verticaldata std:sid="v-data-f20413f4" width="900px" height="48px" autosize="none"/>
+      <cl:group std:sid="group-fc4030f6" id="grp2">
+        <cl:verticaldata std:sid="v-data-7bf357ea" width="1220px" height="28px" autosize="none"/>
+        <cl:group std:sid="group-1604e180" id="grp3">
+          <cl:formdata std:sid="f-data-0d3eefd7" row="0" col="0"/>
+          <cl:flowlayout std:sid="f-layout-46a37a26" scrollable="false" vspacing="0" valign="middle"/>
+        </cl:group>
+        <cl:group std:sid="group-0ffd1e9b" id="grp4">
+          <cl:formdata std:sid="f-data-674b5a44" row="0" col="1"/>
+          <cl:button std:sid="button-b183b222" id="btnSave" class="btn-primary" value="게시판상담 평가완료">
+            <cl:listener std:sid="listener-1aa8d533" name="click" handler="onBtnSaveClick"/>
+            <cl:flowlayoutdata std:sid="f-data-8f2b36eb" width="148px" height="28px" autosize="none"/>
+          </cl:button>
+          <cl:button std:sid="button-ee676fe5" id="btn8" value="닫기">
+            <cl:listener std:sid="listener-88c0c2bb" name="click" handler="onBtn8Click"/>
+            <cl:flowlayoutdata std:sid="f-data-8609a698" width="70px" height="28px" autosize="none"/>
+          </cl:button>
+          <cl:flowlayout std:sid="f-layout-648c942f" scrollable="false" vspacing="0" halign="right" valign="middle"/>
+        </cl:group>
+        <cl:formlayout std:sid="f-layout-7b2a1287" scrollable="false">
+          <cl:rows length="1" unit="FRACTION"/>
+          <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:verticallayout std:sid="v-layout-fb3ff322" scrollable="false" leftmargin="20" rightmargin="20" topmargin="10" bottommargin="10"/>
+    </cl:group>
+    <cl:verticallayout std:sid="v-layout-06602a9d" spacing="20" leftmargin="20" rightmargin="20" topmargin="15" bottommargin="10"/>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

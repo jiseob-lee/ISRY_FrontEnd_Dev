@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-57e6ed32" version="1.0.3388">
+  <head std:sid="head-cbb49031">
+    <std:metadata>
+      <std:property key="template-file" value="templates/팝업/기본 팝업(940x760)/기본/01_기본팝업_프레임_스크롤.clx"/>
+    </std:metadata>
+    <screen std:sid="screen-31ccf842" id="default" name="default" minwidth="1280px" width="1280px" height="602px" useCustomWidth="true" useCustomHeight="true" customHeight="760" customWidth="940"/>
+    <screen std:sid="screen-1f8945b0" id="tablet" name="tablet" minwidth="700px" maxwidth="1279px" width="700px" height="667px"/>
+    <screen std:sid="screen-408fbab5" id="mobile" name="mobile" maxwidth="699px" width="350px" height="525px"/>
+    <cl:model std:sid="model-4c759e06">
+      <cl:dataset comment="채팅상담내역 (AYB200)" std:sid="d-set-3beefc06" id="dsChttDscsnHistb">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="채팅방번호" std:sid="d-column-09d2cf67" name="CHRO_NO"/>
+          <cl:datacolumn comment="상담사아이디" std:sid="d-column-ccd56358" name="CNSLTNT_ID"/>
+          <cl:datacolumn comment="내담자아이디" std:sid="d-column-e180000f" name="CLIENA_ID"/>
+          <cl:datacolumn comment="채팅시작일시" std:sid="d-column-241e049f" name="CHTT_BGNG_DT"/>
+          <cl:datacolumn comment="채팅종료일시" std:sid="d-column-a22241b0" name="CHTT_END_DT"/>
+          <cl:datacolumn comment="상담사명" std:sid="d-column-aa7d426b" name="CNSLTNT_NM"/>
+          <cl:datacolumn comment="내담자명" std:sid="d-column-bdafe575" name="CLIENA_NM"/>
+          <cl:datacolumn comment="상담사설문작성여부" std:sid="d-column-7fdd2d15" name="CNSLTNT_SRVY_WRT_YN"/>
+          <cl:datacolumn comment="사원번호" std:sid="d-column-671a685b" name="EMPLA_NO"/>
+          <cl:datacolumn comment="닉네임명" std:sid="d-column-df06cc5b" name="NCKN_NM"/>
+          <cl:datacolumn comment="상담영역구분코드" std:sid="d-column-112f194d" name="DSCSN_RELM_SE_CD"/>
+          <cl:datacolumn comment="상담영역구분명" std:sid="d-column-3bb32423" name="DSCSN_RELM_SE_NM"/>
+          <cl:datacolumn comment="게시판상담실직업구분코드" std:sid="d-column-8d9ca41c" name="NTABRD_CSC_OCCP_SE_CD"/>
+          <cl:datacolumn comment="학력구분코드" std:sid="d-column-9f2fa7c4" name="ACBG_SE_CD"/>
+          <cl:datacolumn comment="학년구분코드" std:sid="d-column-0c41f99a" name="GRADE_SE_CD"/>
+          <cl:datacolumn comment="CYSNET고유번호" std:sid="d-column-6fa9ec1a" name="CYSNET_ESNTAL_NO"/>
+          <cl:datacolumn comment="내담자아이피주소" std:sid="d-column-6c1e9536" name="CLIENA_IP_ADDR"/>
+          <cl:datacolumn comment="채팅메모내용" std:sid="d-column-7809ebb6" name="CHTT_MEMO_CN"/>
+          <cl:datacolumn comment="채팅상담내용" std:sid="d-column-884d0474" name="CHTT_DSCSN_CN"/>
+          <cl:datacolumn comment="상담사설문작성일련번호 (사용안함)" std:sid="d-column-fd2f52b0" name="CNSLTNT_SRVY_WRT_INDEX_SN"/>
+          <cl:datacolumn comment="삭제여부" std:sid="d-column-f6c195b1" name="DEL_YN"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:dataset comment="채팅로그사용자 (AYB250)" std:sid="d-set-433147e6" id="dsChttLogUser">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="접속아이피주소" std:sid="d-column-06c444c1" name="CNTN_IP_ADDR"/>
+          <cl:datacolumn comment="접속일시" std:sid="d-column-304504fa" name="CNTN_DT"/>
+          <cl:datacolumn comment="채팅종료일시" std:sid="d-column-b39a9dc7" name="CHTT_END_DT"/>
+        </cl:datacolumnlist>
+        <cl:datarowlist/>
+      </cl:dataset>
+      <cl:datamap comment="검색조건" std:sid="d-map-b4343b6b" id="dmSearch">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="채팅방번호" std:sid="d-column-53720d1e" name="CHRO_NO"/>
+          <cl:datacolumn comment="근무일자" std:sid="d-column-d12b92fd" name="WORK_YMD"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:submission std:sid="submission-dbc0b0ac" id="subOnload" action="/sample/loadSample.do"/>
+      <cl:submission std:sid="submission-1f51737d" id="subList" action="/isry/couns/taskwksprt/taskwkandatdmng/selectChttDscsnHistbInqDetail.do">
+        <cl:requestdata dataid="dmSearch"/>
+        <cl:responsedata dataid="dsChttDscsnHistb"/>
+        <cl:responsedata dataid="dsChttLogUser"/>
+      </cl:submission>
+      <cl:submission std:sid="submission-cd95c33d" id="subSave"/>
+    </cl:model>
+    <cl:appspec dev-comment="1. 구성정보&#xD;&#xA; 1) 컨텐츠에 스크롤이 필요할 경우 적용되는 팝업 템플릿 입니다.    &#xD;&#xA; 2) 호출하는 화면에서 width : 940px, height: 760px 적용하며&#xD;&#xA;      팝업화면 구성에 따라 팝업 크기 변경은 가능하지만 UI 통일성을 위해 권장하지 않습니다.&#xD;&#xA; 3) 앱 헤더 영역은 hidden : true로 설정되어 숨김처리 되어있으며 추후 공통 동작을 위해 필수로 구성합니다.&#xD;&#xA; &#xD;&#xA;2. 영역 아이디 고정적용    &#xD;&#xA; 1) 컨텐츠 그룹(버티컬 레이아웃) : grpData &#xD;&#xA; 2) 하단 플로팅 적용할 버튼 그룹(버티컬 레이아웃) : grpFltBtns&#xD;&#xA;" title="채팅평가(상세) - 채팅내역보기"/>
+  </head>
+  <body std:sid="body-a68d911f">
+    <cl:listener std:sid="listener-77270128" name="load" handler="onBodyLoad"/>
+    <cl:udc comment="숨김" std:sid="ud-control-b274e03f" id="appheader" visible="false" type="udc.com.appHeader">
+      <std:metadata>
+        <std:property key="hidden" value="true"/>
+      </std:metadata>
+      <cl:verticaldata std:sid="v-data-d5d3619a" width="900px" height="30px" autosize="none"/>
+    </cl:udc>
+    <cl:group std:sid="group-9333a255" id="grpData">
+      <cl:verticaldata std:sid="v-data-b76e0e02" width="400px" height="600px" autosize="height"/>
+      <cl:group std:sid="group-a955ca98" id="grp1">
+        <std:metadata>
+          <std:property key="template-uuid" value="cdd26666-0236-4cea-bda6-d95e920c3b60"/>
+          <std:property key="template-rev" value="1"/>
+        </std:metadata>
+        <cl:verticaldata std:sid="v-data-aebdac5d" width="878px" height="394px" autosize="height"/>
+        <cl:udc std:sid="ud-control-97b0f909" id="comFormTitle1" type="udc.com.comFormTitle">
+          <cl:verticaldata std:sid="v-data-15ff17a6" width="1260px" height="25px" autosize="none"/>
+          <cl:property name="title" value="프리폼 타이틀" type="string"/>
+          <cl:property name="ctrl" value="grp5" type="control"/>
+        </cl:udc>
+        <cl:group std:sid="group-51f80b19" id="grp5" class="form-box" fieldLabel="채팅상담내역">
+          <std:metadata>
+            <std:property key="template-uuid" value="d564cf9f-400a-4151-b08a-97bb6499fd34"/>
+            <std:property key="template-rev" value="5"/>
+          </std:metadata>
+          <cl:verticaldata std:sid="v-data-a749e588" width="1378px" height="309px" autosize="height"/>
+          <cl:output std:sid="output-13f6ecf6" id="opt1" class="label" value="상담영역(내담자입력)">
+            <cl:formdata std:sid="f-data-d71c87cf" row="0" col="0"/>
+          </cl:output>
+          <cl:output std:sid="output-357235ff" id="opt3" class="label" value="내담자">
+            <cl:formdata std:sid="f-data-0d8309a9" row="0" col="2"/>
+          </cl:output>
+          <cl:output std:sid="output-eead2bda" id="opt4" class="label" value="상담자">
+            <cl:formdata std:sid="f-data-4f7a21ef" row="1" col="0"/>
+          </cl:output>
+          <cl:output std:sid="output-ffd5a07b" id="opt5" class="label" value="시작일시">
+            <cl:formdata std:sid="f-data-53eef300" row="2" col="0"/>
+          </cl:output>
+          <cl:output std:sid="output-f6a8966c" id="opt2" class="label" value="IP Address">
+            <cl:formdata std:sid="f-data-e3c5b8a8" row="1" col="2"/>
+          </cl:output>
+          <cl:output std:sid="output-398315ad" id="opt6" class="label" value="종료일시">
+            <cl:formdata std:sid="f-data-a9b434b9" row="2" col="2"/>
+          </cl:output>
+          <cl:output std:sid="output-9917d935" id="opt7">
+            <cl:datasetbind property="value" category="PROPERTY" datacontrolid="dsChttDscsnHistb" columnname="DSCSN_RELM_SE_NM"/>
+            <cl:formdata std:sid="f-data-e3e3d666" row="0" col="1"/>
+          </cl:output>
+          <cl:output std:sid="output-d3145fdb" id="opt8">
+            <cl:datasetbind property="value" category="PROPERTY" datacontrolid="dsChttDscsnHistb" columnname="CNSLTNT_NM"/>
+            <cl:formdata std:sid="f-data-a3b591ec" row="1" col="1"/>
+          </cl:output>
+          <cl:output std:sid="output-bc2c97a4" id="opt9" dateValueFormat="YYYY-MM-DD AM HH:mm:ss">
+            <cl:datasetbind property="value" category="PROPERTY" datacontrolid="dsChttDscsnHistb" columnname="CHTT_BGNG_DT"/>
+            <cl:formdata std:sid="f-data-2925a340" row="2" col="1"/>
+          </cl:output>
+          <cl:output std:sid="output-608d36ad" id="opt10">
+            <cl:datasetbind property="value" category="PROPERTY" datacontrolid="dsChttDscsnHistb" columnname="CLIENA_NM"/>
+            <cl:formdata std:sid="f-data-7a1d4f62" row="0" col="3"/>
+          </cl:output>
+          <cl:output std:sid="output-ec37874d" id="opt11">
+            <cl:datasetbind property="value" category="PROPERTY" datacontrolid="dsChttLogUser" columnname="CNTN_IP_ADDR"/>
+            <cl:formdata std:sid="f-data-84d4b7a0" row="1" col="3"/>
+          </cl:output>
+          <cl:output std:sid="output-56fd5d4e" id="opt12">
+            <cl:datasetbind property="value" category="PROPERTY" datacontrolid="dsChttDscsnHistb" columnname="CHTT_END_DT"/>
+            <cl:formdata std:sid="f-data-035ea268" row="2" col="3"/>
+          </cl:output>
+          <cl:udc std:sid="ud-control-e423c32e" id="cmnAutoHeightTextarea1" readonly="true" type="udc.cmn.cmnAutoHeightTextArea">
+            <cl:datasetbind property="value" category="PROPERTY" datacontrolid="dsChttDscsnHistb" columnname="CHTT_DSCSN_CN"/>
+            <cl:formdata std:sid="f-data-2cb933f4" row="3" col="0" rowspan="1" colspan="4"/>
+          </cl:udc>
+          <cl:formlayout std:sid="f-layout-c918eaef" hspace="10px" vspace="8px" top-margin="4px" right-margin="5px" bottom-margin="4px" left-margin="5px" hseparatorwidth="1" hseparatortype="BY_CLASS">
+            <cl:rows length="25" unit="PIXEL" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:rows length="25" unit="PIXEL" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:rows length="25" unit="PIXEL" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:rows length="200" unit="PIXEL" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="150" unit="PIXEL" autoSizing="true" hidden="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="1" unit="FRACTION"/>
+            <cl:columns length="150" unit="PIXEL" autoSizing="true" hidden="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="1" unit="FRACTION"/>
+          </cl:formlayout>
+        </cl:group>
+        <cl:verticallayout std:sid="v-layout-6fca1ce8"/>
+      </cl:group>
+      <cl:verticallayout std:sid="v-layout-32dfedf3" spacing="20"/>
+    </cl:group>
+    <cl:group std:sid="group-ba4de92b" id="grpFltBtns" class="floating-form-box pop-innr">
+      <std:metadata>
+        <std:property key="template-uuid" value="5f3ebda0-4d04-4693-9eeb-d9785603ca09"/>
+        <std:property key="template-rev" value="2"/>
+      </std:metadata>
+      <cl:verticaldata std:sid="v-data-bae0f136" width="1260px" height="48px" autosize="none"/>
+      <cl:group std:sid="group-fc4030f6" id="grp2">
+        <cl:verticaldata std:sid="v-data-7bf357ea" width="1220px" height="28px" autosize="none"/>
+        <cl:group std:sid="group-1604e180" id="grp3">
+          <cl:formdata std:sid="f-data-0d3eefd7" row="0" col="0"/>
+          <cl:flowlayout std:sid="f-layout-46a37a26" scrollable="false" vspacing="0" valign="middle"/>
+        </cl:group>
+        <cl:group std:sid="group-0ffd1e9b" id="grp4">
+          <cl:formdata std:sid="f-data-674b5a44" row="0" col="1"/>
+          <cl:button std:sid="button-ee676fe5" id="btnClose" value="닫기">
+            <cl:listener std:sid="listener-de4dcf05" name="click" handler="onBtnCloseClick"/>
+            <cl:flowlayoutdata std:sid="f-data-8609a698" width="70px" height="28px" autosize="none"/>
+          </cl:button>
+          <cl:flowlayout std:sid="f-layout-648c942f" scrollable="false" vspacing="0" halign="right" valign="middle"/>
+        </cl:group>
+        <cl:formlayout std:sid="f-layout-7b2a1287" scrollable="false">
+          <cl:rows length="1" unit="FRACTION"/>
+          <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:verticallayout std:sid="v-layout-fb3ff322" scrollable="false" leftmargin="20" rightmargin="20" topmargin="10" bottommargin="10"/>
+    </cl:group>
+    <cl:verticallayout std:sid="v-layout-fa1c0ee0" spacing="20" leftmargin="20" rightmargin="20" topmargin="15" bottommargin="10"/>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-57e6ed32" version="1.0.3388">
+  <head std:sid="head-cbb49031">
+    <screen std:sid="screen-31ccf842" id="default" name="default" minwidth="1280px" width="1280px" height="602px" useCustomWidth="true" useCustomHeight="true" customHeight="760" customWidth="940"/>
+    <screen std:sid="screen-1f8945b0" id="tablet" name="tablet" minwidth="700px" maxwidth="1279px" width="700px" height="667px"/>
+    <screen std:sid="screen-408fbab5" id="mobile" name="mobile" maxwidth="699px" width="350px" height="525px"/>
+    <cl:model std:sid="model-4c759e06">
+      <cl:dataset std:sid="d-set-3beefc06" id="dsList">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="주의 사용자군" std:sid="d-column-7e1b38cb" info="" name="주의 사용자군" datatype="string"/>
+          <cl:datacolumn comment="위험 사용자군" std:sid="d-column-2aa27b8a" info="" name="위험 사용자군"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:datamap std:sid="d-map-b4343b6b" id="dmSearch"/>
+      <cl:submission std:sid="submission-dbc0b0ac" id="subOnload" action="/sample/loadSample.do"/>
+      <cl:submission std:sid="submission-1f51737d" id="subList" action="/sample/loadSample.do"/>
+      <cl:submission std:sid="submission-cd95c33d" id="subSave"/>
+    </cl:model>
+    <cl:appspec dev-comment="templates/팝업/기본 팝업(940x760)/기본/02_기본팝업_프레임_고정.clx 템플릿 사용하여 작성 함.&#xA;1. 구성정보&#xD;&#xA; ※ 고정 컨텐츠의 경우 grpData의 height를 640으로 고정합니다.(940x760 기준)&#xD;&#xA; &#xD;&#xA; 1) 컨텐츠에 스크롤이 없이 고정크기로 적용되는 팝업 템플릿 입니다.&#xD;&#xA;    (브라우저 크기가 작을 경우 스크롤이 생성될 수 있습니다)&#xD;&#xA; 2) 호출하는 화면에서 width : 940px, height: 760px 적용하며&#xD;&#xA;       팝업화면 구성에 따라 팝업 크기 변경은 가능하지만 UI 통일성을 위해 권장하지 않습니다.&#xD;&#xA; 3) 앱 헤더 영역은 hidden : true로 설정되어 숨김처리 되어있으며 추후 공통 동작을 위해 필수로 구성합니다.&#xD;&#xA; &#xD;&#xA;2. 영역 아이디 고정적용    &#xD;&#xA; 1) 컨텐츠 그룹(버티컬 레이아웃) : grpData &#xD;&#xA; 2) 하단 플로팅 적용할 버튼 그룹(버티컬 레이아웃) : grpFltBtns&#xD;&#xA;&#xD;&#xA;" title="설문 결과 보기"/>
+  </head>
+  <body std:sid="body-a68d911f">
+    <cl:listener std:sid="listener-77270128" name="load" handler="onBodyLoad"/>
+    <cl:group std:sid="group-217595cc" id="grp1" class="form-box" fieldLabel="학생상세">
+      <std:metadata>
+        <std:property key="template-uuid" value="e0d3e4ed-e0a2-497d-8cfb-c8390165c0f8"/>
+        <std:property key="template-rev" value="5"/>
+      </std:metadata>
+      <cl:verticaldata std:sid="v-data-0c0387a6" width="1380px" height="116px" autosize="height"/>
+      <cl:output std:sid="output-d3e20ea7" id="optQustnbNm" class="label require" value="설문지명">
+        <cl:formdata std:sid="f-data-88b527a4" row="0" col="0"/>
+      </cl:output>
+      <cl:output std:sid="output-ed726a29" id="optSrvyPurpsCn" class="label" value="설문목적">
+        <cl:formdata std:sid="f-data-e55509ee" row="1" col="0"/>
+      </cl:output>
+      <cl:inputbox std:sid="i-box-6ef09117" id="ipbSrvyPurpsCn" value="위험요인 및 위기 및 문제행동 영역을 평정하고...">
+        <cl:formdata std:sid="f-data-9b248a41" row="1" col="1"/>
+      </cl:inputbox>
+      <cl:output std:sid="output-5dcbdbed" id="optRspdntId" class="label" value="설문 참여자 수">
+        <cl:listener std:sid="listener-a83153ed" name="value-change" handler="onOpt4ValueChange"/>
+        <cl:formdata std:sid="f-data-255b80f4" row="2" col="0"/>
+      </cl:output>
+      <cl:group std:sid="group-9008df3c" id="grp2">
+        <cl:formdata std:sid="f-data-03d57030" row="2" col="1"/>
+        <cl:inputbox std:sid="i-box-66d87957" id="ipbRspdntId">
+          <cl:formdata std:sid="f-data-12a53716" row="0" col="0"/>
+        </cl:inputbox>
+        <cl:output std:sid="output-08959792" id="optRspdntId2" value="명">
+          <cl:formdata std:sid="f-data-eac130d0" row="0" col="1"/>
+        </cl:output>
+        <cl:formlayout std:sid="f-layout-b8b3a243" scrollable="false" hspace="0px" vspace="5px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px">
+          <cl:rows length="1" unit="FRACTION"/>
+          <cl:columns length="100" unit="PIXEL"/>
+          <cl:columns length="1" unit="FRACTION"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:inputbox std:sid="i-box-94cae795" id="ipbQustnbNm" value="위기스클닝척도 활용 및 평점 지침">
+        <cl:formdata std:sid="f-data-00fdaf1a" row="0" col="1"/>
+      </cl:inputbox>
+      <cl:formlayout std:sid="f-layout-dc48dd13" hspace="10px" vspace="8px" top-margin="4px" right-margin="5px" bottom-margin="4px" left-margin="5px" hseparatorwidth="1" hseparatortype="BY_CLASS">
+        <cl:rows length="25" unit="PIXEL" autoSizing="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        <cl:rows length="25" unit="PIXEL" autoSizing="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        <cl:rows length="25" unit="PIXEL" autoSizing="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        <cl:columns length="90" unit="PIXEL" autoSizing="true" hidden="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+        <cl:columns length="1" unit="FRACTION"/>
+      </cl:formlayout>
+    </cl:group>
+    <cl:udc comment="숨김" std:sid="ud-control-b274e03f" id="appheader" visible="false" type="udc.com.appHeader">
+      <std:metadata>
+        <std:property key="hidden" value="true"/>
+      </std:metadata>
+      <cl:verticaldata std:sid="v-data-95bc2910" width="900px" height="28px"/>
+    </cl:udc>
+    <cl:group std:sid="group-9333a255" id="grpData">
+      <cl:verticaldata std:sid="v-data-22a85864" width="900px" height="640px"/>
+      <cl:udc std:sid="ud-control-f30d136c" id="cmnChartBar1" type="udc.cmn.chart.cmnChartBar">
+        <cl:datarowcontext datacontrolid="dsList" rowindex="0"/>
+        <cl:formdata std:sid="f-data-63d6a9b1" row="0" col="0"/>
+        <cl:property name="barType" value="horizontal" type="enumeration"/>
+        <cl:property name="dataSet" value="dsList" type="control"/>
+        <cl:property name="title" value="결과" type="string"/>
+        <cl:property name="categoryColNm" value="주의 사용자군, 위험 사용자군" type="string"/>
+        <cl:property name="valueColNms" value="0,1,2,3,4,5" type="string"/>
+      </cl:udc>
+      <cl:formlayout std:sid="f-layout-bcc1fab2" scrollable="true" hspace="10px" vspace="20px">
+        <cl:rows length="1" unit="FRACTION"/>
+        <cl:columns length="1" unit="FRACTION"/>
+      </cl:formlayout>
+    </cl:group>
+    <cl:group std:sid="group-378a4c36" id="grpFltBtns" class="floating-form-box pop-innr">
+      <cl:verticaldata std:sid="v-data-86933d3a" width="940px" height="48px"/>
+      <cl:group std:sid="group-69438e5b" id="grpBtns">
+        <cl:verticaldata std:sid="v-data-7d24682c" width="860px" height="28px" autosize="none"/>
+        <cl:button std:sid="button-380c4638" id="btnClose" value="닫기">
+          <cl:flowlayoutdata std:sid="f-data-bdc1049a" width="70px" height="100%" autosize="none"/>
+        </cl:button>
+        <cl:flowlayout std:sid="f-layout-294af12a" scrollable="false" vspacing="0" halign="right" valign="middle"/>
+      </cl:group>
+      <cl:verticallayout std:sid="v-layout-a3c1a75d" scrollable="false" leftmargin="20" rightmargin="20" topmargin="10" bottommargin="10"/>
+    </cl:group>
+    <cl:verticallayout std:sid="v-layout-06602a9d" spacing="20" leftmargin="20" rightmargin="20" topmargin="15" bottommargin="10"/>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

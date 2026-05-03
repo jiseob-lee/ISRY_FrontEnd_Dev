@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-aacbe845" version="1.0.4095">
+  <head std:sid="head-61f73992">
+    <screen std:sid="screen-7d573fc9" id="default" name="default" minwidth="1280px" width="1280px" height="620px" customHeight="600" customWidth="800"/>
+    <screen std:sid="screen-c73d76d8" id="tablet" name="tablet" minwidth="700px" maxwidth="1279px" width="700px" height="667px"/>
+    <screen std:sid="screen-01455f84" id="mobile" name="mobile" maxwidth="699px" width="350px" height="525px"/>
+    <cl:model std:sid="model-a433a479"/>
+    <cl:appspec title="생년월일 컴포넌트">
+      <cl:property name="required" type="boolean" default="false" std:desc="[Boolean] 필수 값 여부"/>
+      <cl:property name="birthDate" type="string" bindable="true" std:desc="[String] 생년월일"/>
+      <cl:property name="age" type="number" bindable="true" std:desc="[String] 나이"/>
+    </cl:appspec>
+  </head>
+  <body std:sid="body-8c826fa5" style="top:0px; left:0px; width:300px; height:25px;">
+    <cl:listener std:sid="listener-2d2f2486" name="before-draw" handler="onBodyBeforeDraw"/>
+    <cl:listener std:sid="listener-96e6da09" name="property-change" handler="onBodyPropertyChange"/>
+    <cl:listener std:sid="listener-7a8e9724" name="load" handler="onBodyLoad"/>
+    <cl:dateinput std:sid="d-input-76a3d634" id="dtiBirthDay" fieldLabel="생년월일">
+      <cl:listener std:sid="listener-c80f6f7b" name="value-change" handler="onDtiBirthDayValueChange"/>
+      <cl:apppropbind property="value" app-property="birthDate"/>
+      <cl:formdata std:sid="f-data-0c07d77a" row="0" col="0"/>
+    </cl:dateinput>
+    <cl:output std:sid="output-43cab8a6" id="optViewBirthDay" datatype="date" format="YYYY-MM-DD">
+      <cl:apppropbind property="value" category="PROPERTY" app-property="birthDate"/>
+      <cl:formdata std:sid="f-data-7f1de79a" row="0" col="1"/>
+    </cl:output>
+    <cl:output std:sid="output-93f48fae" id="optViewAge" value="" displayexp="&quot;/ 만  &quot; + sstr(text, [&quot;primary&quot;, &quot;weight-bold&quot;]) + &quot; 세&quot;">
+      <cl:apppropbind property="value" app-property="age"/>
+      <cl:formdata std:sid="f-data-b801c9ef" row="0" col="2"/>
+    </cl:output>
+    <cl:formlayout std:sid="f-layout-21da3115" scrollable="false" hspace="0px" vspace="0px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px">
+      <cl:rows length="1" unit="FRACTION"/>
+      <cl:columns length="105" unit="PIXEL"/>
+      <cl:columns length="65" unit="PIXEL" autoSizing="true" hidden="true" syncminlength="false"/>
+      <cl:columns length="65" unit="PIXEL" autoSizing="true" hidden="true" syncminlength="false"/>
+      <cl:columns length="1" unit="FRACTION"/>
+    </cl:formlayout>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

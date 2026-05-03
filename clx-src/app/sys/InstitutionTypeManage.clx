@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-6eb966da" version="1.0.3309">
+  <head std:sid="head-ca864b01">
+    <screen std:sid="screen-b0774e0f" id="eXFrame" name="eXFrame" minwidth="1320px" width="1320px" height="680px"/>
+    <screen std:sid="screen-f05fb61e" id="default" name="default" minwidth="1020px" maxwidth="1319px" width="1020px" height="540px"/>
+    <screen std:sid="screen-14e21b52" id="tablet" name="tablet" minwidth="760px" maxwidth="1019px" width="760px" height="820px"/>
+    <screen std:sid="screen-542e20f0" id="mobile" name="mobile" maxwidth="759px" width="320px" height="568px"/>
+    <cl:model std:sid="model-93baa0db">
+      <cl:dataset comment="기관 유형" std:sid="d-set-01f1c0b1" id="dsInstituteType">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-ae90fe71" name="TYPE_ID"/>
+          <cl:datacolumn std:sid="d-column-c1c85c5b" name="TYPE_NAME"/>
+          <cl:datacolumn std:sid="d-column-e5582a6c" name="TYPE_LEVEL"/>
+          <cl:datacolumn std:sid="d-column-fbe68fb2" name="WORKING_AGENCY_YN"/>
+          <cl:datacolumn std:sid="d-column-26be5e08" name="LIST_ORDER"/>
+        </cl:datacolumnlist>
+        <cl:datarowlist/>
+      </cl:dataset>
+      <cl:dataset std:sid="d-set-52062dca" id="dsWoringAgencyYN2">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-ce97baff" name="CODE"/>
+          <cl:datacolumn std:sid="d-column-9503cca1" name="NAME"/>
+        </cl:datacolumnlist>
+        <cl:datarowlist>
+          <cl:datarow>
+            <cl:datavalue columnname="CODE"><![CDATA[Y]]></cl:datavalue>
+            <cl:datavalue columnname="NAME"><![CDATA[실무기관임]]></cl:datavalue>
+          </cl:datarow>
+          <cl:datarow>
+            <cl:datavalue columnname="CODE"><![CDATA[N]]></cl:datavalue>
+            <cl:datavalue columnname="NAME"><![CDATA[실무기관아님]]></cl:datavalue>
+          </cl:datarow>
+        </cl:datarowlist>
+      </cl:dataset>
+      <cl:dataset comment="단위 시스템" std:sid="d-set-e4b6140d" id="dsWoringAgencyYN">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-4096d94c" name="CMMNS_CD_ID"/>
+          <cl:datacolumn std:sid="d-column-9b759f05" name="CMMNS_CD_VALUE"/>
+          <cl:datacolumn std:sid="d-column-c05ac385" name="CMMNS_CD_VALUE_NM"/>
+          <cl:datacolumn std:sid="d-column-991cdf22" name="ADDTNG_MNG_VALUE1"/>
+          <cl:datacolumn std:sid="d-column-fd831344" name="ADDTNG_MNG_VALUE2"/>
+          <cl:datacolumn std:sid="d-column-e47f410f" name="ADDTNG_MNG_VALUE3"/>
+          <cl:datacolumn std:sid="d-column-76e41862" name="ADDTNG_MNG_VALUE4"/>
+          <cl:datacolumn std:sid="d-column-7daab741" name="ADDTNG_MNG_VALUE5"/>
+          <cl:datacolumn std:sid="d-column-5b1c04ca" name="USE_YN"/>
+          <cl:datacolumn std:sid="d-column-fcf8889a" name="SRTNG_SQNCE"/>
+        </cl:datacolumnlist>
+        <cl:datarowlist/>
+      </cl:dataset>
+      <cl:submission std:sid="submission-1a50d4dd" id="subListInstituteType" action="/isry/itgcm/sysmgmt/userauth/selectOrgType.do">
+        <cl:responsedata dataid="dsInstituteType" isadd="false"/>
+        <cl:responsedata dataid="dsWoringAgencyYN"/>
+      </cl:submission>
+      <cl:submission std:sid="submission-ac6d7868" id="subSaveInstituteType" action="/isry/itgcm/sysmgmt/userauth/saveOrgType.do">
+        <cl:requestdata dataid="dsInstituteType" payload="all"/>
+      </cl:submission>
+    </cl:model>
+    <cl:appspec title="기관 유형 관리"/>
+  </head>
+  <body std:sid="body-f92393fb">
+    <cl:listener std:sid="listener-ad5c91ac" name="load" handler="onBodyLoad"/>
+    <cl:grid std:sid="grid-7892251b" id="grd1" datasetid="dsInstituteType" resizablecolumns="all">
+      <cl:xylayoutdata std:sid="xyl-data-ffb1cef1" top="95px" left="20px" width="837px" height="437px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+      <cl:gridcolumn std:sid="g-column-e6bc70e0" width="50px"/>
+      <cl:gridcolumn std:sid="g-column-fa7419f3" visible="false"/>
+      <cl:gridcolumn std:sid="g-column-ba731c24" width="182px"/>
+      <cl:gridcolumn std:sid="g-column-3ae071c0" width="144px"/>
+      <cl:gridcolumn std:sid="g-column-1e060907" width="107px"/>
+      <cl:gridheader std:sid="gh-band-43a96b30">
+        <cl:gridrow std:sid="g-row-55abe3bb" height="29px"/>
+        <cl:gridcell std:sid="gh-cell-adaf270b" rowindex="0" colindex="0" style="font-size:10pt;" sortable="false" filterable="false" text="no."/>
+        <cl:gridcell std:sid="gh-cell-46b64315" rowindex="0" colindex="1" style="font-size:10pt;" targetcolumnname="TYPE_ID" sortable="false" filterable="false" text="TYPE_ID"/>
+        <cl:gridcell std:sid="gh-cell-fc0f1fd3" rowindex="0" colindex="2" style="font-size:10pt;" targetcolumnname="TYPE_NAME" sortable="false" filterable="false" text="기관유형구분명"/>
+        <cl:gridcell std:sid="gh-cell-f67cb9b2" rowindex="0" colindex="3" style="font-size:10pt;" targetcolumnname="TYPE_LEVEL" sortable="false" filterable="false" text="기관 Level"/>
+        <cl:gridcell std:sid="gh-cell-e2c55e3f" rowindex="0" colindex="4" style="font-size:10pt;" targetcolumnname="WORKING_AGENCY_YN" sortable="false" filterable="false" text="실무기관여부"/>
+      </cl:gridheader>
+      <cl:griddetail std:sid="gd-band-7b8e804c">
+        <cl:gridrow std:sid="g-row-62c3ba25" height="29px"/>
+        <cl:gridcell std:sid="gd-cell-d3348bdc" rowindex="0" colindex="0" style="font-size:10pt;" columntype="rowindex"/>
+        <cl:gridcell std:sid="gd-cell-ffd0c966" rowindex="0" colindex="1" style="font-size:10pt;" columnname="TYPE_ID"/>
+        <cl:gridcell std:sid="gd-cell-e2860679" rowindex="0" colindex="2" style="font-size:10pt;" columnname="TYPE_NAME">
+          <cl:inputbox std:sid="i-box-526afc62" id="ipb2" style="font-size:10pt;">
+            <cl:celldata std:sid="c-data-82900f59"/>
+          </cl:inputbox>
+        </cl:gridcell>
+        <cl:gridcell std:sid="gd-cell-78f90da1" rowindex="0" colindex="3" style="font-size:10pt;" columnname="TYPE_LEVEL">
+          <cl:inputbox std:sid="i-box-7753aa57" id="ipb1" style="font-size:10pt;">
+            <cl:celldata std:sid="c-data-e8b4429c"/>
+          </cl:inputbox>
+        </cl:gridcell>
+        <cl:gridcell std:sid="gd-cell-27c28012" rowindex="0" colindex="4" style="font-size:10pt;" columnname="WORKING_AGENCY_YN">
+          <cl:combobox std:sid="c-box-b28bd333" id="cmb1" style="font-size:10pt;">
+            <cl:celldata std:sid="c-data-4d56c658"/>
+            <cl:itemset datasetid="dsWoringAgencyYN" label="CMMNS_CD_VALUE_NM" value="CMMNS_CD_VALUE"/>
+          </cl:combobox>
+        </cl:gridcell>
+      </cl:griddetail>
+    </cl:grid>
+    <cl:group std:sid="group-47f81853" id="grp2">
+      <cl:xylayoutdata std:sid="xyl-data-067787c9" top="60px" left="517px" width="340px" height="26px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+      <cl:button std:sid="button-b913d02e" id="btn3" style="font-size:10pt;" class="btn-new" value="신규">
+        <cl:listener std:sid="listener-d8833082" name="click" handler="onBtn3Click"/>
+        <cl:formdata std:sid="f-data-b038cc9e" row="0" col="0"/>
+      </cl:button>
+      <cl:button std:sid="button-ee4c1610" id="btn7" style="font-size:10pt;" class="btn-delete" value="삭제">
+        <cl:listener std:sid="listener-9ac8c862" name="click" handler="onBtn7Click"/>
+        <cl:formdata std:sid="f-data-15364f40" row="0" col="1"/>
+      </cl:button>
+      <cl:button std:sid="button-28bd30df" id="btn8" style="font-size:10pt;" value="위로">
+        <cl:listener std:sid="listener-5cc40ead" name="click" handler="onBtn8Click"/>
+        <cl:formdata std:sid="f-data-ab090b33" row="0" col="2"/>
+      </cl:button>
+      <cl:button std:sid="button-718ba90d" id="btn9" style="font-size:10pt;" value="아래로">
+        <cl:listener std:sid="listener-e7164efe" name="click" handler="onBtn9Click"/>
+        <cl:formdata std:sid="f-data-6bd1c277" row="0" col="3"/>
+      </cl:button>
+      <cl:button std:sid="button-ca745c3b" id="btn10" style="font-size:10pt;" class="btn-save" value="저장">
+        <cl:listener std:sid="listener-30149323" name="click" handler="onBtn10Click"/>
+        <cl:formdata std:sid="f-data-555facd0" row="0" col="4"/>
+      </cl:button>
+      <cl:formlayout std:sid="f-layout-28d8cb7b" scrollable="false" hspace="10px" vspace="10px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px">
+        <cl:rows length="1" unit="FRACTION"/>
+        <cl:columns length="1" unit="FRACTION"/>
+        <cl:columns length="1" unit="FRACTION"/>
+        <cl:columns length="1" unit="FRACTION"/>
+        <cl:columns length="1" unit="FRACTION"/>
+        <cl:columns length="1" unit="FRACTION"/>
+      </cl:formlayout>
+    </cl:group>
+    <cl:udc std:sid="ud-control-fca465d3" id="appHeader1" type="udc.com.appHeader">
+      <cl:xylayoutdata std:sid="xyl-data-518b8dad" top="20px" left="20px" width="837px" height="30px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+    </cl:udc>
+    <cl:xylayout std:sid="xylayout-0e704225"/>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

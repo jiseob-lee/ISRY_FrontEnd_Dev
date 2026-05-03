@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-164bc2fd" version="1.0.3388">
+  <head std:sid="head-279ddbf9">
+    <screen std:sid="screen-197e4318" id="default" name="default" minwidth="1280px" width="1280px" height="602px"/>
+    <screen std:sid="screen-15fa1427" id="tablet" name="tablet" minwidth="700px" maxwidth="1279px" width="700px" height="667px"/>
+    <screen std:sid="screen-67f8055d" id="mobile" name="mobile" maxwidth="699px" width="350px" height="525px"/>
+    <cl:model std:sid="model-562d3245">
+      <cl:dataset comment="사용자 조직" std:sid="d-set-8166cfe1" id="dsOrganization">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-6c623202" name="ORG_CODE" datatype="number"/>
+          <cl:datacolumn std:sid="d-column-4a864726" name="ORG_NAME"/>
+          <cl:datacolumn std:sid="d-column-6727113e" name="UPPER_ORG_CODE" datatype="number"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:dataset comment="기관 하부 조직 정보" std:sid="d-set-a653e8fd" id="dsSubOrg">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-9ecc5151" name="SUB_ORG_ID" datatype="number"/>
+          <cl:datacolumn std:sid="d-column-aa5cd8f8" name="ORG_CODE" datatype="number"/>
+          <cl:datacolumn std:sid="d-column-47199bfd" name="ORG_NAME"/>
+          <cl:datacolumn std:sid="d-column-9259d039" name="SUB_ORG_NAME"/>
+          <cl:datacolumn std:sid="d-column-13a3a1f3" name="CTPV_NM"/>
+          <cl:datacolumn std:sid="d-column-c5822acd" name="ENG_CTPV_NM"/>
+          <cl:datacolumn std:sid="d-column-435c04b2" name="CTPV_SGG_CD"/>
+          <cl:datacolumn std:sid="d-column-e63c317b" name="SGG_NM"/>
+          <cl:datacolumn std:sid="d-column-bd3744be" name="DEL_YN"/>
+          <cl:datacolumn std:sid="d-column-70ef7245" name="INDCT_ORD" datatype="number"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:dataset comment="시도 목록" std:sid="d-set-3276072a" id="dsSido">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-53e4d828" name="ENG_CTPV_NM"/>
+          <cl:datacolumn std:sid="d-column-2e9c0c32" name="CTPV_NM"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:dataset comment="시군구 목록" std:sid="d-set-98e596c8" id="dsSigungu">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-7eeaf50f" name="ENG_CTPV_NM"/>
+          <cl:datacolumn std:sid="d-column-0acd1977" name="CTPV_SGG_CD"/>
+          <cl:datacolumn std:sid="d-column-c933b406" name="SGG_NM"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:datamap std:sid="d-map-fc4bdc2d" id="dmOrg">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-8610ef75" name="orgCode"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:submission comment="기관의 부서 정보 조회" std:sid="submission-995fb66c" id="subOrgSub" action="/isry/itgcm/sysmgmt/userauth/selectSubOrg.do">
+        <cl:requestdata dataid="dmOrg"/>
+        <cl:responsedata dataid="dsSubOrg"/>
+      </cl:submission>
+      <cl:submission comment="기관 목록 조회" std:sid="submission-54b02e22" id="subOrg" action="/isry/itgcm/sysmgmt/userauth/selectOrg.do">
+        <cl:responsedata dataid="dsOrganization"/>
+        <cl:responsedata dataid="dsSido"/>
+        <cl:responsedata dataid="dsSigungu"/>
+      </cl:submission>
+      <cl:submission comment="기관의 부서 저장" std:sid="submission-25d26f89" id="subSaveSubOrg" action="/isry/itgcm/sysmgmt/userauth/saveSubOrg.do">
+        <cl:requestdata dataid="dsSubOrg" payload="all"/>
+        <cl:requestdata dataid="dmOrg"/>
+      </cl:submission>
+    </cl:model>
+    <cl:appspec title="기관 하부 조직 관리"/>
+  </head>
+  <body std:sid="body-f3c4048f">
+    <cl:listener std:sid="listener-8ea528ba" name="load" handler="onBodyLoad"/>
+    <cl:group std:sid="group-00f98265" id="grp1">
+      <cl:xylayoutdata std:sid="xyl-data-cd349da4" top="60px" left="738px" width="275px" height="35px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+      <cl:button std:sid="button-244943ff" id="btn1" style="font-size:10pt;" class="btn-new" value="신규">
+        <cl:listener std:sid="listener-879b9bed" name="click" handler="onBtn1Click"/>
+        <cl:formdata std:sid="f-data-67f1e219" row="0" col="0"/>
+      </cl:button>
+      <cl:button std:sid="button-db337aef" id="btn2" style="font-size:10pt;" value="위로">
+        <cl:listener std:sid="listener-a6efbe7f" name="click" handler="onBtn2Click"/>
+        <cl:formdata std:sid="f-data-efd61b30" row="0" col="1"/>
+      </cl:button>
+      <cl:button std:sid="button-34db1288" id="btn3" style="font-size:10pt;" value="아래로">
+        <cl:listener std:sid="listener-aba7e112" name="click" handler="onBtn3Click"/>
+        <cl:formdata std:sid="f-data-14743a4d" row="0" col="2"/>
+      </cl:button>
+      <cl:button std:sid="button-d39d576d" id="btn4" style="font-size:10pt;" class="btn-save" value="저장">
+        <cl:listener std:sid="listener-ec71731d" name="click" handler="onBtn4Click"/>
+        <cl:formdata std:sid="f-data-5ea58bde" row="0" col="3"/>
+      </cl:button>
+      <cl:formlayout std:sid="f-layout-ed7e417a" scrollable="false" hspace="10px" vspace="10px" top-margin="5px" right-margin="5px" bottom-margin="5px" left-margin="5px">
+        <cl:rows length="1" unit="FRACTION"/>
+        <cl:columns length="1" unit="FRACTION"/>
+        <cl:columns length="1" unit="FRACTION"/>
+        <cl:columns length="1" unit="FRACTION"/>
+        <cl:columns length="1" unit="FRACTION"/>
+      </cl:formlayout>
+    </cl:group>
+    <cl:grid std:sid="grid-9c76fc92" id="grd2" datasetid="dsSubOrg">
+      <cl:xylayoutdata std:sid="xyl-data-14a0f424" top="105px" left="296px" width="717px" height="350px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+      <cl:gridcolumn std:sid="g-column-c9ce344c" width="39px"/>
+      <cl:gridcolumn std:sid="g-column-4e7c3ab0" visible="false"/>
+      <cl:gridcolumn std:sid="g-column-b93ec18c" visible="false"/>
+      <cl:gridcolumn std:sid="g-column-21dbf8e6" visible="true"/>
+      <cl:gridcolumn std:sid="g-column-20e3fd2b"/>
+      <cl:gridcolumn std:sid="g-column-1fff0f9e"/>
+      <cl:gridcolumn std:sid="g-column-150d79d1"/>
+      <cl:gridcolumn std:sid="g-column-2ef585a7" width="51px"/>
+      <cl:gridcolumn std:sid="g-column-cad2a709" visible="false"/>
+      <cl:gridheader std:sid="gh-band-22c61c10">
+        <cl:gridrow std:sid="g-row-e434eee7" height="26px"/>
+        <cl:gridcell std:sid="gh-cell-57ca14f5" rowindex="0" colindex="0" style="font-size:10pt;" sortable="false" filterable="false" text="no."/>
+        <cl:gridcell std:sid="gh-cell-1a9232c0" rowindex="0" colindex="1" style="font-size:10pt;" targetcolumnname="SUB_ORG_ID" sortable="false" filterable="false" text="하부 조직 ID"/>
+        <cl:gridcell std:sid="gh-cell-7f71879a" rowindex="0" colindex="2" style="font-size:10pt;" targetcolumnname="ORG_CODE" sortable="false" filterable="false" text="기관 코드"/>
+        <cl:gridcell std:sid="gh-cell-caa56cd3" rowindex="0" colindex="3" style="font-size:10pt;" targetcolumnname="ORG_NAME" sortable="false" filterable="false" text="기관명"/>
+        <cl:gridcell std:sid="gh-cell-c4cf2812" rowindex="0" colindex="4" style="font-size:10pt;" targetcolumnname="SUB_ORG_NAME" sortable="false" filterable="false" text="하부 조직명"/>
+        <cl:gridcell std:sid="gh-cell-6b2565d8" rowindex="0" colindex="5" style="font-size:10pt;" targetcolumnname="CTPV_NM" sortable="false" filterable="false" text="시도명"/>
+        <cl:gridcell std:sid="gh-cell-c0d578c7" rowindex="0" colindex="6" style="font-size:10pt;" targetcolumnname="SGG_NM" sortable="false" filterable="false" text="시군구명"/>
+        <cl:gridcell std:sid="gh-cell-87e0d8c9" rowindex="0" colindex="7" style="font-size:10pt;" targetcolumnname="DEL_YN" sortable="false" filterable="false" text="삭제 여부"/>
+        <cl:gridcell std:sid="gh-cell-17db8694" rowindex="0" colindex="8" style="font-size:10pt;" targetcolumnname="INDCT_ORD" sortable="false" filterable="false" text="정렬 순서"/>
+      </cl:gridheader>
+      <cl:griddetail std:sid="gd-band-927adc60">
+        <cl:gridrow std:sid="g-row-3b43245f" height="26px"/>
+        <cl:gridcell std:sid="gd-cell-9f7d4926" rowindex="0" colindex="0" style="font-size:10pt;" columntype="rowindex"/>
+        <cl:gridcell std:sid="gd-cell-2d372948" rowindex="0" colindex="1" style="font-size:10pt;" columnname="SUB_ORG_ID"/>
+        <cl:gridcell std:sid="gd-cell-a46ce401" rowindex="0" colindex="2" style="font-size:10pt;" columnname="ORG_CODE"/>
+        <cl:gridcell std:sid="gd-cell-40bd0cec" rowindex="0" colindex="3" style="font-size:10pt;" columnname="ORG_NAME"/>
+        <cl:gridcell std:sid="gd-cell-8a24a8a3" rowindex="0" colindex="4" style="font-size:10pt;" columnname="SUB_ORG_NAME">
+          <cl:inputbox std:sid="i-box-79642ca7" id="ipb1" style="font-size:10pt;">
+            <cl:celldata std:sid="c-data-ffad973d"/>
+          </cl:inputbox>
+        </cl:gridcell>
+        <cl:gridcell std:sid="gd-cell-31046f54" rowindex="0" colindex="5" style="font-size:10pt;" columnname="ENG_CTPV_NM">
+          <cl:combobox std:sid="c-box-f425019b" id="cmb1" style="font-size:10pt;" maxvisibleitems="6">
+            <cl:listener std:sid="listener-fe2b6c2e" name="selection-change" handler="onCmb1SelectionChange"/>
+            <cl:celldata std:sid="c-data-6abcd862"/>
+            <cl:itemset datasetid="dsSido" label="CTPV_NM" value="ENG_CTPV_NM"/>
+          </cl:combobox>
+        </cl:gridcell>
+        <cl:gridcell std:sid="gd-cell-cb7b744f" rowindex="0" colindex="6" style="font-size:10pt;" columnname="CTPV_SGG_CD">
+          <cl:combobox std:sid="c-box-2a3c529f" id="cmb2" style="font-size:10pt;" filterexp="ENG_CTPV_NM == #cmb1.value" maxvisibleitems="6">
+            <cl:celldata std:sid="c-data-33d7079d"/>
+            <cl:itemset datasetid="dsSigungu" label="SGG_NM" value="CTPV_SGG_CD"/>
+          </cl:combobox>
+        </cl:gridcell>
+        <cl:gridcell std:sid="gd-cell-42b1367b" rowindex="0" colindex="7" style="font-size:10pt;" columnname="DEL_YN">
+          <cl:checkbox std:sid="c-box-10ff0864" id="cbx1" truevalue="Y" falsevalue="N">
+            <cl:celldata std:sid="c-data-9f36dda5"/>
+          </cl:checkbox>
+        </cl:gridcell>
+        <cl:gridcell std:sid="gd-cell-0d0ed8c7" rowindex="0" colindex="8" style="font-size:10pt;" columnname="INDCT_ORD"/>
+      </cl:griddetail>
+    </cl:grid>
+    <cl:tree std:sid="tree-fbf65b9b" id="tre1">
+      <cl:listener std:sid="listener-b6f36272" name="item-click" handler="onTre1ItemClick"/>
+      <cl:xylayoutdata std:sid="xyl-data-783364b8" top="105px" left="20px" width="266px" height="350px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+      <cl:treeitemset datasetid="dsOrganization" label="ORG_NAME" value="ORG_CODE" parent="UPPER_ORG_CODE"/>
+    </cl:tree>
+    <cl:udc std:sid="ud-control-0bf189ce" id="appHeader1" type="udc.com.appHeader">
+      <cl:xylayoutdata std:sid="xyl-data-7cb8263a" top="20px" left="20px" width="993px" height="30px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+    </cl:udc>
+    <cl:udc std:sid="ud-control-87717f60" id="comFormTitle1" type="udc.com.comFormTitle">
+      <cl:xylayoutdata std:sid="xyl-data-d93c9def" top="72px" left="20px" width="266px" height="25px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+      <cl:property name="title" value="기관 선택" type="string"/>
+    </cl:udc>
+    <cl:udc std:sid="ud-control-4a56cede" id="comFormTitle2" type="udc.com.comFormTitle">
+      <cl:xylayoutdata std:sid="xyl-data-be07f63b" top="72px" left="296px" width="300px" height="25px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+      <cl:property name="title" value="기관 하부 조직 관리" type="string"/>
+    </cl:udc>
+    <cl:xylayout std:sid="xylayout-c6103ffe"/>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

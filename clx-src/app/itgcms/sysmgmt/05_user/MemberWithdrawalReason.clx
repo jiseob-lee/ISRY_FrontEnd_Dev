@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-57e6ed32" version="1.0.3388">
+  <head std:sid="head-cbb49031">
+    <screen std:sid="screen-31ccf842" id="default" name="default" minwidth="1280px" width="1280px" height="602px" useCustomWidth="true" useCustomHeight="true" customHeight="760" customWidth="940"/>
+    <screen std:sid="screen-1f8945b0" id="tablet" name="tablet" minwidth="700px" maxwidth="1279px" width="700px" height="667px"/>
+    <screen std:sid="screen-408fbab5" id="mobile" name="mobile" maxwidth="699px" width="350px" height="525px"/>
+    <cl:model std:sid="model-4c759e06">
+      <cl:dataset comment="퇴직사유구분코드" std:sid="d-set-42c570b0" id="dsRtrmCsSeCd">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-424395c0" name="CMMNS_CD_ID"/>
+          <cl:datacolumn std:sid="d-column-21b4c916" name="CMMNS_CD_VALUE"/>
+          <cl:datacolumn std:sid="d-column-18780944" name="CMMNS_CD_VALUE_NM"/>
+          <cl:datacolumn std:sid="d-column-9c37ae1a" name="ADDTNG_MNG_VALUE1"/>
+          <cl:datacolumn std:sid="d-column-4b89cf0b" name="ADDTNG_MNG_VALUE2"/>
+          <cl:datacolumn std:sid="d-column-d29d68e5" name="ADDTNG_MNG_VALUE3"/>
+          <cl:datacolumn std:sid="d-column-6f5f729e" name="ADDTNG_MNG_VALUE4"/>
+          <cl:datacolumn std:sid="d-column-b9851483" name="ADDTNG_MNG_VALUE5"/>
+          <cl:datacolumn std:sid="d-column-a13152bf" name="USE_YN"/>
+          <cl:datacolumn std:sid="d-column-fa3b2cc0" name="SRTNG_SQNCE"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+    </cl:model>
+    <cl:appspec dev-comment="templates/팝업/기본 팝업(940x760)/기본/02_기본팝업_프레임_고정.clx 템플릿 사용하여 작성 함.&#xA;1. 구성정보&#xD;&#xA; 1) 컨텐츠에 스크롤이 없이 고정크기로 적용되는 팝업 템플릿 입니다.&#xD;&#xA;    (브라우저 크기가 작을 경우 스크롤이 생성될 수 있습니다)&#xD;&#xA; 2) 호출하는 화면에서 width : 940px, height: 760px 적용하며&#xD;&#xA;       팝업화면 구성에 따라 팝업 크기 변경은 가능하지만 UI 통일성을 위해 권장하지 않습니다.&#xD;&#xA; 3) 앱 헤더 영역은 hidden : true로 설정되어 숨김처리 되어있으며 추후 공통 동작을 위해 필수로 구성합니다.&#xD;&#xA; &#xD;&#xA;2. 영역 아이디 고정적용    &#xD;&#xA; 1) 컨텐츠 그룹(버티컬 레이아웃) : grpData &#xD;&#xA; 2) 하단 플로팅 적용할 버튼 그룹(버티컬 레이아웃) : grpFltBtns&#xD;&#xA;&#xD;&#xA;" title="회원 탈퇴 사유 입력"/>
+  </head>
+  <body std:sid="body-a68d911f">
+    <cl:listener std:sid="listener-e4a2593c" name="load" handler="onBodyLoad"/>
+    <cl:udc comment="숨김" std:sid="ud-control-b274e03f" id="appheader" visible="false" type="udc.com.appHeader">
+      <std:metadata>
+        <std:property key="hidden" value="true"/>
+      </std:metadata>
+      <cl:verticaldata std:sid="v-data-95bc2910" width="900px" height="28px"/>
+    </cl:udc>
+    <cl:group std:sid="group-9333a255" id="grpData">
+      <cl:verticaldata std:sid="v-data-22a85864" width="900px" height="641px"/>
+      <cl:udc std:sid="ud-control-83c8cffc" id="comFormTitle1" style="font-size:20px;" class="label" type="udc.com.comFormTitle">
+        <cl:formdata std:sid="f-data-4dc0271d" row="0" col="0"/>
+        <cl:property name="title" value="개인정보삭제" type="string"/>
+      </cl:udc>
+      <cl:group std:sid="group-5eaf4335" id="grp2" class="form-box" fieldLabel="세부내용">
+        <cl:formdata std:sid="f-data-88ec587a" row="3" col="0" rowspan="1" colspan="1"/>
+        <cl:output std:sid="output-e3e8e5d9" id="opt3" class="label require" fieldLabel="퇴직일자" tooltip="퇴직일자" value="퇴직일자">
+          <cl:formdata std:sid="f-data-b2929d18" row="0" col="0" rowspan="1" colspan="1"/>
+        </cl:output>
+        <cl:dateinput std:sid="d-input-8296684a" id="dti1" fieldLabel="퇴직일자" tooltip="퇴직일자" preventinput="true">
+          <cl:formdata std:sid="f-data-9afba216" halign="LEFT" width="105" row="0" col="1"/>
+        </cl:dateinput>
+        <cl:output std:sid="output-90996103" id="opt4" class="label require" fieldLabel="퇴직구분" tooltip="퇴직구분" value="퇴직구분">
+          <cl:formdata std:sid="f-data-47a4399b" row="1" col="0" rowspan="1" colspan="1"/>
+        </cl:output>
+        <cl:combobox std:sid="c-box-d440ec35" id="cmb1" fieldLabel="퇴직구분" tooltip="퇴직구분">
+          <cl:listener std:sid="listener-69f3148a" name="selection-change" handler="onCmb1SelectionChange"/>
+          <cl:formdata std:sid="f-data-262b2534" halign="LEFT" width="170" row="1" col="1"/>
+          <cl:itemset datasetid="dsRtrmCsSeCd" label="CMMNS_CD_VALUE_NM" value="CMMNS_CD_VALUE"/>
+        </cl:combobox>
+        <cl:output std:sid="output-c31ae688" id="opt5" class="label" fieldLabel="퇴직사유" tooltip="퇴직사유" value="퇴직사유">
+          <cl:formdata std:sid="f-data-b61a24f4" row="2" col="0" rowspan="1" colspan="1"/>
+        </cl:output>
+        <cl:textarea std:sid="t-area-7c6cea94" id="txa1" fieldLabel="퇴직사유" tooltip="퇴직사유">
+          <cl:formdata std:sid="f-data-29e3e053" row="2" col="1"/>
+        </cl:textarea>
+        <cl:formlayout std:sid="f-layout-cd56e006" hspace="10px" vspace="8px" top-margin="4px" right-margin="4px" bottom-margin="4px" left-margin="4px" hseparatorwidth="1" hseparatortype="BY_CLASS" vseparatorwidth="1" vseparatortype="BY_CLASS">
+          <cl:rows length="25" unit="PIXEL" autoSizing="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:rows length="25" unit="PIXEL" autoSizing="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:rows length="1" unit="FRACTION" autoSizing="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="80" unit="PIXEL" autoSizing="false" hidden="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:output std:sid="output-9ccde268" id="opt1" class="label" value="개인정보를 삭제하시면 청소년안전망시스템을 더 이상 사용할 수 없습니다.&#xD;&#xA;삭제하시겠습니까?">
+        <cl:formdata std:sid="f-data-ac6e4a84" row="1" col="0"/>
+      </cl:output>
+      <cl:group std:sid="group-59489bd0" id="grp3">
+        <cl:formdata std:sid="f-data-1afd9543" row="2" col="0"/>
+        <cl:output std:sid="output-76cb5895" id="opt2" class="label" value="퇴직에 의한 개인정보 삭제 여부 확인">
+          <cl:formdata std:sid="f-data-133fce73" row="0" col="0" rowspan="1" colspan="1"/>
+        </cl:output>
+        <cl:radiobutton std:sid="r-button-08a924f0" id="rdb1" value="Y">
+          <cl:listener std:sid="listener-da5035e3" name="selection-change" handler="onRdb1SelectionChange"/>
+          <cl:formdata std:sid="f-data-5df3bb53" halign="LEFT" width="300" row="0" col="1"/>
+          <cl:item std:sid="item-f3c9cfb9" label="예" value="Y"/>
+          <cl:item std:sid="item-84ecf895" label="아니오" value="N"/>
+        </cl:radiobutton>
+        <cl:formlayout std:sid="f-layout-26115b61" scrollable="false" hspace="10px" vspace="8px" top-margin="4px" right-margin="5px" bottom-margin="4px" left-margin="5px" hseparatorwidth="1" hseparatortype="BY_CLASS">
+          <cl:rows length="1" unit="FRACTION"/>
+          <cl:columns length="240" unit="PIXEL" shadetype="NONE" shadecolor="transparent"/>
+          <cl:columns length="1" unit="FRACTION"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:formlayout std:sid="f-layout-bcc1fab2" scrollable="true" hspace="10px" vspace="20px">
+        <cl:rows length="30" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        <cl:rows length="40" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        <cl:rows length="30" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        <cl:rows length="1" unit="FRACTION"/>
+        <cl:columns length="1" unit="FRACTION"/>
+      </cl:formlayout>
+    </cl:group>
+    <cl:group std:sid="group-378a4c36" id="grpFltBtns" class="floating-form-box pop-innr">
+      <cl:verticaldata std:sid="v-data-86933d3a" width="940px" height="48px"/>
+      <cl:group std:sid="group-69438e5b" id="grpBtns">
+        <cl:verticaldata std:sid="v-data-7d24682c" width="860px" height="28px" autosize="none"/>
+        <cl:button std:sid="button-782fb939" id="btnDelete" class="btn-primary" value="삭제">
+          <cl:listener std:sid="listener-bf79b3c5" name="click" handler="onBtnDeleteClick"/>
+          <cl:flowlayoutdata std:sid="f-data-bd0108e7" width="70px" height="100%" autosize="none"/>
+        </cl:button>
+        <cl:button std:sid="button-380c4638" id="btnClose" value="닫기">
+          <cl:listener std:sid="listener-0f582a1c" name="click" handler="onBtnCloseClick"/>
+          <cl:flowlayoutdata std:sid="f-data-bdc1049a" width="70px" height="100%" autosize="none"/>
+        </cl:button>
+        <cl:flowlayout std:sid="f-layout-294af12a" scrollable="false" vspacing="0" halign="right" valign="middle"/>
+      </cl:group>
+      <cl:verticallayout std:sid="v-layout-a3c1a75d" scrollable="false" leftmargin="20" rightmargin="20" topmargin="10" bottommargin="10"/>
+    </cl:group>
+    <cl:verticallayout std:sid="v-layout-06602a9d" spacing="20" leftmargin="20" rightmargin="20" topmargin="15" bottommargin="10"/>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

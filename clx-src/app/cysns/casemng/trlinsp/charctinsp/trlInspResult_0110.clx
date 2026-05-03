@@ -1,0 +1,403 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-57e6ed32" version="1.0.3388">
+  <head std:sid="head-cbb49031">
+    <std:metadata>
+      <std:property key="template-file" value="templates/팝업/기본 팝업(940x760)/기본/02_기본팝업_프레임_고정.clx"/>
+    </std:metadata>
+    <screen std:sid="screen-31ccf842" id="default" name="default" minwidth="1280px" width="1280px" height="602px" useCustomWidth="true" useCustomHeight="true" customHeight="760" customWidth="940"/>
+    <screen std:sid="screen-1f8945b0" id="tablet" name="tablet" minwidth="700px" maxwidth="1279px" width="700px" height="667px"/>
+    <screen std:sid="screen-408fbab5" id="mobile" name="mobile" maxwidth="699px" width="350px" height="525px"/>
+    <cl:model std:sid="model-4c759e06">
+      <cl:dataset comment="심리검사결과상세" std:sid="d-set-0829607f" id="dsList" info="TRL_INSP_MNG_NO,TRL_INSP_RESULT_SCLAS_SE_CD">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="심리검사관리번호" std:sid="d-column-64b449b7" name="TRL_INSP_MNG_NO"/>
+          <cl:datacolumn comment="심리검사결과소분류구분코드" std:sid="d-column-a7a4ef56" name="TRL_INSP_RESULT_SCLAS_SE_CD"/>
+          <cl:datacolumn comment="심리검사결과중분류구분코드" std:sid="d-column-56871c1e" name="TRL_INSP_RESULT_MLSFC_SE_CD" datatype="string" displayonly="false"/>
+          <cl:datacolumn comment="검사결과내용" std:sid="d-column-5ef5f47f" name="INSP_RESULT_CN" datatype="string" displayonly="false"/>
+          <cl:datacolumn comment="검사결과값" std:sid="d-column-f1ce260f" name="INSP_RESULT_VALUE" datatype="string" displayonly="false"/>
+          <cl:datacolumn comment="검사결과값1" std:sid="d-column-6c4b2c3a" name="INSP_RESULT_VALUE1"/>
+          <cl:datacolumn comment="검사결과값2" std:sid="d-column-8f535dc3" name="INSP_RESULT_VALUE2" datatype="string" displayonly="false"/>
+          <cl:datacolumn comment="검사결과값3" std:sid="d-column-6893d6bc" name="INSP_RESULT_VALUE3" datatype="string" displayonly="false"/>
+          <cl:datacolumn comment="검사결과값4" std:sid="d-column-fefbff22" name="INSP_RESULT_VALUE4" datatype="string" displayonly="false"/>
+          <cl:datacolumn comment="검사결과값5" std:sid="d-column-df8a7c53" name="INSP_RESULT_VALUE5" datatype="string" displayonly="false"/>
+          <cl:datacolumn comment="검사결과값6" std:sid="d-column-cc824c02" name="INSP_RESULT_VALUE6" datatype="string" displayonly="false"/>
+          <cl:datacolumn comment="검사결과값7" std:sid="d-column-ac1eb179" name="INSP_RESULT_VALUE7" datatype="string" displayonly="false"/>
+          <cl:datacolumn comment="검사결과값8" std:sid="d-column-38b84bdc" name="INSP_RESULT_VALUE8" datatype="string" displayonly="false"/>
+          <cl:datacolumn comment="검사결과값9" std:sid="d-column-102d2e82" name="INSP_RESULT_VALUE9" datatype="string" displayonly="false"/>
+          <cl:datacolumn comment="심리검사결과내용" std:sid="d-column-c0c43f08" name="TRL_INSP_RESULT_CN"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:dataset comment="심리검사결과소분류구분코드 - 적성탐색검사" std:sid="d-set-bbf018b5" id="dsTrlInspResultSclasSeCd">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="공통코드값명 - 심리검사결과소분류" std:sid="d-column-7dd9f078" name="CMMNS_CD_VALUE_NM"/>
+          <cl:datacolumn comment="공통코드값 - 심리검사결과소분류구분코드" std:sid="d-column-41a07366" name="CMMNS_CD_VALUE"/>
+          <cl:datacolumn comment="상위공통코드값 - 심리검사결과중분류구분코드" std:sid="d-column-092526ba" name="UP_CMMNS_CD_VALUE"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:datamap std:sid="d-map-b4343b6b" id="dmSearch">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="심리검사관리번호" std:sid="d-column-3474ed36" name="TRL_INSP_MNG_NO"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:submission std:sid="submission-92526182" id="subOnload" action="/isry/cysns/casemng/trlinsp/onLoad.do">
+        <cl:responsedata dataid="dsTrlInspResultSclasSeCd"/>
+      </cl:submission>
+      <cl:submission std:sid="submission-1f51737d" id="subList" action="/isry/cysns/casemng/trlinsp/selectTrlInsp.do">
+        <cl:requestdata dataid="dmSearch"/>
+        <cl:responsedata dataid="dsList"/>
+      </cl:submission>
+      <cl:submission std:sid="submission-a8913766" id="subSave" action="/isry/cysns/casemng/trlinsp/saveTrlInsp.do">
+        <cl:requestdata dataid="dsList"/>
+      </cl:submission>
+    </cl:model>
+    <cl:appspec dev-comment="1. 구성정보&#xD;&#xA; ※ 고정 컨텐츠의 경우 grpData의 height를 640으로 고정합니다.(940x760 기준)&#xD;&#xA; &#xD;&#xA; 1) 컨텐츠에 스크롤이 없이 고정크기로 적용되는 팝업 템플릿 입니다.&#xD;&#xA;    (브라우저 크기가 작을 경우 스크롤이 생성될 수 있습니다)&#xD;&#xA; 2) 호출하는 화면에서 width : 940px, height: 760px 적용하며&#xD;&#xA;       팝업화면 구성에 따라 팝업 크기 변경은 가능하지만 UI 통일성을 위해 권장하지 않습니다.&#xD;&#xA; 3) 앱 헤더 영역은 hidden : true로 설정되어 숨김처리 되어있으며 추후 공통 동작을 위해 필수로 구성합니다.&#xD;&#xA; &#xD;&#xA;2. 영역 아이디 고정적용    &#xD;&#xA; 1) 컨텐츠 그룹(버티컬 레이아웃) : grpData &#xD;&#xA; 2) 하단 플로팅 적용할 버튼 그룹(버티컬 레이아웃) : grpFltBtns&#xD;&#xA;&#xD;&#xA;" title="LCSI 청소년용검사"/>
+  </head>
+  <body std:sid="body-a68d911f">
+    <cl:listener std:sid="listener-77270128" name="load" handler="onBodyLoad"/>
+    <cl:udc comment="숨김" std:sid="ud-control-b274e03f" id="appheader" visible="false" type="udc.com.appHeader">
+      <std:metadata>
+        <std:property key="hidden" value="true"/>
+      </std:metadata>
+      <cl:verticaldata std:sid="v-data-95bc2910" width="900px" height="28px"/>
+    </cl:udc>
+    <cl:group std:sid="group-9333a255" id="grpData">
+      <cl:verticaldata std:sid="v-data-22a85864" width="900px" height="693px"/>
+      <cl:group std:sid="group-fc47947a" id="grp1">
+        <std:metadata>
+          <std:property key="template-uuid" value="c7ded55c-c652-43a6-a709-ae7601eaab83"/>
+          <std:property key="template-rev" value="2"/>
+        </std:metadata>
+        <cl:formdata std:sid="f-data-41901fbd" row="0" col="0" rowspan="1" colspan="1"/>
+        <cl:udc std:sid="ud-control-73d92797" id="comFormTitle1" type="udc.com.comFormTitle">
+          <cl:verticaldata std:sid="v-data-dfc429b6" width="1260px" height="25px" autosize="none"/>
+          <cl:property name="title" value="프리폼 타이틀" type="string"/>
+          <cl:property name="ctrl" value="grp5" type="control"/>
+        </cl:udc>
+        <cl:group std:sid="group-5f58f3f1" id="grp5" class="form-box" fieldLabel="LCSI 청소년용검사(초등학교, 중학교)">
+          <cl:verticaldata std:sid="v-data-01123591" width="878px" height="464px" autosize="height"/>
+          <cl:output std:sid="output-bf9676fc" id="opt2" style="padding-top:0px; padding-left:0px; padding-bottom:0px; text-align:center; padding-right:0px;" class="label" value="주요척도 백분위">
+            <cl:formdata std:sid="f-data-33870dd3" row="0" col="0" rowspan="1" colspan="2"/>
+          </cl:output>
+          <cl:output std:sid="output-44f47ecb" id="opt8" style="padding-top:0px; padding-left:0px; padding-bottom:0px; text-align:center; padding-right:0px;" class="label" value="영역별 세부척도 백분위">
+            <cl:formdata std:sid="f-data-4ed6d2d0" row="0" col="2" rowspan="1" colspan="3"/>
+          </cl:output>
+          <cl:inputbox std:sid="i-box-cc1dac7c" id="ipb2" style="text-align:center;" fieldLabel="일관도" maxlength="10">
+            <cl:datasetbind property="value" datacontrolid="dsList" columnname="INSP_RESULT_VALUE" rowindex="0"/>
+            <cl:formdata std:sid="f-data-063721ef" row="1" col="1"/>
+          </cl:inputbox>
+          <cl:inputbox std:sid="i-box-78342f13" id="ipb5" style="text-align:center;" fieldLabel="진로코드1차" maxlength="10">
+            <cl:datasetbind property="value" category="PROPERTY" datacontrolid="dsList" columnname="INSP_RESULT_VALUE" rowindex="7"/>
+            <cl:formdata std:sid="f-data-1bd983ee" row="1" col="4"/>
+          </cl:inputbox>
+          <cl:output std:sid="output-b43ce0e9" id="opt13" style="padding-top:0px; padding-left:0px; padding-bottom:0px; text-align:center; padding-right:0px;" class="label" value="도전성">
+            <cl:formdata std:sid="f-data-33d0c496" row="1" col="0"/>
+          </cl:output>
+          <cl:output std:sid="output-c72f1fff" id="opt14" style="padding-top:0px; padding-left:0px; padding-bottom:0px; text-align:center; padding-right:0px;" class="label" value="사교성">
+            <cl:formdata std:sid="f-data-cd60ed99" row="2" col="0"/>
+          </cl:output>
+          <cl:output std:sid="output-7db567d6" id="opt15" style="padding-top:0px; padding-left:0px; padding-bottom:0px; text-align:center; padding-right:0px;" class="label" value="수용성">
+            <cl:formdata std:sid="f-data-db836f10" row="3" col="0"/>
+          </cl:output>
+          <cl:output std:sid="output-98ef8e96" id="opt16" style="padding-top:0px; padding-left:0px; padding-bottom:0px; text-align:center; padding-right:0px;" class="label" value="신중성">
+            <cl:formdata std:sid="f-data-aec63909" row="4" col="0"/>
+          </cl:output>
+          <cl:output std:sid="output-1f4fe0ab" id="opt17" style="padding-top:0px; padding-left:0px; padding-bottom:0px; text-align:center; padding-right:0px;" class="label" value="안전성">
+            <cl:formdata std:sid="f-data-9ee88228" row="5" col="0"/>
+          </cl:output>
+          <cl:output std:sid="output-4c836192" id="opt18" style="padding-top:0px; padding-left:0px; padding-bottom:0px; text-align:center; padding-right:0px;" class="label" value="자아개념">
+            <cl:formdata std:sid="f-data-4b6cd01b" row="6" col="0"/>
+          </cl:output>
+          <cl:inputbox std:sid="i-box-155595de" id="ipb1" style="text-align:center;" fieldLabel="일관도" maxlength="10">
+            <cl:datasetbind property="value" category="PROPERTY" datacontrolid="dsList" columnname="INSP_RESULT_VALUE" rowindex="2"/>
+            <cl:formdata std:sid="f-data-1672b53e" row="3" col="1"/>
+          </cl:inputbox>
+          <cl:inputbox std:sid="i-box-b9d71f87" id="ipb13" style="text-align:center;" fieldLabel="일관도" maxlength="10">
+            <cl:datasetbind property="value" category="PROPERTY" datacontrolid="dsList" columnname="INSP_RESULT_VALUE" rowindex="1"/>
+            <cl:formdata std:sid="f-data-ee057eb8" row="2" col="1"/>
+          </cl:inputbox>
+          <cl:inputbox std:sid="i-box-8e8af29d" id="ipb14" style="text-align:center;" fieldLabel="일관도" maxlength="10">
+            <cl:datasetbind property="value" category="PROPERTY" datacontrolid="dsList" columnname="INSP_RESULT_VALUE" rowindex="3"/>
+            <cl:formdata std:sid="f-data-c9f45b2d" row="4" col="1"/>
+          </cl:inputbox>
+          <cl:inputbox std:sid="i-box-6c46dba0" id="ipb15" style="text-align:center;" fieldLabel="일관도" maxlength="10">
+            <cl:datasetbind property="value" category="PROPERTY" datacontrolid="dsList" columnname="INSP_RESULT_VALUE" rowindex="4"/>
+            <cl:formdata std:sid="f-data-5bf2143c" row="5" col="1"/>
+          </cl:inputbox>
+          <cl:inputbox std:sid="i-box-be6d4a91" id="ipb16" style="text-align:center;" fieldLabel="일관도" maxlength="10">
+            <cl:datasetbind property="value" category="PROPERTY" datacontrolid="dsList" columnname="INSP_RESULT_VALUE" rowindex="5"/>
+            <cl:formdata std:sid="f-data-38a75485" row="6" col="1"/>
+          </cl:inputbox>
+          <cl:output std:sid="output-75fd5656" id="opt20" style="padding-top:0px; padding-left:0px; padding-bottom:0px; text-align:center; padding-right:0px;" class="label" value="자신감">
+            <cl:formdata std:sid="f-data-e497a548" row="1" col="3"/>
+          </cl:output>
+          <cl:output std:sid="output-97b8400e" id="opt23" style="padding-top:0px; padding-left:0px; padding-bottom:0px; text-align:center; padding-right:0px;" class="label" value="공격성">
+            <cl:formdata std:sid="f-data-7d4bf2b6" row="2" col="3"/>
+          </cl:output>
+          <cl:output std:sid="output-117736c7" id="opt24" style="padding-top:0px; padding-left:0px; padding-bottom:0px; text-align:center; padding-right:0px;" class="label" value="온순성">
+            <cl:formdata std:sid="f-data-512308cf" row="3" col="3"/>
+          </cl:output>
+          <cl:output std:sid="output-4f99fe0d" id="opt25" style="padding-top:0px; padding-left:0px; padding-bottom:0px; text-align:center; padding-right:0px;" class="label" value="소심성">
+            <cl:formdata std:sid="f-data-b6235e78" row="4" col="3"/>
+          </cl:output>
+          <cl:output std:sid="output-de973dca" id="opt26" style="padding-top:0px; padding-left:0px; padding-bottom:0px; text-align:center; padding-right:0px;" class="label" value="주도성">
+            <cl:formdata std:sid="f-data-29cdc7bd" row="5" col="3"/>
+          </cl:output>
+          <cl:output std:sid="output-016e5d31" id="opt27" style="padding-top:0px; padding-left:0px; padding-bottom:0px; text-align:center; padding-right:0px;" class="label" value="자기주장">
+            <cl:formdata std:sid="f-data-6bf2779e" row="6" col="3"/>
+          </cl:output>
+          <cl:inputbox std:sid="i-box-75be553f" id="ipb4" style="text-align:center;" fieldLabel="진로코드1차" maxlength="10">
+            <cl:datasetbind property="value" category="PROPERTY" datacontrolid="dsList" columnname="INSP_RESULT_VALUE" rowindex="8"/>
+            <cl:formdata std:sid="f-data-bb695e9e" row="2" col="4"/>
+          </cl:inputbox>
+          <cl:inputbox std:sid="i-box-dd4d4ac2" id="ipb24" style="text-align:center;" fieldLabel="진로코드1차" maxlength="10">
+            <cl:datasetbind property="value" category="PROPERTY" datacontrolid="dsList" columnname="INSP_RESULT_VALUE" rowindex="9"/>
+            <cl:formdata std:sid="f-data-03a8a9ea" row="3" col="4"/>
+          </cl:inputbox>
+          <cl:inputbox std:sid="i-box-7773ac44" id="ipb25" style="text-align:center;" fieldLabel="진로코드1차" maxlength="10">
+            <cl:datasetbind property="value" category="PROPERTY" datacontrolid="dsList" columnname="INSP_RESULT_VALUE" rowindex="10"/>
+            <cl:formdata std:sid="f-data-640abb6d" row="4" col="4"/>
+          </cl:inputbox>
+          <cl:inputbox std:sid="i-box-8afb6176" id="ipb26" style="text-align:center;" fieldLabel="진로코드1차" maxlength="10">
+            <cl:datasetbind property="value" category="PROPERTY" datacontrolid="dsList" columnname="INSP_RESULT_VALUE" rowindex="11"/>
+            <cl:formdata std:sid="f-data-eeb0fdf9" row="5" col="4"/>
+          </cl:inputbox>
+          <cl:inputbox std:sid="i-box-adfe99c5" id="ipb27" style="text-align:center;" fieldLabel="진로코드1차" maxlength="10">
+            <cl:datasetbind property="value" category="PROPERTY" datacontrolid="dsList" columnname="INSP_RESULT_VALUE" rowindex="12"/>
+            <cl:formdata std:sid="f-data-3b2978e0" row="6" col="4"/>
+          </cl:inputbox>
+          <cl:output std:sid="output-f8d3e73e" id="opt9" style="padding-top:0px; padding-left:0px; padding-bottom:0px; text-align:center; padding-right:0px;" class="label" value="성취동기">
+            <cl:formdata std:sid="f-data-00a1e7f4" row="7" col="3"/>
+          </cl:output>
+          <cl:output std:sid="output-3658f380" id="opt19" style="padding-top:0px; padding-left:0px; padding-bottom:0px; text-align:center; padding-right:0px;" class="label" value="쾌활성">
+            <cl:formdata std:sid="f-data-52f4e54c" row="8" col="3"/>
+          </cl:output>
+          <cl:output std:sid="output-ad475954" id="opt21" style="padding-top:0px; padding-left:0px; padding-bottom:0px; text-align:center; padding-right:0px;" class="label" value="친화력">
+            <cl:formdata std:sid="f-data-dc7d0ee5" row="9" col="3"/>
+          </cl:output>
+          <cl:output std:sid="output-e3d9f258" id="opt28" style="padding-top:0px; padding-left:0px; padding-bottom:0px; text-align:center; padding-right:0px;" class="label" value="활동성">
+            <cl:formdata std:sid="f-data-b4b65ed3" row="10" col="3"/>
+          </cl:output>
+          <cl:output std:sid="output-b0ca0d2a" id="opt29" style="padding-top:0px; padding-left:0px; padding-bottom:0px; text-align:center; padding-right:0px;" class="label" value="상상력">
+            <cl:formdata std:sid="f-data-203673d0" row="11" col="3"/>
+          </cl:output>
+          <cl:output std:sid="output-238a8294" id="opt30" style="padding-top:0px; padding-left:0px; padding-bottom:0px; text-align:center; padding-right:0px;" class="label" value="지적사고력">
+            <cl:formdata std:sid="f-data-ffd14687" row="12" col="3"/>
+          </cl:output>
+          <cl:output std:sid="output-b03318b3" id="opt31" style="padding-top:0px; padding-left:0px; padding-bottom:0px; text-align:center; padding-right:0px;" class="label" value="학습동기">
+            <cl:formdata std:sid="f-data-4768c7f4" row="13" col="3"/>
+          </cl:output>
+          <cl:inputbox std:sid="i-box-53279b39" id="ipb6" style="text-align:center;" fieldLabel="진로코드1차" maxlength="10">
+            <cl:datasetbind property="value" category="PROPERTY" datacontrolid="dsList" columnname="INSP_RESULT_VALUE" rowindex="13"/>
+            <cl:formdata std:sid="f-data-2cd044c3" row="7" col="4"/>
+          </cl:inputbox>
+          <cl:inputbox std:sid="i-box-c62f8840" id="ipb23" style="text-align:center;" fieldLabel="진로코드1차" maxlength="10">
+            <cl:datasetbind property="value" category="PROPERTY" datacontrolid="dsList" columnname="INSP_RESULT_VALUE" rowindex="14"/>
+            <cl:formdata std:sid="f-data-a55e1d0d" row="8" col="4"/>
+          </cl:inputbox>
+          <cl:inputbox std:sid="i-box-49e80346" id="ipb30" style="text-align:center;" fieldLabel="진로코드1차" maxlength="10">
+            <cl:datasetbind property="value" category="PROPERTY" datacontrolid="dsList" columnname="INSP_RESULT_VALUE" rowindex="15"/>
+            <cl:formdata std:sid="f-data-5c2964ee" row="9" col="4"/>
+          </cl:inputbox>
+          <cl:inputbox std:sid="i-box-955a7c49" id="ipb31" style="text-align:center;" fieldLabel="진로코드1차" maxlength="10">
+            <cl:datasetbind property="value" category="PROPERTY" datacontrolid="dsList" columnname="INSP_RESULT_VALUE" rowindex="16"/>
+            <cl:formdata std:sid="f-data-94c2a9c3" row="10" col="4"/>
+          </cl:inputbox>
+          <cl:inputbox std:sid="i-box-f70a2f1c" id="ipb32" style="text-align:center;" fieldLabel="진로코드1차" maxlength="10">
+            <cl:datasetbind property="value" category="PROPERTY" datacontrolid="dsList" columnname="INSP_RESULT_VALUE" rowindex="17"/>
+            <cl:formdata std:sid="f-data-9dbd3110" row="11" col="4"/>
+          </cl:inputbox>
+          <cl:inputbox std:sid="i-box-3092df6d" id="ipb33" style="text-align:center;" fieldLabel="진로코드1차" maxlength="10">
+            <cl:datasetbind property="value" category="PROPERTY" datacontrolid="dsList" columnname="INSP_RESULT_VALUE" rowindex="18"/>
+            <cl:formdata std:sid="f-data-a95ae163" row="12" col="4"/>
+          </cl:inputbox>
+          <cl:inputbox std:sid="i-box-17981019" id="ipb34" style="text-align:center;" fieldLabel="진로코드1차" maxlength="10">
+            <cl:datasetbind property="value" category="PROPERTY" datacontrolid="dsList" columnname="INSP_RESULT_VALUE" rowindex="19"/>
+            <cl:formdata std:sid="f-data-e4f372a8" row="13" col="4"/>
+          </cl:inputbox>
+          <cl:output std:sid="output-dea5ba85" id="opt3" style="padding-top:0px; padding-left:0px; padding-bottom:0px; text-align:center; padding-right:0px;" class="label" value="심리적 특성">
+            <cl:formdata std:sid="f-data-26465e22" row="1" col="2" rowspan="4" colspan="1"/>
+          </cl:output>
+          <cl:output std:sid="output-830802bb" id="opt32" style="padding-top:0px; padding-left:0px; padding-bottom:0px; text-align:center; padding-right:0px;" class="label" value="성취행동 특성">
+            <cl:formdata std:sid="f-data-76a30b5e" row="5" col="2" rowspan="3" colspan="1"/>
+          </cl:output>
+          <cl:output std:sid="output-dc5e3511" id="opt33" style="padding-top:0px; padding-left:0px; padding-bottom:0px; text-align:center; padding-right:0px;" class="label" value="대인관계 특성">
+            <cl:formdata std:sid="f-data-3b0b835b" row="8" col="2" rowspan="3" colspan="1"/>
+          </cl:output>
+          <cl:output std:sid="output-eefaa0d4" id="opt34" style="padding-top:0px; padding-left:0px; padding-bottom:0px; text-align:center; padding-right:0px;" class="label" value="인지행동 특성">
+            <cl:formdata std:sid="f-data-f7c6a35a" row="11" col="2" rowspan="3" colspan="1"/>
+          </cl:output>
+          <cl:output std:sid="output-9bb081d7" id="opt35" style="padding-top:0px; padding-left:0px; padding-bottom:0px; text-align:center; padding-right:0px;" class="label" value="학구욕">
+            <cl:formdata std:sid="f-data-88570ee8" row="7" col="0"/>
+          </cl:output>
+          <cl:inputbox std:sid="i-box-4132106f" id="ipb3" style="text-align:center;" fieldLabel="일관도" maxlength="10">
+            <cl:datasetbind property="value" category="PROPERTY" datacontrolid="dsList" columnname="INSP_RESULT_VALUE" rowindex="6"/>
+            <cl:formdata std:sid="f-data-b4535470" row="7" col="1"/>
+          </cl:inputbox>
+          <cl:formlayout std:sid="f-layout-b23f33ac" hspace="10px" vspace="8px" top-margin="4px" right-margin="4px" bottom-margin="4px" left-margin="4px" hseparatorwidth="1" hseparatortype="BY_CLASS" vseparatorwidth="1" vseparatortype="BY_CLASS">
+            <cl:rows length="25" unit="PIXEL" autoSizing="true" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+            <cl:rows length="25" unit="PIXEL" autoSizing="true" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:rows length="25" unit="PIXEL" autoSizing="true" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:rows length="25" unit="PIXEL" autoSizing="true" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:rows length="25" unit="PIXEL" autoSizing="true" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:rows length="25" unit="PIXEL" autoSizing="true" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:rows length="25" unit="PIXEL" autoSizing="true" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:rows length="25" unit="PIXEL" autoSizing="true" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+            <cl:rows length="25" unit="PIXEL" autoSizing="true" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+            <cl:rows length="25" unit="PIXEL" autoSizing="true" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+            <cl:rows length="25" unit="PIXEL" autoSizing="true" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+            <cl:rows length="25" unit="PIXEL" autoSizing="true" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+            <cl:rows length="25" unit="PIXEL" autoSizing="true" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+            <cl:rows length="25" unit="PIXEL" autoSizing="true" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="1" unit="FRACTION" autoSizing="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="1" unit="FRACTION" shadetype="NONE" shadecolor="transparent"/>
+            <cl:columns length="1" unit="FRACTION" autoSizing="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="1" unit="FRACTION" autoSizing="false" shadetype="BY_CLASS" minlength="0"/>
+            <cl:columns length="1" unit="FRACTION" autoSizing="false" minlength="0"/>
+          </cl:formlayout>
+        </cl:group>
+        <cl:group std:sid="group-ec04a69c" id="grp6" class="form-box" fieldLabel="학생상세">
+          <std:metadata>
+            <std:property key="template-uuid" value="627395e5-ef2b-4de5-b2b7-c78a2abb51e3"/>
+            <std:property key="template-rev" value="2"/>
+          </std:metadata>
+          <cl:verticaldata std:sid="v-data-129bfbd1" width="1280px" height="101px" autosize="height"/>
+          <cl:output std:sid="output-6a8e69b9" id="opt22" style="padding-top:0px; padding-left:0px; padding-bottom:0px; text-align:center; padding-right:0px;" class="label" value="주도형">
+            <cl:formdata std:sid="f-data-72a3d472" row="0" col="1"/>
+          </cl:output>
+          <cl:output std:sid="output-b34ff115" id="opt10" style="padding-top:0px; padding-left:0px; padding-bottom:0px; text-align:center; padding-right:0px;" class="label" value="자가추측">
+            <cl:formdata std:sid="f-data-cb8283e5" row="1" col="0"/>
+          </cl:output>
+          <cl:output std:sid="output-a4624722" id="opt4" style="padding-top:0px; padding-left:0px; padding-bottom:0px; text-align:center; padding-right:0px;" class="label" value="표출형">
+            <cl:formdata std:sid="f-data-5d337942" row="0" col="2"/>
+          </cl:output>
+          <cl:inputbox std:sid="i-box-e34d6015" id="ipb12" style="text-align:center;" fieldLabel="실제형" maxlength="10">
+            <cl:datasetbind property="value" category="PROPERTY" datacontrolid="dsList" columnname="INSP_RESULT_VALUE" rowindex="20"/>
+            <cl:formdata std:sid="f-data-425244f2" row="1" col="1"/>
+          </cl:inputbox>
+          <cl:output std:sid="output-917100d7" id="opt1" style="padding-top:0px; padding-left:0px; padding-bottom:0px; text-align:center; padding-right:0px;" class="label" value="진단결과">
+            <cl:formdata std:sid="f-data-5b23c242" row="2" col="0"/>
+          </cl:output>
+          <cl:inputbox std:sid="i-box-0fd04be1" id="ipb28" style="text-align:center;" fieldLabel="실제형" maxlength="10">
+            <cl:datasetbind property="value" category="PROPERTY" datacontrolid="dsList" columnname="INSP_RESULT_VALUE1" rowindex="20"/>
+            <cl:formdata std:sid="f-data-1eaa1291" row="2" col="1"/>
+          </cl:inputbox>
+          <cl:output std:sid="output-174e0198" id="opt36" style="padding-top:0px; padding-left:0px; padding-bottom:0px; text-align:center; padding-right:0px;" class="label" value="분류">
+            <cl:formdata std:sid="f-data-d56e317d" row="0" col="0"/>
+          </cl:output>
+          <cl:output std:sid="output-a3043d45" id="opt5" style="padding-top:0px; padding-left:0px; padding-bottom:0px; text-align:center; padding-right:0px;" class="label" value="우호형">
+            <cl:formdata std:sid="f-data-f7c3efed" row="0" col="3"/>
+          </cl:output>
+          <cl:output std:sid="output-db0b83b0" id="opt6" style="padding-top:0px; padding-left:0px; padding-bottom:0px; text-align:center; padding-right:0px;" class="label" value="분석형">
+            <cl:formdata std:sid="f-data-7fc43419" row="0" col="4"/>
+          </cl:output>
+          <cl:inputbox std:sid="i-box-0f071b8c" id="ipb7" style="text-align:center;" fieldLabel="실제형" maxlength="10">
+            <cl:datasetbind property="value" category="PROPERTY" datacontrolid="dsList" columnname="INSP_RESULT_VALUE" rowindex="21"/>
+            <cl:formdata std:sid="f-data-15407438" row="1" col="2"/>
+          </cl:inputbox>
+          <cl:inputbox std:sid="i-box-42a264e1" id="ipb8" style="text-align:center;" fieldLabel="실제형" maxlength="10">
+            <cl:datasetbind property="value" category="PROPERTY" datacontrolid="dsList" columnname="INSP_RESULT_VALUE" rowindex="22"/>
+            <cl:formdata std:sid="f-data-ee60108f" row="1" col="3"/>
+          </cl:inputbox>
+          <cl:inputbox std:sid="i-box-1fe646e5" id="ipb9" style="text-align:center;" fieldLabel="실제형" maxlength="10">
+            <cl:datasetbind property="value" category="PROPERTY" datacontrolid="dsList" columnname="INSP_RESULT_VALUE" rowindex="23"/>
+            <cl:formdata std:sid="f-data-14669dea" row="1" col="4"/>
+          </cl:inputbox>
+          <cl:inputbox std:sid="i-box-79a353f5" id="ipb10" style="text-align:center;" fieldLabel="실제형" maxlength="10">
+            <cl:datasetbind property="value" category="PROPERTY" datacontrolid="dsList" columnname="INSP_RESULT_VALUE1" rowindex="21"/>
+            <cl:formdata std:sid="f-data-9654232a" row="2" col="2"/>
+          </cl:inputbox>
+          <cl:inputbox std:sid="i-box-67ce6faa" id="ipb11" style="text-align:center;" fieldLabel="실제형" maxlength="10">
+            <cl:datasetbind property="value" category="PROPERTY" datacontrolid="dsList" columnname="INSP_RESULT_VALUE1" rowindex="22"/>
+            <cl:formdata std:sid="f-data-4a0197b6" row="2" col="3"/>
+          </cl:inputbox>
+          <cl:inputbox std:sid="i-box-8d49a188" id="ipb17" style="text-align:center;" fieldLabel="실제형" maxlength="10">
+            <cl:datasetbind property="value" category="PROPERTY" datacontrolid="dsList" columnname="INSP_RESULT_VALUE1" rowindex="23"/>
+            <cl:formdata std:sid="f-data-a71d6ecf" row="2" col="4"/>
+          </cl:inputbox>
+          <cl:formlayout std:sid="f-layout-adf37747" hspace="10px" vspace="8px" top-margin="4px" right-margin="4px" bottom-margin="4px" left-margin="4px" hseparatorwidth="1" hseparatortype="BY_CLASS" vseparatorwidth="1" vseparatortype="BY_CLASS">
+            <cl:rows length="25" unit="PIXEL" autoSizing="true" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+            <cl:rows length="25" unit="PIXEL" autoSizing="true" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:rows length="25" unit="PIXEL" autoSizing="true" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="1" unit="FRACTION" autoSizing="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="1" unit="FRACTION" shadetype="NONE" shadecolor="transparent"/>
+            <cl:columns length="1" unit="FRACTION" autoSizing="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="1" unit="FRACTION" autoSizing="false" minlength="0"/>
+            <cl:columns length="1" unit="FRACTION" autoSizing="false" minlength="0"/>
+          </cl:formlayout>
+        </cl:group>
+        <cl:group std:sid="group-a421bfe2" id="grp7" class="form-box" fieldLabel="성격검사 - 표준화 성격검사">
+          <cl:verticaldata std:sid="v-data-4dd1126b" width="900px" height="85px" autosize="height"/>
+          <cl:output std:sid="output-80a5fc24" id="opt7" style="padding-top:0px; padding-left:0px; padding-bottom:0px; text-align:center; padding-right:0px;" class="label" value="심리검사결과">
+            <cl:formdata std:sid="f-data-6fb61b10" row="0" col="0"/>
+          </cl:output>
+          <cl:textarea std:sid="t-area-2427064d" id="txa2">
+            <cl:datasetbind property="value" datacontrolid="dsList" columnname="TRL_INSP_RESULT_CN" rowindex="0"/>
+            <cl:formdata std:sid="f-data-5dbe3258" row="0" col="1"/>
+          </cl:textarea>
+          <cl:formlayout std:sid="f-layout-55b948ae" hspace="10px" vspace="8px" top-margin="4px" right-margin="4px" bottom-margin="4px" left-margin="4px" hseparatorwidth="1" hseparatortype="BY_CLASS" vseparatorwidth="1" vseparatortype="BY_CLASS">
+            <cl:rows length="75" unit="PIXEL" autoSizing="true" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="100" unit="PIXEL" autoSizing="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="1" unit="FRACTION" shadetype="NONE" shadecolor="transparent"/>
+          </cl:formlayout>
+        </cl:group>
+        <cl:verticallayout std:sid="v-layout-f79628cf"/>
+      </cl:group>
+      <cl:formlayout std:sid="f-layout-bcc1fab2" scrollable="true" hspace="10px" vspace="20px">
+        <cl:rows length="1" unit="FRACTION"/>
+        <cl:columns length="1" unit="FRACTION"/>
+      </cl:formlayout>
+    </cl:group>
+    <cl:group std:sid="group-ba4de92b" id="grpFltBtns" class="floating-form-box pop-innr">
+      <std:metadata>
+        <std:property key="template-uuid" value="5f3ebda0-4d04-4693-9eeb-d9785603ca09"/>
+        <std:property key="template-rev" value="2"/>
+      </std:metadata>
+      <cl:verticaldata std:sid="v-data-f20413f4" width="900px" height="48px" autosize="none"/>
+      <cl:group std:sid="group-fc4030f6" id="grp2">
+        <cl:verticaldata std:sid="v-data-7bf357ea" width="1220px" height="28px" autosize="none"/>
+        <cl:group std:sid="group-1604e180" id="grp3" removeOnBuild="true">
+          <cl:formdata std:sid="f-data-0d3eefd7" row="0" col="0"/>
+          <cl:button std:sid="button-2c025fff" id="btn1" value="추가">
+            <cl:flowlayoutdata std:sid="f-data-095625dc" width="70px" height="28px" autosize="none"/>
+          </cl:button>
+          <cl:button std:sid="button-3dcb22f7" id="btn2" value="추가">
+            <cl:flowlayoutdata std:sid="f-data-2116e8e3" width="70px" height="28px" autosize="none"/>
+          </cl:button>
+          <cl:flowlayout std:sid="f-layout-46a37a26" scrollable="false" vspacing="0" valign="middle"/>
+        </cl:group>
+        <cl:group std:sid="group-0ffd1e9b" id="grp4">
+          <cl:formdata std:sid="f-data-674b5a44" row="0" col="1"/>
+          <cl:button std:sid="button-69b1f47a" id="btnSave" class="btn-primary" value="저장">
+            <cl:listener std:sid="listener-dc89eb67" name="click" handler="onBtnSaveClick"/>
+            <cl:flowlayoutdata std:sid="f-data-d034dd69" width="70px" height="28px" autosize="none"/>
+          </cl:button>
+          <cl:button std:sid="button-33ca5880" id="btnUpdate" class="btn-primary" removeOnBuild="true" value="수정">
+            <cl:flowlayoutdata std:sid="f-data-81be7cd8" width="70px" height="28px" autosize="none"/>
+          </cl:button>
+          <cl:button std:sid="button-e14a2081" id="btnDelete" class="btn-gray" removeOnBuild="true" value="삭제" iconalign="left">
+            <cl:flowlayoutdata std:sid="f-data-9a93177c" width="70px" height="28px" autosize="none"/>
+          </cl:button>
+          <cl:button std:sid="button-0c83f7fa" id="btnRestore" class="btn-gray" removeOnBuild="true" value="취소">
+            <cl:flowlayoutdata std:sid="f-data-5de93062" width="70px" height="28px" autosize="none"/>
+          </cl:button>
+          <cl:button std:sid="button-7da83fb8" id="btnClose" value="닫기">
+            <cl:listener std:sid="listener-a40969a0" name="click" handler="onBtnCloseClick"/>
+            <cl:flowlayoutdata std:sid="f-data-b3e082ec" width="70px" height="28px" autosize="none"/>
+          </cl:button>
+          <cl:flowlayout std:sid="f-layout-648c942f" scrollable="false" vspacing="0" halign="right" valign="middle"/>
+        </cl:group>
+        <cl:formlayout std:sid="f-layout-7b2a1287" scrollable="false">
+          <cl:rows length="1" unit="FRACTION"/>
+          <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:verticallayout std:sid="v-layout-fb3ff322" scrollable="false" leftmargin="20" rightmargin="20" topmargin="10" bottommargin="10"/>
+    </cl:group>
+    <cl:verticallayout std:sid="v-layout-06602a9d" spacing="20" leftmargin="20" rightmargin="20" topmargin="15" bottommargin="10"/>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

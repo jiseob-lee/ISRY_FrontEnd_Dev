@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-5bd21a28" version="1.0.3556">
+  <head std:sid="head-6e537d0e">
+    <screen std:sid="screen-120c2d0b" id="default" name="default" minwidth="1280px" width="1280px" height="602px"/>
+    <screen std:sid="screen-c2f00315" id="tablet" name="tablet" minwidth="700px" maxwidth="1279px" width="700px" height="667px"/>
+    <screen std:sid="screen-d44c8870" id="mobile" name="mobile" maxwidth="699px" width="350px" height="525px"/>
+    <cl:model std:sid="model-50878a02">
+      <cl:dataset std:sid="d-set-c75f26b1" id="dsOrgUnitSystem">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-4a4b620b" name="INST_CD"/>
+          <cl:datacolumn std:sid="d-column-21d061a6" name="UNT_SYS_SE_CD"/>
+          <cl:datacolumn std:sid="d-column-971fee4a" name="UNIT_SYSTEM_NAME"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:dataset std:sid="d-set-a6348f3e" id="dsUnitSystemList">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-77316ae2" name="CMMNS_CD_ID"/>
+          <cl:datacolumn std:sid="d-column-d6b702a4" name="CMMNS_CD_VALUE"/>
+          <cl:datacolumn std:sid="d-column-35a8e346" name="CMMNS_CD_VALUE_NM"/>
+          <cl:datacolumn std:sid="d-column-1ee1ad9a" name="ADDTNG_MNG_VALUE1"/>
+          <cl:datacolumn std:sid="d-column-aa603cf9" name="ADDTNG_MNG_VALUE2"/>
+          <cl:datacolumn std:sid="d-column-85ea3164" name="ADDTNG_MNG_VALUE3"/>
+          <cl:datacolumn std:sid="d-column-1e327857" name="ADDTNG_MNG_VALUE4"/>
+          <cl:datacolumn std:sid="d-column-fce37d60" name="ADDTNG_MNG_VALUE5"/>
+          <cl:datacolumn std:sid="d-column-53052fb1" name="USE_YN"/>
+          <cl:datacolumn std:sid="d-column-bde7acb2" name="SRTNG_SQNCE"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:datamap comment="기관 상세 정보" std:sid="d-map-e26845ed" id="dmOrgInfo">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-b8cae696" name="ORG_CODE" datatype="number"/>
+          <cl:datacolumn std:sid="d-column-37a0d997" name="ORG_NAME"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:submission std:sid="submission-4b5917ae" id="subOrgUnitSystem" action="/isry/itgcm/sysmgmt/cmmncode/selectOrgUnitSystem.do">
+        <cl:requestdata dataid="dmOrgInfo"/>
+        <cl:responsedata dataid="dsOrgUnitSystem"/>
+        <cl:responsedata dataid="dsUnitSystemList"/>
+      </cl:submission>
+      <cl:submission std:sid="submission-7bb5de8d" id="subSaveOrgUnitSystem" action="/isry/itgcm/sysmgmt/userauth/saveOrgUnitSystem.do">
+        <cl:requestdata dataid="dmOrgInfo"/>
+        <cl:requestdata dataid="dsOrgUnitSystem" payload="all"/>
+      </cl:submission>
+    </cl:model>
+    <cl:appspec title="기관 단위 시스템 관리"/>
+  </head>
+  <body std:sid="body-bd944764">
+    <cl:listener std:sid="listener-5e6c1a94" name="load" handler="onBodyLoad"/>
+    <cl:output std:sid="output-8d4b205b" id="opt1" value="기관 단위 시스템">
+      <cl:xylayoutdata std:sid="xyl-data-c6aeff67" top="20px" left="20px" width="172px" height="28px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+    </cl:output>
+    <cl:combobox std:sid="c-box-fdbb2caf" id="cmb1" maxvisibleitems="6">
+      <cl:xylayoutdata std:sid="xyl-data-733d6181" top="106px" left="85px" width="252px" height="28px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+      <cl:itemset datasetid="dsUnitSystemList" label="CMMNS_CD_VALUE_NM" value="CMMNS_CD_VALUE"/>
+    </cl:combobox>
+    <cl:button std:sid="button-562a6b1c" id="btn1" style="font-size:10pt;" value="추가">
+      <cl:listener std:sid="listener-c7db8f42" name="click" handler="onBtn1Click"/>
+      <cl:xylayoutdata std:sid="xyl-data-503e6345" top="106px" left="347px" width="73px" height="28px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+    </cl:button>
+    <cl:grid std:sid="grid-faeaadf3" id="grd1" datasetid="dsOrgUnitSystem" resizablecolumns="all">
+      <cl:xylayoutdata std:sid="xyl-data-d583d0eb" top="144px" left="20px" width="400px" height="350px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+      <cl:gridcolumn std:sid="g-column-5043d46e" width="50px"/>
+      <cl:gridcolumn std:sid="g-column-079aee6b" visible="false"/>
+      <cl:gridcolumn std:sid="g-column-572b8ba2" visible="false"/>
+      <cl:gridcolumn std:sid="g-column-77d06b90" width="213px"/>
+      <cl:gridcolumn std:sid="g-column-ce259afb" width="67px"/>
+      <cl:gridheader std:sid="gh-band-acf86094">
+        <cl:gridrow std:sid="g-row-1c5aed73" height="26px"/>
+        <cl:gridcell std:sid="gh-cell-1633e0f6" rowindex="0" colindex="0" style="font-size:10pt;" sortable="false" filterable="false" text="no."/>
+        <cl:gridcell std:sid="gh-cell-6ab9182c" rowindex="0" colindex="1" style="font-size:10pt;" targetcolumnname="ORG_CODE" sortable="false" filterable="false" text="ORG_CODE"/>
+        <cl:gridcell std:sid="gh-cell-5dd1939c" rowindex="0" colindex="2" style="font-size:10pt;" targetcolumnname="UNIT_SYSTEM_CODE" sortable="false" filterable="false" text="UNIT_SYSTEM_CODE"/>
+        <cl:gridcell std:sid="gh-cell-b1627f22" rowindex="0" colindex="3" style="font-size:10pt;" targetcolumnname="UNIT_SYSTEM_NAME" sortable="false" filterable="false" text="시스템"/>
+        <cl:gridcell std:sid="gh-cell-7c4b1b7b" rowindex="0" colindex="4" style="font-size:10pt;" targetcolumnname="DEL" sortable="false" filterable="false" text="DEL"/>
+      </cl:gridheader>
+      <cl:griddetail std:sid="gd-band-60587182">
+        <cl:gridrow std:sid="g-row-ddd795ce" height="26px"/>
+        <cl:gridcell std:sid="gd-cell-06f8210a" rowindex="0" colindex="0" style="font-size:10pt;" columntype="rowindex"/>
+        <cl:gridcell std:sid="gd-cell-32db711c" rowindex="0" colindex="1" style="font-size:10pt;" columnname="ORG_CODE"/>
+        <cl:gridcell std:sid="gd-cell-33e1ca16" rowindex="0" colindex="2" style="font-size:10pt;" columnname="UNIT_SYSTEM_CODE"/>
+        <cl:gridcell std:sid="gd-cell-0e7a05a4" rowindex="0" colindex="3" style="font-size:10pt;" columnname="UNIT_SYSTEM_NAME"/>
+        <cl:gridcell std:sid="gd-cell-54b4be4c" rowindex="0" colindex="4" style="font-size:10pt;">
+          <cl:button std:sid="button-6e8e86c2" id="btn3" style="font-size:10pt;" value="삭제">
+            <cl:listener std:sid="listener-2c809dd0" name="click" handler="onBtn3Click"/>
+            <cl:celldata std:sid="c-data-bed8b2cd"/>
+          </cl:button>
+        </cl:gridcell>
+      </cl:griddetail>
+    </cl:grid>
+    <cl:group std:sid="group-53bf723a" id="grp1">
+      <cl:xylayoutdata std:sid="xyl-data-1d78b83f" top="58px" left="20px" width="400px" height="38px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+      <cl:output std:sid="output-befc912a" id="opt3" style="font-size:10pt;" value="기관명 :">
+        <cl:formdata std:sid="f-data-3df90fa7" row="0" col="0"/>
+      </cl:output>
+      <cl:inputbox std:sid="i-box-5192a96e" id="ipb2" readonly="true">
+        <cl:formdata std:sid="f-data-f4352c4f" row="0" col="1"/>
+      </cl:inputbox>
+      <cl:formlayout std:sid="f-layout-406933b3" scrollable="false" hspace="10px" vspace="10px" top-margin="5px" right-margin="5px" bottom-margin="5px" left-margin="5px">
+        <cl:rows length="28" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        <cl:columns length="60" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        <cl:columns length="1" unit="FRACTION"/>
+      </cl:formlayout>
+    </cl:group>
+    <cl:output std:sid="output-c39a1049" id="opt4" style="font-size:10pt;" value="시스템">
+      <cl:xylayoutdata std:sid="xyl-data-3a208a39" top="106px" left="20px" width="55px" height="28px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+    </cl:output>
+    <cl:button std:sid="button-c405de08" id="btn2" style="font-size:10pt;" value="저장">
+      <cl:listener std:sid="listener-fe197aa7" name="click" handler="onBtn2Click"/>
+      <cl:xylayoutdata std:sid="xyl-data-b3d66524" top="504px" left="320px" width="100px" height="28px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+    </cl:button>
+    <cl:xylayout std:sid="xylayout-16654972"/>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

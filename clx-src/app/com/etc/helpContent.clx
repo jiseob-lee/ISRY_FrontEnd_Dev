@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-57e6ed32" version="1.0.3388">
+  <head std:sid="head-cbb49031">
+    <std:metadata>
+      <std:property key="template-file" value="templates/팝업/기본 팝업(940x760)/기본/02_기본팝업_프레임_고정.clx"/>
+    </std:metadata>
+    <screen std:sid="screen-31ccf842" id="default" name="default" minwidth="1280px" width="1280px" height="602px" useCustomWidth="true" useCustomHeight="true" customHeight="760" customWidth="940"/>
+    <screen std:sid="screen-1f8945b0" id="tablet" name="tablet" minwidth="700px" maxwidth="1279px" width="700px" height="667px"/>
+    <screen std:sid="screen-408fbab5" id="mobile" name="mobile" maxwidth="699px" width="350px" height="525px"/>
+    <cl:model std:sid="model-4c759e06">
+      <cl:dataset std:sid="d-set-a2ccf9e1" id="dsFile" info="ATTC_FILE_NO,ATTC_SEQ">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-e37c7a80" name="ATFINO"/>
+          <cl:datacolumn std:sid="d-column-e6f0df71" name="MNG_SN"/>
+          <cl:datacolumn std:sid="d-column-b35f15e3" name="ATCMFL_CL_NM"/>
+          <cl:datacolumn std:sid="d-column-e9948c11" name="REAL_FILE_NM"/>
+          <cl:datacolumn std:sid="d-column-5f58725a" name="STRG_FILE_NM"/>
+          <cl:datacolumn std:sid="d-column-5eaab8bf" name="STRG_COURS_NM"/>
+          <cl:datacolumn std:sid="d-column-01ce097d" name="FILE_EXTN_NM"/>
+          <cl:datacolumn std:sid="d-column-50f25f3f" name="FILE_SZ"/>
+          <cl:datacolumn std:sid="d-column-4703d862" name="FILE_STTS_SE_CD"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:datamap std:sid="d-map-b4343b6b" id="dmParam">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-debde15b" name="strAtfino"/>
+          <cl:datacolumn std:sid="d-column-f6370263" name="strAtcmflClNm"/>
+          <cl:datacolumn std:sid="d-column-904bea01" name="strMngSn"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:datamap std:sid="d-map-3b230a00" id="dmDown">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-c49aa3e7" name="strFileNm"/>
+          <cl:datacolumn std:sid="d-column-84e9d58a" name="strFileSz"/>
+          <cl:datacolumn std:sid="d-column-c5de2b39" name="strAtfino"/>
+          <cl:datacolumn std:sid="d-column-93e923e3" name="strMngSn"/>
+          <cl:datacolumn std:sid="d-column-e8215072" name="strServerFileNm"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:datamap std:sid="d-map-88d50bea" id="dmMessage">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-44147b82" name="msg"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:submission std:sid="submission-1f51737d" id="subOnload" action="/isry/itgcm/sysmgmt/file/webList.do">
+        <cl:requestdata dataid="dmParam"/>
+        <cl:responsedata dataid="dsFile"/>
+      </cl:submission>
+      <cl:submission std:sid="submission-10ec637a" id="subDownLoad" action="/isry/itgcm/sysmgmt/file/download.do" responsetype="filedownload">
+        <cl:requestdata dataid="dmDown"/>
+        <cl:responsedata dataid="dmMessage"/>
+      </cl:submission>
+      <cl:submission std:sid="submission-71ca7383" id="subCheckExist" action="/isry/itgcm/sysmgmt/file/checkFileExistWeb.do">
+        <cl:requestdata dataid="dmDown"/>
+      </cl:submission>
+    </cl:model>
+    <cl:appspec dev-comment="1. 구성정보&#xD;&#xA; ※ 고정 컨텐츠의 경우 grpData의 height를 640으로 고정합니다.(940x760 기준)&#xD;&#xA; &#xD;&#xA; 1) 컨텐츠에 스크롤이 없이 고정크기로 적용되는 팝업 템플릿 입니다.&#xD;&#xA;    (브라우저 크기가 작을 경우 스크롤이 생성될 수 있습니다)&#xD;&#xA; 2) 호출하는 화면에서 width : 940px, height: 760px 적용하며&#xD;&#xA;       팝업화면 구성에 따라 팝업 크기 변경은 가능하지만 UI 통일성을 위해 권장하지 않습니다.&#xD;&#xA; 3) 앱 헤더 영역은 hidden : true로 설정되어 숨김처리 되어있으며 추후 공통 동작을 위해 필수로 구성합니다.&#xD;&#xA; &#xD;&#xA;2. 영역 아이디 고정적용    &#xD;&#xA; 1) 컨텐츠 그룹(버티컬 레이아웃) : grpData &#xD;&#xA; 2) 하단 플로팅 적용할 버튼 그룹(버티컬 레이아웃) : grpFltBtns&#xD;&#xA;&#xD;&#xA;" title="도움말 팝업"/>
+  </head>
+  <body std:sid="body-a68d911f">
+    <cl:listener std:sid="listener-66a9f147" name="init" handler="onBodyInit"/>
+    <cl:udc std:sid="ud-control-5e4edd91" id="comFormTitle" type="udc.com.comFormTitle">
+      <cl:formdata std:sid="f-data-7d41482d" row="0" col="0"/>
+    </cl:udc>
+    <cl:embeddedpage std:sid="e-page-2c4e23e1" id="embPageHelp">
+      <cl:formdata std:sid="f-data-78ade256" row="1" col="0"/>
+    </cl:embeddedpage>
+    <cl:video std:sid="video-e6ce7592" id="vidHelp" displaycontrol="true">
+      <cl:formdata std:sid="f-data-01f89c03" row="2" col="0"/>
+    </cl:video>
+    <cl:group std:sid="group-a6d3ac88" id="grpFltBtns" class="floating-form-box pop-innr">
+      <std:metadata>
+        <std:property key="template-uuid" value="70c56efe-afec-446f-886d-0212f138bf7e"/>
+        <std:property key="template-rev" value="2"/>
+      </std:metadata>
+      <cl:formdata std:sid="f-data-6c5eaeaa" row="3" col="0" ignore-layout-spacing="true"/>
+      <cl:group std:sid="group-4021567c" id="grp2">
+        <cl:verticaldata std:sid="v-data-71088996" width="1220px" height="28px" autosize="none"/>
+        <cl:group std:sid="group-844ce319" id="grp3">
+          <cl:formdata std:sid="f-data-b331e07e" row="0" col="0"/>
+          <cl:button std:sid="button-2ba6dc9a" id="btn1" style="padding-left:10px; padding-right:10px;" value="도움말 다운로드">
+            <cl:listener std:sid="listener-aa4e1611" name="click" handler="onBtn1Click"/>
+            <cl:flowlayoutdata std:sid="f-data-29510f4d" width="120px" height="28px" autosize="width"/>
+          </cl:button>
+          <cl:flowlayout std:sid="f-layout-999cc040" scrollable="false" vspacing="0" valign="middle"/>
+        </cl:group>
+        <cl:group std:sid="group-57eac824" id="grp4">
+          <cl:formdata std:sid="f-data-a3e027d6" row="0" col="1"/>
+          <cl:button std:sid="button-266ae597" id="btn8" value="닫기">
+            <cl:listener std:sid="listener-247af441" name="click" handler="onBtn8Click"/>
+            <cl:flowlayoutdata std:sid="f-data-04252e34" width="70px" height="28px" autosize="none"/>
+          </cl:button>
+          <cl:flowlayout std:sid="f-layout-a2ede503" scrollable="false" vspacing="0" halign="right" valign="middle"/>
+        </cl:group>
+        <cl:formlayout std:sid="f-layout-3a50c155" scrollable="false">
+          <cl:rows length="1" unit="FRACTION"/>
+          <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:verticallayout std:sid="v-layout-b55884f6" scrollable="false" leftmargin="20" rightmargin="20" topmargin="10" bottommargin="10"/>
+    </cl:group>
+    <cl:formlayout std:sid="f-layout-ac1093d0" scrollable="false" hspace="5px" vspace="5px" top-margin="10px" right-margin="10px" bottom-margin="10px" left-margin="10px">
+      <cl:rows length="25" unit="PIXEL" shadetype="NONE" shadecolor="transparent"/>
+      <cl:rows length="1" unit="FRACTION"/>
+      <cl:rows length="1" unit="FRACTION" hidden="true"/>
+      <cl:rows length="35" unit="PIXEL" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="transparent" syncminlength="false"/>
+      <cl:columns length="1" unit="FRACTION"/>
+    </cl:formlayout>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

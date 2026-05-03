@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-55323813" version="1.0.0.0">
+  <head std:sid="head-d7c81b75">
+    <title>Title2</title>
+    <screen std:sid="screen-2b31f3ae" id="eXFrame" name="eXFrame" minwidth="1320px" width="1320px" height="780px" customHeight="600" customWidth="800"/>
+    <screen std:sid="screen-70b43a77" id="default" name="default" minwidth="1024px" maxwidth="1319px" width="1024px" height="768px"/>
+    <screen std:sid="screen-09155ead" id="tablet" name="tablet" minwidth="500px" maxwidth="1023px" width="500px" height="667px"/>
+    <screen std:sid="screen-019aa97d" id="mobile" name="mobile" maxwidth="499px" width="350px" height="525px"/>
+    <cl:model std:sid="model-6d7cc3ff">
+      <cl:datamap std:sid="d-map-9d5d1411" id="dmDownload">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-7c1befed" name="exportTitle"/>
+          <cl:datacolumn std:sid="d-column-b7860e3e" name="personalInfo"/>
+          <cl:datacolumn std:sid="d-column-6f5709b9" name="registeredDownload"/>
+          <cl:datacolumn std:sid="d-column-f7565fbe" name="smsToken2"/>
+          <cl:datacolumn std:sid="d-column-6d77c6a3" name="writeDownloadReason"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:submission std:sid="submission-fce7e060" id="subDownload" action="/isry/itgcm/sysmgmt/personalinfo/prepareDownload.do">
+        <cl:requestdata dataid="dmDownload"/>
+        <cl:responsedata dataid="dmDownload"/>
+      </cl:submission>
+    </cl:model>
+    <cl:appspec dev-description="그리드 타이틀(Title)">
+      <cl:property name="ctrl" type="control" bindable="false" std:desc="그리드 컨트롤 객체"/>
+      <cl:property name="rowCount" type="number" default="0" bindable="true" std:desc=""/>
+      <cl:property name="title" type="string" default="제목" bindable="true"/>
+      <cl:property name="showExportExcel" type="boolean" default="true" bindable="true" std:desc="엑셀 파일 Export 버튼을 보여줄지 여부"/>
+      <cl:property name="exportExcelTitle" type="string" bindable="true" std:desc="출력 엑셀파일명(디폴트는 그리드 명칭임)"/>
+      <cl:property name="exportHiddenColumns" type="boolean" default="false" bindable="true" std:desc="숨긴 컬럼도 엑셀 출력에 포함할 경우에 true로 지정(디폴트: false임)"/>
+      <cl:property name="exportExcludePart" type="string" bindable="true" std:desc="엑셀 파일 Export시 출력제외 영역(footer, gfooter 등)"/>
+      <cl:property name="excelBtnTitle" type="string" default="CSV 다운로드" bindable="true" std:desc="엑셀출력버튼 값변경"/>
+      <cl:property name="showTitle" type="boolean" default="true" bindable="true" std:desc="제목 및 건수 보여줄지 여부"/>
+      <cl:property name="writeDownloadReason" type="boolean" default="true" bindable="true" std:desc="다운로드 사유 입력 여부"/>
+    </cl:appspec>
+  </head>
+  <body std:sid="body-87eeef7c" style="top:0px; left:0px; width:300px; height:25px;" class="com-title">
+    <cl:listener std:sid="listener-7c142040" name="load" handler="onBodyLoad"/>
+    <cl:listener std:sid="listener-a24244a9" name="property-change" handler="onBodyPropertyChange"/>
+    <cl:group std:sid="group-5e08498b" id="grpTitle">
+      <cl:xylayoutdata std:sid="xyl-data-a0575197" top="0px" right="0px" bottom="0px" left="0px" horizontalAnchor="BOTH" verticalAnchor="BOTH"/>
+      <cl:output std:sid="output-582fb466" id="optTilte" class="data-title">
+        <cl:apppropbind property="value" category="PROPERTY" app-property="title"/>
+        <cl:apppropbind property="visible" category="PROPERTY" app-property="showTitle"/>
+        <cl:formdata std:sid="f-data-87084103" row="0" col="0"/>
+      </cl:output>
+      <cl:output std:sid="output-ace14b8a" id="optRowCount" style="padding-top:0px; padding-left:0px; padding-bottom:0px; padding-right:0px;" class="row-count" datatype="number" format="s#,##0" displayexp="&quot;[ &quot; + text + &quot;건 ]&quot;">
+        <cl:apppropbind property="value" category="PROPERTY" app-property="rowCount"/>
+        <cl:apppropbind property="visible" category="PROPERTY" app-property="showTitle"/>
+        <cl:formdata std:sid="f-data-4801d473" row="0" col="1"/>
+      </cl:output>
+      <cl:button std:sid="button-923e8267" id="btnExcelExport" tooltip="CSV 다운로드">
+        <cl:listener std:sid="listener-5166e6be" name="click" handler="onBtnExcelExportClick"/>
+        <cl:apppropbind property="visible" category="PROPERTY" app-property="showExportExcel"/>
+        <cl:apppropbind property="value" category="PROPERTY" app-property="excelBtnTitle"/>
+        <cl:formdata std:sid="f-data-e930437e" row="0" col="3"/>
+      </cl:button>
+      <cl:formlayout std:sid="f-layout-00d1bde8">
+        <cl:rows length="1" unit="FRACTION"/>
+        <cl:columns length="30" unit="PIXEL" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        <cl:columns length="30" unit="PIXEL" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0" syncminlength="false"/>
+        <cl:columns length="1" unit="FRACTION" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        <cl:columns length="103" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+      </cl:formlayout>
+    </cl:group>
+    <cl:xylayout std:sid="xylayout-0b48a846"/>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

@@ -1,0 +1,518 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-36df8d65" version="1.0.3334">
+  <head std:sid="head-6f7da6ff">
+    <screen std:sid="screen-6aaced39" id="default" name="default" minwidth="1280px" width="1280px" height="622px" customHeight="600" customWidth="800"/>
+    <screen std:sid="screen-793fc499" id="tablet" name="tablet" minwidth="700px" maxwidth="1279px" width="700px" height="667px"/>
+    <screen std:sid="screen-37ef75f7" id="mobile" name="mobile" maxwidth="699px" width="350px" height="525px" customHeight="600" customWidth="800"/>
+    <cl:model std:sid="model-87e54bdf">
+      <cl:dataset std:sid="d-set-3beefc06" id="dsTrainessCostList">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="훈련기관" std:sid="d-column-48f33266" info="" name="EX_AGENCY"/>
+          <cl:datacolumn comment="교육명" std:sid="d-column-97a76aed" name="EX_NAME"/>
+          <cl:datacolumn comment="훈련기간" std:sid="d-column-b2493758" name="EX_DATE"/>
+          <cl:datacolumn comment="생일" std:sid="d-column-459d20b7" name="BIRTHDAY"/>
+          <cl:datacolumn comment="이름" std:sid="d-column-97ce9337" name="NAME"/>
+          <cl:datacolumn comment="1월" std:sid="d-column-f53f3680" info="1월" name="JAN_COST"/>
+          <cl:datacolumn comment="1월 출석률" std:sid="d-column-0fc33dae" info="1월" name="JAN_RATE"/>
+          <cl:datacolumn comment="2월" std:sid="d-column-d0a20d21" info="2월" name="FEB_COST"/>
+          <cl:datacolumn comment="2월 출석률" std:sid="d-column-27e320bc" info="2월" name="FEB_RATE"/>
+          <cl:datacolumn comment="3월" std:sid="d-column-e48b5796" info="3월" name="MAR_COST"/>
+          <cl:datacolumn comment="3월 출석률" std:sid="d-column-943eb0e9" info="3월" name="MAR_RATE"/>
+          <cl:datacolumn comment="4월" std:sid="d-column-7e71a6aa" info="4월" name="APR_COST"/>
+          <cl:datacolumn comment="4월 출석률" std:sid="d-column-8e850016" info="4월" name="APR_RATE"/>
+          <cl:datacolumn comment="5월" std:sid="d-column-08468036" info="5월" name="MAY_COST"/>
+          <cl:datacolumn comment="5월 출석률" std:sid="d-column-fd4bba94" info="5월" name="MAY_RATE"/>
+          <cl:datacolumn comment="6월" std:sid="d-column-3b4f6904" info="6월" name="JUN_COST"/>
+          <cl:datacolumn comment="6월 출석률" std:sid="d-column-a6ec4e17" info="6월" name="JUN_RATE"/>
+          <cl:datacolumn comment="7월" std:sid="d-column-e119e2e1" info="7월" name="JUL_COST"/>
+          <cl:datacolumn comment="7월 출석률" std:sid="d-column-c256ab47" info="7월" name="JUL_RATE"/>
+          <cl:datacolumn comment="8월" std:sid="d-column-a9d48ef2" info="8월" name="AUG_COST"/>
+          <cl:datacolumn comment="8월 출석률" std:sid="d-column-a958ac1f" info="8월" name="AUG_RATE"/>
+          <cl:datacolumn comment="9월" std:sid="d-column-f6ecc398" info="9월" name="SEP_COST"/>
+          <cl:datacolumn comment="9월 출석률" std:sid="d-column-ffc2d995" info="9월" name="SEP_RATE"/>
+          <cl:datacolumn comment="10월" std:sid="d-column-ae4507f0" info="10월" name="OCT_COST"/>
+          <cl:datacolumn comment="10월 출석률" std:sid="d-column-88292901" info="10월" name="OCT_RATE"/>
+          <cl:datacolumn comment="11월" std:sid="d-column-dcf4775c" info="11월" name="NOV_COST"/>
+          <cl:datacolumn comment="11월 출석률" std:sid="d-column-f831fd72" info="11월" name="NOV_RATE"/>
+          <cl:datacolumn comment="12월" std:sid="d-column-63839276" info="12월" name="DEC_COST"/>
+          <cl:datacolumn comment="12월 출석률" std:sid="d-column-159ad1e0" info="12월" name="DEC_RATE"/>
+          <cl:datacolumn comment="비용 합계" std:sid="d-column-dcfafa7d" info="" name="SUM_COST" datatype="expression" expression="Number(APR_COST) + Number(AUG_COST) + Number(DEC_COST) + Number(FEB_COST) + Number(JAN_COST) + Number(JUL_COST) + Number(JUN_COST) + Number(MAR_COST) + Number(NOV_COST) + Number(OCT_COST) + Number(SEP_COST)"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:datamap std:sid="d-map-b4343b6b" id="dmSearchParam">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-550ee591" name="strYear" defaultvalue="2021"/>
+          <cl:datacolumn std:sid="d-column-5bf7f39f" name="strMonth" defaultvalue="total"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:submission std:sid="submission-1f51737d" id="subList" action="/aimnsTrainessCost/listAimnsTrainessCost.do">
+        <cl:requestdata dataid="dmSearchParam"/>
+        <cl:responsedata dataid="dsTrainessCostList"/>
+      </cl:submission>
+    </cl:model>
+    <cl:appspec dev-comment="templates/일반/확장/그리드/01_그리드_단순조회.clx 템플릿 사용하여 작성 함.&#xA;1. 영역 아이디 고정적용&#xD;&#xA;  1) 조회 그룹(버티컬 레이아웃) : grpSearch&#xD;&#xA;    - 조회버튼 그룹 : grpSearchBtn&#xD;&#xA;    - 초기화 버튼 : btnReset&#xD;&#xA;    - 조회버튼 : btnSearch&#xD;&#xA; &#xD;&#xA;  2) 컨텐츠 그룹(폼 레이아웃) : grpData&#xD;&#xA;" dev-description="훈련생 자립지원금 샘플"/>
+  </head>
+  <body std:sid="body-0da808ad">
+    <cl:listener std:sid="listener-17fd2778" name="load" handler="onBodyLoad"/>
+    <cl:udc std:sid="ud-control-8b09f4bc" id="appheader" fieldLabel="화면 타이틀" type="udc.com.appHeader">
+      <cl:verticaldata std:sid="v-data-56107d50" width="500px" height="30px"/>
+      <cl:property name="isNotColumnSortable" value="true" type="boolean"/>
+    </cl:udc>
+    <cl:group std:sid="group-a38ae378" id="grpSearch">
+      <std:metadata>
+        <std:property key="template-uuid" value="55b42398-4a20-4546-9f1d-e729a6dbc23e"/>
+        <std:property key="template-rev" value="9"/>
+      </std:metadata>
+      <cl:verticaldata std:sid="v-data-d648314d" width="1260px" height="52px" autosize="height"/>
+      <cl:group std:sid="group-c4bb8cfb" id="grpSearchContents" class="search-box">
+        <std:metadata>
+          <std:property key="template-uuid" value="8261d248-7445-4fde-825b-33b3e0e8494f"/>
+          <std:property key="template-rev" value="1"/>
+        </std:metadata>
+        <cl:verticaldata std:sid="v-data-acf00f0a" width="1380px" height="52px" autosize="height"/>
+        <cl:output std:sid="output-cea12bd8" id="opt2" class="label" value="교육">
+          <cl:formdata std:sid="f-data-37b631a3" row="0" col="2"/>
+        </cl:output>
+        <cl:output std:sid="output-3c534053" id="opt6" class="label" value="기간선택">
+          <cl:formdata std:sid="f-data-f542f6ef" row="0" col="0"/>
+        </cl:output>
+        <cl:group std:sid="group-09cad5b1" id="grpSearchBtn">
+          <cl:formdata std:sid="f-data-5b103b87" row="0" col="6" rowspan="1" colspan="2"/>
+          <cl:button std:sid="button-f5f5f964" id="btnReset" class="btn-gray" value="초기화">
+            <cl:flowlayoutdata std:sid="f-data-5f6e56c0" width="70px" height="25px"/>
+          </cl:button>
+          <cl:udc std:sid="ud-control-4532cbd0" id="btnSearch" type="udc.com.comBtnSearch">
+            <cl:listener std:sid="listener-26f8289e" name="search" handler="onBtnSearchSearch2"/>
+            <cl:flowlayoutdata std:sid="f-data-dd04045c" width="70px" height="25px"/>
+          </cl:udc>
+          <cl:flowlayout std:sid="f-layout-ecf93e3d" scrollable="false" halign="right" valign="middle" linewrap="false"/>
+        </cl:group>
+        <cl:combobox std:sid="c-box-8ab2014c" id="cmb2">
+          <cl:formdata std:sid="f-data-5df72772" row="0" col="3"/>
+        </cl:combobox>
+        <cl:group std:sid="group-483cb1d6" id="grp1">
+          <cl:formdata std:sid="f-data-c6debc82" row="0" col="1" rowspan="1" colspan="1"/>
+          <cl:dateinput std:sid="d-input-ec86967c" id="dti1" calendartype="year" mask="YYYY" format="YYYY">
+            <cl:datamapbind property="value" datacontrolid="dmSearchParam" columnname="strYear"/>
+            <cl:formdata std:sid="f-data-0b048749" row="0" col="0"/>
+          </cl:dateinput>
+          <cl:combobox std:sid="c-box-df27d239" id="cmb1" maxvisibleitems="13">
+            <cl:datamapbind property="value" datacontrolid="dmSearchParam" columnname="strMonth"/>
+            <cl:formdata std:sid="f-data-05651f79" row="0" col="1"/>
+            <cl:item std:sid="t-item-507f6bba" label="전체" value="total"/>
+            <cl:item std:sid="t-item-2f0ce0c5" label="1월" value="1"/>
+            <cl:item std:sid="t-item-5cc33f65" label="2월" value="2"/>
+            <cl:item std:sid="t-item-f51ea43e" label="3월" value="3"/>
+            <cl:item std:sid="t-item-758802c1" label="4월" value="4"/>
+            <cl:item std:sid="t-item-2a35c0e8" label="5월" value="5"/>
+            <cl:item std:sid="t-item-a65abf1d" label="6월" value="6"/>
+            <cl:item std:sid="t-item-774e6891" label="7월" value="7"/>
+            <cl:item std:sid="t-item-1d33ebd8" label="8월" value="8"/>
+            <cl:item std:sid="t-item-d8d00bf8" label="9월" value="9"/>
+            <cl:item std:sid="t-item-f26079c1" label="10월" value="10"/>
+            <cl:item std:sid="t-item-9df5dc16" label="11월" value="11"/>
+            <cl:item std:sid="t-item-7914eb78" label="12월" value="12"/>
+          </cl:combobox>
+          <cl:formlayout std:sid="f-layout-e7d3f571" hseparatorwidth="0">
+            <cl:rows length="28" unit="PIXEL" autoSizing="true" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#ffffff" minlength="0"/>
+            <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" minlength="0"/>
+          </cl:formlayout>
+        </cl:group>
+        <cl:formlayout std:sid="f-layout-6cc88416" hspace="10px" vspace="4px" top-margin="10px" right-margin="10px" bottom-margin="10px" left-margin="10px" hseparatorwidth="0">
+          <cl:rows length="28" unit="PIXEL" autoSizing="true" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="100" unit="PIXEL" autoSizing="true" shadetype="NONE" shadecolor="#f5f6fa" minlength="0"/>
+          <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#ffffff" minlength="0"/>
+          <cl:columns length="100" unit="PIXEL" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#f5f6fa" minlength="0"/>
+          <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#ffffff" minlength="0"/>
+          <cl:columns length="100" unit="PIXEL" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="100" unit="PIXEL" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:verticallayout std:sid="v-layout-5bd5fa9c" spacing="10"/>
+    </cl:group>
+    <cl:group std:sid="group-4ba19336" id="grpData">
+      <std:metadata>
+        <std:property key="template-uuid" value="295a8104-84b3-44f7-8d2b-923dfdb2d788"/>
+        <std:property key="template-rev" value="3"/>
+      </std:metadata>
+      <cl:attribute name="fillLayout" value="Y"/>
+      <cl:verticaldata std:sid="v-data-1fe60b06" width="1320px" height="460px" autosize="height"/>
+      <cl:group std:sid="group-f6492ca1" id="grpList">
+        <std:metadata>
+          <std:property key="template-uuid" value="66050a59-7409-46a9-bddf-86d6f4c88887"/>
+          <std:property key="template-rev" value="3"/>
+        </std:metadata>
+        <cl:verticaldata std:sid="v-data-2f447742" width="1260px" height="152px" autosize="height"/>
+        <cl:udc std:sid="ud-control-c159b035" id="comGridTitle" type="udc.com.comTitle">
+          <cl:verticaldata std:sid="v-data-9271d2af" width="1260px" height="25px"/>
+          <cl:property name="ctrl" value="grdList" type="control"/>
+        </cl:udc>
+        <cl:grid std:sid="grid-f8e6015c" id="grdList" class="short-row" fieldLabel="훈련생 자립지원금" readonly="true" datasetid="dsTrainessCostList" autorowheight="1, 2, 3" leftsplit="5">
+          <cl:listener std:sid="listener-95bc43e7" name="rowgroup-click" handler="onGrdListRowgroupClick"/>
+          <cl:verticaldata std:sid="v-data-f48ddc50" width="1260px" height="210px" syncminheight="true" autosize="height"/>
+          <cl:gridcolumn std:sid="g-column-e4132177" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-e5d1a54a" width="200px"/>
+          <cl:gridcolumn std:sid="g-column-b0be024a" width="200px"/>
+          <cl:gridcolumn std:sid="g-column-794a1272" width="90px"/>
+          <cl:gridcolumn std:sid="g-column-13bfd72e" width="90px"/>
+          <cl:gridcolumn std:sid="g-column-9383d337" width="90px"/>
+          <cl:gridcolumn std:sid="g-column-3e25b1e3" width="60px"/>
+          <cl:gridcolumn std:sid="g-column-ec16ae73" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-d1173476" width="60px"/>
+          <cl:gridcolumn std:sid="g-column-56613ff8" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-802dd48a" width="60px"/>
+          <cl:gridcolumn std:sid="g-column-845e4866" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-d5bc1650" width="60px"/>
+          <cl:gridcolumn std:sid="g-column-2b9b427f" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-3b8e9c69" width="60px"/>
+          <cl:gridcolumn std:sid="g-column-24bcc241" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-e456520c" width="60px"/>
+          <cl:gridcolumn std:sid="g-column-a9ec9b19" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-a4d53719" width="60px"/>
+          <cl:gridcolumn std:sid="g-column-d0d17fb4" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-ec930210" width="60px"/>
+          <cl:gridcolumn std:sid="g-column-cd89a532" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-c102f1ff" width="60px"/>
+          <cl:gridcolumn std:sid="g-column-0fe3bcc5" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-d9565adc" width="60px"/>
+          <cl:gridcolumn std:sid="g-column-6069a20b" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-9bcfc0f2" width="60px"/>
+          <cl:gridcolumn std:sid="g-column-235d399c" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-38c74c48" width="60px"/>
+          <cl:gridcolumn std:sid="g-column-9ccd7aa9" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-f23c0b21" width="90px"/>
+          <cl:gridheader std:sid="gh-band-3f234f9b">
+            <cl:gridrow std:sid="g-row-099d7310" height="50px"/>
+            <cl:gridcell std:sid="gh-cell-bc1c2d10" rowindex="0" colindex="0" sortable="false" filterable="false" text="번호"/>
+            <cl:gridcell std:sid="gh-cell-41c3c3b1" rowindex="0" colindex="2" targetcolumnname="EX_NAME" sortable="false" filterable="false" text="교육명"/>
+            <cl:gridcell std:sid="gh-cell-289e1e92" rowindex="0" colindex="3" targetcolumnname="EX_DATE" sortable="false" filterable="false" text="훈련기간"/>
+            <cl:gridcell std:sid="gh-cell-30fc58b1" rowindex="0" colindex="4" targetcolumnname="BIRTHDAY" sortable="false" filterable="false" text="생일"/>
+            <cl:gridcell std:sid="gh-cell-69e407b0" rowindex="0" colindex="5" targetcolumnname="NAME" sortable="false" filterable="false" text="이름"/>
+            <cl:gridcell std:sid="gh-cell-c3ebe9f0" rowindex="0" colindex="6" targetcolumnname="JAN_COST" sortable="false" filterable="false" text="1월"/>
+            <cl:gridcell std:sid="gh-cell-14bd6ed5" rowindex="0" colindex="7" targetcolumnname="JAN_RATE" sortable="false" filterable="false" text="1월&#xD;&#xA;출석률"/>
+            <cl:gridcell std:sid="gh-cell-0e159e20" rowindex="0" colindex="8" targetcolumnname="FEB_COST" sortable="false" filterable="false" text="2월"/>
+            <cl:gridcell std:sid="gh-cell-bf53649f" rowindex="0" colindex="9" targetcolumnname="FEB_RATE" sortable="false" filterable="false" text="2월&#xD;&#xA;출석률"/>
+            <cl:gridcell std:sid="gh-cell-3ef5ee5c" rowindex="0" colindex="10" targetcolumnname="MAR_COST" sortable="false" filterable="false" text="3월"/>
+            <cl:gridcell std:sid="gh-cell-4424cecd" rowindex="0" colindex="11" targetcolumnname="MAR_RATE" sortable="false" filterable="false" text="3월&#xD;&#xA;출석률"/>
+            <cl:gridcell std:sid="gh-cell-ba5bc609" rowindex="0" colindex="12" targetcolumnname="APR_COST" sortable="false" filterable="false" text="4월"/>
+            <cl:gridcell std:sid="gh-cell-90f9d76f" rowindex="0" colindex="13" targetcolumnname="APR_RATE" sortable="false" filterable="false" text="4월&#xD;&#xA;출석률"/>
+            <cl:gridcell std:sid="gh-cell-1ac15705" rowindex="0" colindex="14" targetcolumnname="MAY_COST" sortable="false" filterable="false" text="5월"/>
+            <cl:gridcell std:sid="gh-cell-d0b04edc" rowindex="0" colindex="15" targetcolumnname="MAY_RATE" sortable="false" filterable="false" text="5월&#xD;&#xA;출석률"/>
+            <cl:gridcell std:sid="gh-cell-eb70e364" rowindex="0" colindex="16" targetcolumnname="JUN_COST" sortable="false" filterable="false" text="6월"/>
+            <cl:gridcell std:sid="gh-cell-b0df7c1a" rowindex="0" colindex="17" targetcolumnname="JUN_RATE" sortable="false" filterable="false" text="6월&#xD;&#xA;출석률"/>
+            <cl:gridcell std:sid="gh-cell-98c91357" rowindex="0" colindex="18" targetcolumnname="JUL_COST" sortable="false" filterable="false" text="7월"/>
+            <cl:gridcell std:sid="gh-cell-5b88a39c" rowindex="0" colindex="19" targetcolumnname="JUL_RATE" sortable="false" filterable="false" text="7월&#xD;&#xA;출석률"/>
+            <cl:gridcell std:sid="gh-cell-bdcae4e7" rowindex="0" colindex="20" targetcolumnname="AUG_COST" sortable="false" filterable="false" text="8월"/>
+            <cl:gridcell std:sid="gh-cell-be7dd287" rowindex="0" colindex="21" targetcolumnname="AUG_RATE" sortable="false" filterable="false" text="8월&#xD;&#xA;출석률"/>
+            <cl:gridcell std:sid="gh-cell-4ebaacaf" rowindex="0" colindex="22" targetcolumnname="SEP_COST" sortable="false" filterable="false" text="9월"/>
+            <cl:gridcell std:sid="gh-cell-3597ccdb" rowindex="0" colindex="23" targetcolumnname="SEP_RATE" sortable="false" filterable="false" text="9월&#xD;&#xA;출석률"/>
+            <cl:gridcell std:sid="gh-cell-2c1c49bc" rowindex="0" colindex="24" targetcolumnname="OCT_COST" sortable="false" filterable="false" text="10월"/>
+            <cl:gridcell std:sid="gh-cell-be9e672f" rowindex="0" colindex="25" targetcolumnname="OCT_RATE" sortable="false" filterable="false" text="10월&#xD;&#xA;출석률"/>
+            <cl:gridcell std:sid="gh-cell-8af76c32" rowindex="0" colindex="26" targetcolumnname="NOV_COST" sortable="false" filterable="false" text="11월"/>
+            <cl:gridcell std:sid="gh-cell-e9f2a8e6" rowindex="0" colindex="27" targetcolumnname="NOV_RATE" sortable="false" filterable="false" text="11월&#xD;&#xA;출석률"/>
+            <cl:gridcell std:sid="gh-cell-9346ed74" rowindex="0" colindex="28" targetcolumnname="DEC_COST" sortable="false" filterable="false" text="12월"/>
+            <cl:gridcell std:sid="gh-cell-09e8e203" rowindex="0" colindex="29" targetcolumnname="DEC_RATE" sortable="false" filterable="false" text="12월&#xD;&#xA;출석률"/>
+            <cl:gridcell std:sid="gh-cell-faa189da" rowindex="0" colindex="30" targetcolumnname="SUM_COST" sortable="false" filterable="false" text="계"/>
+            <cl:gridcell std:sid="gh-cell-c95a786a" rowindex="0" colindex="1" text="훈련기관"/>
+          </cl:gridheader>
+          <cl:griddetail std:sid="gd-band-8831f80a">
+            <cl:gridrow std:sid="g-row-091b1f3a" height="26px"/>
+            <cl:gridcell std:sid="gd-cell-67089f8d" rowindex="0" colindex="0">
+              <cl:output std:sid="output-6eaa2936" id="opt4" style="text-align:center;">
+                <cl:expbind property="value" category="PROPERTY" expression="getLocalIndex()"/>
+                <cl:celldata std:sid="c-data-c8b404f6"/>
+              </cl:output>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-93599457" rowindex="0" colindex="2" columnname="EX_NAME">
+              <cl:output std:sid="output-9f53a68a" id="opt1" style="text-align:center;">
+                <cl:celldata std:sid="c-data-068169c7"/>
+              </cl:output>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-3194784b" rowindex="0" colindex="3" columnname="EX_DATE">
+              <cl:output std:sid="output-77e67838" id="opt3" style="text-align:center;">
+                <cl:celldata std:sid="c-data-3b91e2c7"/>
+              </cl:output>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-c9303855" rowindex="0" colindex="4" columnname="BIRTHDAY"/>
+            <cl:gridcell std:sid="gd-cell-5e4aa501" rowindex="0" colindex="5" columnname="NAME"/>
+            <cl:gridcell std:sid="gd-cell-5e94e1a7" rowindex="0" colindex="6" columnname="JAN_COST">
+              <cl:numbereditor std:sid="n-editor-06b68fc4" id="nbe1" spinbutton="false">
+                <cl:celldata std:sid="c-data-da64b169"/>
+              </cl:numbereditor>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-c36925a5" rowindex="0" colindex="7" columnname="JAN_RATE"/>
+            <cl:gridcell std:sid="gd-cell-87439a85" rowindex="0" colindex="8" columnname="FEB_COST">
+              <cl:numbereditor std:sid="n-editor-593efbe8" id="nbe2" spinbutton="false">
+                <cl:celldata std:sid="c-data-b8882b7a"/>
+              </cl:numbereditor>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-b0e135eb" rowindex="0" colindex="9" columnname="FEB_RATE"/>
+            <cl:gridcell std:sid="gd-cell-3ffbb9de" rowindex="0" colindex="10" columnname="MAR_COST">
+              <cl:numbereditor std:sid="n-editor-05d218dd" id="nbe3" spinbutton="false">
+                <cl:celldata std:sid="c-data-54a397c8"/>
+              </cl:numbereditor>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-d8d798fe" rowindex="0" colindex="11" columnname="MAR_RATE"/>
+            <cl:gridcell std:sid="gd-cell-495799d0" rowindex="0" colindex="12" columnname="APR_COST">
+              <cl:numbereditor std:sid="n-editor-025ddac0" id="nbe4" spinbutton="false">
+                <cl:celldata std:sid="c-data-a5fd8a8c"/>
+              </cl:numbereditor>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-3801aab8" rowindex="0" colindex="13" columnname="APR_RATE"/>
+            <cl:gridcell std:sid="gd-cell-3b035972" rowindex="0" colindex="14" columnname="MAY_COST">
+              <cl:numbereditor std:sid="n-editor-bb4c7b0d" id="nbe5" spinbutton="false">
+                <cl:celldata std:sid="c-data-f4942895"/>
+              </cl:numbereditor>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-77e9d4f7" rowindex="0" colindex="15" columnname="MAY_RATE"/>
+            <cl:gridcell std:sid="gd-cell-dbc0198e" rowindex="0" colindex="16" columnname="JUN_COST">
+              <cl:numbereditor std:sid="n-editor-cd4fc5f2" id="nbe6" spinbutton="false">
+                <cl:celldata std:sid="c-data-05b14f57"/>
+              </cl:numbereditor>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-a6e4e38d" rowindex="0" colindex="17" columnname="JUN_RATE"/>
+            <cl:gridcell std:sid="gd-cell-3c73102d" rowindex="0" colindex="18" columnname="JUL_COST">
+              <cl:numbereditor std:sid="n-editor-c8253f83" id="nbe7" spinbutton="false">
+                <cl:celldata std:sid="c-data-d66b9a63"/>
+              </cl:numbereditor>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-dd24c891" rowindex="0" colindex="19" columnname="JUL_RATE"/>
+            <cl:gridcell std:sid="gd-cell-6ed4352b" rowindex="0" colindex="20" columnname="AUG_COST">
+              <cl:numbereditor std:sid="n-editor-dd394aea" id="nbe8" spinbutton="false">
+                <cl:celldata std:sid="c-data-d6d42945"/>
+              </cl:numbereditor>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-73226c23" rowindex="0" colindex="21" columnname="AUG_RATE"/>
+            <cl:gridcell std:sid="gd-cell-60ecba31" rowindex="0" colindex="22" columnname="SEP_COST">
+              <cl:numbereditor std:sid="n-editor-77362e03" id="nbe9" spinbutton="false">
+                <cl:celldata std:sid="c-data-7863941b"/>
+              </cl:numbereditor>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-280d6ddf" rowindex="0" colindex="23" columnname="SEP_RATE"/>
+            <cl:gridcell std:sid="gd-cell-0b220ac2" rowindex="0" colindex="24" columnname="OCT_COST">
+              <cl:numbereditor std:sid="n-editor-0c4c9608" id="nbe10" spinbutton="false">
+                <cl:celldata std:sid="c-data-21041a68"/>
+              </cl:numbereditor>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-ddfd1b96" rowindex="0" colindex="25" columnname="OCT_RATE"/>
+            <cl:gridcell std:sid="gd-cell-f195453d" rowindex="0" colindex="26" columnname="NOV_COST">
+              <cl:numbereditor std:sid="n-editor-9ffcb631" id="nbe11" spinbutton="false">
+                <cl:celldata std:sid="c-data-41bf16ec"/>
+              </cl:numbereditor>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-29549ffd" rowindex="0" colindex="27" columnname="NOV_RATE"/>
+            <cl:gridcell std:sid="gd-cell-91420c04" rowindex="0" colindex="28" columnname="DEC_COST">
+              <cl:numbereditor std:sid="n-editor-18024781" id="nbe12" spinbutton="false">
+                <cl:celldata std:sid="c-data-d1f3f48a"/>
+              </cl:numbereditor>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-06395d7c" rowindex="0" colindex="29" columnname="DEC_RATE"/>
+            <cl:gridcell std:sid="gd-cell-3869c62d" rowindex="0" colindex="30" columnname="SUM_COST">
+              <cl:numbereditor std:sid="n-editor-27ba290f" id="nbe13" spinbutton="false">
+                <cl:celldata std:sid="c-data-eedf9380"/>
+              </cl:numbereditor>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-102cc85c" rowindex="0" colindex="1" columnname="EX_AGENCY"/>
+          </cl:griddetail>
+          <cl:gridrowgrouplist std:sid="grg-list-716f16b8">
+            <cl:gridrowgroup std:sid="gr-group-44c6cb7b" groupcondition="EX_NAME">
+              <cl:gridgroupfooter std:sid="grg-band-8324a516">
+                <cl:gridrow std:sid="g-row-b61319e5" height="26px"/>
+                <cl:gridrow std:sid="g-row-de4254bb" height="50px"/>
+                <cl:gridrow std:sid="g-row-194b6aeb" height="26px"/>
+                <cl:gridcell rowindex="0" colindex="0" rowspan="3" colspan="6" expr="#dmSearchParam.strYear + &quot;년도 &quot; + EX_AGENCY + '\n' + EX_NAME + &quot; 훈련생 자립지원금&quot;"/>
+                <cl:gridcell rowindex="2" colindex="6" expr="&quot;1월 신청&quot;">
+                  <cl:button std:sid="button-d80eb0ee" id="btn14" style="font-size:12px;" value="1월 신청">
+                    <cl:celldata std:sid="c-data-fe27a480" topSpacing="5" bottomSpacing="5" leftSpacing="5" rightSpacing="5"/>
+                  </cl:button>
+                </cl:gridcell>
+                <cl:gridcell rowindex="2" colindex="7" expr="&quot;&quot;"/>
+                <cl:gridcell rowindex="2" colindex="8" expr="&quot;2월 신청&quot;">
+                  <cl:button std:sid="button-aaaab1e7" id="btn15" style="font-size:12px;" value="2월 신청">
+                    <cl:celldata std:sid="c-data-91b8217a" topSpacing="5" bottomSpacing="5" leftSpacing="5" rightSpacing="5"/>
+                  </cl:button>
+                </cl:gridcell>
+                <cl:gridcell rowindex="2" colindex="9" expr="&quot;&quot;"/>
+                <cl:gridcell rowindex="2" colindex="10" expr="&quot;3월 신청&quot;">
+                  <cl:button std:sid="button-a9504616" id="btn16" style="font-size:12px;" value="3월 신청">
+                    <cl:listener std:sid="listener-44a65bb4" name="click" handler="onBtn16Click"/>
+                    <cl:celldata std:sid="c-data-5f59a55f" topSpacing="5" bottomSpacing="5" leftSpacing="5" rightSpacing="5"/>
+                  </cl:button>
+                </cl:gridcell>
+                <cl:gridcell rowindex="2" colindex="11" expr="&quot;&quot;"/>
+                <cl:gridcell rowindex="2" colindex="12" expr="&quot;4월 신청&quot;">
+                  <cl:button std:sid="button-1b19851c" id="btn17" style="font-size:12px;" value="4월 신청">
+                    <cl:listener std:sid="listener-6b2a5339" name="click" handler="onBtn17Click"/>
+                    <cl:celldata std:sid="c-data-4fae5a58" topSpacing="5" bottomSpacing="5" leftSpacing="5" rightSpacing="5"/>
+                  </cl:button>
+                </cl:gridcell>
+                <cl:gridcell rowindex="2" colindex="13" expr="&quot;&quot;"/>
+                <cl:gridcell rowindex="2" colindex="14" expr="&quot;5월 신청&quot;">
+                  <cl:button std:sid="button-7421c9ad" id="btn18" style="font-size:12px;" value="5월 신청">
+                    <cl:celldata std:sid="c-data-df0dd5b8" topSpacing="5" bottomSpacing="5" leftSpacing="5" rightSpacing="5"/>
+                  </cl:button>
+                </cl:gridcell>
+                <cl:gridcell rowindex="2" colindex="15" expr="&quot;&quot;"/>
+                <cl:gridcell rowindex="2" colindex="16" expr="&quot;6월 신청&quot;">
+                  <cl:button std:sid="button-b72d4d61" id="btn19" style="font-size:12px;" value="6월 신청">
+                    <cl:celldata std:sid="c-data-7b3fc5dc" topSpacing="5" bottomSpacing="5" leftSpacing="5" rightSpacing="5"/>
+                  </cl:button>
+                </cl:gridcell>
+                <cl:gridcell rowindex="2" colindex="17" expr="&quot;&quot;"/>
+                <cl:gridcell rowindex="2" colindex="18" expr="&quot;7월 신청&quot;">
+                  <cl:button std:sid="button-5cba0de1" id="btn20" style="font-size:12px;" value="7월 신청">
+                    <cl:celldata std:sid="c-data-0a64045a" topSpacing="5" bottomSpacing="5" leftSpacing="5" rightSpacing="5"/>
+                  </cl:button>
+                </cl:gridcell>
+                <cl:gridcell rowindex="2" colindex="19" expr="&quot;&quot;"/>
+                <cl:gridcell rowindex="2" colindex="20" expr="&quot;8월 신청&quot;">
+                  <cl:button std:sid="button-c77d94da" id="btn21" style="font-size:12px;" value="8월 신청">
+                    <cl:celldata std:sid="c-data-dc43cdbe" topSpacing="5" bottomSpacing="5" leftSpacing="5" rightSpacing="5"/>
+                  </cl:button>
+                </cl:gridcell>
+                <cl:gridcell rowindex="2" colindex="21" expr="&quot;&quot;"/>
+                <cl:gridcell rowindex="2" colindex="22" expr="&quot;9월 신청&quot;">
+                  <cl:button std:sid="button-5ac79e6b" id="btn22" style="font-size:12px;" value="9월 신청">
+                    <cl:celldata std:sid="c-data-381b3570" topSpacing="5" bottomSpacing="5" leftSpacing="5" rightSpacing="5"/>
+                  </cl:button>
+                </cl:gridcell>
+                <cl:gridcell rowindex="2" colindex="23" expr="&quot;&quot;"/>
+                <cl:gridcell rowindex="2" colindex="24" expr="&quot;10월 신청&quot;">
+                  <cl:button std:sid="button-c6d465e0" id="btn23" style="font-size:12px;" value="10월 신청">
+                    <cl:celldata std:sid="c-data-b8ec6374" topSpacing="5" bottomSpacing="5" leftSpacing="5" rightSpacing="5"/>
+                  </cl:button>
+                </cl:gridcell>
+                <cl:gridcell rowindex="2" colindex="25" expr="&quot;&quot;"/>
+                <cl:gridcell rowindex="2" colindex="26" expr="&quot;11월 신청&quot;">
+                  <cl:button std:sid="button-c649a6f4" id="btn24" style="font-size:12px;" value="11월 신청">
+                    <cl:celldata std:sid="c-data-7c19931a" topSpacing="5" bottomSpacing="5" leftSpacing="5" rightSpacing="5"/>
+                  </cl:button>
+                </cl:gridcell>
+                <cl:gridcell rowindex="2" colindex="27" expr="&quot;&quot;"/>
+                <cl:gridcell rowindex="2" colindex="28" expr="&quot;12월 신청&quot;">
+                  <cl:button std:sid="button-55a4b201" id="btn25" style="font-size:12px;" value="12월 신청">
+                    <cl:celldata std:sid="c-data-4f6d74e8" topSpacing="5" bottomSpacing="5" leftSpacing="5" rightSpacing="5"/>
+                  </cl:button>
+                </cl:gridcell>
+                <cl:gridcell rowindex="2" colindex="29" expr="&quot;&quot;"/>
+                <cl:gridcell rowindex="2" colindex="30" expr="&quot;&quot;"/>
+                <cl:gridcell rowindex="0" colindex="6" expr="&quot;1월&quot;"/>
+                <cl:gridcell rowindex="0" colindex="7" expr="&quot;&quot;"/>
+                <cl:gridcell rowindex="0" colindex="8" expr="&quot;2월&quot;"/>
+                <cl:gridcell rowindex="0" colindex="9" expr="&quot;&quot;"/>
+                <cl:gridcell rowindex="0" colindex="10" expr="&quot;3월&quot;"/>
+                <cl:gridcell rowindex="0" colindex="11" expr="&quot;&quot;"/>
+                <cl:gridcell rowindex="0" colindex="12" expr="&quot;4월&quot;"/>
+                <cl:gridcell rowindex="0" colindex="13" expr="&quot;&quot;"/>
+                <cl:gridcell rowindex="0" colindex="14" expr="&quot;5월&quot;"/>
+                <cl:gridcell rowindex="0" colindex="15" expr="&quot;&quot;"/>
+                <cl:gridcell rowindex="0" colindex="16" expr="&quot;6월&quot;"/>
+                <cl:gridcell rowindex="0" colindex="17" expr="&quot;&quot;"/>
+                <cl:gridcell rowindex="0" colindex="18" expr="&quot;7월&quot;"/>
+                <cl:gridcell rowindex="0" colindex="19" expr="&quot;&quot;"/>
+                <cl:gridcell rowindex="0" colindex="20" expr="&quot;8월&quot;"/>
+                <cl:gridcell rowindex="0" colindex="21" expr="&quot;&quot;"/>
+                <cl:gridcell rowindex="0" colindex="22" expr="&quot;9월&quot;"/>
+                <cl:gridcell rowindex="0" colindex="23" expr="&quot;&quot;"/>
+                <cl:gridcell rowindex="0" colindex="24" expr="&quot;10월&quot;"/>
+                <cl:gridcell rowindex="0" colindex="25" expr="&quot;&quot;"/>
+                <cl:gridcell rowindex="0" colindex="26" expr="&quot;11월&quot;"/>
+                <cl:gridcell rowindex="0" colindex="27" expr="&quot;&quot;"/>
+                <cl:gridcell rowindex="0" colindex="28" expr="&quot;12월&quot;"/>
+                <cl:gridcell rowindex="0" colindex="29" expr="&quot;&quot;"/>
+                <cl:gridcell rowindex="0" colindex="30" expr="&quot;총 합계&quot;"/>
+                <cl:gridcell rowindex="1" colindex="6" style="background-color:#ffe1e1;" expr="getSum(&quot;JAN_COST&quot;)">
+                  <cl:output std:sid="output-ea124e3f" id="opt18" style="text-align:right;" datatype="number" format="s#,##0">
+                    <cl:celldata std:sid="c-data-5aad468a"/>
+                  </cl:output>
+                </cl:gridcell>
+                <cl:gridcell rowindex="1" colindex="7" style="background-color:#ffe1e1;" expr="&quot;&quot;"/>
+                <cl:gridcell rowindex="1" colindex="8" style="background-color:#ffe1e1;" expr="getSum(&quot;FEB_COST&quot;)">
+                  <cl:output std:sid="output-c717bdea" id="opt19" style="text-align:right;" datatype="number" format="s#,##0">
+                    <cl:celldata std:sid="c-data-2aa732ad"/>
+                  </cl:output>
+                </cl:gridcell>
+                <cl:gridcell rowindex="1" colindex="9" style="background-color:#ffe1e1;" expr="&quot;&quot;"/>
+                <cl:gridcell rowindex="1" colindex="10" style="background-color:#ffe1e1;" expr="getSum(&quot;MAR_COST&quot;)">
+                  <cl:output std:sid="output-8ff90e86" id="opt20" style="text-align:right;" datatype="number" format="s#,##0">
+                    <cl:celldata std:sid="c-data-0076984c"/>
+                  </cl:output>
+                </cl:gridcell>
+                <cl:gridcell rowindex="1" colindex="11" style="background-color:#ffe1e1;" expr="&quot;&quot;"/>
+                <cl:gridcell rowindex="1" colindex="12" style="background-color:#ffe1e1;" expr="getSum(&quot;APR_COST&quot;)">
+                  <cl:output std:sid="output-cd550a4d" id="opt21" style="text-align:right;" datatype="number" format="s#,##0">
+                    <cl:celldata std:sid="c-data-f3ed7720"/>
+                  </cl:output>
+                </cl:gridcell>
+                <cl:gridcell rowindex="1" colindex="13" style="background-color:#ffe1e1;" expr="&quot;&quot;"/>
+                <cl:gridcell rowindex="1" colindex="14" style="background-color:#ffe1e1;" expr="getSum(&quot;MAY_COST&quot;)">
+                  <cl:output std:sid="output-449ac9cc" id="opt22" style="text-align:right;" datatype="number" format="s#,##0">
+                    <cl:celldata std:sid="c-data-b40c010d"/>
+                  </cl:output>
+                </cl:gridcell>
+                <cl:gridcell rowindex="1" colindex="15" style="background-color:#ffe1e1;" expr="&quot;&quot;"/>
+                <cl:gridcell rowindex="1" colindex="16" style="background-color:#ffe1e1;" expr="getSum(&quot;JUN_COST&quot;)">
+                  <cl:output std:sid="output-495255fd" id="opt23" style="text-align:right;" datatype="number" format="s#,##0">
+                    <cl:celldata std:sid="c-data-6f1657f8"/>
+                  </cl:output>
+                </cl:gridcell>
+                <cl:gridcell rowindex="1" colindex="17" style="background-color:#ffe1e1;" expr="&quot;&quot;"/>
+                <cl:gridcell rowindex="1" colindex="18" style="background-color:#ffe1e1;" expr="getSum(&quot;JUL_COST&quot;)">
+                  <cl:output std:sid="output-4f981036" id="opt24" style="text-align:right;" datatype="number" format="s#,##0">
+                    <cl:celldata std:sid="c-data-ad157ef9"/>
+                  </cl:output>
+                </cl:gridcell>
+                <cl:gridcell rowindex="1" colindex="19" style="background-color:#ffe1e1;" expr="&quot;&quot;"/>
+                <cl:gridcell rowindex="1" colindex="20" style="background-color:#ffe1e1;" expr="getSum(&quot;AUG_COST&quot;)">
+                  <cl:output std:sid="output-fd85ba1e" id="opt25" style="text-align:right;" datatype="number" format="s#,##0">
+                    <cl:celldata std:sid="c-data-123251fa"/>
+                  </cl:output>
+                </cl:gridcell>
+                <cl:gridcell rowindex="1" colindex="21" style="background-color:#ffe1e1;" expr="&quot;&quot;"/>
+                <cl:gridcell rowindex="1" colindex="22" style="background-color:#ffe1e1;" expr="getSum(&quot;SEP_COST&quot;)">
+                  <cl:output std:sid="output-48b22803" id="opt26" style="text-align:right;" datatype="number" format="s#,##0">
+                    <cl:celldata std:sid="c-data-ca9d6210"/>
+                  </cl:output>
+                </cl:gridcell>
+                <cl:gridcell rowindex="1" colindex="23" style="background-color:#ffe1e1;" expr="&quot;&quot;"/>
+                <cl:gridcell rowindex="1" colindex="24" style="background-color:#ffe1e1;" expr="getSum(&quot;OCT_COST&quot;)">
+                  <cl:output std:sid="output-2704f249" id="opt27" style="text-align:right;" datatype="number" format="s#,##0">
+                    <cl:celldata std:sid="c-data-0a0fb20d"/>
+                  </cl:output>
+                </cl:gridcell>
+                <cl:gridcell rowindex="1" colindex="25" style="background-color:#ffe1e1;" expr="&quot;&quot;"/>
+                <cl:gridcell rowindex="1" colindex="26" style="background-color:#ffe1e1;" expr="getSum(&quot;NOV_COST&quot;)">
+                  <cl:output std:sid="output-8f546ecd" id="opt28" style="text-align:right;" datatype="number" format="s#,##0">
+                    <cl:celldata std:sid="c-data-88a1ce19"/>
+                  </cl:output>
+                </cl:gridcell>
+                <cl:gridcell rowindex="1" colindex="27" style="background-color:#ffe1e1;" expr="&quot;&quot;"/>
+                <cl:gridcell rowindex="1" colindex="28" style="background-color:#ffe1e1;" expr="getSum(&quot;DEC_COST&quot;)">
+                  <cl:output std:sid="output-2c2ae96c" id="opt29" style="text-align:right;" datatype="number" format="s#,##0">
+                    <cl:celldata std:sid="c-data-ed7c6a55"/>
+                  </cl:output>
+                </cl:gridcell>
+                <cl:gridcell rowindex="1" colindex="29" style="background-color:#ffe1e1;" expr="&quot;&quot;"/>
+                <cl:gridcell rowindex="1" colindex="30" style="background-color:#ffe1e1;" expr="getSum(&quot;SUM_COST&quot;)">
+                  <cl:output std:sid="output-897c0b0f" id="opt30" style="text-align:right;" datatype="number" format="s#,##0">
+                    <cl:celldata std:sid="c-data-0fe7e7d7"/>
+                  </cl:output>
+                </cl:gridcell>
+              </cl:gridgroupfooter>
+            </cl:gridrowgroup>
+          </cl:gridrowgrouplist>
+        </cl:grid>
+        <cl:verticallayout std:sid="v-layout-086a8e4a"/>
+      </cl:group>
+      <cl:verticallayout std:sid="v-layout-acc44e69"/>
+    </cl:group>
+    <cl:verticallayout std:sid="v-layout-78d3fdc0" spacing="20" leftmargin="10" rightmargin="10" topmargin="20" bottommargin="10"/>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

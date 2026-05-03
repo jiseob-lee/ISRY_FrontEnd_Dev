@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-aaf88e59" version="1.0.3701">
+  <head std:sid="head-97080b39">
+    <screen std:sid="screen-ce724bd1" id="default" name="default" minwidth="1280px" width="1280px" height="620px"/>
+    <screen std:sid="screen-13076890" id="tablet" name="tablet" minwidth="700px" maxwidth="1279px" width="700px" height="667px"/>
+    <screen std:sid="screen-af77f845" id="mobile" name="mobile" maxwidth="699px" width="350px" height="525px"/>
+    <cl:model std:sid="model-89225160">
+      <cl:dataset std:sid="d-set-8ee5b63d" id="dsGrid">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-cfb63192" name="column1"/>
+          <cl:datacolumn std:sid="d-column-cc94536a" name="column2"/>
+          <cl:datacolumn std:sid="d-column-5b5c3c26" name="column3"/>
+        </cl:datacolumnlist>
+        <cl:datarowlist>
+          <cl:datarow>
+            <cl:datavalue columnname="column1"><![CDATA[테스트 그리드]]></cl:datavalue>
+            <cl:datavalue columnname="column2"><![CDATA[Y]]></cl:datavalue>
+            <cl:datavalue columnname="column3"><![CDATA[value1]]></cl:datavalue>
+          </cl:datarow>
+        </cl:datarowlist>
+      </cl:dataset>
+      <cl:dataset std:sid="d-set-4cc40553" id="dsFreeForm">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-8b77704d" name="column1"/>
+          <cl:datacolumn std:sid="d-column-5578fbc0" name="column2"/>
+          <cl:datacolumn std:sid="d-column-2f9470d0" name="column3"/>
+        </cl:datacolumnlist>
+        <cl:datarowlist>
+          <cl:datarow>
+            <cl:datavalue columnname="column1"><![CDATA[테스트 프리폼]]></cl:datavalue>
+            <cl:datavalue columnname="column2"><![CDATA[Y]]></cl:datavalue>
+            <cl:datavalue columnname="column3"><![CDATA[value1]]></cl:datavalue>
+          </cl:datarow>
+        </cl:datarowlist>
+      </cl:dataset>
+      <cl:dataset comment="게시판 검색 콤보" std:sid="d-set-bef09b83" id="dsCmbSearchCd">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-b3900d2c" name="CMMNS_CD_VALUE_NM"/>
+          <cl:datacolumn std:sid="d-column-e4ff0940" name="CMMNS_CD_VALUE"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:datamap std:sid="d-map-03062531" id="dmTime">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-e49b6e31" name="strToday"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:submission std:sid="submission-9e985f6b" id="subOnLoad" action="/noticeboard/onLoadNoticeBoard.do ">
+        <cl:responsedata dataid="dmTime"/>
+        <cl:responsedata dataid="dsCmbSearchCd"/>
+      </cl:submission>
+    </cl:model>
+    <cl:appspec/>
+  </head>
+  <body std:sid="body-688e5ea8">
+    <cl:listener std:sid="listener-2cb80ffe" name="load" handler="onBodyLoad"/>
+    <cl:udc std:sid="ud-control-e5c83eed" id="appHeader1" type="udc.com.appHeader">
+      <cl:verticaldata std:sid="v-data-47598fb6" width="1260px" height="30px"/>
+    </cl:udc>
+    <cl:group std:sid="group-a38ae378" id="grpSearch">
+      <std:metadata>
+        <std:property key="template-uuid" value="55b42398-4a20-4546-9f1d-e729a6dbc23e"/>
+        <std:property key="template-rev" value="9"/>
+      </std:metadata>
+      <cl:verticaldata std:sid="v-data-0d302c43" width="1260px" height="52px" autosize="height"/>
+      <cl:group std:sid="group-c4bb8cfb" id="grpSearchContents" class="search-box">
+        <std:metadata>
+          <std:property key="template-uuid" value="8261d248-7445-4fde-825b-33b3e0e8494f"/>
+          <std:property key="template-rev" value="1"/>
+        </std:metadata>
+        <cl:verticaldata std:sid="v-data-acf00f0a" width="1380px" height="47px" autosize="height"/>
+        <cl:output std:sid="output-5de3e773" id="optSearch" class="label require" value="검색조건">
+          <cl:formdata std:sid="f-data-5cf6cbf2" row="0" col="0"/>
+        </cl:output>
+        <cl:group std:sid="group-88e6d883" id="grp2">
+          <cl:formdata std:sid="f-data-f5d708ca" row="0" col="1"/>
+          <cl:combobox std:sid="c-box-3a108ac2" id="cmbSearch" maxvisibleitems="5" preventinput="true">
+            <cl:formdata std:sid="f-data-5054d3d2" row="0" col="0"/>
+            <cl:itemset datasetid="dsCmbSearchCd" label="CMMNS_CD_VALUE_NM" value="CMMNS_CD_VALUE"/>
+          </cl:combobox>
+          <cl:inputbox std:sid="i-box-8aeb0199" id="ipbSearch" fieldLabel="검색조건" value="예시를 위한 기본값 적용" showclearbutton="true" placeholder="검색어를 입력하세요">
+            <cl:attribute name="autoKeydownSearch" value="Y"/>
+            <cl:attribute name="required" value="Y"/>
+            <cl:formdata std:sid="f-data-a0b2a82a" row="0" col="1"/>
+          </cl:inputbox>
+          <cl:formlayout std:sid="f-layout-7c48b6d5" scrollable="false" hspace="5px" vspace="0px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px">
+            <cl:rows length="1" unit="FRACTION"/>
+            <cl:columns length="110" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="1" unit="FRACTION"/>
+          </cl:formlayout>
+        </cl:group>
+        <cl:output std:sid="output-57f267fb" id="opt3" value="(화면에서 검색어에 필수 값 체크할 일은 없겠지만 테스트를 위해 적용합니다.)">
+          <cl:formdata std:sid="f-data-f4f679ce" row="0" col="2" rowspan="1" colspan="4"/>
+        </cl:output>
+        <cl:udc std:sid="ud-control-4532cbd0" id="btnSearch" type="udc.com.comBtnSearch">
+          <cl:formdata std:sid="f-data-6475e91e" row="0" col="6"/>
+        </cl:udc>
+        <cl:formlayout std:sid="f-layout-6cc88416" hspace="10px" vspace="4px" top-margin="10px" right-margin="10px" bottom-margin="10px" left-margin="10px" hseparatorwidth="0">
+          <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="100" unit="PIXEL" autoSizing="true" shadetype="NONE" shadecolor="#f5f6fa" minlength="0"/>
+          <cl:columns length="3" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#ffffff" minlength="0"/>
+          <cl:columns length="100" unit="PIXEL" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#f5f6fa" minlength="0"/>
+          <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#ffffff" minlength="0"/>
+          <cl:columns length="100" unit="PIXEL" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="90" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:verticallayout std:sid="v-layout-5bd5fa9c" spacing="10"/>
+    </cl:group>
+    <cl:group std:sid="group-f50dfb25" id="grpData">
+      <cl:verticaldata std:sid="v-data-f99a1d9b" width="1260px" height="617px"/>
+      <cl:group std:sid="group-97551886" id="grpCont">
+        <cl:verticaldata std:sid="v-data-839a227c" width="625px" height="475px" autosize="height"/>
+        <cl:group std:sid="group-8696ecbc" id="grpInfo" class="info-form-box">
+          <std:metadata>
+            <std:property key="template-uuid" value="a9405148-ff01-4e5d-8a4b-4da783afaf6a"/>
+            <std:property key="template-rev" value="4"/>
+          </std:metadata>
+          <cl:formdata std:sid="f-data-ef58f5e9" row="0" col="0" rowspan="1" colspan="2"/>
+          <cl:output std:sid="output-5bb50737" id="opt1" class="info-title" value="안내">
+            <cl:formdata std:sid="f-data-2dfa2c3f" row="0" col="0"/>
+          </cl:output>
+          <cl:output std:sid="output-ee236c29" id="opt2" class="info-contents" value="화면 개발시 유효성 체크, 변경값 체크 등 기본 로직을 테스트하는 예제입니다.&#xD;&#xA;일반적으로 조회, 저장 동작에서 활용되며 화면 로직에 따라 데이터가 변경되는 부분에서 처리해주셔야 합니다. &#xD;&#xA;화면 레이아웃은 테스트를 위해 작성하였으며 기본 기능만 참고하시기 바랍니다.&#xD;&#xA;공통 테스트 방법 : 검색조건 인풋박스의 데이터를 지운 후 조회 버튼을 클릭합니다.">
+            <cl:formdata std:sid="f-data-adff53a8" row="0" col="1"/>
+          </cl:output>
+          <cl:formlayout std:sid="f-layout-761edb95" scrollable="false" hspace="0px" vspace="0px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px">
+            <cl:rows length="1" unit="FRACTION" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="90" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="1" unit="FRACTION"/>
+          </cl:formlayout>
+        </cl:group>
+        <cl:output std:sid="output-63d62c3a" id="opt6" style="font-weight:bold;" value="STEP1 : 그리드 데이터 값을 변경하고 조회버튼 클릭시 변경된값 안내용 confirm창 호출">
+          <cl:formdata std:sid="f-data-9690914a" row="1" col="0"/>
+        </cl:output>
+        <cl:output std:sid="output-c782c75d" id="opt11" style="font-weight:bold;" value="STEP1 : 프리폼 데이터 값을 변경하고 조회버튼 클릭시 변경된값 안내용 confirm창 호출">
+          <cl:formdata std:sid="f-data-02eb6486" row="1" col="1"/>
+        </cl:output>
+        <cl:output std:sid="output-b9b8c345" id="opt4" style="font-weight:bold;" value="STEP2 : 그리드 데이터를 변경하지 않고 그리드 저장 버튼 클릭시 변경된 데이터가 없습니다 alert 호출">
+          <cl:formdata std:sid="f-data-e0258cff" row="2" col="0"/>
+        </cl:output>
+        <cl:output std:sid="output-8df53d25" id="opt12" style="font-weight:bold;" value="STEP2 : 프리폼 데이터를 변경하지 않고 프리폼 저장 버튼 클릭시 변경된 데이터가 없습니다 alert 호출">
+          <cl:formdata std:sid="f-data-5304bc8c" row="2" col="1"/>
+        </cl:output>
+        <cl:output std:sid="output-30516eb9" id="opt5" style="font-weight:bold;" value="STEP3 : 추가 버튼을 통해 그리드 행을 추가하고 그리드 저장버튼 클릭시 인풋박스 컬럼 유효성 체크">
+          <cl:formdata std:sid="f-data-313b6978" row="3" col="0"/>
+        </cl:output>
+        <cl:output std:sid="output-956b6fa4" id="opt13" style="font-weight:bold;" value="STEP3 : 인풋박스 필드 값을 제거하고 프리폼 저장 클릭시 유효성 체크">
+          <cl:formdata std:sid="f-data-2c761a51" row="3" col="1"/>
+        </cl:output>
+        <cl:output std:sid="output-9a03acb5" id="opt7" style="font-weight:bold;" value="그리드 적용 속성 : 인풋박스 헤더 스타일 클래스 -> require, 인풋박스 컨트롤 사용자 속성 require -> &quot;Y&quot;">
+          <cl:formdata std:sid="f-data-a4eba448" row="4" col="0"/>
+        </cl:output>
+        <cl:output std:sid="output-4091dc06" id="opt14" style="font-weight:bold;" value="프리폼 적용 속성 : grpFreeFrom 데이터 로우 컨텍스트 바인딩, 인풋 박스 라벨 스타일 :require, 컨트롤 사용자 속성 require -> &quot;Y&quot;&#xD;&#xA;">
+          <cl:formdata std:sid="f-data-1334d5e1" row="4" col="1"/>
+        </cl:output>
+        <cl:output std:sid="output-fc51a1a8" id="opt15" style="color:#ff1a1a; font-weight:bold;" value="※ 주의사항 : 프리폼 영역에 데이터 로우 컨텍스트로 바인딩 하지않고 데이터 셋 컬럼을 바인딩하여&#xD;&#xA;컨트롤에 set:dataset/0/column1 이런식으로 개별 바인딩할 경우 공통 유효성 체크를 할 수 없습니다.&#xD;&#xA;위의 경우 바인딩된 데이터 셋의 isModified를 사용해야하나 불편하기 때문에 데이터 로우 컨텍스트를 사용하시기 바랍니다.&#xD;&#xA;&#xD;&#xA;데이터 로우 컨텍스트 바인딩 방법 -> 프리폼 선택 > Propertise > 바인딩 > 문맥 더블클릭 > 데이터 로우 컨텍스트 바인딩">
+          <cl:formdata std:sid="f-data-dc510c02" row="5" col="1"/>
+        </cl:output>
+        <cl:group std:sid="group-8edc7192" id="grpGrdTitle">
+          <cl:formdata std:sid="f-data-39113542" row="6" col="0" rowspan="1" colspan="1"/>
+          <cl:udc std:sid="ud-control-1f67f39f" id="comGridTitle1" type="udc.com.comTitle">
+            <cl:formdata std:sid="f-data-214ecd8e" row="0" col="0"/>
+            <cl:property name="ctrl" value="grdList" type="control"/>
+          </cl:udc>
+          <cl:udc std:sid="ud-control-a4509643" id="comBtnGrid1" type="udc.com.comBtnGrid">
+            <cl:formdata std:sid="f-data-3f194749" row="0" col="1"/>
+            <cl:property name="grid" value="grdList" type="control"/>
+            <cl:property name="visibleSaveButton" value="false" type="boolean"/>
+          </cl:udc>
+          <cl:formlayout std:sid="f-layout-d5a2615f" scrollable="false">
+            <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="1" unit="FRACTION"/>
+            <cl:columns length="65" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          </cl:formlayout>
+        </cl:group>
+        <cl:udc std:sid="ud-control-91e9c184" id="comFormTitle1" type="udc.com.comFormTitle">
+          <cl:formdata std:sid="f-data-e799a2ad" row="6" col="1"/>
+          <cl:property name="title" value="프리폼 테스트" type="string"/>
+        </cl:udc>
+        <cl:grid std:sid="grid-a17eb755" id="grdList" fieldLabel="그리드 테스트" datasetid="dsGrid">
+          <cl:formdata std:sid="f-data-a2eeec05" row="7" col="0"/>
+          <cl:gridcolumn std:sid="g-column-9731aa92" width="40px"/>
+          <cl:gridcolumn std:sid="g-column-adb31bef" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-0ad7651f"/>
+          <cl:gridcolumn std:sid="g-column-b0201c1c"/>
+          <cl:gridcolumn std:sid="g-column-a6b914f0"/>
+          <cl:gridheader std:sid="gh-band-5c1b2022">
+            <cl:gridrow std:sid="g-row-ee30cae1" height="26px"/>
+            <cl:gridcell std:sid="gh-cell-e502aeab" rowindex="0" colindex="0" sortable="false" filterable="false" columntype="checkbox"/>
+            <cl:gridcell std:sid="gh-cell-89e5e22f" rowindex="0" colindex="1" sortable="false" filterable="false"/>
+            <cl:gridcell std:sid="gh-cell-cd6dd9bd" rowindex="0" colindex="2" class="require" targetcolumnname="column1" sortable="false" filterable="false" text="인풋박스"/>
+            <cl:gridcell std:sid="gh-cell-a5249974" rowindex="0" colindex="3" targetcolumnname="column2" sortable="false" filterable="false" text="체크박스"/>
+            <cl:gridcell std:sid="gh-cell-b5a1f39e" rowindex="0" colindex="4" targetcolumnname="column3" sortable="false" filterable="false" text="콤보박스"/>
+          </cl:gridheader>
+          <cl:griddetail std:sid="gd-band-eda1a621">
+            <cl:gridrow std:sid="g-row-2a969f39" height="26px"/>
+            <cl:gridcell std:sid="gd-cell-6ab03d8f" rowindex="0" colindex="0" columntype="checkbox"/>
+            <cl:gridcell std:sid="gd-cell-14d09c19" rowindex="0" colindex="1" columntype="rowindex"/>
+            <cl:gridcell std:sid="gd-cell-7b62a71d" rowindex="0" colindex="2" columnname="column1">
+              <cl:inputbox std:sid="i-box-e7f9cc29" id="ipb1">
+                <cl:attribute name="required" value="Y"/>
+                <cl:celldata std:sid="c-data-faa2f5cf"/>
+              </cl:inputbox>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-9283012b" rowindex="0" colindex="3" columnname="column2">
+              <cl:checkbox std:sid="c-box-d91100fd" id="cbx1" style="text-align:center;" truevalue="Y" falsevalue="N">
+                <cl:celldata std:sid="c-data-0bb6d7fb"/>
+              </cl:checkbox>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-ab975d04" rowindex="0" colindex="4" columnname="column3">
+              <cl:combobox std:sid="c-box-28c20e81" id="cmb2">
+                <cl:celldata std:sid="c-data-0fe75b26"/>
+                <cl:item std:sid="t-item-bc656174" label="label1" value="value1"/>
+                <cl:item std:sid="t-item-043d5588" label="label2" value="value2"/>
+                <cl:item std:sid="t-item-70accbee" label="label3" value="value3"/>
+              </cl:combobox>
+            </cl:gridcell>
+          </cl:griddetail>
+        </cl:grid>
+        <cl:group std:sid="group-b0ad7ee6" id="grp3" class="form-box-cover">
+          <cl:formdata std:sid="f-data-4aff6d4b" row="7" col="1"/>
+          <cl:group std:sid="group-7a4d0f5c" id="grpFreeForm" class="form-box" fieldLabel="프리폼 테스트">
+            <std:metadata>
+              <std:property key="template-uuid" value="5f7fdd95-c517-49a0-9153-bf74189f321e"/>
+              <std:property key="template-rev" value="3"/>
+            </std:metadata>
+            <cl:datarowcontext datacontrolid="dsFreeForm"/>
+            <cl:verticaldata std:sid="v-data-129c6a19" width="1380px" height="73px" autosize="height"/>
+            <cl:inputbox std:sid="i-box-43d876ba" id="ipb2" fieldLabel="인풋박스" showclearbutton="true">
+              <cl:attribute name="required" value="Y"/>
+              <cl:relativebind property="value" columnname="column1"/>
+              <cl:formdata std:sid="f-data-0bc429d0" row="0" col="1" rowspan="1" colspan="3"/>
+            </cl:inputbox>
+            <cl:checkbox std:sid="c-box-75d74a14" id="cbx2" style="text-align:center;" truevalue="Y" falsevalue="N">
+              <cl:relativebind property="value" columnname="column2"/>
+              <cl:formdata std:sid="f-data-d6cc40ed" row="1" col="1"/>
+            </cl:checkbox>
+            <cl:combobox std:sid="c-box-604aa43a" id="cmb1">
+              <cl:relativebind property="value" columnname="column3"/>
+              <cl:formdata std:sid="f-data-41d5de91" row="1" col="3"/>
+              <cl:item std:sid="t-item-047ff98f" label="label1" value="value1"/>
+              <cl:item std:sid="t-item-6f1c6997" label="label2" value="value2"/>
+              <cl:item std:sid="t-item-67d6426a" label="label3" value="value3"/>
+            </cl:combobox>
+            <cl:output std:sid="output-e663a67a" id="opt8" class="label require" value="인풋박스">
+              <cl:formdata std:sid="f-data-5bda6bcf" row="0" col="0"/>
+            </cl:output>
+            <cl:output std:sid="output-9aa76917" id="opt9" class="label" value="체크박스">
+              <cl:formdata std:sid="f-data-e7e152ab" row="1" col="0"/>
+            </cl:output>
+            <cl:output std:sid="output-0b2a7fde" id="opt10" class="label" value="콤보박스">
+              <cl:formdata std:sid="f-data-96e179ad" row="1" col="2"/>
+            </cl:output>
+            <cl:formlayout std:sid="f-layout-7b7d7566" hspace="10px" vspace="8px" top-margin="4px" right-margin="5px" bottom-margin="4px" left-margin="5px" hseparatorwidth="1" hseparatortype="BY_CLASS">
+              <cl:rows length="25" unit="PIXEL" autoSizing="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+              <cl:rows length="25" unit="PIXEL" autoSizing="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+              <cl:columns length="90" unit="PIXEL" autoSizing="true" hidden="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+              <cl:columns length="1" unit="FRACTION"/>
+              <cl:columns length="90" unit="PIXEL" autoSizing="true" hidden="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+              <cl:columns length="1" unit="FRACTION"/>
+            </cl:formlayout>
+          </cl:group>
+          <cl:verticallayout std:sid="v-layout-c1defb9d"/>
+        </cl:group>
+        <cl:formlayout std:sid="f-layout-6d5ca541" scrollable="false">
+          <cl:rows length="40" unit="PIXEL" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:rows length="25" unit="PIXEL" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:rows length="25" unit="PIXEL" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:rows length="250" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="1" unit="FRACTION"/>
+          <cl:columns length="1" unit="FRACTION"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:verticallayout std:sid="v-layout-49900d0b" spacing="20"/>
+    </cl:group>
+    <cl:group std:sid="group-11c78179" id="grpFltBtns" class="floating-form-box">
+      <cl:verticaldata std:sid="v-data-1890b518" width="1260px" height="48px" autosize="none"/>
+      <cl:group std:sid="group-69438e5b" id="grpBtns">
+        <cl:verticaldata std:sid="v-data-9e8c1544" width="860px" height="28px" autosize="none"/>
+        <cl:button std:sid="button-782fb939" id="btnSave" class="btn-primary" value="그리드 저장">
+          <cl:listener std:sid="listener-062ae3ef" name="click" handler="onBtnSaveClick"/>
+          <cl:flowlayoutdata std:sid="f-data-bd0108e7" width="90px" height="100%" autosize="none"/>
+        </cl:button>
+        <cl:button std:sid="button-0fe60195" id="btnSave2" class="btn-primary" value="프리폼 저장">
+          <cl:listener std:sid="listener-4b632b66" name="click" handler="onBtnSave2Click"/>
+          <cl:flowlayoutdata std:sid="f-data-2d25cc9c" width="90px" height="28px" autosize="none"/>
+        </cl:button>
+        <cl:flowlayout std:sid="f-layout-294af12a" scrollable="false" vspacing="0" halign="right" valign="middle"/>
+      </cl:group>
+      <cl:verticallayout std:sid="v-layout-8f0b0a82" scrollable="false" leftmargin="20" rightmargin="20" topmargin="10" bottommargin="10"/>
+    </cl:group>
+    <cl:verticallayout std:sid="v-layout-744ac293" spacing="20" leftmargin="10" rightmargin="10" topmargin="20" bottommargin="10"/>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

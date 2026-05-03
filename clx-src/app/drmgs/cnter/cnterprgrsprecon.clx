@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-36df8d65" version="1.0.3334">
+  <head std:sid="head-6f7da6ff">
+    <std:metadata>
+      <std:property key="template-file" value="templates/일반/확장/혼합/03_프리폼 + 탭.clx"/>
+    </std:metadata>
+    <screen std:sid="screen-883d295c" id="default" name="default" minwidth="1280px" width="1280px" height="622px" useCustomHeight="true" customHeight="1000" customWidth="800"/>
+    <screen std:sid="screen-39d541db" id="tablet" name="tablet" minwidth="700px" maxwidth="1279px" width="700px" height="667px"/>
+    <screen std:sid="screen-a44558be" id="mobile" name="mobile" maxwidth="699px" width="350px" height="525px" customHeight="600" customWidth="800"/>
+    <cl:model std:sid="model-87e54bdf">
+      <cl:dataset std:sid="d-set-3beefc06" id="dsCtpvCnterList" altercolumnlayout="server">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="번호" std:sid="d-column-8bb42f48" name="NO"/>
+          <cl:datacolumn comment="시도" std:sid="d-column-dfc3998e" name="CTPV"/>
+          <cl:datacolumn comment="센터명" std:sid="d-column-6bc88f8e" name="CNTER_NM"/>
+          <cl:datacolumn comment="진행현황" std:sid="d-column-dc5826fb" name="PRGRS_PRECON"/>
+          <cl:datacolumn comment="최종제출" std:sid="d-column-572021d2" name="LAST_SBMSN"/>
+          <cl:datacolumn comment="합계" std:sid="d-column-ddf3f83b" name="SUM"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:dataset std:sid="d-set-0a60b82a" id="dsSggCnterList">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="번호" std:sid="d-column-3626d01e" name="NO"/>
+          <cl:datacolumn comment="시도" std:sid="d-column-33b7178a" name="CTPV"/>
+          <cl:datacolumn comment="센터명" std:sid="d-column-222811e3" name="CNTER_NM"/>
+          <cl:datacolumn comment="진행현황" std:sid="d-column-3f74934f" name="PRGRS_PRECON"/>
+          <cl:datacolumn comment="최종제출" std:sid="d-column-8a3a0a5f" name="LAST_SBMSN"/>
+          <cl:datacolumn comment="합계" std:sid="d-column-4663302d" name="SUM"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:datamap std:sid="d-map-b4343b6b" id="dmSearch"/>
+      <cl:submission std:sid="submission-dbc0b0ac" id="subOnload" action="/sample/loadSample.do"/>
+      <cl:submission std:sid="submission-1f51737d" id="subList" action="/sample/loadSample.do"/>
+    </cl:model>
+    <cl:appspec dev-comment="1. 영역 아이디 고정적용&#xD;&#xA;  1) 조회 그룹(버티컬 레이아웃) : grpSearch&#xD;&#xA;    - 조회버튼 그룹 : grpSearchBtn&#xD;&#xA;    - 초기화 버튼 : btnReset&#xD;&#xA;    - 조회버튼 : btnSearch&#xD;&#xA; &#xD;&#xA;  2) 컨텐츠 그룹(버티컬 레이아웃) : grpData&#xD;&#xA;    " title="센터별 진행현황(시도/시군구)"/>
+  </head>
+  <body std:sid="body-0da808ad">
+    <cl:listener std:sid="listener-f85e3313" name="load" handler="onBodyLoad"/>
+    <cl:udc std:sid="ud-control-8b09f4bc" id="appheader" type="udc.com.appHeader">
+      <cl:verticaldata std:sid="v-data-56107d50" width="500px" height="30px"/>
+    </cl:udc>
+    <cl:group std:sid="group-9470f8e8" id="grpData">
+      <cl:verticaldata std:sid="v-data-da33cf00" width="501px" height="759px" autosize="height"/>
+      <cl:tabfolder std:sid="t-folder-8957cfde" id="tab">
+        <cl:verticaldata std:sid="v-data-94fd6356" width="320px" height="675px" autosize="height"/>
+        <cl:tabitem std:sid="t-item-eb15e22f" selected="true" text="시도 센터">
+          <cl:group std:sid="group-0d87b370" id="grpTabData1">
+            <std:metadata>
+              <std:property key="locked" value="true"/>
+            </std:metadata>
+            <cl:embeddedapp std:sid="e-app-4f9a82f3" id="embapp1" src="cnterprgrsprecon1.clx">
+              <cl:verticaldata std:sid="v-data-2b73fb64" width="320px" height="352px" autosize="height"/>
+            </cl:embeddedapp>
+            <cl:verticallayout std:sid="v-layout-e4edfd29" spacing="5" leftmargin="0" rightmargin="0" topmargin="0" bottommargin="0"/>
+          </cl:group>
+        </cl:tabitem>
+        <cl:tabitem std:sid="t-item-00c78c75" text="시군구센터">
+          <cl:group std:sid="group-5b061c5f" id="grpTabData2">
+            <std:metadata>
+              <std:property key="locked" value="true"/>
+            </std:metadata>
+            <cl:embeddedapp std:sid="e-app-6018cc7b" id="embapp2" src="cnterprgrsprecon2.clx">
+              <cl:verticaldata std:sid="v-data-cef8096d" width="1238px" height="352px" autosize="height"/>
+            </cl:embeddedapp>
+            <cl:verticallayout std:sid="v-layout-b8f9f659" spacing="5" leftmargin="0" rightmargin="0" topmargin="0" bottommargin="0"/>
+          </cl:group>
+        </cl:tabitem>
+        <cl:tabitem std:sid="t-item-11e61a3c" text="시도센터-종사자">
+          <std:metadata>
+            <std:property key="is-active-item" value="true"/>
+          </std:metadata>
+          <cl:group std:sid="group-3cdc7ae3" id="grp1">
+            <std:metadata>
+              <std:property key="locked" value="true"/>
+            </std:metadata>
+            <cl:embeddedapp std:sid="e-app-3a4159c7" id="embapp3" src="cnterprgrsprecon3.clx">
+              <cl:verticaldata std:sid="v-data-edae12e9" width="1238px" height="635px" autosize="height"/>
+            </cl:embeddedapp>
+            <cl:verticallayout std:sid="v-layout-3ceb44a1"/>
+          </cl:group>
+        </cl:tabitem>
+        <cl:tabitem std:sid="t-item-c709be33" text="시군구센터-종사자">
+          <cl:group std:sid="group-4c52e469" id="grpTabData4">
+            <std:metadata>
+              <std:property key="locked" value="true"/>
+            </std:metadata>
+            <cl:embeddedapp std:sid="e-app-c77adb81" id="embapp4" src="cnterprgrsprecon4.clx">
+              <cl:verticaldata std:sid="v-data-d6c4c4e7" width="1238px" height="352px" autosize="height"/>
+            </cl:embeddedapp>
+            <cl:verticallayout std:sid="v-layout-bbb2a840"/>
+          </cl:group>
+        </cl:tabitem>
+      </cl:tabfolder>
+      <cl:verticallayout std:sid="v-layout-73f34167" scrollable="false" spacing="20"/>
+    </cl:group>
+    <cl:verticallayout std:sid="v-layout-78d3fdc0" spacing="20" leftmargin="10" rightmargin="10" topmargin="20" bottommargin="10"/>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

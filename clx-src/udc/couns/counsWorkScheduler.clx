@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-ca253d63" version="1.0.0.0">
+  <head std:sid="head-e6d1b359">
+    <title>counsWorkScheduler</title>
+    <screen std:sid="screen-68d98682" id="default" name="default" minwidth="1024px" width="1024px" height="768px" customHeight="600" customWidth="800"/>
+    <screen std:sid="screen-2962a4d8" id="tablet" name="tablet" minwidth="500px" maxwidth="1023px" width="500px" height="667px"/>
+    <screen std:sid="screen-c3aed4b7" id="mobile" name="mobile" maxwidth="499px" width="350px" height="525px"/>
+    <cl:model std:sid="model-ede0cc5c"/>
+    <cl:appspec dev-description="업무 스케줄러 컴포넌트">
+      <cl:property name="dataSet" type="control" std:desc="[Control] 바인딩할 데이터셋"/>
+      <cl:property name="scheldulerType" type="enumeration" default="workTime" std:desc="[Enum] 스케쥴러 타입(workTime, counselorWork : 스크롤 형식,  count, default : 고정 형식)">
+        <cl:available-value>workTime</cl:available-value>
+        <cl:available-value>counselorWork</cl:available-value>
+        <cl:available-value>counsCount</cl:available-value>
+        <cl:available-value>default</cl:available-value>
+      </cl:property>
+      <cl:property name="colConsName" type="string" std:desc="[String] 상담사 이름 컬럼명(불필요시 빈값)"/>
+      <cl:property name="colYearMonth" type="string" std:desc="[String] 조회 년월 컬럼명(컬럼 미존재시 데이터)"/>
+      <cl:property name="colDate" type="string" std:desc="[String] 날짜 컬럼명(상담년월일 등, format : YYYYMMDD)"/>
+      <cl:property name="colValData" type="string" std:desc="[String] 값 컬럼명(순서 : 시작시간, 종료시간, 게시판 여부, 채팅 여부, 건수 등 / 구분자 ,)"/>
+      <cl:property name="colHoliYn" type="string" std:desc="[String] 휴가 유무"/>
+      <cl:property name="colHoliReason" type="string" std:desc="[String] 휴가 사유"/>
+      <cl:property name="startDayOfWeek" type="enumeration" default="일" std:desc="[Enum] 달력의 시작 요일 (default : 일)">
+        <cl:available-value>일</cl:available-value>
+        <cl:available-value>월</cl:available-value>
+        <cl:available-value>화</cl:available-value>
+        <cl:available-value>수</cl:available-value>
+        <cl:available-value>목</cl:available-value>
+        <cl:available-value>금</cl:available-value>
+        <cl:available-value>토</cl:available-value>
+      </cl:property>
+      <cl:property name="showInsertButton" type="boolean" default="true" std:desc="[Boolean] 캘린더 날짜에서 입력 버튼 표시여부"/>
+      <cl:property name="useItemClickEvent" type="boolean" default="true" std:desc="[Boolean] 아이템 클릭 이벤트 사용여부(마우스 포인터, 툴팁 값이 변경됩니다)"/>
+      <cl:property name="useDayClickEvent" type="boolean" default="true" std:desc="[Boolean] 날짜 클릭 이벤트 사용여부(마우스 포인터, 툴팁 값이 변경됩니다)"/>
+      <cl:property name="useHolidayColor" type="boolean" default="true" std:desc="[Boolean] 캘린더 휴일색상 변경 여부"/>
+      <cl:property name="useRowDivisionColor" type="boolean" default="true" std:desc="[Boolean] 로우 구분에 따른 배경색상 변경 여부"/>
+      <cl:property name="itemTextAlign" type="enumeration" default="left" std:desc="[Enum] 아이템의 텍스트 위치">
+        <cl:available-value>left</cl:available-value>
+        <cl:available-value>center</cl:available-value>
+        <cl:available-value>right</cl:available-value>
+      </cl:property>
+      <cl:event name="insert-click" type="cpr.events.CAppEvent" std:desc="등록버튼 클릭 이벤트(날짜 컨텐츠 좌측 상단, 이벤트 데이터 : e.userData)"/>
+      <cl:event name="day-click" type="cpr.events.CAppEvent" std:desc="날짜버튼 클릭 이벤트(날짜 컨텐츠 우측 상단, 이벤트 데이터 : e.userData)"/>
+      <cl:event name="item-click" type="cpr.events.CAppEvent" std:desc="아이템 클릭 이벤트(상담사, 상담시간 , 이벤트 데이터 : e.userData)"/>
+    </cl:appspec>
+  </head>
+  <body std:sid="body-78e4ec2d" style="top:0px; left:0px; width:1400px; height:530px;" class="form-box">
+    <cl:listener std:sid="listener-b7aedc93" name="property-change" handler="onBodyPropertyChange"/>
+    <cl:listener std:sid="listener-cebf806f" name="before-draw" handler="onBodyBeforeDraw"/>
+    <cl:listener std:sid="listener-3c2fa08f" name="load" handler="onBodyLoad"/>
+    <cl:output std:sid="output-e50865c0" id="optHeaderDay1" style="font-weight:bold; text-align:center;" fieldLabel="일요일" tooltip="일요일" value="일">
+      <cl:formdata std:sid="f-data-1649e7e8" row="0" col="0"/>
+    </cl:output>
+    <cl:output std:sid="output-91f1652d" id="optHeaderDay2" style="font-weight:bold; text-align:center;" fieldLabel="월요일" tooltip="월요일" value="월">
+      <cl:formdata std:sid="f-data-f10fd2d7" row="0" col="1"/>
+    </cl:output>
+    <cl:output std:sid="output-227f95a6" id="optHeaderDay3" style="font-weight:bold; text-align:center;" fieldLabel="화요일" tooltip="화요일" value="화">
+      <cl:formdata std:sid="f-data-12c584cd" row="0" col="2"/>
+    </cl:output>
+    <cl:output std:sid="output-a85792a4" id="optHeaderDay4" style="font-weight:bold; text-align:center;" fieldLabel="수요일" tooltip="수요일" value="수">
+      <cl:formdata std:sid="f-data-74aea9a4" row="0" col="3"/>
+    </cl:output>
+    <cl:output std:sid="output-8add48a0" id="optHeaderDay5" style="font-weight:bold; text-align:center;" fieldLabel="목요일" tooltip="목요일" value="목">
+      <cl:formdata std:sid="f-data-a6f4f548" row="0" col="4"/>
+    </cl:output>
+    <cl:output std:sid="output-512d8efa" id="optHeaderDay6" style="font-weight:bold; text-align:center;" fieldLabel="금요일" tooltip="금요일" value="금">
+      <cl:formdata std:sid="f-data-7b02ef4f" row="0" col="5"/>
+    </cl:output>
+    <cl:output std:sid="output-5cfe4262" id="optHeaderDay7" style="font-weight:bold; text-align:center;" fieldLabel="토요일" tooltip="토요일" value="토">
+      <cl:formdata std:sid="f-data-17ebf10f" row="0" col="6"/>
+    </cl:output>
+    <cl:formlayout std:sid="f-layout-fa09b71c" hspace="0px" vspace="0px" hseparatorwidth="1" hseparatortype="BY_CLASS" vseparatorwidth="1" vseparatortype="BY_CLASS">
+      <cl:rows length="30" unit="PIXEL" autoSizing="false" hidden="false" shadetype="BY_CLASS" shadecolor="#e4e6ec" minlength="0"/>
+      <cl:rows length="1" unit="FRACTION" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="100"/>
+      <cl:rows length="1" unit="FRACTION" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="100"/>
+      <cl:rows length="1" unit="FRACTION" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="100"/>
+      <cl:rows length="1" unit="FRACTION" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="100"/>
+      <cl:rows length="1" unit="FRACTION" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="100"/>
+      <cl:rows length="1" unit="FRACTION" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="100"/>
+      <cl:columns length="1" unit="FRACTION"/>
+      <cl:columns length="1" unit="FRACTION"/>
+      <cl:columns length="1" unit="FRACTION"/>
+      <cl:columns length="1" unit="FRACTION"/>
+      <cl:columns length="1" unit="FRACTION"/>
+      <cl:columns length="1" unit="FRACTION"/>
+      <cl:columns length="1" unit="FRACTION"/>
+    </cl:formlayout>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

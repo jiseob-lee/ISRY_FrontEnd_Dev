@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-91a56774" version="1.0.3309">
+  <head std:sid="head-a2612824">
+    <screen std:sid="screen-cba6d864" id="eXFrame" name="eXFrame" minwidth="1320px" width="1320px" height="680px"/>
+    <screen std:sid="screen-72e2bc6b" id="default" name="default" minwidth="1020px" maxwidth="1319px" width="1020px" height="540px"/>
+    <screen std:sid="screen-11faeeef" id="tablet" name="tablet" minwidth="760px" maxwidth="1019px" width="760px" height="820px"/>
+    <screen std:sid="screen-678cba6a" id="mobile" name="mobile" maxwidth="759px" width="320px" height="568px"/>
+    <cl:model std:sid="model-743488db">
+      <cl:dataset comment="메가 메뉴" std:sid="d-set-8a024744" id="dsMenuList">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-14f62c0e" name="MENU_NO"/>
+          <cl:datacolumn std:sid="d-column-33adef11" name="MENU_NM"/>
+          <cl:datacolumn std:sid="d-column-1dc35452" name="UP_MENU_ID"/>
+          <cl:datacolumn std:sid="d-column-988dad8a" name="TOP_MENU_ID"/>
+          <cl:datacolumn std:sid="d-column-44c9cc9b" name="CALL_PAGE"/>
+          <cl:datacolumn std:sid="d-column-d8f52150" name="PGM_ID"/>
+          <cl:datacolumn std:sid="d-column-3d4b66bc" name="ICON"/>
+          <cl:datacolumn std:sid="d-column-e2865015" name="MOBILE_YN"/>
+          <cl:datacolumn std:sid="d-column-1f7b09ae" name="USE_YN"/>
+          <cl:datacolumn std:sid="d-column-106f5f0c" name="RIGHT_CREATE"/>
+          <cl:datacolumn std:sid="d-column-6cf89f4d" name="RIGHT_READ"/>
+          <cl:datacolumn std:sid="d-column-8fbe708c" name="RIGHT_UPDATE"/>
+          <cl:datacolumn std:sid="d-column-139567ca" name="RIGHT_DELETE"/>
+          <cl:datacolumn std:sid="d-column-7aa3b330" name="RIGHT_MANAGE"/>
+          <cl:datacolumn std:sid="d-column-28dad3d9" name="RIGHT_SAVE"/>
+          <cl:datacolumn std:sid="d-column-02933363" name="MENU_LVL"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:submission comment="메뉴를 가져온다." std:sid="submission-c99be663" id="subMenu" action="/isry/itgcm/sysmgmt/userauth/selectGrpAuth.do">
+        <cl:responsedata dataid="dsMenuList"/>
+      </cl:submission>
+    </cl:model>
+    <cl:appspec title="그룹별 권한 조회"/>
+  </head>
+  <body std:sid="body-ee6a2554">
+    <cl:listener std:sid="listener-23dc1b8b" name="load" handler="onBodyLoad"/>
+    <cl:grid std:sid="grid-426ddc32" id="grd1" style="text-align:center;" clickmode="edit" resizablecolumns="all">
+      <cl:listener std:sid="listener-af6570e9" name="row-dblclick" handler="onGrd1RowDblclick"/>
+      <cl:attribute name="isListType" value="Y"/>
+      <cl:xylayoutdata std:sid="xyl-data-9ee5915e" top="101px" left="20px" width="1237px" height="549px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+      <cl:detailstyle style="text-align:center;"/>
+      <cl:gridcolumn std:sid="g-column-63839c3d" width="50px"/>
+      <cl:gridcolumn std:sid="g-column-b38a5ada" width="150px"/>
+      <cl:gridcolumn std:sid="g-column-49febf77" visible="false"/>
+      <cl:gridheader std:sid="gh-band-2d03bb6d">
+        <cl:gridrow std:sid="g-row-d5c68393"/>
+        <cl:gridcell std:sid="gh-cell-54609744" rowindex="0" colindex="0" sortable="false" filterable="false" text="no."/>
+        <cl:gridcell std:sid="gh-cell-4678386c" rowindex="0" colindex="1" targetcolumnname="label1" sortable="false" filterable="false" text="업무 구분"/>
+        <cl:gridcell std:sid="gh-cell-6d9368ae" rowindex="0" colindex="2" targetcolumnname="value1" sortable="false" filterable="false" text="업무 ID"/>
+      </cl:gridheader>
+      <cl:griddetail std:sid="gd-band-bca862b6">
+        <cl:gridrow std:sid="g-row-e83be58a"/>
+        <cl:gridcell std:sid="gd-cell-41d420a6" rowindex="0" colindex="0" columntype="rowindex"/>
+        <cl:gridcell std:sid="gd-cell-b7884e09" rowindex="0" colindex="1" columnname="label1"/>
+        <cl:gridcell std:sid="gd-cell-223e0e8e" rowindex="0" colindex="2" columnname="value1"/>
+      </cl:griddetail>
+    </cl:grid>
+    <cl:combobox std:sid="c-box-a1a1f979" id="cmb2">
+      <cl:xylayoutdata std:sid="xyl-data-90fd68bb" top="71px" left="130px" width="200px" height="20px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+    </cl:combobox>
+    <cl:output std:sid="output-de72785f" value="메뉴 분류">
+      <cl:xylayoutdata std:sid="xyl-data-a0ddc384" top="71px" left="20px" width="100px" height="20px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+    </cl:output>
+    <cl:output std:sid="output-66145484" value="그룹별 권한 조회">
+      <cl:xylayoutdata std:sid="xyl-data-b69cfd3a" top="20px" left="20px" width="134px" height="20px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+    </cl:output>
+    <cl:xylayout std:sid="xylayout-8d2b5b56"/>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

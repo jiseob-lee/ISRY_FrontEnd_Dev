@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-a1424624" version="1.0.3388">
+  <head std:sid="head-cc896546">
+    <screen std:sid="screen-d8144050" id="default" name="default" minwidth="1280px" width="1280px" height="602px" customHeight="600" customWidth="800"/>
+    <screen std:sid="screen-30dd88bc" id="tablet" name="tablet" minwidth="700px" maxwidth="1279px" width="700px" height="667px"/>
+    <screen std:sid="screen-912f869f" id="mobile" name="mobile" maxwidth="699px" width="350px" height="525px"/>
+    <cl:model std:sid="model-2e068bde"/>
+    <cl:appspec dev-description="시간 입력 컴포넌트">
+      <cl:property name="required" type="boolean" default="false" bindable="false" std:desc="[Boolean] 필수 값 여부"/>
+      <cl:property name="startTime" type="string" bindable="true" std:desc="[String] 시작 시간"/>
+      <cl:property name="endTime" type="string" bindable="true" std:desc="[String] 종료 시간"/>
+    </cl:appspec>
+  </head>
+  <body std:sid="body-84b7e2ea" style="top:0px; left:0px; width:150px; height:25px;">
+    <cl:listener std:sid="listener-e4f49e43" name="before-draw" handler="onBodyBeforeDraw"/>
+    <cl:listener std:sid="listener-7be856c1" name="property-change" handler="onBodyPropertyChange"/>
+    <cl:group std:sid="group-968c7af4" id="grpTime" class="time-input">
+      <cl:formdata std:sid="f-data-37c9bc1d" row="0" col="0" rowspan="1" colspan="1"/>
+      <cl:dateinput std:sid="d-input-246fb049" id="dtiStartTime" fieldLabel="시작시간" hidebutton="true" mask="HH:mm" format="HHmm">
+        <cl:listener std:sid="listener-a687a9ac" name="blur" handler="onDtiStartTimeBlur"/>
+        <cl:apppropbind property="value" app-property="startTime"/>
+        <cl:formdata std:sid="f-data-7ad3275a" row="0" col="0"/>
+      </cl:dateinput>
+      <cl:output std:sid="output-21dd31a7" id="opt1" style="padding-top:0px; padding-left:0px; padding-bottom:0px; padding-right:0px; text-align:center;" fieldLabel="부터" value="~">
+        <cl:apppropbind property="enabled" category="PROPERTY" app-property="enabled"/>
+        <cl:formdata std:sid="f-data-5037c5b4" row="0" col="1"/>
+      </cl:output>
+      <cl:dateinput std:sid="d-input-a9b8bb51" id="dtiEndTime" fieldLabel="종료시간" hidebutton="true" mask="HH:mm" format="HHmm">
+        <cl:listener std:sid="listener-2f42b319" name="blur" handler="onDtiEndTimeBlur"/>
+        <cl:apppropbind property="value" app-property="endTime"/>
+        <cl:formdata std:sid="f-data-81814a95" row="0" col="2"/>
+      </cl:dateinput>
+      <cl:formlayout std:sid="f-layout-a71053a8" scrollable="false" hspace="5px" vspace="0px">
+        <cl:rows length="1" unit="FRACTION"/>
+        <cl:columns length="1" unit="FRACTION"/>
+        <cl:columns length="10" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        <cl:columns length="1" unit="FRACTION"/>
+      </cl:formlayout>
+    </cl:group>
+    <cl:output std:sid="output-06f68c15" id="optViewTime" value="">
+      <cl:formdata std:sid="f-data-8c845005" row="0" col="1"/>
+    </cl:output>
+    <cl:formlayout std:sid="f-layout-fd88203a" scrollable="false">
+      <cl:rows length="1" unit="FRACTION"/>
+      <cl:columns length="120" unit="PIXEL"/>
+      <cl:columns length="1" unit="FRACTION" hidden="true"/>
+    </cl:formlayout>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

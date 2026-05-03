@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-bf3666b7" version="1.0.3309">
+  <head std:sid="head-d2f08761">
+    <screen std:sid="screen-c2090d31" id="eXFrame" name="eXFrame" minwidth="1320px" width="1320px" height="680px"/>
+    <screen std:sid="screen-b8dbd2b2" id="default" name="default" minwidth="1020px" maxwidth="1319px" width="1020px" height="540px"/>
+    <screen std:sid="screen-b8f73010" id="tablet" name="tablet" minwidth="760px" maxwidth="1019px" width="760px" height="820px"/>
+    <screen std:sid="screen-3bf72f92" id="mobile" name="mobile" maxwidth="759px" width="320px" height="568px"/>
+    <cl:model std:sid="model-13b72eff">
+      <cl:dataset std:sid="d-set-980bc9ce" id="jusoDataset">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="전체 도로명주소" std:sid="d-column-a37ec87a" name="roadAddr"/>
+          <cl:datacolumn comment="도로명주소(참고항목 제외)" std:sid="d-column-e3df1b7b" name="roadAddrPart1"/>
+          <cl:datacolumn comment="도로명주소 참고항목" std:sid="d-column-6dc6486e" name="roadAddrPart2"/>
+          <cl:datacolumn comment="지번 정보" std:sid="d-column-effeaac6" name="jibunAddr"/>
+          <cl:datacolumn comment="도로명주소(영문)" std:sid="d-column-7b4870a0" name="engAddr"/>
+          <cl:datacolumn comment="우편번호" std:sid="d-column-37ba5672" name="zipNo"/>
+          <cl:datacolumn comment="행정구역코드" std:sid="d-column-f16026f8" name="admCd"/>
+          <cl:datacolumn comment="도로명코드" std:sid="d-column-c94ad419" name="rnMgtSn"/>
+          <cl:datacolumn comment="건물관리번호" std:sid="d-column-eb55aa0e" name="bdMgtSn"/>
+          <cl:datacolumn comment="상세건물명" std:sid="d-column-eec4c981" name="detBdNmList"/>
+          <cl:datacolumn comment="건물명" std:sid="d-column-3ba30871" name="bdNm"/>
+          <cl:datacolumn comment="공동주택여부 (1:공동주택, 0: 비공동주택)" std:sid="d-column-7057a302" name="bdKdcd"/>
+          <cl:datacolumn comment="시도명" std:sid="d-column-0c4dc476" name="siNm"/>
+          <cl:datacolumn comment="시군구명" std:sid="d-column-b4df7641" info="" name="sggNm"/>
+          <cl:datacolumn comment="읍면동명" std:sid="d-column-da0d1639" name="emdNm"/>
+          <cl:datacolumn comment="법정리명" std:sid="d-column-b4e245c8" name="liNm"/>
+          <cl:datacolumn comment="도로명" std:sid="d-column-71eaf9b1" name="rn"/>
+          <cl:datacolumn comment="지하여부 (0:지상, 1:지하)" std:sid="d-column-2440a13d" name="udrtYn"/>
+          <cl:datacolumn comment="건물본번" std:sid="d-column-dc9bed0e" name="buldMnnm"/>
+          <cl:datacolumn comment="건물부번 (부번이 없는 경우 0)" std:sid="d-column-cef5b753" name="buldSlno"/>
+          <cl:datacolumn comment="산여부 (0:대지, 1:산)" std:sid="d-column-b90783bc" name="mtYn"/>
+          <cl:datacolumn comment="지번본번(번지)" std:sid="d-column-c67dc9a1" name="lnbrMnnm"/>
+          <cl:datacolumn comment="지번부번(호) (부번이 없는 경우 0)" std:sid="d-column-ad86ccb2" name="lnbrSlno"/>
+          <cl:datacolumn comment="읍면동일련번호" std:sid="d-column-a32e6001" info="" name="emdNo"/>
+          <cl:datacolumn std:sid="d-column-76578f03" name="viewData" datatype="expression" expression="&quot;도로명 주소 : &quot; + roadAddr + &quot;\n지번 주소 : &quot; + jibunAddr"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:dataset std:sid="d-set-b818fabd" id="dsSearchResult">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-53ee02e9" name="addr"/>
+          <cl:datacolumn std:sid="d-column-da499fc6" name="zipNo"/>
+          <cl:datacolumn std:sid="d-column-b53c974b" name="sidoName"/>
+          <cl:datacolumn std:sid="d-column-fe318563" name="sigunguName"/>
+          <cl:datacolumn std:sid="d-column-50cc14fe" name="jibeonJuso"/>
+          <cl:datacolumn std:sid="d-column-b87323c8" name="address" datatype="expression" expression="addr + &quot;\n[지번주소] &quot; + jibeonJuso"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:datamap std:sid="d-map-4e186312" id="dmKeyword">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-7e3e552c" name="keyword"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:submission std:sid="submission-8ce71a3f" id="subJusoSearch" action="/isry/itgcm/sysmgmt/userjoin/searchAddr.do">
+        <cl:requestdata dataid="dmKeyword"/>
+        <cl:responsedata dataid="dsSearchResult"/>
+      </cl:submission>
+    </cl:model>
+    <cl:appspec title="주소 검색">
+      <cl:property name="jusoInput" type="control"/>
+    </cl:appspec>
+  </head>
+  <body std:sid="body-b835b51c">
+    <cl:listener std:sid="listener-6c37ac4f" name="load" handler="onBodyLoad"/>
+    <cl:group std:sid="group-1bb3f1c3" id="grp1">
+      <cl:xylayoutdata std:sid="xyl-data-3c7690c0" top="20px" left="20px" width="639px" height="36px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+      <cl:button std:sid="button-8eae5720" id="btn2" style="font-size:10pt;" value="주소 검색">
+        <cl:listener std:sid="listener-cdf8796d" name="click" handler="onBtn2Click"/>
+        <cl:xylayoutdata std:sid="xyl-data-424f5995" top="8px" left="531px" width="100px" height="20px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+      </cl:button>
+      <cl:inputbox std:sid="i-box-15856721" id="ipb1" style="font-size:10pt;">
+        <cl:listener std:sid="listener-1e891d0c" name="keydown" handler="onIpb1Keydown"/>
+        <cl:xylayoutdata std:sid="xyl-data-956ec0e6" top="8px" left="0px" width="521px" height="20px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+      </cl:inputbox>
+      <cl:xylayout std:sid="xylayout-77582a52"/>
+    </cl:group>
+    <cl:grid std:sid="grid-ee9e8bf6" id="grd1" datasetid="dsSearchResult" autorowheight="all" resizablecolumns="all">
+      <cl:listener std:sid="listener-cd4c2d3c" name="row-dblclick" handler="onGrd1RowDblclick"/>
+      <cl:attribute name="isListType" value="Y"/>
+      <cl:xylayoutdata std:sid="xyl-data-bc2a2c35" top="126px" left="20px" width="639px" height="282px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+      <cl:gridcolumn std:sid="g-column-08b93315" width="63px"/>
+      <cl:gridcolumn std:sid="g-column-51598ce2" width="360px"/>
+      <cl:gridcolumn std:sid="g-column-747e297b"/>
+      <cl:gridheader std:sid="gh-band-8bdff209">
+        <cl:gridrow std:sid="g-row-3ba54541"/>
+        <cl:gridcell std:sid="gh-cell-879aaa68" rowindex="0" colindex="1" rowspan="1" colspan="1" targetcolumnname="addr" sortable="false" filterable="false" text="주소"/>
+        <cl:gridcell std:sid="gh-cell-f1de974f" rowindex="0" colindex="2" targetcolumnname="zipNo" sortable="false" filterable="false" text="우편번호"/>
+        <cl:gridcell std:sid="gh-cell-da15096a" rowindex="0" colindex="0" text="no."/>
+      </cl:gridheader>
+      <cl:griddetail std:sid="gd-band-d61d628d">
+        <cl:gridrow std:sid="g-row-fabd76cd"/>
+        <cl:gridcell std:sid="gd-cell-92056f5d" rowindex="0" colindex="1" rowspan="1" colspan="1" style="padding-top:4px; padding-left:4px; font-size:10pt; padding-bottom:4px; text-align:left; padding-right:4px;" columnname="address"/>
+        <cl:gridcell std:sid="gd-cell-75e7656e" rowindex="0" colindex="2" style="font-size:10pt;" columnname="zipNo"/>
+        <cl:gridcell std:sid="gd-cell-3b35da20" rowindex="0" colindex="0" style="font-size:10pt;" columntype="rowindex" mergetoindexexpr="zipNo == &quot;1&quot; ? 2 : 0" mergedcolumnname="addr"/>
+      </cl:griddetail>
+    </cl:grid>
+    <cl:group std:sid="group-1f0da25c" id="grp2">
+      <cl:xylayoutdata std:sid="xyl-data-66ba8c69" top="126px" left="20px" width="639px" height="118px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+      <cl:output std:sid="output-32c30f8c" value="도로명 주소">
+        <cl:xylayoutdata std:sid="xyl-data-7d06a06b" top="20px" left="20px" width="100px" height="20px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+      </cl:output>
+      <cl:inputbox std:sid="i-box-6ecdd721" id="ipb2" readonly="true">
+        <cl:xylayoutdata std:sid="xyl-data-cbf07bf9" top="20px" left="130px" width="489px" height="20px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+      </cl:inputbox>
+      <cl:output std:sid="output-7034f4a8" value="상세 주소">
+        <cl:xylayoutdata std:sid="xyl-data-a9d1eb3b" top="50px" left="20px" width="100px" height="20px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+      </cl:output>
+      <cl:inputbox std:sid="i-box-56beed78" id="ipb3">
+        <cl:xylayoutdata std:sid="xyl-data-22e965a9" top="50px" left="130px" width="489px" height="20px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+      </cl:inputbox>
+      <cl:button std:sid="button-f24b1fbd" id="btn1" style="font-size:10pt;" value="주소 입력">
+        <cl:listener std:sid="listener-010acbc4" name="click" handler="onBtn1Click"/>
+        <cl:xylayoutdata std:sid="xyl-data-e1c5db51" top="80px" left="519px" width="100px" height="28px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+      </cl:button>
+      <cl:xylayout std:sid="xylayout-6f9ba6de"/>
+    </cl:group>
+    <cl:output std:sid="output-9ab353a6" style="font-size:10pt;" value="검색 결과는 200개 까지 제공됩니다. 시도/시군구/도로명/건물본번을 활용해 주시기 바랍니다.">
+      <cl:xylayoutdata std:sid="xyl-data-bdf6fc21" top="66px" left="20px" width="639px" height="20px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+    </cl:output>
+    <cl:output std:sid="output-023c815c" style="font-size:10pt;" value="(예시) 한누리대로 411, 서울특별시 한강대로 21, 강원도 진주로 57">
+      <cl:xylayoutdata std:sid="xyl-data-a74b41ec" top="96px" left="20px" width="639px" height="20px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+    </cl:output>
+    <cl:output std:sid="output-37d2cb55" id="opt1" style="font-size:10pt;" value="검색된 도로명 주소를 더블 클릭해주시기 바랍니다.">
+      <cl:xylayoutdata std:sid="xyl-data-3313c329" top="418px" left="20px" width="343px" height="20px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+    </cl:output>
+    <cl:xylayout std:sid="xylayout-1297b5e7"/>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

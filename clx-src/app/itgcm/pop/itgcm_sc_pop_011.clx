@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-57e6ed32" version="1.0.3388">
+  <head std:sid="head-cbb49031">
+    <std:metadata>
+      <std:property key="template-file" value="templates/팝업/기본 팝업(940x760)/기본/01_기본팝업_프레임_스크롤.clx"/>
+    </std:metadata>
+    <screen std:sid="screen-31ccf842" id="default" name="default" minwidth="1280px" width="1280px" height="602px" useCustomWidth="true" useCustomHeight="true" customHeight="760" customWidth="940"/>
+    <screen std:sid="screen-1f8945b0" id="tablet" name="tablet" minwidth="700px" maxwidth="1279px" width="700px" height="667px"/>
+    <screen std:sid="screen-408fbab5" id="mobile" name="mobile" maxwidth="699px" width="350px" height="525px"/>
+    <cl:model std:sid="model-4c759e06">
+      <cl:dataset std:sid="d-set-3beefc06" id="dsFamCnsttList" staterestore="false">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="기관번호" std:sid="d-column-944ae05a" name="INST_NO" datatype="string" displayonly="false"/>
+          <cl:datacolumn comment="주민등록번호" std:sid="d-column-f74c6bc5" name="RRNO" datatype="string" displayonly="false"/>
+          <cl:datacolumn comment="성명" std:sid="d-column-e70359bf" name="FLNM" datatype="string" displayonly="false"/>
+          <cl:datacolumn comment="세대주소정보확인서비스결과" std:sid="d-column-9b830c66" name="SERVICE_RESULT" datatype="string" displayonly="false"/>
+          <cl:datacolumn comment="주소" std:sid="d-column-d21cf73c" name="ADDR"/>
+          <cl:datacolumn comment="세대원주민등록번호" std:sid="d-column-8052b960" name="FAM_RRNO"/>
+          <cl:datacolumn comment="세대원성명" std:sid="d-column-f005c224" name="FAM_FLNM"/>
+          <cl:datacolumn comment="세대주와의 관계" std:sid="d-column-32b290e6" name="FAM_REL"/>
+          <cl:datacolumn comment="세대주와의 관계 한글명" std:sid="d-column-c736490f" name="FAM_REL_NM"/>
+        </cl:datacolumnlist>
+        <cl:datarowlist/>
+      </cl:dataset>
+      <cl:datamap std:sid="d-map-b4343b6b" id="dmSearch">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="대상자정보번호" std:sid="d-column-c9438ce1" name="TRPR_INFO_NO"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:submission std:sid="submission-dbc0b0ac" id="subOnload" action="/sample/loadSample.do"/>
+      <cl:submission std:sid="submission-1f51737d" id="subList" action="/isry/itgcm/casemng/case/selectFamCnsttnInfo.do">
+        <cl:requestdata dataid="dmSearch"/>
+        <cl:responsedata dataid="dsFamCnsttList"/>
+      </cl:submission>
+    </cl:model>
+    <cl:appspec dev-comment="1. 구성정보&#xD;&#xA; 1) 컨텐츠에 스크롤이 필요할 경우 적용되는 팝업 템플릿 입니다.    &#xD;&#xA; 2) 호출하는 화면에서 width : 940px, height: 760px 적용하며&#xD;&#xA;      팝업화면 구성에 따라 팝업 크기 변경은 가능하지만 UI 통일성을 위해 권장하지 않습니다.&#xD;&#xA; 3) 앱 헤더 영역은 hidden : true로 설정되어 숨김처리 되어있으며 추후 공통 동작을 위해 필수로 구성합니다.&#xD;&#xA; &#xD;&#xA;2. 영역 아이디 고정적용    &#xD;&#xA; 1) 컨텐츠 그룹(버티컬 레이아웃) : grpData &#xD;&#xA; 2) 하단 플로팅 적용할 버튼 그룹(버티컬 레이아웃) : grpFltBtns&#xD;&#xA;" title="가족구성정보 팝업"/>
+  </head>
+  <body std:sid="body-a68d911f">
+    <cl:listener std:sid="listener-77270128" name="load" handler="onBodyLoad"/>
+    <cl:udc comment="숨김" std:sid="ud-control-b274e03f" id="appheader" visible="false" type="udc.com.appHeader">
+      <std:metadata>
+        <std:property key="hidden" value="true"/>
+      </std:metadata>
+      <cl:verticaldata std:sid="v-data-d5d3619a" width="900px" height="30px" autosize="none"/>
+    </cl:udc>
+    <cl:group std:sid="group-9333a255" id="grpData">
+      <cl:verticaldata std:sid="v-data-b76e0e02" width="400px" height="600px" autosize="none"/>
+      <cl:group std:sid="group-db7c0a59" id="grp5">
+        <std:metadata>
+          <std:property key="template-uuid" value="71c4eb6b-9ae7-4b52-b172-ee28de7714e6"/>
+          <std:property key="template-rev" value="4"/>
+        </std:metadata>
+        <cl:formdata std:sid="f-data-8d413d09" row="0" col="0"/>
+        <cl:udc std:sid="ud-control-0c7d39bf" id="comGridTitle" type="udc.com.comTitle">
+          <cl:formdata std:sid="f-data-41b8de90" row="0" col="0"/>
+          <cl:property name="ctrl" value="grdList" type="control"/>
+          <cl:property name="showExportExcel" value="false" type="boolean"/>
+        </cl:udc>
+        <cl:grid std:sid="grid-56c49130" id="grdList" class="short-row" fieldLabel="가족구성정보" readonly="true" datasetid="dsFamCnsttList" autofit="all" resizablecolumns="all">
+          <std:metadata>
+            <std:property key="template-uuid" value="21a447d3-15b7-4652-b60e-fa30f0d6b509"/>
+            <std:property key="template-rev" value="1"/>
+          </std:metadata>
+          <cl:formdata std:sid="f-data-ea8048ff" row="1" col="0"/>
+          <cl:gridcolumn std:sid="g-column-b678748a" width="140px"/>
+          <cl:gridcolumn std:sid="g-column-5798cc7d" width="120px"/>
+          <cl:gridcolumn std:sid="g-column-f4af3b8b" width="120px"/>
+          <cl:gridheader std:sid="gh-band-fc74214d">
+            <cl:gridrow std:sid="g-row-6b3ca0b4" height="26px"/>
+            <cl:gridcell std:sid="gh-cell-b4705bcb" rowindex="0" colindex="0" sortable="false" filterable="false" text="세대원 주민등록번호"/>
+            <cl:gridcell std:sid="gh-cell-9f3b1eda" rowindex="0" colindex="1" sortable="false" filterable="false" text="세대원 성명"/>
+            <cl:gridcell std:sid="gh-cell-35bb485b" rowindex="0" colindex="2" text="세대주와의 관계"/>
+          </cl:gridheader>
+          <cl:griddetail std:sid="gd-band-3a33834a">
+            <cl:gridrow std:sid="g-row-7ed5ceda" height="26px"/>
+            <cl:gridcell std:sid="gd-cell-89bace01" rowindex="0" colindex="0" style="text-align:center;" columnname="FAM_RRNO"/>
+            <cl:gridcell std:sid="gd-cell-a968a812" rowindex="0" colindex="1" style="text-align:center;" columnname="FAM_FLNM">
+              <cl:output std:sid="output-f5d727a1" id="opt1" style="text-align:center;">
+                <cl:celldata std:sid="c-data-0136d22f"/>
+              </cl:output>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-61c760c0" rowindex="0" colindex="2" columnname="FAM_REL_NM"/>
+          </cl:griddetail>
+        </cl:grid>
+        <cl:formlayout std:sid="f-layout-254b6598" scrollable="false" hspace="5px" vspace="5px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px">
+          <cl:rows length="25" unit="PIXEL"/>
+          <cl:rows length="1" unit="FRACTION"/>
+          <cl:columns length="1" unit="FRACTION"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:formlayout std:sid="f-layout-f85f4c79" scrollable="false" hspace="0px" vspace="0px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px" hseparatorwidth="1" hseparatortype="NONE" vseparatorwidth="1">
+        <cl:rows length="1" unit="FRACTION"/>
+        <cl:columns length="1" unit="FRACTION"/>
+      </cl:formlayout>
+    </cl:group>
+    <cl:group std:sid="group-378a4c36" id="grpFltBtns" class="floating-form-box pop-innr">
+      <cl:verticaldata std:sid="v-data-1ce9769c" width="900px" height="48px" autosize="none"/>
+      <cl:group std:sid="group-d3c43467" id="grpFltBtn">
+        <cl:verticaldata std:sid="v-data-e58149c5" width="1220px" height="28px" autosize="none"/>
+        <cl:group std:sid="group-80cbaef4" id="grpLeftBtns">
+          <cl:formdata std:sid="f-data-78c96257" row="0" col="0"/>
+          <cl:flowlayout std:sid="f-layout-5998a62e" scrollable="false" vspacing="0" valign="middle"/>
+        </cl:group>
+        <cl:group std:sid="group-69438e5b" id="grpRightBtns">
+          <cl:formdata std:sid="f-data-46b0a8d1" row="0" col="1"/>
+          <cl:button std:sid="button-380c4638" id="btnClose" value="닫기">
+            <cl:listener std:sid="listener-b70698fc" name="click" handler="onBtnCloseClick"/>
+            <cl:flowlayoutdata std:sid="f-data-bdc1049a" width="70px" height="100%" autosize="none"/>
+          </cl:button>
+          <cl:flowlayout std:sid="f-layout-294af12a" scrollable="false" vspacing="0" halign="right" valign="middle"/>
+        </cl:group>
+        <cl:formlayout std:sid="f-layout-1ff397ae" scrollable="false">
+          <cl:rows length="1" unit="FRACTION"/>
+          <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:verticallayout std:sid="v-layout-a3c1a75d" scrollable="false" leftmargin="20" rightmargin="20" topmargin="10" bottommargin="10"/>
+    </cl:group>
+    <cl:verticallayout std:sid="v-layout-fa1c0ee0" spacing="20" leftmargin="20" rightmargin="20" topmargin="15" bottommargin="10"/>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

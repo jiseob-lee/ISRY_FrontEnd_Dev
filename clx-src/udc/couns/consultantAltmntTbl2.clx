@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-4e4510f4" version="1.0.0.0">
+  <head std:sid="head-d7436d78">
+    <title>counsWorkSchedulerDay</title>
+    <screen std:sid="screen-fad55884" id="default" name="default" minwidth="1024px" width="1024px" height="768px" customHeight="600" customWidth="800"/>
+    <screen std:sid="screen-3e8f9b72" id="tablet" name="tablet" minwidth="500px" maxwidth="1023px" width="500px" height="667px"/>
+    <screen std:sid="screen-1323928e" id="mobile" name="mobile" maxwidth="499px" width="350px" height="525px"/>
+    <cl:model std:sid="model-ee67122a"/>
+    <cl:appspec dev-description="업무 스케줄러 내부 날짜 컨텐츠">
+      <cl:property name="date" type="number" bindable="true" std:desc="[Number] 날짜(YYYYMMDD)"/>
+      <cl:property name="infoData" type="object" bindable="true" std:desc="[Object] 컴포넌트 구성정보"/>
+      <cl:property name="colSeqNo" type="string" std:desc="[String] 시퀀스 컬럼명"/>
+      <cl:property name="colConsName" type="string" std:desc="[String] 상담사 이름 컬럼명"/>
+      <cl:property name="colDate" type="string" std:desc="[String] 데이트 컬럼명(순서 : 상담년월일, 시작시간, 종료시간 / 구분자 ,)"/>
+      <cl:property name="useHolidayColor" type="boolean" default="true" std:desc="[Boolean] 캘린더 휴일색상 변경 여부"/>
+      <cl:event name="insert" type="cpr.events.CAppEvent" std:desc="등록버튼 클릭 이벤트(날짜 컨텐츠 좌측 상단)"/>
+      <cl:event name="day" type="cpr.events.CAppEvent" std:desc="날짜버튼 클릭 이벤트(날짜 컨텐츠 우측 상단)"/>
+      <cl:event name="item" type="cpr.events.CAppEvent" std:desc="아이템 클릭 이벤트(상담사, 상담시간)"/>
+    </cl:appspec>
+  </head>
+  <body std:sid="body-46d4c052" style="box-shadow:10px; top:0px; left:0px; width:250px; height:400px;" class="mrcDay">
+    <cl:listener std:sid="listener-564bf7cf" name="property-change" handler="onBodyPropertyChange"/>
+    <cl:listener std:sid="listener-50db13c7" name="load" handler="onBodyLoad"/>
+    <cl:apppropbind property="tooltip" category="PROPERTY" app-property="date"/>
+    <cl:group std:sid="group-7702afda" id="grpTitle">
+      <cl:verticaldata std:sid="v-data-db8bedb3" width="230px" height="35px"/>
+      <cl:output std:sid="output-7d444df1" id="optInsertBtn" style="cursor:pointer; padding-top:0px; background-size:19px; padding-left:0px; padding-bottom:0px; background-position:center; background-image:url('../../theme/common/images/step-progress/writing-icon-white-primary.svg'); padding-right:0px;" fieldLabel="등록" tooltip="등록" value="">
+        <cl:listener std:sid="listener-649065a3" name="click" handler="onOptInsertBtnClick"/>
+        <cl:formdata std:sid="f-data-493ea71d" row="0" col="0"/>
+      </cl:output>
+      <cl:output std:sid="output-ebeef636" id="optDay" style="cursor:pointer; padding-top:0px; font-weight:bold; padding-left:0px; padding-bottom:0px; border-radius:4px 0px 4px 4px; box-shadow:0 0 5px 0px rgba(0, 0, 0, 0.3); text-align:center; padding-right:0px;" tooltip="일자별 상세조회" value="" unselectable="true">
+        <cl:listener std:sid="listener-e04f5e26" name="click" handler="onOptDayClick"/>
+        <cl:formdata std:sid="f-data-d642aa48" valign="TOP" height="30" row="0" col="2"/>
+      </cl:output>
+      <cl:formlayout std:sid="f-layout-9dfc7639" left-margin="5px">
+        <cl:rows length="1" unit="FRACTION"/>
+        <cl:columns length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        <cl:columns length="1" unit="FRACTION"/>
+        <cl:columns length="30" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+      </cl:formlayout>
+    </cl:group>
+    <cl:verticallayout std:sid="v-layout-e8a1090f" spacing="0" bottommargin="10"/>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

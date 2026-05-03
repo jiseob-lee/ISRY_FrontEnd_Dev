@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-36df8d65" version="1.0.3334">
+  <head std:sid="head-6f7da6ff">
+    <std:metadata>
+      <std:property key="template-file" value="templates/일반/확장/그리드/01_그리드_단순조회.clx"/>
+    </std:metadata>
+    <screen std:sid="screen-6aaced39" id="default" name="default" minwidth="1280px" width="1280px" height="622px" customHeight="600" customWidth="800"/>
+    <screen std:sid="screen-793fc499" id="tablet" name="tablet" minwidth="700px" maxwidth="1279px" width="700px" height="667px"/>
+    <screen std:sid="screen-37ef75f7" id="mobile" name="mobile" maxwidth="699px" width="350px" height="525px" customHeight="600" customWidth="800"/>
+    <cl:model std:sid="model-87e54bdf">
+      <cl:dataset std:sid="d-set-3beefc06" id="dsList">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="접수의뢰경로대분류구분코드명" std:sid="d-column-b8d5a952" name="RCPT_RQST_COURS_LCLAS_SE_CD_NM"/>
+          <cl:datacolumn comment="접수의뢰경로중분류구분코드명" std:sid="d-column-d30ddbf3" name="RCPT_RQST_COURS_MLSFC_SE_CD_NM"/>
+          <cl:datacolumn comment="접수의뢰경로소분류구분코드명" std:sid="d-column-705eed48" name="RCPT_RQST_COURS_SCLAS_SE_CD_NM"/>
+          <cl:datacolumn comment="전체인원수-전체인원" std:sid="d-column-98dc91b5" name="UNEART_NOPE_T" datatype="number"/>
+          <cl:datacolumn comment="전체인원수-남성" std:sid="d-column-451704bc" name="UNEART_NOPE_M" datatype="number"/>
+          <cl:datacolumn comment="전체인원수-여성" std:sid="d-column-8d22046b" name="UNEART_NOPE_F" datatype="number"/>
+          <cl:datacolumn comment="전체인원수-미확인" std:sid="d-column-6db7724e" name="UNEART_NOPE_X" datatype="number" displayonly="false"/>
+          <cl:datacolumn comment="실인원수_전체인원" std:sid="d-column-52f2a695" name="UNEART_REAL_NOPE_T" datatype="number"/>
+          <cl:datacolumn comment="실인원수_남성" std:sid="d-column-6fd3f9ff" name="UNEART_REAL_NOPE_M" datatype="number"/>
+          <cl:datacolumn comment="실인원수_여성" std:sid="d-column-bfea2760" name="UNEART_REAL_NOPE_F" datatype="number"/>
+          <cl:datacolumn comment="실인원수_미확인" std:sid="d-column-d97298fc" name="UNEART_REAL_NOPE_X" datatype="number" displayonly="false"/>
+        </cl:datacolumnlist>
+        <cl:datarowlist/>
+      </cl:dataset>
+    </cl:model>
+    <cl:appspec dev-comment="1. 영역 아이디 고정적용&#xD;&#xA;  1) 조회 그룹(버티컬 레이아웃) : grpSearch&#xD;&#xA;    - 조회버튼 그룹 : grpSearchBtn&#xD;&#xA;    - 초기화 버튼 : btnReset&#xD;&#xA;    - 조회버튼 : btnSearch&#xD;&#xA; &#xD;&#xA;  2) 컨텐츠 그룹(폼 레이아웃) : grpData&#xD;&#xA;" title="발굴등록통계">
+      <cl:event name="doList" type="cpr.events.CAppEvent"/>
+    </cl:appspec>
+  </head>
+  <body std:sid="body-0da808ad">
+    <cl:listener std:sid="listener-17fd2778" name="load" handler="onBodyLoad"/>
+    <cl:group std:sid="group-5141715f" id="grp1">
+      <std:metadata>
+        <std:property key="template-uuid" value="32a9e3a4-6b12-45b6-a5c1-ecf8901dcf49"/>
+        <std:property key="template-rev" value="1"/>
+      </std:metadata>
+      <cl:verticaldata std:sid="v-data-0d4589eb" width="1380px" height="460px" autosize="height"/>
+      <cl:group std:sid="group-78fb3218" id="grp3">
+        <cl:verticaldata std:sid="v-data-59b49f25" width="1280px" height="25px" autosize="none"/>
+        <cl:udc std:sid="ud-control-ae6cbde8" id="comstatstitle1" type="udc.com.comStatsTitle">
+          <cl:formdata std:sid="f-data-18bb2020" row="0" col="0"/>
+          <cl:property name="ctrl" value="grdList" type="control"/>
+        </cl:udc>
+        <cl:output std:sid="output-d7166bff" id="opt4">
+          <cl:formdata std:sid="f-data-18f659e4" row="0" col="1"/>
+        </cl:output>
+        <cl:formlayout std:sid="f-layout-0e760050" scrollable="false">
+          <cl:rows length="1" unit="FRACTION"/>
+          <cl:columns length="1" unit="FRACTION"/>
+          <cl:columns length="100" unit="PIXEL" autoSizing="true" hidden="true" syncminlength="false"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:grid std:sid="grid-f8e6015c" id="grdList" readonly="true" datasetid="dsList" suppressedcelltype="merged" resizablecolumns="all">
+        <cl:attribute name="isListType" value="Y"/>
+        <cl:verticaldata std:sid="v-data-9de6f38f" width="1280px" height="100px" syncminheight="true" autosize="height"/>
+        <cl:gridcolumn std:sid="g-column-539f7b48" width="200px"/>
+        <cl:gridcolumn std:sid="g-column-6f852cb6" width="200px"/>
+        <cl:gridcolumn std:sid="g-column-f5caae94" width="200px"/>
+        <cl:gridcolumn std:sid="g-column-96e86488" width="100px"/>
+        <cl:gridcolumn std:sid="g-column-d38fe4ea" width="100px"/>
+        <cl:gridcolumn std:sid="g-column-fa3e6e50" width="100px"/>
+        <cl:gridcolumn std:sid="g-column-67cec674" width="100px"/>
+        <cl:gridcolumn std:sid="g-column-1b1b934a" width="100px"/>
+        <cl:gridcolumn std:sid="g-column-8073ee93" width="100px"/>
+        <cl:gridcolumn std:sid="g-column-88101908" width="100px"/>
+        <cl:gridcolumn std:sid="g-column-c90e6264" width="100px"/>
+        <cl:gridheader std:sid="gh-band-2151f877">
+          <cl:gridrow std:sid="g-row-4e298ad8" height="36px"/>
+          <cl:gridrow std:sid="g-row-01f4d6b5" height="36px"/>
+          <cl:gridcell std:sid="gh-cell-1a145460" rowindex="0" colindex="0" rowspan="2" colspan="3" text="발굴경로"/>
+          <cl:gridcell std:sid="gh-cell-ffb5f527" rowindex="0" colindex="3" rowspan="1" colspan="4" text="전체 발굴인원수(단위 : 명)&#xD;&#xA;*발굴목록에 대상자번호 기준"/>
+          <cl:gridcell std:sid="gh-cell-d9089514" rowindex="1" colindex="4" targetcolumnname="UNEART_NOPE_M" text="남성"/>
+          <cl:gridcell std:sid="gh-cell-ee676eb3" rowindex="1" colindex="5" targetcolumnname="UNEART_NOPE_F" text="여성"/>
+          <cl:gridcell std:sid="gh-cell-40d76650" rowindex="1" colindex="6" targetcolumnname="UNEART_NOPE_X" text="미확인"/>
+          <cl:gridcell std:sid="gh-cell-7475c985" rowindex="1" colindex="3" targetcolumnname="UNEART_NOPE_T" text="전체인원"/>
+          <cl:gridcell std:sid="gh-cell-a9178ca3" rowindex="0" colindex="7" rowspan="1" colspan="4" text="실 발굴인원수(단위 : 명)&#xD;&#xA;*발굴목록에 개인식별 처리된 경우는 1명으로 계산"/>
+          <cl:gridcell std:sid="gh-cell-17d20129" rowindex="1" colindex="7" targetcolumnname="UNEART_REAL_NOPE_T" text="전체인원&#xD;&#xA;(개인식별기준)"/>
+          <cl:gridcell std:sid="gh-cell-d79425f8" rowindex="1" colindex="8" targetcolumnname="UNEART_REAL_NOPE_M" text="남성"/>
+          <cl:gridcell std:sid="gh-cell-322291a6" rowindex="1" colindex="9" targetcolumnname="UNEART_REAL_NOPE_F" text="여성"/>
+          <cl:gridcell std:sid="gh-cell-9a8149aa" rowindex="1" colindex="10" targetcolumnname="UNEART_REAL_NOPE_X" text="미확인"/>
+        </cl:gridheader>
+        <cl:griddetail std:sid="gd-band-e984c3e1">
+          <cl:gridrow std:sid="g-row-6e34206d" height="26px"/>
+          <cl:gridcell std:sid="gd-cell-ed6dc02f" rowindex="0" colindex="0" columnname="RCPT_RQST_COURS_LCLAS_SE_CD_NM" suppressible="true" suppressibleexpr="value != ''" mergetoindexexpr="RCPT_RQST_COURS_MLSFC_SE_CD_NM == ''&#xD;&#xA;?&#x9;RCPT_RQST_COURS_SCLAS_SE_CD_NM == ''&#xD;&#xA;&#x9;?&#x9;2&#xD;&#xA;&#x9;:&#x9;1&#xD;&#xA;:&#x9;0" mergedcolumnname="RCPT_RQST_COURS_LCLAS_SE_CD_NM"/>
+          <cl:gridcell std:sid="gd-cell-0623be52" rowindex="0" colindex="4" style="text-align:right;" columnname="UNEART_NOPE_M">
+            <cl:numbereditor std:sid="n-editor-7a4b26cb" id="nbe2" spinbutton="false">
+              <cl:celldata std:sid="c-data-012c6110"/>
+            </cl:numbereditor>
+          </cl:gridcell>
+          <cl:gridcell std:sid="gd-cell-58227d90" rowindex="0" colindex="5" style="text-align:right;" columnname="UNEART_NOPE_F">
+            <cl:numbereditor std:sid="n-editor-6e54aec7" id="nbe3" spinbutton="false">
+              <cl:celldata std:sid="c-data-5fc17c23"/>
+            </cl:numbereditor>
+          </cl:gridcell>
+          <cl:gridcell std:sid="gd-cell-6223e615" rowindex="0" colindex="6" style="text-align:right;" columnname="UNEART_NOPE_X">
+            <cl:numbereditor std:sid="n-editor-83b80a39" id="nbe4" spinbutton="false">
+              <cl:celldata std:sid="c-data-9c3f17bc"/>
+            </cl:numbereditor>
+          </cl:gridcell>
+          <cl:gridcell std:sid="gd-cell-61f6f1fd" rowindex="0" colindex="3" style="text-align:right;" columnname="UNEART_NOPE_T">
+            <cl:numbereditor std:sid="n-editor-a61d8b8e" id="nbe1" spinbutton="false">
+              <cl:celldata std:sid="c-data-11b60c66"/>
+            </cl:numbereditor>
+          </cl:gridcell>
+          <cl:gridcell std:sid="gd-cell-9b7cb95f" rowindex="0" colindex="7" style="text-align:right;" columnname="UNEART_REAL_NOPE_T">
+            <cl:numbereditor std:sid="n-editor-9dbdd7e2" id="nbe5" spinbutton="false">
+              <cl:celldata std:sid="c-data-ca3acd21"/>
+            </cl:numbereditor>
+          </cl:gridcell>
+          <cl:gridcell std:sid="gd-cell-ac9f3e0b" rowindex="0" colindex="8" style="text-align:right;" columnname="UNEART_REAL_NOPE_M">
+            <cl:numbereditor std:sid="n-editor-b42e4308" id="nbe6" spinbutton="false">
+              <cl:celldata std:sid="c-data-ef4bebbe"/>
+            </cl:numbereditor>
+          </cl:gridcell>
+          <cl:gridcell std:sid="gd-cell-01048185" rowindex="0" colindex="9" style="text-align:right;" columnname="UNEART_REAL_NOPE_F">
+            <cl:numbereditor std:sid="n-editor-a7a4ab1e" id="nbe7" spinbutton="false">
+              <cl:celldata std:sid="c-data-f9327567"/>
+            </cl:numbereditor>
+          </cl:gridcell>
+          <cl:gridcell std:sid="gd-cell-c7560a3a" rowindex="0" colindex="10" style="text-align:right;" columnname="UNEART_REAL_NOPE_X">
+            <cl:numbereditor std:sid="n-editor-dda827d3" id="nbe8" spinbutton="false">
+              <cl:celldata std:sid="c-data-e83b15e1"/>
+            </cl:numbereditor>
+          </cl:gridcell>
+          <cl:gridcell std:sid="gd-cell-64674ab3" rowindex="0" colindex="2" style="text-align:left;" columnname="RCPT_RQST_COURS_SCLAS_SE_CD_NM" suppressible="true" suppressibleexpr="value != ''"/>
+          <cl:gridcell std:sid="gd-cell-5c059d0d" rowindex="0" colindex="1" style="text-align:left;" columnname="RCPT_RQST_COURS_MLSFC_SE_CD_NM" suppressible="true" suppressibleexpr="value != ''" mergetoindexexpr="RCPT_RQST_COURS_SCLAS_SE_CD_NM == ''&#xD;&#xA;?&#x9;2&#xD;&#xA;:&#x9;1" mergedcolumnname="RCPT_RQST_COURS_MLSFC_SE_CD_NM"/>
+        </cl:griddetail>
+      </cl:grid>
+      <cl:output std:sid="output-5cc8fe5d" id="opt1" visible="false" value="">
+        <cl:verticaldata std:sid="v-data-80b42b55" width="1280px" height="25px" autosize="none"/>
+      </cl:output>
+      <cl:verticallayout std:sid="v-layout-840c53d7"/>
+    </cl:group>
+    <cl:verticallayout std:sid="v-layout-a2e14ca5"/>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

@@ -1,0 +1,129 @@
+@import "../custom-settings.part.less";
+
+.cl-grid {
+	// 자동 크기 그리드 최하단 border-bottom 제거
+	&.short-row {
+//		.cl-grid-detail-band {
+//			.cl-grid-row:last-child {
+//				.cl-grid-cell {
+//					border-bottom: none;
+//				}
+//			}
+//		}
+	}
+}
+
+// 그리드 짝수로우 색상 제거
+.cl-grid-row.non-row-color {
+	
+    
+	&.cl-even-row {		
+		background-color : unset;		
+	}
+	
+	/* 추가된 로우 */
+    &.cl-inserted {
+        background-color: @table-row-inserted-background-color;
+        color: @table-row-inserted-text-color;
+        
+    }
+    
+    /* 수정된 로우 */
+    &.cl-modified {    	
+        color: @table-row-updated-text-color;
+        
+        &.cl-odd-row:not(.cl-selected):not(.cl-editing){
+            background-color : rgba(255,255,255,0.1);    
+        }
+         
+        &.cl-even-row:not(.cl-selected):not(.cl-editing){
+            background-color: rgba(255,255,255,0.1);      
+        }
+    }
+    
+    /* 삭제된 로우 */
+    &.cl-deleted {
+        background-color: @table-row-deleted-background-color;
+        color: @table-row-deleted-text-color;
+        
+    }
+    
+    /* 추가 후 삭제된 로우*/
+    &.cl-nullified {
+        
+    }
+    
+    /* 선택된 로우 - 보기 모드 */
+    &.cl-selected {
+        background-color: @table-row-selected-background-color;
+        color: @table-row-selected-text-color;
+        
+        /* 포커스 셀 */
+        :focus,
+        .cl-focus {
+            // background-color: @selection-background;
+            // color:@selection-foreground;
+        }
+    }
+    
+    /* 호버된 행의 로우 스타일 */
+    &:hover {
+    }
+    
+    /* 편집중인 로우 */
+    &.cl-editing {
+        background-color: @table-row-selected-background-color;
+        color: @table-row-edit-text-color;
+        
+        .cl-grid-cell {
+            .cl-default-cell,
+            .cl-output,
+            .cl-inputbox,
+            .cl-maskeditor,
+            .cl-numbereditor,
+            .cl-dateinput,
+            .cl-combobox,
+            .cl-searchinput {
+                transition: none;
+                border-radius: 0px;
+                
+                .cl-text {
+                    padding: @input-padding-0 @input-padding-sm-x;
+                }
+            }
+            
+            .cl-combobox,
+            .cl-radiobutton,
+            .cl-dateinput {
+                text-align: center;
+            }
+        }
+    }
+}
+
+.cl-grid-cell {
+	/* 서치인풋 컴포넌트*/
+	.cl-control .searchinput {
+		border: none;
+		border-radius: 0px;
+		background-color: transparent;
+	}
+}
+
+.cl-grid-row {
+	/*로우 하이라이트 처리*/
+	&.high-light {
+		/* 보기 모드의 로우 */
+		&.cl-viewing {
+			background-color: #ffd5d5;
+			
+			.cl-grid-cell {
+				.cl-control {
+					.cl-text {
+						font-weight: bold !important;
+					}
+				}
+			}
+		}
+	}
+}

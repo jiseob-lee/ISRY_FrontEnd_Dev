@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-dcd5c1b7" version="1.0.3167">
+  <head std:sid="head-f4115a92">
+    <screen std:sid="screen-5ba77bf5" id="default" name="default" minwidth="1280px" width="1280px" height="620px" customHeight="600" customWidth="800" active="true"/>
+    <screen std:sid="screen-0dfd8c0c" id="tablet" name="tablet" minwidth="700px" maxwidth="1279px" width="700px" height="667px" active="false"/>
+    <screen std:sid="screen-5b580c31" id="mobile" name="mobile" maxwidth="699px" width="350px" height="525px" active="false"/>
+    <cl:model std:sid="model-2dfb148e">
+      <cl:dataset std:sid="d-set-7d9f056d" id="dsLanDivRCd">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-e648f04c" name="CD"/>
+          <cl:datacolumn std:sid="d-column-ec53ab91" name="CD_NM"/>
+          <cl:datacolumn std:sid="d-column-4e014c03" name="CD_PRP1"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:dataset std:sid="d-set-3beefc06" id="dsPopupList">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-6311afd7" name="POPUP_NO" datatype="number"/>
+          <cl:datacolumn std:sid="d-column-7fa3650e" name="POPUP_NM"/>
+          <cl:datacolumn std:sid="d-column-5b3168b7" name="POPUP_DTL_CN"/>
+          <cl:datacolumn std:sid="d-column-16717900" name="POPUP_WDTH_SIZEA_SZ" datatype="number"/>
+          <cl:datacolumn std:sid="d-column-1c0af5b0" name="POPUP_VRTICL_SIZEA_SZ" datatype="number"/>
+          <cl:datacolumn std:sid="d-column-f8981680" name="PSTG_PRD_BGNG_DT"/>
+          <cl:datacolumn std:sid="d-column-f73fa219" name="PSTG_PRD_END_DT"/>
+          <cl:datacolumn std:sid="d-column-6174d6a1" name="THTDAY_UNFOLL_INDCT_YN"/>
+          <cl:datacolumn std:sid="d-column-0b0424b6" name="PSTG_STTS_YN"/>
+          <cl:datacolumn std:sid="d-column-e2b4fb1b" name="RM_CN"/>
+          <cl:datacolumn std:sid="d-column-2dbc0f45" name="FRST_RGTR_ID"/>
+          <cl:datacolumn std:sid="d-column-441fc4e4" name="FRST_REG_DT"/>
+          <cl:datacolumn std:sid="d-column-58520d6e" name="LAST_MDFR_ID"/>
+          <cl:datacolumn std:sid="d-column-0223c76b" name="FRST_RGTR_NM"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:datamap std:sid="d-map-0d7779e2" id="dsParam">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-c2f71909" name="USER_ID"/>
+          <cl:datacolumn std:sid="d-column-88c63b89" name="PWD"/>
+          <cl:datacolumn std:sid="d-column-54f0118b" name="default.locale"/>
+          <cl:datacolumn std:sid="d-column-0541f15c" info="직접로그인여부" name="directLoginYn" defaultvalue="N"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:datamap comment="로그인 결과" std:sid="d-map-2401c8a3" id="dmLoginResult">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-a369398f" name="loginResult" datatype="number"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:datamap std:sid="d-map-65640329" id="dmContextPath">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-cf2ba55e" name="contextPath"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:submission std:sid="submission-053fcb6b" id="subLogin" action="/isry/itgcm/sysmgmt/userlogin/userLogin.do" mediatype="application/x-www-form-urlencoded">
+        <cl:requestdata dataid="dsParam"/>
+        <cl:responsedata dataid="dmLoginResult"/>
+      </cl:submission>
+      <cl:submission std:sid="submission-46a06107" id="subLocale" action="/i18n/locale.do" responsetype="javascript"/>
+      <cl:submission std:sid="submission-ead3ae20" id="subInit" action="/init.do">
+        <cl:responsedata dataid="dmContextPath"/>
+      </cl:submission>
+      <cl:submission std:sid="submission-7745afb7" id="subPopup" action="/isry/itgcm/syscmmn/noticepopup/selectNoticePopupList.do">
+        <cl:responsedata dataid="dsPopupList"/>
+      </cl:submission>
+    </cl:model>
+    <cl:appspec title="로그인"/>
+  </head>
+  <body std:sid="body-d6cbb884" class="login-body">
+    <cl:listener std:sid="listener-f3bfb686" name="load" handler="onBodyLoad"/>
+    <cl:listener std:sid="listener-dd290fd9" name="init" handler="onBodyInit"/>
+    <cl:group std:sid="group-b6435079" id="grp2">
+      <cl:xylayoutdata std:sid="xyl-data-7b779e7a" width="856px" height="545px" horizontalAnchor="CENTER" verticalAnchor="CENTER"/>
+      <cl:img std:sid="image-e9572516" id="img2" src="../../../theme/dark/images/com/main/logo_login.png">
+        <cl:xylayoutdata std:sid="xyl-data-f61f75f6" top="10px" width="250px" height="60px" horizontalAnchor="CENTER" verticalAnchor="TOP"/>
+      </cl:img>
+      <cl:tabfolder std:sid="t-folder-d8e08d39" id="tab1">
+        <cl:xylayoutdata std:sid="xyl-data-1164378f" top="125px" width="746px" height="346px" horizontalAnchor="CENTER" verticalAnchor="TOP"/>
+        <cl:tabitem std:sid="t-item-fcc2a52c" selected="true" text="아이디 로그인">
+          <std:metadata>
+            <std:property key="is-active-item" value="true"/>
+          </std:metadata>
+          <cl:group std:sid="group-9735a999" id="grp4">
+            <std:metadata>
+              <std:property key="locked" value="true"/>
+            </std:metadata>
+            <cl:inputbox std:sid="i-box-515f07ae" id="ipbUserNm" class="form-control" placeholder="아이디" maxlength="100">
+              <cl:datamapbind property="value" datacontrolid="dsParam" columnname="USER_ID"/>
+              <cl:xylayoutdata std:sid="xyl-data-4849bf34" top="60px" width="320px" height="40px" horizontalAnchor="CENTER" verticalAnchor="TOP"/>
+            </cl:inputbox>
+            <cl:inputbox std:sid="i-box-f238cf70" id="ipbPw" class="form-control" secret="true" placeholder="비밀번호" maxlength="100">
+              <cl:datamapbind property="value" datacontrolid="dsParam" columnname="PWD"/>
+              <cl:xylayoutdata std:sid="xyl-data-6f76dc7d" top="110px" width="320px" height="40px" horizontalAnchor="CENTER" verticalAnchor="TOP"/>
+            </cl:inputbox>
+            <cl:checkbox std:sid="c-box-6d26ad20" id="cbxRmbr" style="padding-top:0px; padding-left:0px; padding-bottom:0px; padding-right:0px;" value="" text="아이디 저장">
+              <cl:listener std:sid="listener-46fe6716" name="value-change" handler="onCbxRmbrValueChange"/>
+              <cl:xylayoutdata std:sid="xyl-data-7615cdb4" top="160px" width="320px" height="22px" horizontalAnchor="CENTER" verticalAnchor="TOP"/>
+            </cl:checkbox>
+            <cl:button std:sid="button-b196bbb6" id="btnLogin" class="btn-login" value="로그인">
+              <cl:listener std:sid="listener-2f2b7f12" name="click" handler="onBtnLoginClick"/>
+              <cl:xylayoutdata std:sid="xyl-data-024d5e0a" top="225px" width="320px" height="40px" horizontalAnchor="CENTER" verticalAnchor="TOP"/>
+            </cl:button>
+            <cl:xylayout std:sid="xylayout-0e077a7b"/>
+          </cl:group>
+        </cl:tabitem>
+        <cl:tabitem std:sid="t-item-863c44c3" text="금융인증서">
+          <cl:group std:sid="group-485391f5" id="grp6">
+            <std:metadata>
+              <std:property key="locked" value="true"/>
+            </std:metadata>
+            <cl:button std:sid="button-253c83bb" id="btnLogin2" class="btn-login" value="금융인증서 로그인">
+              <cl:listener std:sid="listener-87d3ae19" name="click" handler="onBtnLogin2Click"/>
+              <cl:xylayoutdata std:sid="xyl-data-e7de6eed" top="120px" width="185px" height="40px" horizontalAnchor="CENTER" verticalAnchor="TOP"/>
+            </cl:button>
+            <cl:button std:sid="button-e26f3257" id="btn5" value="인증서 로그인 안내">
+              <cl:xylayoutdata std:sid="xyl-data-48f456ff" top="220px" width="146px" height="25px" horizontalAnchor="CENTER" verticalAnchor="TOP"/>
+            </cl:button>
+            <cl:xylayout std:sid="xylayout-77cca506"/>
+          </cl:group>
+        </cl:tabitem>
+        <cl:tabitem std:sid="t-item-d5cd0171" text="공동인증서">
+          <cl:group std:sid="group-99536974" id="grp5">
+            <std:metadata>
+              <std:property key="locked" value="true"/>
+            </std:metadata>
+            <cl:button std:sid="button-b8f46fbe" id="btnLogin3" class="btn-login" value="공동인증서(구 공인인증서) 로그인">
+              <cl:listener std:sid="listener-280d19a3" name="click" handler="onBtnLogin3Click"/>
+              <cl:xylayoutdata std:sid="xyl-data-15d56564" top="120px" width="237px" height="40px" horizontalAnchor="CENTER" verticalAnchor="TOP"/>
+            </cl:button>
+            <cl:button std:sid="button-03ac3578" id="btn6" value="인증서 로그인 안내">
+              <cl:xylayoutdata std:sid="xyl-data-b99e97bc" top="220px" width="146px" height="25px" horizontalAnchor="CENTER" verticalAnchor="TOP"/>
+            </cl:button>
+            <cl:xylayout std:sid="xylayout-05830042"/>
+          </cl:group>
+        </cl:tabitem>
+        <cl:tabitem std:sid="t-item-b5c533ad" text="SMS 인증">
+          <cl:group std:sid="group-259d4361" id="grp7">
+            <std:metadata>
+              <std:property key="locked" value="true"/>
+            </std:metadata>
+            <cl:button std:sid="button-b916253d" id="btnLogin8" class="btn-login" value="휴대폰 인증">
+              <cl:xylayoutdata std:sid="xyl-data-839814f3" top="120px" width="155px" height="40px" horizontalAnchor="CENTER" verticalAnchor="TOP"/>
+            </cl:button>
+            <cl:xylayout std:sid="xylayout-d7ffbff4"/>
+          </cl:group>
+        </cl:tabitem>
+        <cl:tabitem std:sid="t-item-f440d9df" text="간편 인증">
+          <cl:group std:sid="group-ddebfaeb" id="grp8">
+            <std:metadata>
+              <std:property key="locked" value="true"/>
+            </std:metadata>
+            <cl:group std:sid="group-ab8d7147" id="grp1">
+              <cl:xylayoutdata std:sid="xyl-data-028915ba" top="117px" width="400px" height="84px" horizontalAnchor="CENTER" verticalAnchor="TOP"/>
+              <cl:button std:sid="button-5e64d3b6" id="btn1" value="카카오">
+                <cl:formdata std:sid="f-data-4bcfc9d5" row="0" col="0"/>
+              </cl:button>
+              <cl:button std:sid="button-f0f2575d" id="btn2" value="네이버">
+                <cl:formdata std:sid="f-data-fbccfd8c" row="0" col="1"/>
+              </cl:button>
+              <cl:button std:sid="button-69d9c971" id="btn3" value="페이스북">
+                <cl:formdata std:sid="f-data-e1f28d3b" row="0" col="2"/>
+              </cl:button>
+              <cl:button std:sid="button-4b34dbd1" id="btn4" value="구글">
+                <cl:formdata std:sid="f-data-25c13510" row="0" col="3"/>
+              </cl:button>
+              <cl:formlayout std:sid="f-layout-af376e1d" scrollable="false" hspace="10px" vspace="10px" top-margin="5px" right-margin="5px" bottom-margin="5px" left-margin="5px">
+                <cl:rows length="1" unit="FRACTION"/>
+                <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+                <cl:columns length="1" unit="FRACTION"/>
+                <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+                <cl:columns length="1" unit="FRACTION"/>
+              </cl:formlayout>
+            </cl:group>
+            <cl:xylayout std:sid="xylayout-e223108d"/>
+          </cl:group>
+        </cl:tabitem>
+      </cl:tabfolder>
+      <cl:group std:sid="group-d32178cc" id="grpLoginOption" class="msg-info">
+        <cl:xylayoutdata std:sid="xyl-data-a1d333a2" top="495px" width="590px" height="30px" horizontalAnchor="CENTER" verticalAnchor="TOP"/>
+        <cl:output std:sid="output-fdda3e3b" id="optId" style="cursor:pointer; font-size:13px; text-align:center;" value="아이디 찾기">
+          <cl:listener std:sid="listener-f0b979fa" name="click" handler="onOptIdClick"/>
+          <cl:formdata std:sid="f-data-62237e5a" row="0" col="2"/>
+        </cl:output>
+        <cl:output std:sid="output-4d5c8921" id="optStr1" style="font-size:11px; text-align:center;" value="|">
+          <cl:formdata std:sid="f-data-3296340e" row="0" col="3"/>
+        </cl:output>
+        <cl:output std:sid="output-e4b4b1d0" id="optPw" style="cursor:pointer; font-size:13px; text-align:center;" value="비밀번호 찾기">
+          <cl:listener std:sid="listener-a7d7e178" name="click" handler="onOptPwClick"/>
+          <cl:formdata std:sid="f-data-889f2fef" row="0" col="4"/>
+        </cl:output>
+        <cl:output std:sid="output-9ff17590" id="optStr2" style="font-size:11px; text-align:center;" value="|">
+          <cl:formdata std:sid="f-data-9a24fbb5" row="0" col="5"/>
+        </cl:output>
+        <cl:output std:sid="output-78f8ec9a" id="optJoin" style="cursor:pointer; font-size:13px; text-align:center;" value="회원가입">
+          <cl:listener std:sid="listener-1ca32de7" name="click" handler="onOptJoinClick"/>
+          <cl:formdata std:sid="f-data-785f8081" row="0" col="6"/>
+        </cl:output>
+        <cl:output std:sid="output-90d85984" id="optStr3" style="font-size:11px; text-align:center;" value="|">
+          <cl:formdata std:sid="f-data-f2ed0990" row="0" col="1"/>
+        </cl:output>
+        <cl:output std:sid="output-c095f5c0" id="opt3" style="cursor:pointer; text-align:center;" value="개인정보처리방침">
+          <cl:listener std:sid="listener-ecf00e26" name="click" handler="onOpt3Click"/>
+          <cl:formdata std:sid="f-data-ce0f7e23" row="0" col="0"/>
+        </cl:output>
+        <cl:output std:sid="output-4117d4b4" id="optStr4" style="font-size:11px; text-align:center;" value="|">
+          <cl:formdata std:sid="f-data-d07cb6fe" row="0" col="7"/>
+        </cl:output>
+        <cl:output std:sid="output-e6ec0574" id="optJoin2" style="cursor:pointer; font-size:13px; text-align:center;" value="인증서 관리">
+          <cl:listener std:sid="listener-8412ae39" name="click" handler="onOptJoin2Click"/>
+          <cl:formdata std:sid="f-data-e8ede9b3" row="0" col="8"/>
+        </cl:output>
+        <cl:formlayout std:sid="f-layout-b369e3a0" scrollable="false" hspace="8px" vspace="15px">
+          <cl:rows length="1" unit="FRACTION"/>
+          <cl:columns length="130" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="10" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="90" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="10" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="100" unit="PIXEL" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="10" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="80" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="10" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="80" unit="PIXEL" autoSizing="false" hidden="false" minlength="0"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:htmlsnippet std:sid="htmlsnippet-861961ff" id="hspt1" value="&#xD;&#xA;    &lt;form id='reqForm' name='reqForm' method='post' action=&quot;../MagicLine4Web/ML4WebProcess/signedFormR2.jsp&quot; target=&quot;signedFormR&quot;>&#xD;&#xA;    &lt;!-- 결과 수신 메시지  -->&#xD;&#xA;    &lt;input type=&quot;hidden&quot; id=&quot;signOrigin&quot; name=&quot;signOrigin&quot; /> &lt;!-- 180701 서명 원문 폼 추가 -->&#xD;&#xA;    &lt;input type=&quot;hidden&quot; id='sign' name='sign' />&#xD;&#xA;    &lt;input type=&quot;hidden&quot; id='csCheckType' name='csCheckType' value=&quot;1&quot; />&#xD;&#xA;    &lt;input type=&quot;hidden&quot; id='signType' name='signType' />&#xD;&#xA;    &lt;input type=&quot;hidden&quot; id='loginId' name='loginId' value=&quot;&quot; />&#xD;&#xA;    &#xD;&#xA;    &lt;input type=&quot;hidden&quot; id='signData' name='signData' value=&quot;youthsafety&quot; />&#xD;&#xA;    &lt;/form>&#xD;&#xA;    &#xD;&#xA;&lt;div id=&quot;selectCertContainer1&quot; style=&quot;width:100%;margin-top:0; display:none;&quot;>&lt;/div>&#xD;&#xA;&lt;div id=&quot;startCs&quot; style=&quot;width:100%;margin-top:0; display:none;&quot;>&lt;/div>&#xD;&#xA;&#xD;&#xA;&lt;div id=&quot;dscertContainer&quot;>&#xD;&#xA;    &lt;iframe name=&quot;dscert&quot; id=&quot;dscert&quot; name=&quot;dscert&quot; src=&quot;&quot; scrolling=&quot;no&quot; width=&quot;100%&quot; height=&quot;100%&quot; frameborder=&quot;0&quot; allowTransparency=&quot;true&quot; style=&quot;position:fixed;z-index:100010;top:0px;left:0px;width:100%;height:100%;&quot;>&lt;/iframe>&#xD;&#xA;&lt;/div>&#xD;&#xA;&#xD;&#xA;&lt;iframe name=&quot;signedFormR&quot; id=&quot;signedFormR&quot; style=&quot;height:0; width:0; border:0; border:none; visibility:hidden;&quot;>&lt;/iframe>&#xD;&#xA;">
+        <cl:xylayoutdata std:sid="xyl-data-0f25ce9b" top="497px" left="55px" width="68px" height="25px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+      </cl:htmlsnippet>
+      <cl:xylayout std:sid="xylayout-2f2ee430"/>
+    </cl:group>
+    <cl:xylayout std:sid="xylayout-cc5f0362"/>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

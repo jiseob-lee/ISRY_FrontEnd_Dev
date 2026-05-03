@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-36df8d65" version="1.0.3334">
+  <head std:sid="head-6f7da6ff">
+    <screen std:sid="screen-6aaced39" id="default" name="default" minwidth="1280px" width="1280px" height="622px" customHeight="600" customWidth="800"/>
+    <screen std:sid="screen-793fc499" id="tablet" name="tablet" minwidth="700px" maxwidth="1279px" width="700px" height="667px"/>
+    <screen std:sid="screen-37ef75f7" id="mobile" name="mobile" maxwidth="699px" width="350px" height="525px" customHeight="600" customWidth="800"/>
+    <cl:model std:sid="model-87e54bdf">
+      <cl:dataset std:sid="d-set-3beefc06" id="dsList"/>
+      <cl:datamap std:sid="d-map-b4343b6b" id="dmSearch"/>
+      <cl:submission std:sid="submission-dbc0b0ac" id="subOnload" action="/sample/loadSample.do"/>
+      <cl:submission std:sid="submission-1f51737d" id="subList" action="/sample/loadSample.do"/>
+    </cl:model>
+    <cl:appspec dev-comment="통계관리 --> 위기청소년카페통계(실적)&#xA;&#xA;templates/일반/확장/그리드/01_그리드_단순조회.clx 템플릿 사용하여 작성 함.&#xA;1. 영역 아이디 고정적용&#xD;&#xA;  1) 조회 그룹(버티컬 레이아웃) : grpSearch&#xD;&#xA;    - 조회버튼 그룹 : grpSearchBtn&#xD;&#xA;    - 초기화 버튼 : btnReset&#xD;&#xA;    - 조회버튼 : btnSearch&#xD;&#xA; &#xD;&#xA;  2) 컨텐츠 그룹(폼 레이아웃) : grpData&#xD;&#xA;" title="위기청소년카페통계(실적)"/>
+  </head>
+  <body std:sid="body-0da808ad">
+    <cl:listener std:sid="listener-17fd2778" name="load" handler="onBodyLoad"/>
+    <cl:udc std:sid="ud-control-8b09f4bc" id="appheader" fieldLabel="화면 타이틀" type="udc.com.appHeader">
+      <cl:verticaldata std:sid="v-data-56107d50" width="500px" height="30px"/>
+    </cl:udc>
+    <cl:group std:sid="group-2e75ef28" id="grpSearch" style="border-top-width:1px; border-bottom-color:#aaaaaa; border-bottom-width:1px; border-top-color:#aaaaaa; border-bottom-style:solid; border-top-style:solid;" class="search-box">
+      <std:metadata>
+        <std:property key="template-uuid" value="881e1042-5ab7-4f24-8dd0-4e24abae81ca"/>
+        <std:property key="template-rev" value="1"/>
+      </std:metadata>
+      <cl:verticaldata std:sid="v-data-6e6d267b" width="1380px" height="47px" autosize="none"/>
+      <cl:group std:sid="group-6e664cc4" id="grp2">
+        <cl:formdata std:sid="f-data-955e5c0f" row="0" col="0"/>
+        <cl:group std:sid="group-5bb6ec4a" id="grp3">
+          <cl:formdata std:sid="f-data-88293a66" width="293" row="0" col="0"/>
+          <cl:output std:sid="output-3c534053" id="optConDate" class="label" value="통계기간">
+            <cl:formdata std:sid="f-data-64f8fd7a" row="0" col="0"/>
+          </cl:output>
+          <cl:udc std:sid="ud-control-4fc3e931" id="cmnDaterangePickerConDate" fieldLabel="통계기간" type="udc.cmn.cmnDateRangePicker">
+            <cl:formdata std:sid="f-data-02be7b2f" row="0" col="1"/>
+          </cl:udc>
+          <cl:formlayout std:sid="f-layout-7e06f390" scrollable="false">
+            <cl:rows length="1" unit="FRACTION"/>
+            <cl:columns length="58" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="230" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          </cl:formlayout>
+        </cl:group>
+        <cl:formlayout std:sid="f-layout-053cc1af" scrollable="false" hspace="30px">
+          <cl:rows length="1" unit="FRACTION"/>
+          <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:udc std:sid="ud-control-4532cbd0" id="btnSearch" type="udc.com.comBtnSearch">
+        <cl:formdata std:sid="f-data-bdc2c4f5" row="0" col="1"/>
+      </cl:udc>
+      <cl:formlayout std:sid="f-layout-98c8b452" hspace="30px" vspace="4px" top-margin="10px" right-margin="20px" bottom-margin="10px" left-margin="20px">
+        <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#ffffff" minlength="0"/>
+        <cl:columns length="90" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+      </cl:formlayout>
+    </cl:group>
+    <cl:group std:sid="group-4ba19336" id="grpData">
+      <std:metadata>
+        <std:property key="template-uuid" value="295a8104-84b3-44f7-8d2b-923dfdb2d788"/>
+        <std:property key="template-rev" value="3"/>
+      </std:metadata>
+      <cl:attribute name="fillLayout" value="Y"/>
+      <cl:verticaldata std:sid="v-data-1fe60b06" width="1320px" height="460px" autosize="height"/>
+      <cl:group std:sid="group-f6492ca1" id="grpList">
+        <std:metadata>
+          <std:property key="template-uuid" value="66050a59-7409-46a9-bddf-86d6f4c88887"/>
+          <std:property key="template-rev" value="3"/>
+        </std:metadata>
+        <cl:formdata std:sid="f-data-24dc5663" row="0" col="0"/>
+        <cl:udc std:sid="ud-control-c159b035" id="comGridTitle" type="udc.com.comTitle">
+          <cl:formdata std:sid="f-data-315f1c5d" row="0" col="0"/>
+          <cl:property name="ctrl" value="grdList" type="control"/>
+          <cl:property name="title" value="영역별 작업 건수 및 점유율" type="string"/>
+        </cl:udc>
+        <cl:grid std:sid="grid-f8e6015c" id="grdList" fieldLabel="그리드 타이틀">
+          <cl:formdata std:sid="f-data-c6edf944" row="1" col="0"/>
+          <cl:gridcolumn std:sid="g-column-539f7b48" width="313px"/>
+          <cl:gridcolumn std:sid="g-column-f0858fc2"/>
+          <cl:gridcolumn std:sid="g-column-d38fe4ea"/>
+          <cl:gridheader std:sid="gh-band-2151f877">
+            <cl:gridrow std:sid="g-row-4e298ad8" height="26px"/>
+            <cl:gridcell std:sid="gh-cell-1a145460" rowindex="0" colindex="0" text="내역"/>
+            <cl:gridcell std:sid="gh-cell-f03c9067" rowindex="0" colindex="1" text="건수"/>
+            <cl:gridcell std:sid="gh-cell-ffb5f527" rowindex="0" colindex="2" text="점유율"/>
+          </cl:gridheader>
+          <cl:griddetail std:sid="gd-band-e984c3e1">
+            <cl:gridrow std:sid="g-row-6e34206d" height="26px"/>
+            <cl:gridrow std:sid="g-row-059031b9" height="26px"/>
+            <cl:gridrow std:sid="g-row-2e19351d" height="26px"/>
+            <cl:gridrow std:sid="g-row-c693b9fe" height="26px"/>
+            <cl:gridrow std:sid="g-row-37383103" height="26px"/>
+            <cl:gridrow std:sid="g-row-9d17821d" height="26px"/>
+            <cl:gridrow std:sid="g-row-41f24ee3" height="26px"/>
+            <cl:gridrow std:sid="g-row-cb1dc6ca" height="26px"/>
+            <cl:gridrow std:sid="g-row-215b0696" height="26px"/>
+            <cl:gridrow std:sid="g-row-3e519546" height="26px"/>
+            <cl:gridrow std:sid="g-row-599e6f43" height="26px"/>
+            <cl:gridrow std:sid="g-row-781ca032" height="26px"/>
+            <cl:gridcell std:sid="gd-cell-ed6dc02f" rowindex="0" colindex="0" style="text-align:left;" columnname="가출"/>
+            <cl:gridcell std:sid="gd-cell-90e1b5d7" rowindex="0" colindex="1"/>
+            <cl:gridcell std:sid="gd-cell-0623be52" rowindex="0" colindex="2"/>
+            <cl:gridcell std:sid="gd-cell-8eee41e9" rowindex="1" colindex="0" style="text-align:left;" columnname="자살"/>
+            <cl:gridcell std:sid="gd-cell-2771d692" rowindex="1" colindex="1"/>
+            <cl:gridcell std:sid="gd-cell-920158dc" rowindex="1" colindex="2"/>
+            <cl:gridcell std:sid="gd-cell-9a62ffed" rowindex="2" colindex="0" style="text-align:left;" columnname="성매매/성폭력"/>
+            <cl:gridcell std:sid="gd-cell-45bf7999" rowindex="2" colindex="1"/>
+            <cl:gridcell std:sid="gd-cell-e6ccfdc7" rowindex="2" colindex="2"/>
+            <cl:gridcell std:sid="gd-cell-4252c5f5" rowindex="3" colindex="0" style="text-align:left;" columnname="학교폭력"/>
+            <cl:gridcell std:sid="gd-cell-d30a1d38" rowindex="3" colindex="1"/>
+            <cl:gridcell std:sid="gd-cell-8f674d35" rowindex="3" colindex="2"/>
+            <cl:gridcell std:sid="gd-cell-ab6a1e19" rowindex="4" colindex="0" style="text-align:left;" columnname="은둔형외톨이"/>
+            <cl:gridcell std:sid="gd-cell-e6e37924" rowindex="4" colindex="1"/>
+            <cl:gridcell std:sid="gd-cell-0f8fc619" rowindex="4" colindex="2"/>
+            <cl:gridcell std:sid="gd-cell-faab8f60" rowindex="5" colindex="0" style="text-align:left;" columnname="대인관계"/>
+            <cl:gridcell std:sid="gd-cell-123d4624" rowindex="5" colindex="1"/>
+            <cl:gridcell std:sid="gd-cell-121ab808" rowindex="5" colindex="2"/>
+            <cl:gridcell std:sid="gd-cell-daab900d" rowindex="6" colindex="0" style="text-align:left;" columnname="아르바이트"/>
+            <cl:gridcell std:sid="gd-cell-f085832f" rowindex="6" colindex="1"/>
+            <cl:gridcell std:sid="gd-cell-16213dd0" rowindex="6" colindex="2"/>
+            <cl:gridcell std:sid="gd-cell-eef548c9" rowindex="7" colindex="0" style="text-align:left;" columnname="사령카페"/>
+            <cl:gridcell std:sid="gd-cell-ab2c00f2" rowindex="7" colindex="1"/>
+            <cl:gridcell std:sid="gd-cell-af1d8ae8" rowindex="7" colindex="2"/>
+            <cl:gridcell std:sid="gd-cell-20b507c3" rowindex="8" colindex="0" style="text-align:left;" columnname="체벌카페"/>
+            <cl:gridcell std:sid="gd-cell-6093c87f" rowindex="8" colindex="1"/>
+            <cl:gridcell std:sid="gd-cell-915f2f94" rowindex="8" colindex="2"/>
+            <cl:gridcell std:sid="gd-cell-800c7f0c" rowindex="9" colindex="0" style="text-align:left;" columnname="기타"/>
+            <cl:gridcell std:sid="gd-cell-880b8617" rowindex="9" colindex="1"/>
+            <cl:gridcell std:sid="gd-cell-41ed83d4" rowindex="9" colindex="2"/>
+            <cl:gridcell std:sid="gd-cell-f40c5987" rowindex="10" colindex="0" style="text-align:left;" columnname="사이버폭력"/>
+            <cl:gridcell std:sid="gd-cell-62acf197" rowindex="10" colindex="1"/>
+            <cl:gridcell std:sid="gd-cell-1064364c" rowindex="10" colindex="2"/>
+            <cl:gridcell std:sid="gd-cell-7745b5e7" rowindex="11" colindex="0" columnname="합계"/>
+            <cl:gridcell std:sid="gd-cell-08108236" rowindex="11" colindex="1" columnname=""/>
+            <cl:gridcell std:sid="gd-cell-af26e185" rowindex="11" colindex="2"/>
+          </cl:griddetail>
+        </cl:grid>
+        <cl:formlayout std:sid="f-layout-39db32fe" scrollable="false" hspace="5px" vspace="5px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px">
+          <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:rows length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="75"/>
+          <cl:columns length="1" unit="FRACTION"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:formlayout std:sid="f-layout-becf2dd5" scrollable="false" hspace="10px" vspace="20px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px">
+        <cl:rows length="1" unit="FRACTION" shadetype="NONE" shadecolor="transparent"/>
+        <cl:columns length="1" unit="FRACTION"/>
+      </cl:formlayout>
+    </cl:group>
+    <cl:verticallayout std:sid="v-layout-78d3fdc0" spacing="20" leftmargin="10" rightmargin="10" topmargin="20" bottommargin="10"/>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

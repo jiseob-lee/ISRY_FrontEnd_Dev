@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-714cc2bf" version="1.0.0.0">
+  <head std:sid="head-2bacf21a">
+    <title>excelUploadDialog</title>
+    <screen std:sid="screen-ebdbc04c" id="default" name="default" minwidth="1280px" width="1280px" height="620px" useCustomWidth="true" useCustomHeight="true" customHeight="760" customWidth="940"/>
+    <screen std:sid="screen-219c41da" id="tablet" name="tablet" minwidth="700px" maxwidth="1279px" width="700px" height="667px"/>
+    <screen std:sid="screen-5c802750" id="mobile" name="mobile" maxwidth="699px" width="350px" height="525px"/>
+    <cl:model std:sid="model-b3531f0e">
+      <cl:dataset std:sid="d-set-a2ccf9e1" id="dsExcel" altercolumnlayout="server">
+        <cl:datacolumnlist/>
+        <cl:datarowlist/>
+      </cl:dataset>
+      <cl:dataset std:sid="d-set-758ee4ca" id="dsHeaderColumns">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-db340352" name="CODE_NM"/>
+          <cl:datacolumn std:sid="d-column-e86da150" name="CODE"/>
+          <cl:datacolumn std:sid="d-column-5992eb52" name="rowIndex"/>
+          <cl:datacolumn std:sid="d-column-8a3a4b66" name="colIndex"/>
+          <cl:datacolumn std:sid="d-column-069343d0" name="columnName"/>
+        </cl:datacolumnlist>
+        <cl:datarowlist/>
+      </cl:dataset>
+      <cl:datamap std:sid="d-map-b295f9ad" id="dmColumn">
+        <cl:datacolumnlist/>
+      </cl:datamap>
+      <cl:datamap std:sid="d-map-33cd36af" id="dmParam">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-bd118e84" name="startRowIndex" defaultvalue="1"/>
+          <cl:datacolumn std:sid="d-column-a6a81630" name="startCellIndex" defaultvalue="0"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:submission std:sid="submission-4a16d518" id="subUpload" action="/CmnExcelImport/import.do" mediatype="multipart/form-data">
+        <cl:requestdata dataid="dmParam"/>
+        <cl:responsedata dataid="dsExcel"/>
+        <cl:responsedata dataid="dsHeaderColumns"/>
+      </cl:submission>
+    </cl:model>
+    <cl:appspec title="엑셀 업로드팝업"/>
+  </head>
+  <body std:sid="body-d424f3c6" style="top:0px; left:0px; width:800px; height:600px;" visible="true">
+    <cl:listener std:sid="listener-73026605" name="init" handler="onBodyInit"/>
+    <cl:udc std:sid="ud-control-cc18e6d3" id="appHeader" visible="false" type="udc.com.appHeader">
+      <std:metadata>
+        <std:property key="hidden" value="true"/>
+      </std:metadata>
+      <cl:verticaldata std:sid="v-data-61bbcf94" width="940px" height="30px" autosize="none"/>
+      <cl:property name="visibleSearchButton" value="false" type="boolean"/>
+      <cl:property name="isNotColumnSortable" value="true" type="boolean"/>
+    </cl:udc>
+    <cl:group std:sid="group-7f6f4d8e" id="grpData">
+      <cl:verticaldata std:sid="v-data-db3c35e9" width="900px" height="580px" autosize="none"/>
+      <cl:group std:sid="group-18123090" id="grpTitle">
+        <cl:attribute name="not_responsive_target" value="true"/>
+        <cl:formdata std:sid="f-data-ff65ef04" row="0" col="0"/>
+        <cl:group std:sid="group-7d300632" id="grp5">
+          <cl:formdata std:sid="f-data-a5068c22" row="0" col="2"/>
+          <cl:button std:sid="button-3fd4ce64" id="btnOpen" class="btn-title" value="파일열기">
+            <cl:listener std:sid="listener-94d7bcc1" name="click" handler="onBtnOpenClick"/>
+            <cl:formdata std:sid="f-data-59fb3f03" row="0" col="0"/>
+          </cl:button>
+          <cl:button std:sid="button-a9f3a04d" id="btnDelete" class="btn-title" value="삭제">
+            <cl:listener std:sid="listener-59342d86" name="click" handler="onBtnDeleteClick"/>
+            <cl:formdata std:sid="f-data-66917786" row="0" col="1"/>
+          </cl:button>
+          <cl:formlayout std:sid="f-layout-2d449466" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px">
+            <cl:rows length="1" unit="FRACTION"/>
+            <cl:columns length="70" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="40" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          </cl:formlayout>
+        </cl:group>
+        <cl:group std:sid="group-3bab8f35" id="grp6">
+          <cl:formdata std:sid="f-data-fe07fb34" row="0" col="1"/>
+          <cl:output std:sid="output-a5744b23" id="opt3" style="font-size:9pt;" value="[">
+            <cl:formdata std:sid="f-data-30b748fb" row="0" col="0"/>
+          </cl:output>
+          <cl:output std:sid="output-e2ef941e" id="opt4" style="font-size:9pt; text-align:right;" value="]">
+            <cl:formdata std:sid="f-data-6dd8721a" row="0" col="2"/>
+          </cl:output>
+          <cl:output std:sid="output-0a858444" id="optRowCount" style="font-size:9pt; text-align:center;" datatype="number" format="s#,##0" displayexp="text + &quot;건&quot;">
+            <cl:expbind property="value" category="PROPERTY" expression="#dsExcel.getRowCount()"/>
+            <cl:formdata std:sid="f-data-05cfdd1a" row="0" col="1"/>
+          </cl:output>
+          <cl:formlayout std:sid="f-layout-1790f938" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px">
+            <cl:rows length="1" unit="FRACTION"/>
+            <cl:columns length="5" unit="PIXEL" autoSizing="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="1" unit="FRACTION" shadetype="NONE" shadecolor="transparent"/>
+            <cl:columns length="5" unit="PIXEL" autoSizing="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          </cl:formlayout>
+        </cl:group>
+        <cl:udc std:sid="ud-control-f7edac49" id="comFormTitle1" type="udc.com.comFormTitle">
+          <cl:formdata std:sid="f-data-1691eef2" row="0" col="0"/>
+          <cl:property name="title" value="업로드 데이터 목록" type="string"/>
+        </cl:udc>
+        <cl:formlayout std:sid="f-layout-3c6bb5b8">
+          <cl:rows length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="1" unit="FRACTION" autoSizing="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="60" unit="PIXEL" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="115" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:grid std:sid="grid-f8718b75" id="grdExl" fieldLabel="엑셀 업로드 목록-hidden컬럼확인로직제거, 엑셀읽은뒤 체크박스 전체 선택" datasetid="dsExcel" showdeletedrow="false" autofit="1">
+        <cl:attribute name="columnSortFix" value="Y"/>
+        <cl:formdata std:sid="f-data-73e2b324" row="1" col="0"/>
+        <cl:gridcolumn std:sid="g-column-1133ece0" width="40px"/>
+        <cl:gridcolumn std:sid="g-column-65480312" width="150px"/>
+        <cl:gridheader std:sid="gh-band-4b72fcec">
+          <cl:gridrow std:sid="g-row-52503c77" height="26px"/>
+          <cl:gridcell std:sid="gh-cell-520e7ddc" rowindex="0" colindex="1" sortable="false" text="">
+            <cl:combobox std:sid="c-box-5140b2e0" id="cmb1">
+              <cl:celldata std:sid="c-data-4a0a9057"/>
+              <cl:item std:sid="t-item-451a76ef" label="" value=""/>
+              <cl:itemset datasetid="dsHeaderColumns" label="CODE_NM" value="CODE"/>
+            </cl:combobox>
+          </cl:gridcell>
+          <cl:gridcell std:sid="gh-cell-658e7f8e" rowindex="0" colindex="0" columntype="checkbox"/>
+        </cl:gridheader>
+        <cl:griddetail std:sid="gd-band-d94d989a">
+          <cl:gridrow std:sid="g-row-1644a94b" height="26px"/>
+          <cl:gridcell std:sid="gd-cell-78901890" rowindex="0" colindex="1">
+            <cl:inputbox std:sid="i-box-b2dc47cd" id="ipb1">
+              <cl:celldata std:sid="c-data-c0718eb1"/>
+            </cl:inputbox>
+          </cl:gridcell>
+          <cl:gridcell std:sid="gd-cell-17f16b71" rowindex="0" colindex="0" columntype="checkbox"/>
+        </cl:griddetail>
+      </cl:grid>
+      <cl:formlayout std:sid="f-layout-d579cc0e">
+        <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        <cl:rows length="1" unit="FRACTION"/>
+        <cl:columns length="1" unit="FRACTION"/>
+      </cl:formlayout>
+    </cl:group>
+    <cl:group std:sid="group-378a4c36" id="grpFltBtns" class="floating-form-box pop-innr">
+      <cl:verticaldata std:sid="v-data-92b33b83" width="900px" height="48px" autosize="none"/>
+      <cl:group std:sid="group-69438e5b" id="grpBtns">
+        <cl:verticaldata std:sid="v-data-7d24682c" width="860px" height="28px" autosize="none"/>
+        <cl:fileinput std:sid="f-input-21d39ed0" id="fileinput1" visible="false" placeholder="엑셀업로드용" limitfileunit="mb" limitfilesize="20" acceptfile=".xls,.xlsx">
+          <cl:listener std:sid="listener-48ffd941" name="value-change" handler="onFileinput1ValueChange"/>
+          <cl:flowlayoutdata std:sid="f-data-9671189b" width="140px" height="28px" autosize="none"/>
+        </cl:fileinput>
+        <cl:combobox std:sid="c-box-c26cc37d" id="cmbDownOption" style="text-align:center;" visible="false" value="addData" preventinput="true">
+          <cl:flowlayoutdata std:sid="f-data-c9a79c3a" width="130px" height="28px" autosize="none"/>
+          <cl:item std:sid="t-item-984c35ea" label="추가하기" value="addData"/>
+          <cl:item std:sid="t-item-eea15d9b" label="덮어쓰기" value="cover"/>
+        </cl:combobox>
+        <cl:button std:sid="button-380c4638" id="btnClose2" value="내려받기">
+          <cl:listener std:sid="listener-38fc6ca8" name="click" handler="onBtnSelectClick"/>
+          <cl:flowlayoutdata std:sid="f-data-bdc1049a" width="90px" height="100%" autosize="none"/>
+        </cl:button>
+        <cl:button std:sid="button-891a2805" id="btnClose3" value="닫기">
+          <cl:listener std:sid="listener-4676f2c8" name="click" handler="onBtnCloseClick"/>
+          <cl:flowlayoutdata std:sid="f-data-fb30d0c8" width="70px" height="28px" autosize="none"/>
+        </cl:button>
+        <cl:flowlayout std:sid="f-layout-294af12a" scrollable="false" vspacing="0" halign="right" valign="middle"/>
+      </cl:group>
+      <cl:verticallayout std:sid="v-layout-a3c1a75d" scrollable="false" leftmargin="20" rightmargin="20" topmargin="10" bottommargin="10"/>
+    </cl:group>
+    <cl:verticallayout std:sid="v-layout-b826e55c" spacing="20" leftmargin="20" rightmargin="20" topmargin="15" bottommargin="10"/>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

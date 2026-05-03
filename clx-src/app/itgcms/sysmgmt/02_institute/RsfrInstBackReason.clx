@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-57e6ed32" version="1.0.3388">
+  <head std:sid="head-cbb49031">
+    <screen std:sid="screen-31ccf842" id="default" name="default" minwidth="1280px" width="1280px" height="602px" useCustomWidth="true" useCustomHeight="true" customHeight="760" customWidth="940"/>
+    <screen std:sid="screen-1f8945b0" id="tablet" name="tablet" minwidth="700px" maxwidth="1279px" width="700px" height="667px"/>
+    <screen std:sid="screen-408fbab5" id="mobile" name="mobile" maxwidth="699px" width="350px" height="525px"/>
+    <cl:model std:sid="model-4c759e06">
+      <cl:dataset std:sid="d-set-3beefc06" id="dsList"/>
+      <cl:dataset std:sid="d-set-602c6255" id="dsGiveBack">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-f50219f5" name="INST_NO"/>
+          <cl:datacolumn std:sid="d-column-fddd5868" name="INST_NM"/>
+          <cl:datacolumn std:sid="d-column-2d79787d" name="FRST_RGTR_NM"/>
+          <cl:datacolumn std:sid="d-column-9fcbba66" name="RJCT_CS_CN"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:datamap std:sid="d-map-b4343b6b" id="dmSearch"/>
+      <cl:datamap std:sid="d-map-0cc60cb8" id="dmGiveBack">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-90b2cf2e" name="INST_NO"/>
+          <cl:datacolumn std:sid="d-column-fa8eb361" name="INST_NM"/>
+          <cl:datacolumn std:sid="d-column-589858d8" name="FRST_RGTR_NM"/>
+          <cl:datacolumn std:sid="d-column-c5ea3791" name="RJCT_CS_CN"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:submission std:sid="submission-dbc0b0ac" id="subOnload" action="/sample/loadSample.do"/>
+      <cl:submission std:sid="submission-1f51737d" id="subList" action="/sample/loadSample.do"/>
+      <cl:submission std:sid="submission-cd95c33d" id="subSave" action="/isry/itgcm/sysmgmt/userauth/updateRsfrInstRjct.do">
+        <cl:requestdata dataid="dmGiveBack"/>
+        <cl:requestdata dataid="dsGiveBack"/>
+      </cl:submission>
+    </cl:model>
+    <cl:appspec dev-comment="templates/팝업/기본 팝업(940x760)/기본/02_기본팝업_프레임_고정.clx 템플릿 사용하여 작성 함.&#xA;1. 구성정보&#xD;&#xA; 1) 컨텐츠에 스크롤이 없이 고정크기로 적용되는 팝업 템플릿 입니다.&#xD;&#xA;    (브라우저 크기가 작을 경우 스크롤이 생성될 수 있습니다)&#xD;&#xA; 2) 호출하는 화면에서 width : 940px, height: 760px 적용하며&#xD;&#xA;       팝업화면 구성에 따라 팝업 크기 변경은 가능하지만 UI 통일성을 위해 권장하지 않습니다.&#xD;&#xA; 3) 앱 헤더 영역은 hidden : true로 설정되어 숨김처리 되어있으며 추후 공통 동작을 위해 필수로 구성합니다.&#xD;&#xA; &#xD;&#xA;2. 영역 아이디 고정적용    &#xD;&#xA; 1) 컨텐츠 그룹(버티컬 레이아웃) : grpData &#xD;&#xA; 2) 하단 플로팅 적용할 버튼 그룹(버티컬 레이아웃) : grpFltBtns&#xD;&#xA;&#xD;&#xA;" title="기관 승인 반려 사유 입력"/>
+  </head>
+  <body std:sid="body-a68d911f">
+    <cl:listener std:sid="listener-77270128" name="load" handler="onBodyLoad"/>
+    <cl:listener std:sid="listener-e26599aa" name="init" handler="onBodyInit"/>
+    <cl:group std:sid="group-9333a255" id="grpData">
+      <cl:verticaldata std:sid="v-data-22a85864" width="600px" height="101px" autosize="height"/>
+      <cl:group std:sid="group-6cf6e6ca" id="grpDefForm" class="cl-form-group">
+        <cl:verticaldata std:sid="v-data-f2e797c5" width="600px" height="101px" autosize="height"/>
+        <cl:output std:sid="output-a8143971" id="opt1" class="label" value="승인구분">
+          <cl:formdata std:sid="f-data-e39de115" row="0" col="0"/>
+        </cl:output>
+        <cl:combobox std:sid="c-box-23372725" id="cmbAprvSttsSwCd" fieldLabel="승인구분" readonly="true">
+          <cl:attribute name="required" value="Y"/>
+          <cl:formdata std:sid="f-data-04d05658" halign="LEFT" width="80" row="0" col="1"/>
+          <cl:item std:sid="t-item-18390bec" label="반려" value="3" checked="true"/>
+        </cl:combobox>
+        <cl:output std:sid="output-48b64865" id="opt3" class="label" value="기관명">
+          <cl:formdata std:sid="f-data-cc32b573" row="0" col="2"/>
+        </cl:output>
+        <cl:inputbox std:sid="i-box-46c7e933" id="ipbAprvCn2">
+          <cl:formdata std:sid="f-data-d54e92b3" row="0" col="3"/>
+        </cl:inputbox>
+        <cl:output std:sid="output-109322ec" id="opt4" class="label" value="신청자명">
+          <cl:formdata std:sid="f-data-825ce504" row="0" col="4"/>
+        </cl:output>
+        <cl:inputbox std:sid="i-box-aaa9bb8e" id="ipbAprvCn3">
+          <cl:datamapbind property="value" datacontrolid="dmGiveBack" columnname="FRST_RGTR_NM"/>
+          <cl:formdata std:sid="f-data-f6a6d3d5" row="0" col="5"/>
+        </cl:inputbox>
+        <cl:output std:sid="output-dfc5b812" id="opt5" class="label" value="기관명">
+          <cl:formdata std:sid="f-data-dac1d967" row="1" col="0"/>
+        </cl:output>
+        <cl:inputbox std:sid="i-box-bd7380fb" id="ipbAprvCn4">
+          <cl:datamapbind property="value" datacontrolid="dmGiveBack" columnname="INST_NM"/>
+          <cl:formdata std:sid="f-data-74cde4c4" row="1" col="1" rowspan="1" colspan="5"/>
+        </cl:inputbox>
+        <cl:output std:sid="output-17c7402b" id="opt2" class="label" value="반려사유">
+          <cl:formdata std:sid="f-data-e55ea864" row="2" col="0"/>
+        </cl:output>
+        <cl:inputbox std:sid="i-box-c76a361c" id="ipbRjctCsCn" maxlength="350">
+          <cl:datamapbind property="value" datacontrolid="dmGiveBack" columnname="RJCT_CS_CN"/>
+          <cl:formdata std:sid="f-data-689768ab" row="2" col="1" rowspan="1" colspan="5"/>
+        </cl:inputbox>
+        <cl:formlayout std:sid="f-layout-85466d3d" scrollable="false" hspace="10px" vspace="8px" top-margin="4px" right-margin="5px" bottom-margin="4px" left-margin="5px" hseparatorwidth="1" hseparatortype="BY_CLASS" vseparatorwidth="1" vseparatortype="BY_CLASS">
+          <cl:rows length="25" unit="PIXEL"/>
+          <cl:rows length="25" unit="PIXEL" hidden="false"/>
+          <cl:rows length="25" unit="PIXEL" hidden="false"/>
+          <cl:columns length="71" unit="PIXEL" autoSizing="true" hidden="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="71" unit="PIXEL" autoSizing="true" hidden="true" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="true" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="58" unit="PIXEL" autoSizing="true" hidden="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="1" unit="FRACTION"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:verticallayout std:sid="v-layout-ad05d655"/>
+    </cl:group>
+    <cl:group std:sid="group-7c182a93" id="grpBtns">
+      <cl:verticaldata std:sid="v-data-3b095711" width="600px" height="30px" autosize="none"/>
+      <cl:button std:sid="button-35b1a65f" id="btnSave" class="btn-primary" value="저장">
+        <cl:listener std:sid="listener-76173283" name="click" handler="onBtnSaveClick"/>
+        <cl:flowlayoutdata std:sid="f-data-2a35765e" width="70px" height="25px"/>
+      </cl:button>
+      <cl:button std:sid="button-eb674d81" id="btnClose" value="취소">
+        <cl:listener std:sid="listener-3b8d4222" name="click" handler="onBtnCloseClick2"/>
+        <cl:flowlayoutdata std:sid="f-data-998c5052" width="70px" height="25px" autosize="none"/>
+      </cl:button>
+      <cl:flowlayout std:sid="f-layout-16997727" scrollable="false" halign="right"/>
+    </cl:group>
+    <cl:verticallayout std:sid="v-layout-06602a9d" spacing="20" leftmargin="20" rightmargin="20" topmargin="15" bottommargin="10"/>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

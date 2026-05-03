@@ -1,0 +1,572 @@
+@import "../settings.part.less";
+@import "../custom-settings.part.less";
+
+p.label {
+	display: inline-block;
+	margin: 5px 0 0 0;
+	font-size: @font-size-xs;
+}
+
+span.require {
+	display: inline;
+	color: @warning;
+	font-size: @h5-font-size;
+	vertical-align: middle;
+	padding-left: 5px;
+	line-height: .5;
+}
+
+.cl-output.label {
+	padding-left: 10px;
+	padding-right: 5px;
+	text-align: left;
+	font-family: @font-base;
+	font-weight: bold;
+	color: @component-label-text-color;
+	
+	&.require {
+		.cl-text {
+			//			&:after {
+			//				background-image: url("../images/controls/output/icon_required.png");
+			//				background-repeat: no-repeat;
+			//				background-position: center;
+			//				background-size: 7px;
+			//				content: " ";
+			//				width: 7px;
+			//				margin-left: 1px;
+			//				display: inline-block;
+			//			}
+			&:after {
+				content: "*";
+				color: red;
+			}
+		}
+	}
+	
+	&.require-before {
+		.cl-text {
+			//          &:after {
+			//              background-image: url("../images/controls/output/icon_required.png");
+			//              background-repeat: no-repeat;
+			//              background-position: center;
+			//              background-size: 7px;
+			//              content: " ";
+			//              width: 7px;
+			//              margin-left: 1px;
+			//              display: inline-block;
+			//          }
+			&:before {
+				content: "*";
+				color: red;
+			}
+		}
+	}
+	
+	&.cl-disabled {
+		background-image: none;
+		background-color: none;
+	}
+	
+	&.sub {
+		background-color: @blue-dim !important;
+		padding-left: 15px;
+	}
+}
+
+/* 조회조건 박스(grpSearch)*/
+.cl-container.search-box {
+	border: @search-border-base !important;
+	background-color: @search-background-color;
+	
+	// 조회조건 label 영역
+	.cl-output {
+		&.label {
+			padding-left: 0px;
+			padding-right: 5px;
+			text-align: right !important;
+			font-weight: @font-weight-medium;
+			background-color: transparent;
+			color: @search-text-color;
+		}
+		
+		&.require {
+			.cl-text {
+				//				&:before {
+				//					background-image: url("../images/controls/output/icon_required.png");
+				//					background-repeat: no-repeat;
+				//					background-position: center;
+				//					background-size: 7px;
+				//					content: " ";
+				//					width: 7px;
+				//					display: inline-block;
+				//					margin-right: 1px;
+				//				}
+				&:before {
+					content: "*";
+					color: red;
+				}
+				
+				&:after {
+					background-image: none;
+					width: 0px;
+					content: "";
+				}
+			}
+		}
+	}
+}
+
+.cl-container.msg-box {
+	background-color: @white;
+	border: 2px solid #a5a5a5;
+	border-radius: 8px;
+	box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+	
+	.cl-container.box-title {
+		border-bottom: 1px solid #a0a0a0;
+	}
+	
+	.cl-output {
+		&.msgText {
+			.cl-text {
+				text-align: center;
+				font-size: 15px;
+				line-height: 25px;
+			}
+		}
+		
+		&.msgText-title {
+			font-weight: @font-weight-medium;
+			font-size: 16px;
+		}
+	}
+	
+	.cl-button {
+		&.btn-cancle {
+		}
+		
+		&.close-icon {
+			border: 0px;
+			background-image: url("../images/com/main/icon-tab-all-close.svg");
+			background-position: center;
+			background-size: 13px 13px;
+		}
+	}
+}
+
+/* 기본 프리폼 영역 스타일 */
+.cl-container.form-box-cover {
+	background-color: @white;
+	border: @table-border-base;
+	border-top-color: @table-border-top-color;
+	
+	.form-box {
+		border-top: none;
+		border-left: none;
+		border-right: none;
+		border-bottom: 1px solid @component-background-gray-D;
+		border-radius: 0px;
+	}
+}
+
+/* 프리폼 영역 스타일 */
+.cl-container.form-box {
+	background-color: @white;
+	border: @table-border-base;
+	border-top-color: @table-border-top-color;
+	
+	&.vertical {
+		.cl-output.label {
+			padding: 0px !important;
+			text-align: center;
+		}
+	}
+	
+	&.vertical-all {
+		.cl-output {
+			&.label {
+				padding: 0px !important;
+				text-align: center;
+			}
+		}
+	}
+	
+	&.sub-form-box {		
+		
+		&:not(.inner){
+			border: none;
+		}
+		
+		&.inner{
+            border-top-color: @table-border-color;
+        }
+        
+		.cl-formlayout-column-shade {
+			/* 컬럼 음영 스타일 */
+			background-color: @blue-dim !important;
+		}
+		
+		.cl-formlayout-row-shade {
+			/* 행 음영 스타일 */
+			background-color: @blue-dim !important;
+		}
+		
+		.cl-output.label {            
+            padding-right: 10px !important;
+        }
+	}
+	
+	.cl-output {
+		&:not(.label) {
+			padding-left: 5px;
+		}
+	}
+	
+	/* 가로 구분선 스타일 */
+	.cl-formlayout-horizontal-separator {
+		background-color: @component-background-gray-D;
+	}
+	
+	/* 세로 구분선 스타일 */
+	.cl-formlayout-vertical-separator {
+		background-color: @component-background-gray-D;
+	}
+	
+	.cl-formlayout-column-shade {
+		/* 컬럼 음영 스타일 */
+		background-color: @contents-background-color;
+	}
+	
+	.cl-formlayout-row-shade {
+		/* 행 음영 스타일 */
+		background-color: @contents-background-color;
+	}
+	
+	/* disabled style */
+	&.cl-disabled {
+		background-image: none;
+		background-color: @component-disabled-background-color;
+	}
+}
+
+/* 안내 영역 스타일 */
+.cl-container.info-form-box {
+	background-color: #FFEFEF;
+	border-radius: 4px;
+	
+	.info-title {
+	}
+	
+	.cl-output {
+		// 안내 타이틀
+		&.info-title {
+			color: @component-text-color-3;
+			background-image: url("../images/controls/output/icon-info.svg");
+			background-position: 10px center;
+			background-size: 16px;
+			background-repeat: no-repeat;
+			padding-left: 28px;
+			font-weight: bold;
+			font-size: 13px;
+		}
+		
+		&.info-contents {
+			padding-top: 10px;
+			padding-bottom: 10px;
+			padding-right: 10px;
+			font-size: 13px;
+		}
+	}
+}
+
+/************************************************
+ * 플로팅 폼
+ * - 하단 플로팅 버튼을 나타내는 폼에서 사용
+ ************************************************/
+.cl-container.floating-form-box {
+	background-color: #c3c3c3;
+	border-top: 1px solid #909090;
+	
+	.cl-button {
+		min-height: 25px;
+	}
+}
+
+.combo-pop {
+	&.cl-dialog {
+		border: solid 1px @white;
+		border-radius: 4px;
+		background: @white;
+		
+		/* 다이얼로그 헤더 */
+		.cl-dialog-header {
+			background-image: linear-gradient(@component-border-color, @component-border-color);
+			background-repeat: no-repeat;
+			background-position: 17px 100%;
+			background-size: calc(100% - 34px) 1px;
+			background-color: @white;
+			color: @component-text-color-3;
+			border-bottom: none;
+			padding-left: 17px;
+			padding-right: 17px;
+			min-height: 30px;
+			
+			/* 다이얼로그 헤더 텍스트 */
+			.cl-text {
+				font-size: 16px;
+				font-weight: bold;
+				
+				&:after {
+					content: "";
+					font-size: 12px;
+					margin-left: 2px;
+				}
+			}
+			
+			&.count-text-2 .cl-text:after {
+				content: "(최대 2개 항목을 선택할 수 있습니다)";
+			}
+			&.count-text-3 .cl-text:after {
+                content: "(최대 3개의 항목을 선택할 수 있습니다)";
+            }
+            &.count-text-4 .cl-text:after {
+                content: "(최대 4개의 항목을 선택할 수 있습니다)";
+            }
+            &.count-text-5 .cl-text:after {
+                content: "(최대 5개의 항목을 선택할 수 있습니다)";
+            }
+            &.count-text-6 .cl-text:after {
+                content: "(최대 6개의 항목을 선택할 수 있습니다)";
+            }
+            &.count-text-7 .cl-text:after {
+                content: "(최대 7개의 항목을 선택할 수 있습니다)";
+            }
+            &.count-text-8 .cl-text:after {
+                content: "(최대 8개의 항목을 선택할 수 있습니다)";
+            }
+            &.count-text-9 .cl-text:after {
+                content: "(최대 9개의 항목을 선택할 수 있습니다)";
+            }
+            &.count-text-10 .cl-text:after {
+                content: "(최대 10개의 항목을 선택할 수 있습니다)";
+            }            			
+			
+			/* 다이얼로그 닫기 버튼 */
+			.cl-dialog-close {
+				background-image: url(../images/com/main/icon_close.svg);
+				background-size: 12px;
+			}
+			
+			/* 다이얼로그 닫기 버튼 - 호버 */
+			.cl-dialog-close:hover {
+			}
+			
+			/* 다이얼로그 닫기 버튼 - 액티브 */
+			.cl-dialog-close:active {
+				// background-image: url(icons/dialog-close-active.png);
+			}
+			
+			/* 다이얼로그 최소화 버튼 */
+			.cl-dialog-min {
+				// background-image: url(icons/dialog-min.png);
+			}
+			
+			/* 다이얼로그 최소화 버튼 - 액티브 */
+			.cl-dialog-min:active {
+				// background-image: url(icons/dialog-min-active.png);
+			}
+			
+			/* 다이얼로그 최대화 버튼 */
+			.cl-dialog-max {
+				// background-image: url(icons/dialog-max.png);
+			}
+			
+			/* 다이얼로그 최대화 버튼 - 액티브 */
+			.cl-dialog-max:active {
+				// background-image: url(icons/dialog-max-active.png);
+			}
+			
+			/* 다이얼로그 복구 버튼 */
+			.cl-dialog-restore {
+				// background-image: url(icons/dialog-restore.png);
+			}
+			
+			/* 다이얼로그 복구 버튼 - 액티브 */
+			.cl-dialog-restore:active {
+				// background-image: url(icons/dialog-restore-active.png);
+			}
+		}
+	}
+	
+	.cl-container.combo-form-box {
+		background-color: @white;
+	}
+}
+
+/* 동적 게시판 댓글 영역 스타일 */
+.cl-container.form-box-cmnt {
+	border-top: 1px solid @component-background-gray-A;
+	border-bottom: 1px solid @component-background-gray-A;
+	background-color: @component-background-gray-E;
+	
+	// 작성자 정보 영역
+	.cl-output {
+		text-align: center;
+		border-right: 1px solid @component-background-gray-A;
+	}
+	
+	.cl-textarea {
+		border: none;
+		background-color: transparent;
+	}
+	
+	.cl-fileupload {
+		background-color: transparent;
+	}
+}
+
+/* 동적 게시판 답글 영역 타이틀 스타일 */
+.cl-container {
+	.form-box-reply:not(.reply-insert) {
+		border: @component-border-base;
+		border-radius: @component-border-radius;
+		
+		.form-box-reply-title {
+			color: @component-text-color;
+			background-color: @component-background-color;
+			cursor: pointer;
+			
+			&.highlight-target {
+				background-color: #4281BF;
+				
+				/* 헤더에 마우스가 호버되었을 떄의 스타일 */
+				&:hover:not(.cl-disabled) {
+					background-color: #4281BF;
+					opacity: 0.8;
+				}
+			}
+			
+			/* 헤더에 마우스가 호버되었을 떄의 스타일 */
+			&:hover:not(.cl-disabled) {
+				background-color: @component-hover-background-color;
+				color: @component-hover-text-color;
+			}
+			
+			&.cl-disabled {
+				background-color: @component-disabled-background-color;
+				border-color: @component-disabled-border-color;
+				color: @component-disabled-text-color;
+			}
+			
+			// 타이틀 영역
+			.cl-output {
+				font-weight: bold;
+				
+				&.reply-title {
+					text-align: left;
+					padding-left: 10px;
+				}
+				
+				&.reply-info {
+					text-align: right;
+					padding-right: 10px;
+				}
+				
+				&.reply-expander {
+					background-image: url("../images/controls/accordion/header-expand.png");
+					background-position: center;
+					background-size: 24px;
+					width: 24px;
+				}
+				
+				&.reply-collapse {
+					background-image: url("../images/controls/accordion/header-collapse.png");
+					background-position: center;
+					background-size: 24px;
+					width: 24px;
+				}
+			}
+		}
+		
+		.form-box {
+			border: none;
+			border-top: @component-border-base;
+		}
+	}
+}
+
+/* 통합 게시판 헤더*/
+.cl-container {
+	&.itgegrate-header {
+		.cl-output {
+			background-color: @component-background-gray-E7;
+			text-align: center;
+			font-weight: bold;
+			padding-left: 35px;
+			padding-right: 35px;
+			cursor: pointer;
+			
+			&.select {
+				background-color: @primary;
+				color: @white;
+			}
+		}
+	}
+}
+
+/* 청소년 상담복지센터 기관 맵*/
+.cl-container {
+	&.pubms-inst-map {
+		background-color: ghostWhite;
+		
+		.cl-output {
+			&.rgn-item {
+				background-color: white;
+				text-align: center;
+				font-weight: bold;
+				border-radius: 4px;
+				cursor: pointer;
+				
+				/* 헤더에 마우스가 호버되었을 떄의 스타일 */
+				&:hover:not(.cl-disabled) {
+					background-color: @primary;
+					color: white;
+				}
+				
+				&.select {
+					background-color: @primary;
+					color: @white;
+				}
+			}
+			
+			.sub-title {
+				font-weight: normal;
+			}
+			
+			&.img-title {
+				border: @border-base;
+				border-radius: 9px;
+				text-align: center;
+				font-weight: bold;
+			}
+			
+			.img-sub-title {
+				font-weight: bold;
+				font-size: 15px;
+				color: @primary;
+			}
+			
+			&.rgn-count {
+				font-weight: bold;
+				text-align: center;
+				color: @primary;
+			}
+		}
+		
+		.cl-image {
+			//        	img{
+			//        		object-fit : contain;
+			//        	}
+		}
+	}
+}

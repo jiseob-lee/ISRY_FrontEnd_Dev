@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-a7fd8d18" version="1.0.3309">
+  <head std:sid="head-7973c345">
+    <screen std:sid="screen-7c5f84fd" id="eXFrame" name="eXFrame" minwidth="1320px" width="1320px" height="680px"/>
+    <screen std:sid="screen-5ac46647" id="default" name="default" minwidth="1020px" maxwidth="1319px" width="1020px" height="540px"/>
+    <screen std:sid="screen-34131553" id="tablet" name="tablet" minwidth="760px" maxwidth="1019px" width="760px" height="820px"/>
+    <screen std:sid="screen-2e4c5d6e" id="mobile" name="mobile" maxwidth="759px" width="320px" height="568px"/>
+    <cl:model std:sid="model-8a3b01f2">
+      <cl:dataset comment="메가 메뉴" std:sid="d-set-8a024744" id="dsMenuList">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-9d8885ce" name="LEVEL"/>
+          <cl:datacolumn std:sid="d-column-823bc2d6" name="MENU_NO"/>
+          <cl:datacolumn std:sid="d-column-2b588990" name="MENU_NM"/>
+          <cl:datacolumn std:sid="d-column-5f94639a" name="URL_ADDR"/>
+          <cl:datacolumn std:sid="d-column-435c9b79" name="PROGRM_NM"/>
+          <cl:datacolumn std:sid="d-column-226b6ad4" name="UP_MENU_ID"/>
+          <cl:datacolumn std:sid="d-column-bdfbb658" name="UP_MENU_NM"/>
+          <cl:datacolumn std:sid="d-column-e2238db4" name="MENU_LEVELA_NO"/>
+          <cl:datacolumn std:sid="d-column-015cc21c" name="RM_CN"/>
+          <cl:datacolumn std:sid="d-column-89ac3ed6" name="PROGRM_ID"/>
+          <cl:datacolumn std:sid="d-column-7e2ba12e" name="PARA_CN"/>
+          <cl:datacolumn std:sid="d-column-e6a02ffe" name="TOP_MENU_ID"/>
+          <cl:datacolumn std:sid="d-column-fdcd3f48" name="TOP_MENU_NM"/>
+          <cl:datacolumn std:sid="d-column-e9862a63" name="TWO_DEPTH_MENU_ID"/>
+          <cl:datacolumn std:sid="d-column-ce89f4e6" name="TWO_DEPTH_MENU_NM"/>
+          <cl:datacolumn std:sid="d-column-b0fb53ae" name="USER_ID"/>
+          <cl:datacolumn std:sid="d-column-c32ee453" name="USER_NAME"/>
+          <cl:datacolumn std:sid="d-column-bc607173" name="RIGHT_VIEW"/>
+          <cl:datacolumn std:sid="d-column-a001fd96" name="RIGHT_INIT"/>
+          <cl:datacolumn std:sid="d-column-6b5b1c34" name="RIGHT_CREATE"/>
+          <cl:datacolumn std:sid="d-column-23b0ac58" name="RIGHT_UPDATE"/>
+          <cl:datacolumn std:sid="d-column-0269f761" name="RIGHT_DELETE"/>
+          <cl:datacolumn std:sid="d-column-0422d18c" name="RIGHT_MANAGE"/>
+          <cl:datacolumn std:sid="d-column-105c5ed3" name="RIGHT_EXISTS"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:datamap std:sid="d-map-7502cdc9" id="dmUserId">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-3a6233cd" name="rightId"/>
+          <cl:datacolumn std:sid="d-column-36eaa2af" name="userId"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:datamap std:sid="d-map-e5aa6ca1" id="dmButtonUseYn">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-5f5e0c8b" name="INQ_BUTTON_USE_YN"/>
+          <cl:datacolumn std:sid="d-column-8ec2bdcb" name="INITL_BUTTON_USE_YN"/>
+          <cl:datacolumn std:sid="d-column-28d3dc42" name="REG_BUTTON_USE_YN"/>
+          <cl:datacolumn std:sid="d-column-0c6d6be9" name="MDFCN_BUTTON_USE_YN"/>
+          <cl:datacolumn std:sid="d-column-9ce2ea0e" name="DEL_BUTTON_USE_YN"/>
+          <cl:datacolumn std:sid="d-column-21d3a52f" name="MNG_BUTTON_USE_YN"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:submission std:sid="submission-073279b8" id="subUserRights" action="/isry/itgcm/sysmgmt/userauth/selectUserAuth2.do">
+        <cl:requestdata dataid="dmUserId"/>
+        <cl:responsedata dataid="dsMenuList"/>
+        <cl:responsedata dataid="dmButtonUseYn"/>
+      </cl:submission>
+      <cl:submission std:sid="submission-6dedd76d" id="subSaveUserDetailAuths" action="/isry/itgcm/sysmgmt/userauth/saveUserDetailAuths.do">
+        <cl:requestdata dataid="dsMenuList"/>
+        <cl:requestdata dataid="dmUserId"/>
+      </cl:submission>
+    </cl:model>
+    <cl:appspec title="사용자별 상세 권한 관리"/>
+  </head>
+  <body std:sid="body-336d87fa">
+    <cl:listener std:sid="listener-7a9e69b6" name="load" handler="onBodyLoad"/>
+    <cl:output std:sid="output-02ba1fb3" id="outputTitle" value="" unselectable="false">
+      <cl:xylayoutdata std:sid="xyl-data-5ce4cd8a" top="20px" left="20px" width="186px" height="20px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+    </cl:output>
+    <cl:grid std:sid="grid-bf0dff5b" id="grd1" datasetid="dsMenuList" clickmode="edit" resizablecolumns="all" collapsible="true">
+      <cl:xylayoutdata std:sid="xyl-data-53aa796a" top="50px" left="20px" width="1017px" height="472px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+      <cl:gridcolumn std:sid="g-column-012d5836" width="30px"/>
+      <cl:gridcolumn std:sid="g-column-7159e68b" visible="false"/>
+      <cl:gridcolumn std:sid="g-column-b7b3b772" width="222px"/>
+      <cl:gridcolumn std:sid="g-column-b0237fbf" visible="false"/>
+      <cl:gridcolumn std:sid="g-column-41d26417" visible="false"/>
+      <cl:gridcolumn std:sid="g-column-ed45fe22" width="215px"/>
+      <cl:gridcolumn std:sid="g-column-b2ae4589"/>
+      <cl:gridcolumn std:sid="g-column-1cf30712" width="68px"/>
+      <cl:gridcolumn std:sid="g-column-e0db112f" width="68px"/>
+      <cl:gridcolumn std:sid="g-column-f7c8f8d4" width="68px"/>
+      <cl:gridcolumn std:sid="g-column-14341082" width="68px"/>
+      <cl:gridcolumn std:sid="g-column-179b6165" width="68px"/>
+      <cl:gridcolumn std:sid="g-column-fe7f3b36" width="68px"/>
+      <cl:gridcolumn std:sid="g-column-bf8f7d45" visible="false"/>
+      <cl:gridheader std:sid="gh-band-50d2809f">
+        <cl:gridrow std:sid="g-row-90ce43dd" height="29px"/>
+        <cl:gridcell std:sid="gh-cell-8ac8c081" rowindex="0" colindex="0" style="font-size:10pt;" sortable="false" filterable="false" text="no."/>
+        <cl:gridcell std:sid="gh-cell-25b8fcae" rowindex="0" colindex="1" style="font-size:10pt;" targetcolumnname="MENU_NO" sortable="false" filterable="false" text="menuNo"/>
+        <cl:gridcell std:sid="gh-cell-95455a06" rowindex="0" colindex="2" style="font-size:10pt;" targetcolumnname="MENU_NM" sortable="false" filterable="false" text="메뉴명"/>
+        <cl:gridcell std:sid="gh-cell-73ba3211" rowindex="0" colindex="3" style="font-size:10pt;" targetcolumnname="UP_MENU_ID" sortable="false" filterable="false" text="upMenuId"/>
+        <cl:gridcell std:sid="gh-cell-e53b7128" rowindex="0" colindex="4" style="font-size:10pt;" targetcolumnname="TOP_MENU_ID" sortable="false" filterable="false" text="topMenuId"/>
+        <cl:gridcell std:sid="gh-cell-9ac0d819" rowindex="0" colindex="5" style="font-size:10pt;" targetcolumnname="CALL_PAGE" sortable="false" filterable="false" text="호출URL"/>
+        <cl:gridcell std:sid="gh-cell-6b7b726f" rowindex="0" colindex="6" style="font-size:10pt;" targetcolumnname="PROGRM_NM" sortable="false" filterable="false" text="프로그램명"/>
+        <cl:gridcell std:sid="gh-cell-c5dbf178" rowindex="0" colindex="7" style="font-size:10pt;" targetcolumnname="RIGHT_VIEW" sortable="false" filterable="false" text="">
+          <cl:checkbox std:sid="c-box-b424d090" id="cbx7" style="font-size:10pt;" text="조회">
+            <cl:listener std:sid="listener-da4bf0d4" name="click" handler="onCbx7Click"/>
+            <cl:listener std:sid="listener-f0e82f43" name="value-change" handler="onCbx7ValueChange"/>
+            <cl:celldata std:sid="c-data-66380d54"/>
+          </cl:checkbox>
+        </cl:gridcell>
+        <cl:gridcell std:sid="gh-cell-49f0fb3c" rowindex="0" colindex="8" style="font-size:10pt;" targetcolumnname="RIGHT_INIT" sortable="false" filterable="false" text="">
+          <cl:checkbox std:sid="c-box-47a389a2" id="cbx8" style="font-size:10pt;" text="초기화">
+            <cl:listener std:sid="listener-c930eaca" name="value-change" handler="onCbx8ValueChange"/>
+            <cl:celldata std:sid="c-data-c74a65c7"/>
+          </cl:checkbox>
+        </cl:gridcell>
+        <cl:gridcell std:sid="gh-cell-74ac50b6" rowindex="0" colindex="9" style="font-size:10pt;" targetcolumnname="RIGHT_CREATE" sortable="false" filterable="false" text="">
+          <cl:checkbox std:sid="c-box-1acde835" id="cbx9" style="font-size:10pt;" text="등록">
+            <cl:listener std:sid="listener-5351ac44" name="value-change" handler="onCbx9ValueChange"/>
+            <cl:celldata std:sid="c-data-cd6171b2"/>
+          </cl:checkbox>
+        </cl:gridcell>
+        <cl:gridcell std:sid="gh-cell-ab9a9c81" rowindex="0" colindex="10" style="font-size:10pt;" targetcolumnname="RIGHT_UPDATE" sortable="false" filterable="false" text="">
+          <cl:checkbox std:sid="c-box-e514c4ef" id="cbx10" style="font-size:10pt;" text="수정">
+            <cl:listener std:sid="listener-72145ec4" name="value-change" handler="onCbx10ValueChange"/>
+            <cl:celldata std:sid="c-data-0fd2b26c"/>
+          </cl:checkbox>
+        </cl:gridcell>
+        <cl:gridcell std:sid="gh-cell-533790a6" rowindex="0" colindex="11" style="font-size:10pt;" targetcolumnname="RIGHT_DELETE" sortable="false" filterable="false" text="">
+          <cl:checkbox std:sid="c-box-1f8068a6" id="cbx11" style="font-size:10pt;" text="삭제">
+            <cl:listener std:sid="listener-499e4870" name="value-change" handler="onCbx11ValueChange"/>
+            <cl:celldata std:sid="c-data-b56bb488"/>
+          </cl:checkbox>
+        </cl:gridcell>
+        <cl:gridcell std:sid="gh-cell-aa1e9b52" rowindex="0" colindex="12" style="font-size:10pt;" targetcolumnname="RIGHT_MANAGE" sortable="false" filterable="false" text="">
+          <cl:checkbox std:sid="c-box-4399853f" id="cbx12" style="font-size:10pt;" text="관리">
+            <cl:listener std:sid="listener-1ff6bf95" name="value-change" handler="onCbx12ValueChange"/>
+            <cl:celldata std:sid="c-data-4a4aa3fa"/>
+          </cl:checkbox>
+        </cl:gridcell>
+        <cl:gridcell std:sid="gh-cell-2d3c3445" rowindex="0" colindex="13" style="font-size:10pt;" targetcolumnname="MENU_LEVELA_NO" sortable="false" filterable="false" text="menuLvl"/>
+      </cl:gridheader>
+      <cl:griddetail std:sid="gd-band-31c4c904">
+        <cl:gridrow std:sid="g-row-bc60faad" height="29px"/>
+        <cl:gridcell std:sid="gd-cell-3964dc20" rowindex="0" colindex="0" style="font-size:10pt;" columntype="rowindex"/>
+        <cl:gridcell std:sid="gd-cell-d5e1fbfe" rowindex="0" colindex="1" style="font-size:10pt;" columnname="MENU_NO"/>
+        <cl:gridcell std:sid="gd-cell-6fe4e583" rowindex="0" colindex="2" style="font-size:10pt;" columnname="MENU_NM">
+          <cl:treecell std:sid="t-cell-7abcb417" style="font-size:10pt;" value="MENU_NM">
+            <cl:expbind property="level" category="PROPERTY" expression="getValue(&quot;MENU_LEVELA_NO&quot;)"/>
+            <cl:celldata std:sid="c-data-aacea62f"/>
+          </cl:treecell>
+        </cl:gridcell>
+        <cl:gridcell std:sid="gd-cell-42de8b69" rowindex="0" colindex="3" style="font-size:10pt;" columnname="UP_MENU_ID"/>
+        <cl:gridcell std:sid="gd-cell-d566f44e" rowindex="0" colindex="4" style="font-size:10pt;" columnname="TOP_MENU_ID"/>
+        <cl:gridcell std:sid="gd-cell-ce2b676a" rowindex="0" colindex="5" style="font-size:10pt; text-align:left;" columnname="CALL_PAGE"/>
+        <cl:gridcell std:sid="gd-cell-138470f5" rowindex="0" colindex="6" style="font-size:10pt; text-align:left;" columnname="PROGRM_NM"/>
+        <cl:gridcell std:sid="gd-cell-3cec762f" rowindex="0" colindex="7" style="font-size:10pt; text-align:center;" columnname="RIGHT_VIEW">
+          <cl:checkbox std:sid="c-box-02b2ab7a" id="cbx1" style="text-align:center;" truevalue="Y" falsevalue="N">
+            <cl:expbind property="visible" category="PROPERTY" expression="getValue(&quot;RIGHT_EXISTS&quot;) == &quot;Y&quot; ? true : false"/>
+          </cl:checkbox>
+        </cl:gridcell>
+        <cl:gridcell std:sid="gd-cell-d92c0f86" rowindex="0" colindex="8" style="font-size:10pt; text-align:center;" columnname="RIGHT_INIT">
+          <cl:checkbox std:sid="c-box-d70b055d" id="cbx2" style="text-align:center;" truevalue="Y" falsevalue="N">
+            <cl:expbind property="visible" category="PROPERTY" expression="getValue(&quot;RIGHT_EXISTS&quot;) == &quot;Y&quot; ? true : false"/>
+          </cl:checkbox>
+        </cl:gridcell>
+        <cl:gridcell std:sid="gd-cell-485afbd1" rowindex="0" colindex="9" style="font-size:10pt; text-align:center;" columnname="RIGHT_CREATE">
+          <cl:checkbox std:sid="c-box-e4c787c5" id="cbx3" style="text-align:center;" truevalue="Y" falsevalue="N">
+            <cl:expbind property="visible" category="PROPERTY" expression="getValue(&quot;RIGHT_EXISTS&quot;) == &quot;Y&quot; ? true : false"/>
+          </cl:checkbox>
+        </cl:gridcell>
+        <cl:gridcell std:sid="gd-cell-848614c5" rowindex="0" colindex="10" style="font-size:10pt; text-align:center;" columnname="RIGHT_UPDATE">
+          <cl:checkbox std:sid="c-box-7cd62ad1" id="cbx4" style="text-align:center;" truevalue="Y" falsevalue="N">
+            <cl:expbind property="visible" category="PROPERTY" expression="getValue(&quot;RIGHT_EXISTS&quot;) == &quot;Y&quot; ? true : false"/>
+          </cl:checkbox>
+        </cl:gridcell>
+        <cl:gridcell std:sid="gd-cell-0a67e6fe" rowindex="0" colindex="11" style="font-size:10pt; text-align:center;" columnname="RIGHT_DELETE">
+          <cl:checkbox std:sid="c-box-239b4890" id="cbx5" style="text-align:center;" truevalue="Y" falsevalue="N">
+            <cl:expbind property="visible" category="PROPERTY" expression="getValue(&quot;RIGHT_EXISTS&quot;) == &quot;Y&quot; ? true : false"/>
+          </cl:checkbox>
+        </cl:gridcell>
+        <cl:gridcell std:sid="gd-cell-8609e2be" rowindex="0" colindex="12" style="font-size:10pt; text-align:center;" columnname="RIGHT_MANAGE">
+          <cl:checkbox std:sid="c-box-ef2a6200" id="cbx6" style="text-align:center;" truevalue="Y" falsevalue="N">
+            <cl:expbind property="visible" category="PROPERTY" expression="getValue(&quot;RIGHT_EXISTS&quot;) == &quot;Y&quot; ? true : false"/>
+          </cl:checkbox>
+        </cl:gridcell>
+        <cl:gridcell std:sid="gd-cell-ffb4e668" rowindex="0" colindex="13" style="font-size:10pt;" columnname="MENU_LEVELA_NO"/>
+      </cl:griddetail>
+    </cl:grid>
+    <cl:button std:sid="button-b1b3462c" id="btn1" value="저장">
+      <cl:listener std:sid="listener-ce794495" name="click" handler="onBtn1Click"/>
+      <cl:expbind property="enabled" category="PROPERTY" expression="#dmButtonUseYn.getValue(&quot;MNG_BUTTON_USE_YN&quot;) == &quot;Y&quot; ? true : false"/>
+      <cl:xylayoutdata std:sid="xyl-data-3df8da4c" top="532px" left="937px" width="100px" height="20px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+    </cl:button>
+    <cl:button std:sid="button-f9231fc3" id="btn2" style="font-size:10pt;" value="사용자 그룹 권한 가져오기">
+      <cl:expbind property="enabled" category="PROPERTY" expression="#dmButtonUseYn.getValue(&quot;INITL_BUTTON_USE_YN&quot;) == &quot;Y&quot; ? true : false"/>
+      <cl:xylayoutdata std:sid="xyl-data-3ebbcc0d" top="20px" left="858px" width="179px" height="20px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+    </cl:button>
+    <cl:xylayout std:sid="xylayout-83cc09ef"/>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

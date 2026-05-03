@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-36df8d65" version="1.0.3334">
+  <head std:sid="head-6f7da6ff">
+    <screen std:sid="screen-6aaced39" id="default" name="default" minwidth="1280px" width="1280px" height="622px" customHeight="600" customWidth="800"/>
+    <screen std:sid="screen-793fc499" id="tablet" name="tablet" minwidth="700px" maxwidth="1279px" width="700px" height="667px"/>
+    <screen std:sid="screen-37ef75f7" id="mobile" name="mobile" maxwidth="699px" width="350px" height="525px" customHeight="600" customWidth="800"/>
+    <cl:model std:sid="model-87e54bdf">
+      <cl:dataset std:sid="d-set-3beefc06" id="dsList" info="column1">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-cdf7dfa2" name="column1"/>
+          <cl:datacolumn std:sid="d-column-d9852d73" name="column2"/>
+          <cl:datacolumn std:sid="d-column-dff6cf4e" name="column3"/>
+          <cl:datacolumn std:sid="d-column-8285d302" name="column4"/>
+          <cl:datacolumn std:sid="d-column-83799fe2" name="column5"/>
+          <cl:datacolumn std:sid="d-column-d62538f0" name="column6"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:datamap std:sid="d-map-b4343b6b" id="dmSearch"/>
+      <cl:submission std:sid="submission-dbc0b0ac" id="subOnload" action="/sample/loadSample.do"/>
+      <cl:submission std:sid="submission-1f51737d" id="subList" action="/sample/loadSample.do"/>
+    </cl:model>
+    <cl:appspec dev-comment="templates/일반/확장/그리드/01_그리드_단순조회.clx 템플릿 사용하여 작성 함.&#xA;1. 영역 아이디 고정적용&#xD;&#xA;  1) 조회 그룹(버티컬 레이아웃) : grpSearch&#xD;&#xA;    - 조회버튼 그룹 : grpSearchBtn&#xD;&#xA;    - 초기화 버튼 : btnReset&#xD;&#xA;    - 조회버튼 : btnSearch&#xD;&#xA; &#xD;&#xA;  2) 컨텐츠 그룹(폼 레이아웃) : grpData&#xD;&#xA;" dev-description="PDF 뷰어 컴포넌트 샘플"/>
+  </head>
+  <body std:sid="body-0da808ad">
+    <cl:listener std:sid="listener-436301a3" name="load" handler="onBodyLoad"/>
+    <cl:listener std:sid="listener-10843bed" name="click" handler="onBodyClick"/>
+    <cl:udc std:sid="ud-control-8b09f4bc" id="appheader" fieldLabel="화면 타이틀" type="udc.com.appHeader">
+      <cl:verticaldata std:sid="v-data-56107d50" width="500px" height="30px"/>
+    </cl:udc>
+    <cl:group std:sid="group-0fcd68de" id="grp1" class="info-form-box">
+      <std:metadata>
+        <std:property key="template-uuid" value="a9405148-ff01-4e5d-8a4b-4da783afaf6a"/>
+        <std:property key="template-rev" value="3"/>
+      </std:metadata>
+      <cl:verticaldata std:sid="v-data-742cea27" width="1280px" height="70px" autosize="height"/>
+      <cl:output std:sid="output-d887ae6b" id="opt1" class="info-title" value="안내">
+        <cl:formdata std:sid="f-data-0f4ff039" row="0" col="0"/>
+      </cl:output>
+      <cl:output std:sid="output-8cf9b264" id="opt2" class="info-contents" value="공통 파일 업로드 컨트롤에서 기본기능으로 pdf 파일을 클릭하면 pdf 뷰어를 플로팅하여 호출합니다.&#xD;&#xA;화면에 PDF 뷰어 삽입 버튼을 클릭하면 화면내에 PDF 뷰어를 호출 할 수 있습니다.&#xD;&#xA;&#xD;&#xA;※ 현재 프로젝트에서 파일경로를 서버경로가아닌 파일서버 경로에서 가져오기 때문에 서버경로를 연결하는 구성이 필요합니다.&#xD;&#xA; - 로컬 톰캣에서 테스트가 필요한경우 server.xml의 host에 아래 설정을 적용하시기 바랍니다.&#xD;&#xA;   &lt;Context docBase=&quot;C:/development/fileupload&quot; path=&quot;/filepath&quot; reloadable =&quot;true&quot;/>">
+        <cl:formdata std:sid="f-data-3653dca3" row="0" col="1"/>
+      </cl:output>
+      <cl:formlayout std:sid="f-layout-b775b5e3" scrollable="false" hspace="0px" vspace="0px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px">
+        <cl:rows length="1" unit="FRACTION" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        <cl:columns length="90" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        <cl:columns length="1" unit="FRACTION"/>
+      </cl:formlayout>
+    </cl:group>
+    <cl:group std:sid="group-4ba19336" id="grpData">
+      <std:metadata>
+        <std:property key="template-uuid" value="295a8104-84b3-44f7-8d2b-923dfdb2d788"/>
+        <std:property key="template-rev" value="3"/>
+      </std:metadata>
+      <cl:attribute name="fillLayout" value="Y"/>
+      <cl:verticaldata std:sid="v-data-1fe60b06" width="1320px" height="460px" autosize="none"/>
+      <cl:udc std:sid="ud-control-a3461c3e" id="cmnMultifileUpload1" type="udc.cmn.cmnMultiFileUpload">
+        <cl:listener std:sid="listener-09b4a5b4" name="item-click" handler="onCmnMultifileUpload1ItemClick"/>
+        <cl:listener std:sid="listener-75663337" name="item-click" handler="onCmnMultifileUpload1ItemClick2"/>
+        <cl:formdata std:sid="f-data-58c2308e" row="1" col="0"/>
+        <cl:property name="atfino" value="91" type="string"/>
+      </cl:udc>
+      <cl:udc std:sid="ud-control-17f21a7b" id="cmnpdfviewer1" type="udc.cmn.cmnPdfViewer">
+        <cl:formdata std:sid="f-data-f6c91769" row="0" col="0"/>
+      </cl:udc>
+      <cl:formlayout std:sid="f-layout-becf2dd5" scrollable="false">
+        <cl:rows length="1" unit="FRACTION"/>
+        <cl:rows length="150" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        <cl:columns length="1" unit="FRACTION"/>
+      </cl:formlayout>
+    </cl:group>
+    <cl:group std:sid="group-11c78179" id="grpFltBtns" class="floating-form-box">
+      <cl:verticaldata std:sid="v-data-8fe436ad" width="1260px" height="48px" autosize="none"/>
+      <cl:group std:sid="group-69438e5b" id="grpBtns">
+        <cl:verticaldata std:sid="v-data-9e8c1544" width="860px" height="28px" autosize="none"/>
+        <cl:button std:sid="button-b96f38e1" id="btnAdd" value="화면에 PDF 뷰어 삽입" class="btn-footer-left">
+          <cl:listener std:sid="listener-db166fad" name="click" handler="onBtnAddClick"/>
+          <cl:flowlayoutdata std:sid="f-data-876cc5ee" width="150px" height="28px" autosize="width"/>
+        </cl:button>
+        <cl:flowlayout std:sid="f-layout-294af12a" scrollable="false" vspacing="0" halign="right" valign="middle"/>
+      </cl:group>
+      <cl:verticallayout std:sid="v-layout-8f0b0a82" scrollable="false" leftmargin="20" rightmargin="20" topmargin="10" bottommargin="10"/>
+    </cl:group>
+    <cl:verticallayout std:sid="v-layout-78d3fdc0" spacing="20" leftmargin="10" rightmargin="10" topmargin="20" bottommargin="10"/>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

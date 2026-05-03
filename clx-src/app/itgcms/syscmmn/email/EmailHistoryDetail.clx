@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-57e6ed32" version="1.0.3388">
+  <head std:sid="head-cbb49031">
+    <std:metadata>
+      <std:property key="template-file" value="templates/팝업/기본 팝업(940x760)/기본/01_기본팝업_프레임_스크롤.clx"/>
+    </std:metadata>
+    <screen std:sid="screen-31ccf842" id="default" name="default" minwidth="1280px" width="1280px" height="602px" useCustomWidth="true" useCustomHeight="true" customHeight="760" customWidth="940"/>
+    <screen std:sid="screen-1f8945b0" id="tablet" name="tablet" minwidth="700px" maxwidth="1279px" width="700px" height="667px"/>
+    <screen std:sid="screen-408fbab5" id="mobile" name="mobile" maxwidth="699px" width="350px" height="525px"/>
+    <cl:model std:sid="model-4c759e06">
+      <cl:dataset std:sid="d-set-3beefc06" id="dsList"/>
+      <cl:dataset std:sid="d-set-b13c1efe" id="dsAttach">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-18112b7a" name="ATFINO"/>
+          <cl:datacolumn std:sid="d-column-cdc26d49" name="MNG_SN"/>
+          <cl:datacolumn std:sid="d-column-2bce3ee2" name="REAL_FILE_NM"/>
+          <cl:datacolumn std:sid="d-column-7ed915e3" name="STRG_FILE_NM"/>
+          <cl:datacolumn std:sid="d-column-f4b7efe3" name="FILEINFO"/>
+          <cl:datacolumn std:sid="d-column-ecfd76aa" name="FILE_SZ"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:datamap std:sid="d-map-b4343b6b" id="dmSearch"/>
+      <cl:datamap std:sid="d-map-316721b0" id="dmData">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-30f11e4f" name="SEQIDX"/>
+          <cl:datacolumn std:sid="d-column-cc0368d1" name="SUBJECT"/>
+          <cl:datacolumn std:sid="d-column-3a18560a" name="QRY"/>
+          <cl:datacolumn std:sid="d-column-87fefff5" name="REJECT_SLIST_IDX"/>
+          <cl:datacolumn std:sid="d-column-43a1aa99" name="BLOCK_GROUP_IDX"/>
+          <cl:datacolumn std:sid="d-column-47601a32" name="MAILFROM"/>
+          <cl:datacolumn std:sid="d-column-2cb5f89c" name="MAILTO"/>
+          <cl:datacolumn std:sid="d-column-a7117ae9" name="REPLYTO"/>
+          <cl:datacolumn std:sid="d-column-f89c2f06" name="ERRORSTO"/>
+          <cl:datacolumn std:sid="d-column-da217d33" name="HTML"/>
+          <cl:datacolumn std:sid="d-column-d30b7688" name="ENCODING"/>
+          <cl:datacolumn std:sid="d-column-ea826818" name="CHARSET"/>
+          <cl:datacolumn std:sid="d-column-8ed3a095" name="SDATE"/>
+          <cl:datacolumn std:sid="d-column-c8331b36" name="TDATE"/>
+          <cl:datacolumn std:sid="d-column-4c94c481" name="DURATION_SET"/>
+          <cl:datacolumn std:sid="d-column-b3086bc1" name="CLICK_SET"/>
+          <cl:datacolumn std:sid="d-column-d65de885" name="SITE_SET"/>
+          <cl:datacolumn std:sid="d-column-cca25009" name="ATC_SET"/>
+          <cl:datacolumn std:sid="d-column-ae667dae" name="GUBUN"/>
+          <cl:datacolumn std:sid="d-column-fec9c7dd" name="RNAME"/>
+          <cl:datacolumn std:sid="d-column-5ce5a106" name="MTYPE"/>
+          <cl:datacolumn std:sid="d-column-43855a8d" name="U_IDX"/>
+          <cl:datacolumn std:sid="d-column-02b35178" name="G_IDX"/>
+          <cl:datacolumn std:sid="d-column-2d48975f" name="MSGFLAG"/>
+          <cl:datacolumn std:sid="d-column-b12e6934" name="MAILIDX"/>
+          <cl:datacolumn std:sid="d-column-c9b0539c" name="CONTENT"/>
+          <cl:datacolumn std:sid="d-column-30d9faa5" name="USER_ID"/>
+          <cl:datacolumn std:sid="d-column-12fb1903" name="USER_NAME"/>
+          <cl:datacolumn std:sid="d-column-70ef7122" name="USER_NAME_MASKING"/>
+          <cl:datacolumn std:sid="d-column-da8eea98" name="MAILTO_MASKING"/>
+          <cl:datacolumn std:sid="d-column-df53d08e" name="MAILFROM_MASKING"/>
+          <cl:datacolumn std:sid="d-column-a200f469" name="USER_NAME_TO"/>
+          <cl:datacolumn std:sid="d-column-625afbe0" name="USER_NAME_TO_MASKING"/>
+          <cl:datacolumn std:sid="d-column-c7b4fa61" name="MAILTO_ONLY"/>
+          <cl:datacolumn std:sid="d-column-9fc49ece" name="MAILFROM_ONLY"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:submission std:sid="submission-dbc0b0ac" id="subOnload" action="/isry/itgcms/syscmmn/email/emailDetailAttachList.do">
+        <cl:requestdata dataid="dmData"/>
+        <cl:responsedata dataid="dsAttach"/>
+      </cl:submission>
+      <cl:submission std:sid="submission-1f51737d" id="subList" action="/sample/loadSample.do"/>
+      <cl:submission std:sid="submission-cd95c33d" id="subSave"/>
+      <cl:submission std:sid="submission-b8011c4a" id="subCancel" action="/isry/itgcms/syscmmn/email/processEmailCancel.do">
+        <cl:requestdata dataid="dmData"/>
+      </cl:submission>
+    </cl:model>
+    <cl:appspec dev-comment="1. 구성정보&#xD;&#xA; 1) 컨텐츠에 스크롤이 필요할 경우 적용되는 팝업 템플릿 입니다.    &#xD;&#xA; 2) 호출하는 화면에서 width : 940px, height: 760px 적용하며&#xD;&#xA;      팝업화면 구성에 따라 팝업 크기 변경은 가능하지만 UI 통일성을 위해 권장하지 않습니다.&#xD;&#xA; 3) 앱 헤더 영역은 hidden : true로 설정되어 숨김처리 되어있으며 추후 공통 동작을 위해 필수로 구성합니다.&#xD;&#xA; &#xD;&#xA;2. 영역 아이디 고정적용    &#xD;&#xA; 1) 컨텐츠 그룹(버티컬 레이아웃) : grpData &#xD;&#xA; 2) 하단 플로팅 적용할 버튼 그룹(버티컬 레이아웃) : grpFltBtns&#xD;&#xA;"/>
+  </head>
+  <body std:sid="body-a68d911f">
+    <cl:listener std:sid="listener-77270128" name="load" handler="onBodyLoad"/>
+    <cl:listener std:sid="listener-7f2bcc86" name="init" handler="onBodyInit"/>
+    <cl:group std:sid="group-9b7dd719" id="grp5" class="form-box" fieldLabel="학생상세">
+      <std:metadata>
+        <std:property key="template-uuid" value="5f7fdd95-c517-49a0-9153-bf74189f321e"/>
+        <std:property key="template-rev" value="3"/>
+      </std:metadata>
+      <cl:verticaldata std:sid="v-data-77c0f9bc" width="900px" height="477px" autosize="none"/>
+      <cl:output std:sid="output-4a111783" id="opt1" style="font-size:10pt;" class="label" value="전송 일시">
+        <cl:formdata std:sid="f-data-641b34f1" row="0" col="0"/>
+      </cl:output>
+      <cl:output std:sid="output-d6e78ea9" id="opt28" style="font-size:10pt;" class="label" value="메일 제목">
+        <cl:formdata std:sid="f-data-bbcdaff6" row="5" col="0"/>
+      </cl:output>
+      <cl:output std:sid="output-662e5756" id="opt27" style="font-size:10pt;" class="label" value="수신 이메일">
+        <cl:formdata std:sid="f-data-7ffd2193" row="3" col="0"/>
+      </cl:output>
+      <cl:output std:sid="output-9f0337e0" id="opt3" style="font-size:10pt;" class="label" value="보낸 사람">
+        <cl:formdata std:sid="f-data-0c12e48d" row="2" col="0"/>
+      </cl:output>
+      <cl:output std:sid="output-0c88e688" id="opt11" style="font-size:10pt;" class="label" value="발신 이메일">
+        <cl:formdata std:sid="f-data-fa9ed645" row="1" col="0"/>
+      </cl:output>
+      <cl:output std:sid="output-75835fe5" id="opt9" style="font-size:10pt;" class="label" value="메일 본문">
+        <cl:formdata std:sid="f-data-067b7bba" row="6" col="0"/>
+      </cl:output>
+      <cl:output std:sid="output-81a90ed8" id="opt2">
+        <cl:datamapbind property="value" category="PROPERTY" datacontrolid="dmData" columnname="SDATE"/>
+        <cl:formdata std:sid="f-data-bce159bd" row="0" col="1"/>
+      </cl:output>
+      <cl:output std:sid="output-6dc7052b" id="opt4">
+        <cl:datamapbind property="value" category="PROPERTY" datacontrolid="dmData" columnname="MAILFROM_ONLY"/>
+        <cl:formdata std:sid="f-data-1b1c5879" row="1" col="1"/>
+      </cl:output>
+      <cl:output std:sid="output-626cdc7b" id="opt5">
+        <cl:datamapbind property="value" category="PROPERTY" datacontrolid="dmData" columnname="USER_NAME"/>
+        <cl:formdata std:sid="f-data-fdb1e20c" row="2" col="1"/>
+      </cl:output>
+      <cl:output std:sid="output-37cfc71b" id="opt6">
+        <cl:datamapbind property="value" category="PROPERTY" datacontrolid="dmData" columnname="MAILTO_ONLY"/>
+        <cl:formdata std:sid="f-data-b547ac05" row="3" col="1"/>
+      </cl:output>
+      <cl:output std:sid="output-856a0c9d" id="opt7">
+        <cl:datamapbind property="value" category="PROPERTY" datacontrolid="dmData" columnname="SUBJECT"/>
+        <cl:formdata std:sid="f-data-76198238" row="5" col="1"/>
+      </cl:output>
+      <cl:output std:sid="output-2e5b8047" id="opt8" style="font-size:10pt;" class="label" value="받는 사람">
+        <cl:formdata std:sid="f-data-4b7f68cf" row="4" col="0"/>
+      </cl:output>
+      <cl:output std:sid="output-8afaf4ba" id="opt10">
+        <cl:datamapbind property="value" category="PROPERTY" datacontrolid="dmData" columnname="USER_NAME_TO"/>
+        <cl:formdata std:sid="f-data-d74bf3fd" row="4" col="1"/>
+      </cl:output>
+      <cl:htmlsnippet std:sid="htmlsnippet-796676a3" id="hspt1" class="show-scroll">
+        <cl:datamapbind property="value" category="PROPERTY" datacontrolid="dmData" columnname="CONTENT"/>
+        <cl:formdata std:sid="f-data-e5f171b5" row="6" col="1"/>
+      </cl:htmlsnippet>
+      <cl:htmlsnippet std:sid="htmlsnippet-b8b081ee" id="hspt2">
+        <cl:formdata std:sid="f-data-5558c442" row="7" col="1"/>
+      </cl:htmlsnippet>
+      <cl:output std:sid="output-75b2264a" id="opt12" style="font-size:10pt;" class="label" value="첨부 파일">
+        <cl:formdata std:sid="f-data-2266823f" row="7" col="0"/>
+      </cl:output>
+      <cl:formlayout std:sid="f-layout-c11c6eb0" hspace="10px" vspace="8px" top-margin="4px" right-margin="5px" bottom-margin="4px" left-margin="5px" hseparatorwidth="1" hseparatortype="BY_CLASS">
+        <cl:rows length="25" unit="PIXEL" autoSizing="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        <cl:rows length="25" unit="PIXEL" autoSizing="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        <cl:rows length="25" unit="PIXEL" autoSizing="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        <cl:rows length="25" unit="PIXEL" autoSizing="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        <cl:rows length="25" unit="PIXEL" autoSizing="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        <cl:rows length="25" unit="PIXEL" autoSizing="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        <cl:rows length="5" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        <cl:rows length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        <cl:columns length="90" unit="PIXEL" autoSizing="true" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+        <cl:columns length="1" unit="FRACTION"/>
+      </cl:formlayout>
+    </cl:group>
+    <cl:udc comment="숨김" std:sid="ud-control-b274e03f" id="appheader" visible="false" type="udc.com.appHeader">
+      <std:metadata>
+        <std:property key="hidden" value="true"/>
+      </std:metadata>
+      <cl:verticaldata std:sid="v-data-d5d3619a" width="900px" height="30px" autosize="none"/>
+    </cl:udc>
+    <cl:group std:sid="group-ba4de92b" id="grpFltBtns" class="floating-form-box">
+      <std:metadata>
+        <std:property key="template-uuid" value="5f3ebda0-4d04-4693-9eeb-d9785603ca09"/>
+        <std:property key="template-rev" value="2"/>
+      </std:metadata>
+      <cl:verticaldata std:sid="v-data-bae0f136" width="1260px" height="48px" autosize="none"/>
+      <cl:group std:sid="group-fc4030f6" id="grp2">
+        <cl:verticaldata std:sid="v-data-7bf357ea" width="1220px" height="28px" autosize="none"/>
+        <cl:group std:sid="group-1604e180" id="grp3">
+          <cl:formdata std:sid="f-data-0d3eefd7" row="0" col="0"/>
+          <cl:button std:sid="button-f83e78ba" id="btn1" visible="false" value="예약 발송 취소">
+            <cl:listener std:sid="listener-8394700f" name="click" handler="onBtn1Click"/>
+            <cl:flowlayoutdata std:sid="f-data-bfd7e5a6" width="110px" height="28px"/>
+          </cl:button>
+          <cl:flowlayout std:sid="f-layout-46a37a26" scrollable="false" vspacing="0" valign="middle"/>
+        </cl:group>
+        <cl:group std:sid="group-0ffd1e9b" id="grp4">
+          <cl:formdata std:sid="f-data-674b5a44" row="0" col="1"/>
+          <cl:button std:sid="button-ee676fe5" id="btn8" value="닫기">
+            <cl:listener std:sid="listener-eeea55aa" name="click" handler="onBtn8Click"/>
+            <cl:flowlayoutdata std:sid="f-data-8609a698" width="70px" height="28px" autosize="none"/>
+          </cl:button>
+          <cl:flowlayout std:sid="f-layout-648c942f" scrollable="false" vspacing="0" halign="right" valign="middle"/>
+        </cl:group>
+        <cl:formlayout std:sid="f-layout-7b2a1287" scrollable="false">
+          <cl:rows length="1" unit="FRACTION"/>
+          <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:verticallayout std:sid="v-layout-fb3ff322" scrollable="false" leftmargin="20" rightmargin="20" topmargin="10" bottommargin="10"/>
+    </cl:group>
+    <cl:verticallayout std:sid="v-layout-fa1c0ee0" spacing="20" leftmargin="20" rightmargin="20" topmargin="15" bottommargin="10"/>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

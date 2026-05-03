@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-57e6ed32" version="1.0.3388">
+  <head std:sid="head-cbb49031">
+    <screen std:sid="screen-31ccf842" id="default" name="default" minwidth="1280px" width="1280px" height="602px" useCustomWidth="true" useCustomHeight="true" customHeight="760" customWidth="940"/>
+    <screen std:sid="screen-1f8945b0" id="tablet" name="tablet" minwidth="700px" maxwidth="1279px" width="700px" height="667px"/>
+    <screen std:sid="screen-408fbab5" id="mobile" name="mobile" maxwidth="699px" width="350px" height="525px"/>
+    <cl:model std:sid="model-4c759e06">
+      <cl:dataset std:sid="d-set-72cb9461" id="dsList1">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-223ee32d" name="WORK_YMD"/>
+          <cl:datacolumn std:sid="d-column-9f73e2ba" name="EXCESS_WORK_HR"/>
+          <cl:datacolumn std:sid="d-column-62efc0e9" name="WORK_BGNG_DT"/>
+          <cl:datacolumn std:sid="d-column-a5c75b48" name="CHTT_END_DT"/>
+          <cl:datacolumn std:sid="d-column-f4950f76" name="SSUM"/>
+          <cl:datacolumn std:sid="d-column-82d02759" name="RCGNTN_HR"/>
+          <cl:datacolumn std:sid="d-column-c71d79f6" name="AAMT"/>
+          <cl:datacolumn std:sid="d-column-0abdfb6b" name="RCGNTN_AMT"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:dataset std:sid="d-set-b8197103" id="dsList2">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-48096e1b" name="WORK_YMD"/>
+          <cl:datacolumn std:sid="d-column-26704836" name="EXCESS_WORK_HR"/>
+          <cl:datacolumn std:sid="d-column-82b534f4" name="WORK_BGNG_DT"/>
+          <cl:datacolumn std:sid="d-column-026c7dfd" name="CHTT_END_DT"/>
+          <cl:datacolumn std:sid="d-column-d16d0120" name="SSUM"/>
+          <cl:datacolumn std:sid="d-column-8069a60d" name="RCGNTN_HR"/>
+          <cl:datacolumn std:sid="d-column-602ec9fb" name="AAMT"/>
+          <cl:datacolumn std:sid="d-column-c532d937" name="RCGNTN_AMT"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:dataset std:sid="d-set-6483a3d6" id="dsList3">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="근무월" std:sid="d-column-2ccafbd8" name="GIVE_YM"/>
+          <cl:datacolumn comment="신청월" std:sid="d-column-32437654" name="APRV_YM"/>
+          <cl:datacolumn comment="주야구분코드" std:sid="d-column-53322fda" name="OVTIME_WORK_SHAPE_SE_CD"/>
+          <cl:datacolumn comment="수당신청시간" std:sid="d-column-1737577c" name="EXCESS_WORK_HR"/>
+          <cl:datacolumn comment="인정시간" std:sid="d-column-bb34d8e7" name="PENSN_RCGNTN_HR"/>
+          <cl:datacolumn comment="수당금액" std:sid="d-column-fbe6c42e" name="PENSN_SUM_AMT"/>
+          <cl:datacolumn comment="확인여부" std:sid="d-column-20a9259d" name="APRV_YN"/>
+        </cl:datacolumnlist>
+        <cl:datarowlist/>
+      </cl:dataset>
+      <cl:dataset std:sid="d-set-e526457b" id="dsList4">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="" std:sid="d-column-20785206" name="CCNT" datatype="number"/>
+        </cl:datacolumnlist>
+        <cl:datarowlist/>
+      </cl:dataset>
+      <cl:dataset std:sid="d-set-742a891b" id="dsCommParam">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-ef714982" name="CMMNS_ID"/>
+          <cl:datacolumn std:sid="d-column-8d4323cd" name="DS_NAME"/>
+        </cl:datacolumnlist>
+        <cl:datarowlist>
+          <cl:datarow>
+            <cl:datavalue columnname="CMMNS_ID"><![CDATA[OVTIME_WORK_SHAPE_SE_CD]]></cl:datavalue>
+            <cl:datavalue columnname="DS_NAME"><![CDATA[dsOvtimeWorkCd]]></cl:datavalue>
+          </cl:datarow>
+        </cl:datarowlist>
+      </cl:dataset>
+      <cl:dataset std:sid="d-set-e6715dcf" id="dsOvtimeWorkCd">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-2625b115" name="CMMNS_CD_VALUE"/>
+          <cl:datacolumn std:sid="d-column-3b8979a5" name="CMMNS_CD_VALUE_NM"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:datamap std:sid="d-map-b4343b6b" id="dmSearch">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-36fcdfb9" name="yyyyMm"/>
+          <cl:datacolumn std:sid="d-column-bc49722b" name="userId"/>
+          <cl:datacolumn std:sid="d-column-f0519fc2" name="DEPT_CD" datatype="string"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:submission std:sid="submission-dbc0b0ac" id="subOnload" action="/isry/itgcms/common/commcode/selectCommCdList.do">
+        <cl:requestdata dataid="dsCommParam" payload="all"/>
+        <cl:responsedata dataid="dsOvtimeWorkCd"/>
+      </cl:submission>
+      <cl:submission std:sid="submission-1f51737d" id="subList" action="/ovtiWorkEtxpyAplyMng/selectOvtiWorkEtxpyAplyMngDetail.do">
+        <cl:requestdata dataid="dmSearch"/>
+        <cl:responsedata dataid="dsList1"/>
+        <cl:responsedata dataid="dsList2"/>
+        <cl:responsedata dataid="dsList3"/>
+        <cl:responsedata dataid="dsList4"/>
+      </cl:submission>
+    </cl:model>
+    <cl:appspec dev-comment="templates/팝업/기본 팝업(940x760)/기본/02_기본팝업_단일.clx 템플릿 사용하여 작성 함.&#xA;1. 영역 아이디 고정적용    &#xD;&#xA;  1) 컨텐츠 그룹(버티컬 레이아웃) : grpDtlData&#xD;&#xA;  &#xD;&#xA;  2) 하단 플로팅 적용할 버튼 그룹(버티컬 레이아웃) : grpDtlFltBtns&#xD;&#xA;※ 추가되는 데이터 그룹과 버튼 그룹은 Dtl -> Upd 등으로 변경해서 적용한다." title="시간외 근무수당 신청서 관리 상세"/>
+  </head>
+  <body std:sid="body-a68d911f">
+    <cl:listener std:sid="listener-77270128" name="load" handler="onBodyLoad"/>
+    <cl:udc comment="숨김" std:sid="ud-control-b274e03f" id="appheader" visible="false" type="udc.com.appHeader">
+      <cl:verticaldata std:sid="v-data-d5d3619a" width="900px" height="30px" autosize="none"/>
+      <cl:property name="isNotColumnSortable" value="true" type="boolean"/>
+    </cl:udc>
+    <cl:group std:sid="group-9333a255" id="grpData">
+      <cl:verticaldata std:sid="v-data-b76e0e02" width="400px" height="633px" autosize="height"/>
+      <cl:group std:sid="group-0ac07759" id="grpList">
+        <std:metadata>
+          <std:property key="template-uuid" value="b5a0563e-4d0b-401e-963a-2ac05607ab11"/>
+          <std:property key="template-rev" value="4"/>
+        </std:metadata>
+        <cl:verticaldata std:sid="v-data-c36d4f40" width="1260px" height="130px" syncminheight="true" autosize="height"/>
+        <cl:group std:sid="group-c0f56c64" id="grp3">
+          <cl:formdata std:sid="f-data-fe46c3ee" row="0" col="0" rowspan="1" colspan="1"/>
+          <cl:udc std:sid="ud-control-d582a873" id="comGridTitle" type="udc.com.comTitle">
+            <cl:formdata std:sid="f-data-47c04172" row="0" col="0"/>
+            <cl:property name="ctrl" value="grdList" type="control"/>
+            <cl:property name="title" value="주간 시간외 근무 수당 신청 내역" type="string"/>
+            <cl:property name="showExportExcel" value="false" type="boolean"/>
+          </cl:udc>
+          <cl:formlayout std:sid="f-layout-bfe43c59">
+            <cl:rows length="1" unit="FRACTION" autoSizing="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="1" unit="FRACTION" autoSizing="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          </cl:formlayout>
+        </cl:group>
+        <cl:grid std:sid="grid-f8e6015c" id="grdList" fieldLabel="주간 시간외 근무 수당 신청 내역" datasetid="dsList1" autofit="5" columnMovable="false" collapsible="false">
+          <cl:formdata std:sid="f-data-5ca51a1d" row="1" col="0"/>
+          <cl:gridcolumn std:sid="g-column-aa751f1f" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-4728445f" width="70px"/>
+          <cl:gridcolumn std:sid="g-column-54df899a" width="70px"/>
+          <cl:gridcolumn std:sid="g-column-dbafbd74" width="130px"/>
+          <cl:gridcolumn std:sid="g-column-98209fa1" width="150px"/>
+          <cl:gridcolumn std:sid="g-column-82675f6e" width="250px"/>
+          <cl:gridheader std:sid="gh-band-33d8a5c4">
+            <cl:gridrow std:sid="g-row-cdccbf6b" height="26px"/>
+            <cl:gridcell std:sid="gh-cell-afe4d006" rowindex="0" colindex="1" sortable="false" filterable="false" text="근무월"/>
+            <cl:gridcell std:sid="gh-cell-ad939d21" rowindex="0" colindex="2" sortable="false" filterable="false" text="근무일"/>
+            <cl:gridcell std:sid="gh-cell-b4dd3bf5" rowindex="0" colindex="3" sortable="false" filterable="false" text="시간외 근무시간(분)"/>
+            <cl:gridcell std:sid="gh-cell-910eac7e" rowindex="0" colindex="4" sortable="false" filterable="false" text="해당일근무종료시간"/>
+            <cl:gridcell std:sid="gh-cell-64d2ccf7" rowindex="0" colindex="5" sortable="false" filterable="false" text="비고"/>
+            <cl:gridcell std:sid="gh-cell-da8b0f64" rowindex="0" colindex="0" text=""/>
+          </cl:gridheader>
+          <cl:griddetail std:sid="gd-band-c00679f8">
+            <cl:gridrow std:sid="g-row-e6156bef" height="26px"/>
+            <cl:gridcell std:sid="gd-cell-ca242b76" rowindex="0" colindex="1" columnname="WORK_YMD">
+              <cl:output std:sid="output-239be8ee" id="opt4" style="text-align:center;" datatype="date" format="MM월">
+                <cl:celldata std:sid="c-data-201184ca"/>
+              </cl:output>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-6e2caa08" rowindex="0" colindex="2" columnname="WORK_YMD">
+              <cl:output std:sid="output-c38be42d" id="opt5" style="text-align:center;" datatype="date" format="DD일">
+                <cl:celldata std:sid="c-data-ad30ffa9"/>
+              </cl:output>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-4cffb5f6" rowindex="0" colindex="3" columnname="EXCESS_WORK_HR"/>
+            <cl:gridcell std:sid="gd-cell-0b3a7fb3" rowindex="0" colindex="4" columnname="CHTT_END_DT"/>
+            <cl:gridcell std:sid="gd-cell-22288064" rowindex="0" colindex="5" columnname="WORK_BGNG_DT">
+              <cl:output std:sid="output-7deca7d2" id="opt6" style="text-align:center;" displayexp="text + ' ~ ' + CHTT_END_DT">
+                <cl:celldata std:sid="c-data-0fc2b841"/>
+              </cl:output>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-43ef9395" rowindex="0" colindex="0" columntype="rowindex"/>
+          </cl:griddetail>
+          <cl:gridfooter std:sid="gf-band-be88663b">
+            <cl:gridrow std:sid="g-row-2d4ec65b" height="26px"/>
+            <cl:gridcell std:sid="gf-cell-188cc9a6" rowindex="0" colindex="0" rowspan="1" colspan="3" expr="주간 시간외 근무시간 합계"/>
+            <cl:gridcell std:sid="gf-cell-65596b6d" rowindex="0" colindex="3" rowspan="1" colspan="1" expr="getSum(&quot;EXCESS_WORK_HR&quot;)"/>
+            <cl:gridcell std:sid="gf-cell-7f6e1960" rowindex="0" colindex="4" rowspan="1" colspan="2" expr="&quot;&quot;"/>
+          </cl:gridfooter>
+        </cl:grid>
+        <cl:formlayout std:sid="f-layout-08f06a99">
+          <cl:rows length="25" unit="PIXEL" autoSizing="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:rows length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="1" unit="FRACTION" autoSizing="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:group std:sid="group-103f27d4" id="grpList2">
+        <std:metadata>
+          <std:property key="template-uuid" value="b5a0563e-4d0b-401e-963a-2ac05607ab11"/>
+          <std:property key="template-rev" value="4"/>
+        </std:metadata>
+        <cl:verticaldata std:sid="v-data-98404b1c" width="1260px" height="130px" syncminheight="true" autosize="height"/>
+        <cl:group std:sid="group-f8f92207" id="grp4">
+          <cl:formdata std:sid="f-data-6c28c28d" row="0" col="0" rowspan="1" colspan="1"/>
+          <cl:udc std:sid="ud-control-c265bdb0" id="comGridTitle2" type="udc.com.comTitle">
+            <cl:formdata std:sid="f-data-934a55b6" row="0" col="0"/>
+            <cl:property name="ctrl" value="grdList2" type="control"/>
+            <cl:property name="title" value="야간 시간외 근무 수당 신청 내역" type="string"/>
+            <cl:property name="showExportExcel" value="false" type="boolean"/>
+          </cl:udc>
+          <cl:formlayout std:sid="f-layout-138e3329" scrollable="false">
+            <cl:rows length="1" unit="FRACTION" autoSizing="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="1" unit="FRACTION" autoSizing="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          </cl:formlayout>
+        </cl:group>
+        <cl:grid std:sid="grid-b25bf567" id="grdList2" fieldLabel="야간 시간외 근무 수당 신청 내역" readonly="true" datasetid="dsList2" autofit="5">
+          <cl:formdata std:sid="f-data-4a09f4fa" row="1" col="0"/>
+          <cl:gridcolumn std:sid="g-column-adad878a" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-208daf7f" width="70px"/>
+          <cl:gridcolumn std:sid="g-column-8bf9866f" width="70px"/>
+          <cl:gridcolumn std:sid="g-column-9fd9d698" width="130px"/>
+          <cl:gridcolumn std:sid="g-column-31c611a9" width="150px"/>
+          <cl:gridcolumn std:sid="g-column-a69f8124" width="250px"/>
+          <cl:gridheader std:sid="gh-band-570cf3c6">
+            <cl:gridrow std:sid="g-row-f8f5cdd7" height="26px"/>
+            <cl:gridcell std:sid="gh-cell-b5ffbb7e" rowindex="0" colindex="0" sortable="false" filterable="false"/>
+            <cl:gridcell std:sid="gh-cell-49689748" rowindex="0" colindex="1" sortable="false" filterable="false" text="근무월"/>
+            <cl:gridcell std:sid="gh-cell-8cd28e51" rowindex="0" colindex="2" sortable="false" filterable="false" text="근무일"/>
+            <cl:gridcell std:sid="gh-cell-6d770ba3" rowindex="0" colindex="3" sortable="false" filterable="false" text="시간외 근무시간(분)"/>
+            <cl:gridcell std:sid="gh-cell-fe82c843" rowindex="0" colindex="4" sortable="false" filterable="false" text="해당일근무종료시간"/>
+            <cl:gridcell std:sid="gh-cell-7e990e08" rowindex="0" colindex="5" sortable="false" filterable="false" text="비고"/>
+          </cl:gridheader>
+          <cl:griddetail std:sid="gd-band-3c47b4d2">
+            <cl:gridrow std:sid="g-row-e44dbe96" height="26px"/>
+            <cl:gridcell std:sid="gd-cell-ce242d9b" rowindex="0" colindex="0" columntype="rowindex"/>
+            <cl:gridcell std:sid="gd-cell-734da166" rowindex="0" colindex="1" columnname="WORK_YMD">
+              <cl:output std:sid="output-75578d00" id="opt1" style="text-align:center;" datatype="date" format="MM월">
+                <cl:celldata std:sid="c-data-fbfbb2bf"/>
+              </cl:output>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-dc4f054d" rowindex="0" colindex="2" columnname="WORK_YMD">
+              <cl:output std:sid="output-877c902b" id="opt2" style="text-align:center;" datatype="date" format="DD일">
+                <cl:celldata std:sid="c-data-54912ff5"/>
+              </cl:output>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-7c6e8a05" rowindex="0" colindex="3" columnname="EXCESS_WORK_HR"/>
+            <cl:gridcell std:sid="gd-cell-c71069d5" rowindex="0" colindex="4" columnname="CHTT_END_DT"/>
+            <cl:gridcell std:sid="gd-cell-affe0038" rowindex="0" colindex="5" columnname="WORK_BGNG_DT">
+              <cl:output std:sid="output-67bb429c" id="opt3" style="text-align:center;" displayexp="text + ' ~ ' + CHTT_END_DT">
+                <cl:celldata std:sid="c-data-838d8ae9"/>
+              </cl:output>
+            </cl:gridcell>
+          </cl:griddetail>
+          <cl:gridfooter std:sid="gf-band-47a0e6ed">
+            <cl:gridrow std:sid="g-row-c4501409" height="26px"/>
+            <cl:gridcell std:sid="gf-cell-2b56fa71" rowindex="0" colindex="0" rowspan="1" colspan="3" expr="야간 시간외 근무시간 합계"/>
+            <cl:gridcell std:sid="gf-cell-b86ae0da" rowindex="0" colindex="3" rowspan="1" colspan="1" expr="getSum(&quot;EXCESS_WORK_HR&quot;)"/>
+            <cl:gridcell std:sid="gf-cell-7f7726d8" rowindex="0" colindex="4" rowspan="1" colspan="2" expr="&quot;&quot;"/>
+          </cl:gridfooter>
+        </cl:grid>
+        <cl:formlayout std:sid="f-layout-524da646">
+          <cl:rows length="25" unit="PIXEL" autoSizing="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:rows length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="1" unit="FRACTION" autoSizing="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:group std:sid="group-d5f984f3" id="grpList4">
+        <std:metadata>
+          <std:property key="template-uuid" value="b5a0563e-4d0b-401e-963a-2ac05607ab11"/>
+          <std:property key="template-rev" value="4"/>
+        </std:metadata>
+        <cl:verticaldata std:sid="v-data-c49a161e" width="1260px" height="80px" autosize="height"/>
+        <cl:udc std:sid="ud-control-c8c35c51" id="comGridTitle4" type="udc.com.comTitle">
+          <cl:verticaldata std:sid="v-data-fe461687" width="1260px" height="25px" autosize="none"/>
+          <cl:property name="ctrl" value="grdList4" type="control"/>
+          <cl:property name="title" value="년간 야간근무 수당 신청내역" type="string"/>
+          <cl:property name="showExportExcel" value="false" type="boolean"/>
+        </cl:udc>
+        <cl:grid std:sid="grid-9784f63e" id="grdList4" class="short-row" fieldLabel="년간 시간외 근무 수당 신청 내역" readonly="true" datasetid="dsList3">
+          <cl:verticaldata std:sid="v-data-a9a30aca" width="1260px" height="50px" syncminheight="false" autosize="height"/>
+          <cl:gridcolumn std:sid="g-column-5fc12fab" width="250px"/>
+          <cl:gridcolumn std:sid="g-column-76d2029a"/>
+          <cl:gridcolumn std:sid="g-column-17d2030d"/>
+          <cl:gridcolumn std:sid="g-column-63084afd"/>
+          <cl:gridcolumn std:sid="g-column-5a633c7b"/>
+          <cl:gridcolumn std:sid="g-column-43194711"/>
+          <cl:gridheader std:sid="gh-band-7133b8db">
+            <cl:gridrow std:sid="g-row-2ed44208" height="26px"/>
+            <cl:gridcell std:sid="gh-cell-0a95e692" rowindex="0" colindex="0" sortable="false" filterable="false" text="근무월/(신청월)"/>
+            <cl:gridcell std:sid="gh-cell-8552e65e" rowindex="0" colindex="1" sortable="false" filterable="false" text="주야구분"/>
+            <cl:gridcell std:sid="gh-cell-2da39575" rowindex="0" colindex="2" sortable="false" filterable="false" text="수당신청시간(분)"/>
+            <cl:gridcell std:sid="gh-cell-1a2e2808" rowindex="0" colindex="3" sortable="false" filterable="false" text="인정시간(분)"/>
+            <cl:gridcell std:sid="gh-cell-0a1f9781" rowindex="0" colindex="4" sortable="false" filterable="false" text="수당금액(원)"/>
+            <cl:gridcell std:sid="gh-cell-3fb7f2ea" rowindex="0" colindex="5" sortable="false" filterable="false" text="확인여부"/>
+          </cl:gridheader>
+          <cl:griddetail std:sid="gd-band-90a167a0">
+            <cl:gridrow std:sid="g-row-e30f941a" height="26px"/>
+            <cl:gridcell std:sid="gd-cell-c9d8bad9" rowindex="0" colindex="0" columnname="GIVE_YM">
+              <cl:output std:sid="output-1e7cc45c" id="opt7" style="text-align:center;" value="Output" displayexp="text + ' / (' + APRV_YM + ')'">
+                <cl:celldata std:sid="c-data-21cc5cf0"/>
+              </cl:output>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-aa67327a" rowindex="0" colindex="1" columnname="OVTIME_WORK_SHAPE_SE_CD">
+              <cl:combobox std:sid="c-box-ce7e8bdc" id="cmb1" readonly="true">
+                <cl:celldata std:sid="c-data-a1787ae6"/>
+                <cl:itemset datasetid="dsOvtimeWorkCd" label="CMMNS_CD_VALUE_NM" value="CMMNS_CD_VALUE"/>
+              </cl:combobox>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-fbdc7553" rowindex="0" colindex="2" columnname="EXCESS_WORK_HR">
+              <cl:numbereditor std:sid="n-editor-d9b2541b" id="nbe1" displayexp="text + ' 분'">
+                <cl:celldata std:sid="c-data-b6c17634"/>
+              </cl:numbereditor>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-e338a8bd" rowindex="0" colindex="3" columnname="PENSN_RCGNTN_HR">
+              <cl:numbereditor std:sid="n-editor-992e45b7" id="nbe2" displayexp="text + ' 분'">
+                <cl:celldata std:sid="c-data-fa4a3d76"/>
+              </cl:numbereditor>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-c45c90c1" rowindex="0" colindex="4" columnname="PENSN_SUM_AMT">
+              <cl:numbereditor std:sid="n-editor-b05a0e18" id="nbe3" displayexp="text + ' 원'">
+                <cl:celldata std:sid="c-data-365e351e"/>
+              </cl:numbereditor>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-9df602b1" rowindex="0" colindex="5" columnname="APRV_YN"/>
+          </cl:griddetail>
+        </cl:grid>
+        <cl:verticallayout std:sid="v-layout-b8563f6d"/>
+      </cl:group>
+      <cl:group std:sid="group-9e71503a" id="grp5" class="form-box vertical-all" fieldLabel="학생상세" visible="false">
+        <std:metadata>
+          <std:property key="template-uuid" value="c94e66eb-4000-420d-88b2-c1fdaaea6d91"/>
+          <std:property key="template-rev" value="1"/>
+        </std:metadata>
+        <cl:verticaldata std:sid="v-data-dcfb918b" width="1260px" height="64px" autosize="height"/>
+        <cl:group std:sid="group-2ac77795" id="grp6">
+          <cl:formdata std:sid="f-data-3bed54fe" row="0" col="0" rowspan="1" colspan="4"/>
+          <cl:output std:sid="output-07b88d5d" id="opt20" value="당월 합계">
+            <cl:formdata std:sid="f-data-5c82c3cd" row="0" col="0" rowspan="2" colspan="1"/>
+          </cl:output>
+          <cl:output std:sid="output-29acf1ee" id="opt21" value="주간시간외근무신청시간(분)">
+            <cl:formdata std:sid="f-data-5c3f2ad0" row="0" col="1" rowspan="1" colspan="1"/>
+          </cl:output>
+          <cl:output std:sid="output-fbcb446f" id="TOT_JU_TIME" value="0">
+            <cl:formdata std:sid="f-data-b4b188bf" row="0" col="2" rowspan="1" colspan="1"/>
+          </cl:output>
+          <cl:output std:sid="output-43be2658" id="opt22" value="인정시간(분)">
+            <cl:formdata std:sid="f-data-f26672ea" row="0" col="3"/>
+          </cl:output>
+          <cl:output std:sid="output-0ec94497" id="TOT_JU_INJUNG" value="0">
+            <cl:formdata std:sid="f-data-15877358" row="0" col="4"/>
+          </cl:output>
+          <cl:output std:sid="output-c0db5861" id="opt23" value="주간시간외근무수당합계(원)">
+            <cl:formdata std:sid="f-data-b1dfe8c2" row="0" col="5"/>
+          </cl:output>
+          <cl:output std:sid="output-89719db2" id="TOT_JU_AAMT" value="0">
+            <cl:formdata std:sid="f-data-fe929e23" row="0" col="6"/>
+          </cl:output>
+          <cl:output std:sid="output-aafe1974" id="opt24" value="야간시간외근무신청시간(분)">
+            <cl:formdata std:sid="f-data-b089d02b" row="1" col="1"/>
+          </cl:output>
+          <cl:output std:sid="output-599aae74" id="TOT_YA_TIME" value="0">
+            <cl:formdata std:sid="f-data-a6b1d7c5" row="1" col="2"/>
+          </cl:output>
+          <cl:output std:sid="output-67e3e673" id="opt25" value="인정시간(분)">
+            <cl:formdata std:sid="f-data-13c94bf9" row="1" col="3"/>
+          </cl:output>
+          <cl:output std:sid="output-b0aabe50" id="TOT_YA_INJUNG" value="0">
+            <cl:formdata std:sid="f-data-459aa257" row="1" col="4"/>
+          </cl:output>
+          <cl:output std:sid="output-d614018d" id="opt26" value="야간시간외근무수당합계(원)">
+            <cl:formdata std:sid="f-data-0d334e49" row="1" col="5"/>
+          </cl:output>
+          <cl:output std:sid="output-f7243606" id="TOT_YA_AAMT" value="0">
+            <cl:formdata std:sid="f-data-10a517eb" row="1" col="6"/>
+          </cl:output>
+          <cl:formlayout std:sid="f-layout-318b354e" scrollable="false" hspace="5px" vspace="5px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px">
+            <cl:rows length="1" unit="FRACTION"/>
+            <cl:rows length="1" unit="FRACTION"/>
+            <cl:columns length="80" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="180" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="180" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="1" unit="FRACTION"/>
+            <cl:columns length="1" unit="FRACTION"/>
+            <cl:columns length="1" unit="FRACTION"/>
+          </cl:formlayout>
+        </cl:group>
+        <cl:formlayout std:sid="f-layout-6aba34d8" hspace="10px" vspace="8px" top-margin="4px" right-margin="4px" bottom-margin="4px" left-margin="4px" hseparatorwidth="1" hseparatortype="BY_CLASS" vseparatorwidth="1" vseparatortype="BY_CLASS">
+          <cl:rows length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="1" unit="FRACTION" autoSizing="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="1" unit="FRACTION"/>
+          <cl:columns length="1" unit="FRACTION"/>
+          <cl:columns length="1" unit="FRACTION" autoSizing="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:verticallayout std:sid="v-layout-32dfedf3" spacing="20"/>
+    </cl:group>
+    <cl:group std:sid="group-69ba5b02" id="grpFltBtns" class="floating-form-box pop-innr">
+      <cl:verticaldata std:sid="v-data-5212f505" width="900px" height="48px" autosize="none"/>
+      <cl:group std:sid="group-d3c43467" id="grpFltBtn">
+        <cl:verticaldata std:sid="v-data-4046d70e" width="1220px" height="28px" autosize="none"/>
+        <cl:group std:sid="group-80cbaef4" id="grpLeftBtns">
+          <cl:formdata std:sid="f-data-78c96257" row="0" col="0"/>
+          <cl:udc std:sid="ud-control-64b2983e" id="cmnscreenprintbtn1" type="udc.cmn.cmnScreenPrintBtn">
+            <cl:flowlayoutdata std:sid="f-data-3e66adb0" width="70px" height="28px" autosize="none"/>
+            <cl:property name="btnValue" value="출력" type="string"/>
+          </cl:udc>
+          <cl:flowlayout std:sid="f-layout-5998a62e" scrollable="false" vspacing="0" valign="middle"/>
+        </cl:group>
+        <cl:group std:sid="group-928ffce4" id="grpRightBtns">
+          <cl:formdata std:sid="f-data-46b0a8d1" row="0" col="1"/>
+          <cl:button std:sid="button-380c4638" id="btnDtlClose" value="닫기">
+            <cl:listener std:sid="listener-73bc0c31" name="click" handler="onBtnDtlCloseClick"/>
+            <cl:flowlayoutdata std:sid="f-data-c867362c" width="70px" height="28px" autosize="none"/>
+          </cl:button>
+          <cl:flowlayout std:sid="f-layout-bb900649" scrollable="false" vspacing="0" halign="right" valign="middle"/>
+        </cl:group>
+        <cl:formlayout std:sid="f-layout-1ff397ae" scrollable="false">
+          <cl:rows length="1" unit="FRACTION"/>
+          <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:verticallayout std:sid="v-layout-8371ac81" scrollable="false" leftmargin="20" rightmargin="20" topmargin="10" bottommargin="10"/>
+    </cl:group>
+    <cl:verticallayout std:sid="v-layout-fa1c0ee0" spacing="20" leftmargin="20" rightmargin="20" topmargin="15" bottommargin="15"/>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

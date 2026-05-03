@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-57e6ed32" version="1.0.3388">
+  <head std:sid="head-cbb49031">
+    <screen std:sid="screen-31ccf842" id="default" name="default" minwidth="1280px" width="1280px" height="602px" useCustomWidth="true" useCustomHeight="true" customHeight="760" customWidth="940"/>
+    <screen std:sid="screen-1f8945b0" id="tablet" name="tablet" minwidth="700px" maxwidth="1279px" width="700px" height="667px"/>
+    <screen std:sid="screen-408fbab5" id="mobile" name="mobile" maxwidth="699px" width="350px" height="525px"/>
+    <cl:model std:sid="model-4c759e06">
+      <cl:dataset comment="상담실 등록" std:sid="d-set-279ace73" id="dsList">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="기관번호" std:sid="d-column-e4d70b4b" name="INST_NO"/>
+          <cl:datacolumn comment="상담실고유번호" std:sid="d-column-559778f1" name="CSC_ESNTAL_NO"/>
+          <cl:datacolumn comment="업무시스템구분코드" std:sid="d-column-f3a63e46" name="TASKWK_SYS_SE_CD"/>
+          <cl:datacolumn comment="사용자 아이디" std:sid="d-column-cbe663fb" name="USER_ID"/>
+          <cl:datacolumn comment="상담실명" std:sid="d-column-90b44ecd" name="CSC_NM"/>
+          <cl:datacolumn comment="사용여부" std:sid="d-column-1f2af840" name="USE_YN"/>
+          <cl:datacolumn comment="삭제여부" std:sid="d-column-2603165d" name="DEL_YN"/>
+          <cl:datacolumn comment="최초등록자아이디" std:sid="d-column-63edd313" name="FRST_RGTR_ID"/>
+          <cl:datacolumn comment="최초등록일시" std:sid="d-column-7125dddc" name="FRST_REG_DT"/>
+          <cl:datacolumn comment="최종수정자아이디" std:sid="d-column-53129f5a" name="LAST_MDFR_ID"/>
+          <cl:datacolumn comment="최종수정일시" std:sid="d-column-fbf42789" name="LAST_MDFCN_DT"/>
+        </cl:datacolumnlist>
+        <cl:datarowlist/>
+      </cl:dataset>
+      <cl:dataset comment="사용여부 공통 코드" std:sid="d-set-04b9e274" id="dsUseYnSeCd">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-4bcaa4c4" name="CMMNS_CD_VALUE"/>
+          <cl:datacolumn std:sid="d-column-1cf1aea4" name="CMMNS_CD_VALUE_NM"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:datamap comment="화면 타입" std:sid="d-map-7943f256" id="dmDetail">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="등록,상세,수정,삭제,조회 구분 키" std:sid="d-column-6d9afb0c" name="VIEW_TYPE"/>
+          <cl:datacolumn comment="기관번호" std:sid="d-column-e82c8916" name="INST_NO"/>
+          <cl:datacolumn comment="사용자아이디" std:sid="d-column-537630ef" name="USER_ID"/>
+          <cl:datacolumn comment="업무단위구분코드" std:sid="d-column-78001375" name="TASKWK_SYS_SE_CD"/>
+          <cl:datacolumn comment="상담실고유번호" std:sid="d-column-9387795f" name="CSC_ESNTAL_NO"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:submission std:sid="submission-dbc0b0ac" id="subOnload" action="/isry/itgcms/syscmmn/schdlrsvtmng/cscaltmnt/onLoadCscReg.do">
+        <cl:responsedata dataid="dsUseYnSeCd"/>
+      </cl:submission>
+      <cl:submission std:sid="submission-cd95c33d" id="subSave" action="/isry/itgcms/syscmmn/schdlrsvtmng/cscaltmnt/saveCscDetail.do" mediatype="application/json">
+        <cl:requestdata dataid="dsList"/>
+        <cl:requestdata dataid="dmDetail"/>
+        <cl:responsedata dataid="dsList"/>
+      </cl:submission>
+      <cl:submission std:sid="submission-afd7ca0a" id="subDetail" action="/isry/itgcms/syscmmn/schdlrsvtmng/cscaltmnt/selectCscDetail.do">
+        <cl:requestdata dataid="dmDetail"/>
+        <cl:responsedata dataid="dsList"/>
+        <cl:responsedata dataid="dsUseYnSeCd"/>
+      </cl:submission>
+    </cl:model>
+    <cl:appspec dev-comment="templates/팝업/기본 팝업(940x760)/전환/01_기본팝업_상세+수정.clx 템플릿 사용하여 작성 함.&#xA;1. 영역 아이디 고정적용&#xD;&#xA;  1) 조회 그룹(버티컬 레이아웃) : grpSearch&#xD;&#xA;    &#xD;&#xA;  2) 컨텐츠 그룹(버티컬 레이아웃) : grpData&#xD;&#xA;  &#xD;&#xA;  3) 하단 플로팅 적용할 버튼 그룹(버티컬 레이아웃) : grpFltBtns" title="상담실상세"/>
+  </head>
+  <body std:sid="body-a68d911f">
+    <cl:listener std:sid="listener-77270128" name="load" handler="onBodyLoad"/>
+    <cl:udc comment="앱헤더 숨김" std:sid="ud-control-b274e03f" id="appheader" fieldLabel="심리 검사 예약" visible="false" type="udc.com.appHeader">
+      <cl:verticaldata std:sid="v-data-d5d3619a" width="900px" height="30px" autosize="none"/>
+      <cl:property name="useBtnBookMark" value="false" type="boolean"/>
+      <cl:property name="useBtnCollapseSearchBox" value="false" type="boolean"/>
+    </cl:udc>
+    <cl:group std:sid="group-d11c1849" id="grpData">
+      <std:metadata>
+        <std:property key="template-uuid" value="5211ef2b-4212-471f-9170-d8a4746e08d5"/>
+        <std:property key="template-rev" value="2"/>
+      </std:metadata>
+      <cl:verticaldata std:sid="v-data-be13439b" width="900px" height="150px" autosize="height"/>
+      <cl:group std:sid="group-311b5141" id="grpList">
+        <cl:verticaldata std:sid="v-data-a27b084a" width="900px" height="148px" autosize="height"/>
+        <cl:udc std:sid="ud-control-e76ebd30" id="comFormTitle" type="udc.com.comFormTitle">
+          <cl:verticaldata std:sid="v-data-5e7d0bbf" width="900px" height="25px" autosize="none"/>
+          <cl:property name="title" value="상담실등록" type="string"/>
+        </cl:udc>
+        <cl:group std:sid="group-da028147" id="grpBoardDtl" class="form-box" fieldLabel="상담실등록" readonly="true">
+          <std:metadata>
+            <std:property key="template-uuid" value="5f7fdd95-c517-49a0-9153-bf74189f321e"/>
+            <std:property key="template-rev" value="3"/>
+          </std:metadata>
+          <cl:datarowcontext datacontrolid="dsList" rowindex="0"/>
+          <cl:verticaldata std:sid="v-data-a507b3d7" width="1378px" height="100px" autosize="height"/>
+          <cl:output std:sid="output-15d395a1" id="opt25" class="label" value="상담실코드">
+            <cl:formdata std:sid="f-data-561bda5b" row="0" col="0"/>
+          </cl:output>
+          <cl:output std:sid="output-986ff7be" id="opt1">
+            <cl:relativebind property="value" columnname="CSC_ESNTAL_NO"/>
+            <cl:formdata std:sid="f-data-79eeeb20" row="0" col="1"/>
+          </cl:output>
+          <cl:output std:sid="output-6d0592b6" id="opt28" class="label require" value="상담실명칭">
+            <cl:formdata std:sid="f-data-10e2f7f2" row="1" col="0"/>
+          </cl:output>
+          <cl:inputbox std:sid="i-box-1a210dad" id="ipb3" fieldLabel="상담실명칭">
+            <cl:attribute name="required" value="Y"/>
+            <cl:relativebind property="value" columnname="CSC_NM"/>
+            <cl:formdata std:sid="f-data-a4bc55df" row="1" col="1"/>
+          </cl:inputbox>
+          <cl:output std:sid="output-93bf31eb" id="opt30" class="label require" value="사용여부">
+            <cl:formdata std:sid="f-data-68a85290" row="2" col="0"/>
+          </cl:output>
+          <cl:combobox std:sid="c-box-4744c1ea" id="cmb2" fieldLabel="사용여부" preventinput="true">
+            <cl:attribute name="required" value="Y"/>
+            <cl:relativebind property="value" columnname="USE_YN"/>
+            <cl:formdata std:sid="f-data-95f4ef00" halign="LEFT" row="2" col="1" rowspan="1" colspan="1"/>
+            <cl:item std:sid="t-item-09dd4471" label="선택" value=""/>
+            <cl:itemset datasetid="dsUseYnSeCd" label="CMMNS_CD_VALUE_NM" value="CMMNS_CD_VALUE"/>
+          </cl:combobox>
+          <cl:formlayout std:sid="f-layout-3db27470" hspace="10px" vspace="8px" top-margin="4px" right-margin="5px" bottom-margin="4px" left-margin="5px" hseparatorwidth="1" hseparatortype="BY_CLASS">
+            <cl:rows length="25" unit="PIXEL" autoSizing="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:rows length="25" unit="PIXEL" autoSizing="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:rows length="25" unit="PIXEL" autoSizing="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="83" unit="PIXEL" autoSizing="true" hidden="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="1" unit="FRACTION" shadetype="NONE" shadecolor="transparent"/>
+          </cl:formlayout>
+        </cl:group>
+        <cl:verticallayout std:sid="v-layout-33e20005"/>
+      </cl:group>
+      <cl:verticallayout std:sid="v-layout-cd18eaa4"/>
+    </cl:group>
+    <cl:group std:sid="group-378a4c36" id="grpFltBtns" class="floating-form-box pop-innr">
+      <cl:verticaldata std:sid="v-data-83eea8e0" width="900px" height="48px" autosize="height"/>
+      <cl:group std:sid="group-69438e5b" id="grpBtns">
+        <cl:verticaldata std:sid="v-data-20b402b9" width="860px" height="28px" autosize="none"/>
+        <cl:button std:sid="button-69b1f47a" id="btnSave" class="btn-primary" visible="false" value="저장">
+          <cl:listener std:sid="listener-9fcf063c" name="click" handler="onBtnSaveClick"/>
+          <cl:listener std:sid="listener-7452ab5d" name="click" handler="onBtnSaveClick2"/>
+          <cl:flowlayoutdata std:sid="f-data-5bff16b4" width="70px" height="28px" autosize="none"/>
+        </cl:button>
+        <cl:button std:sid="button-33ca5880" id="btnUpdate" class="btn-primary" visible="false" value="수정">
+          <cl:listener std:sid="listener-75c0e144" name="click" handler="onBtnUpdateClick"/>
+          <cl:listener std:sid="listener-c54bc266" name="click" handler="onBtnUpdateClick2"/>
+          <cl:flowlayoutdata std:sid="f-data-839524fa" width="70px" height="28px" autosize="none"/>
+        </cl:button>
+        <cl:button std:sid="button-e14a2081" id="btnDelete" class="btn-gray" visible="false" value="삭제" iconalign="left">
+          <cl:listener std:sid="listener-65008878" name="click" handler="onBtnDeleteClick"/>
+          <cl:listener std:sid="listener-da82b941" name="click" handler="onBtnDeleteClick2"/>
+          <cl:flowlayoutdata std:sid="f-data-48fd8acc" width="70px" height="28px" autosize="none"/>
+        </cl:button>
+        <cl:button std:sid="button-0c83f7fa" id="btnRestore" class="btn-gray" visible="false" value="취소">
+          <cl:listener std:sid="listener-9e633c1a" name="click" handler="onBtnRestoreClick"/>
+          <cl:listener std:sid="listener-77a933e5" name="click" handler="onBtnRestoreClick2"/>
+          <cl:flowlayoutdata std:sid="f-data-720f460f" width="70px" height="28px" autosize="none"/>
+        </cl:button>
+        <cl:button std:sid="button-5fc2f1a3" id="btnList" visible="false" value="목록">
+          <cl:flowlayoutdata std:sid="f-data-72f72256" width="70px" height="28px" autosize="none"/>
+        </cl:button>
+        <cl:button std:sid="button-7da83fb8" id="btnClose" visible="false" value="닫기">
+          <cl:listener std:sid="listener-20343c9e" name="click" handler="onBtnCloseClick"/>
+          <cl:listener std:sid="listener-176810cb" name="click" handler="onBtnCloseClick3"/>
+          <cl:flowlayoutdata std:sid="f-data-620a64bc" width="70px" height="28px" autosize="none"/>
+        </cl:button>
+        <cl:flowlayout std:sid="f-layout-294af12a" scrollable="false" vspacing="0" halign="right" valign="middle"/>
+      </cl:group>
+      <cl:verticallayout std:sid="v-layout-a3c1a75d" scrollable="false" leftmargin="20" rightmargin="20" topmargin="10" bottommargin="10"/>
+    </cl:group>
+    <cl:verticallayout std:sid="v-layout-fa1c0ee0" spacing="20" leftmargin="20" rightmargin="20" topmargin="15" bottommargin="10"/>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

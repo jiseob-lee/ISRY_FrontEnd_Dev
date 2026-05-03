@@ -1,0 +1,453 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-36df8d65" version="1.0.3334">
+  <head std:sid="head-6f7da6ff">
+    <screen std:sid="screen-6aaced39" id="default" name="default" minwidth="1280px" width="1280px" height="622px" customHeight="600" customWidth="800"/>
+    <screen std:sid="screen-793fc499" id="tablet" name="tablet" minwidth="700px" maxwidth="1279px" width="700px" height="667px"/>
+    <screen std:sid="screen-37ef75f7" id="mobile" name="mobile" maxwidth="699px" width="350px" height="525px" customHeight="600" customWidth="800"/>
+    <cl:model std:sid="model-87e54bdf">
+      <cl:dataset std:sid="d-set-3beefc06" id="dsList">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="사업연도" std:sid="d-column-e9e3f3d6" name="BIZ_YR"/>
+          <cl:datacolumn comment="과정명" std:sid="d-column-31db3e72" name="PVSN_RESRCE_NM"/>
+          <cl:datacolumn comment="운영기관" std:sid="d-column-38cf968e" name="OPER_INST_NM"/>
+          <cl:datacolumn comment="학기구분" std:sid="d-column-d81e7762" name="SEMSTR_SE"/>
+          <cl:datacolumn comment="목표" std:sid="d-column-d090d0ec" name="GOAL_NMPR"/>
+          <cl:datacolumn comment="재적" std:sid="d-column-ef0c166d" name="TOT_PTCPTN_NOPE"/>
+          <cl:datacolumn comment="달성률(%)" std:sid="d-column-b8d92555" name="ACHIV_RATE" datatype="expression" expression="TOT_PTCPTN_NOPE/GOAL_NMPR * 100"/>
+          <cl:datacolumn comment="수료" std:sid="d-column-d4a3eae5" name="FNSH"/>
+          <cl:datacolumn comment="수료율(%)" std:sid="d-column-6af309b8" name="FNSH_RATE" datatype="expression" expression="FNSH/GOAL_NMPR*100"/>
+          <cl:datacolumn comment="중복참여" std:sid="d-column-03185226" name="DPCN_PTCPTN"/>
+          <cl:datacolumn comment="중복참여율(%)" std:sid="d-column-d1618f87" name="DPCN_PTCPTN_RATE" datatype="expression" expression="DPCN_PTCPTN/SRVCTRPR*100"/>
+          <cl:datacolumn comment="중도포기" std:sid="d-column-051fe931" name="MDSTRM_FAILR"/>
+          <cl:datacolumn comment="중도포기율(%)" std:sid="d-column-194847d2" name="MDSTRM_FAILR_RATE" datatype="expression" expression="MDSTRM_FAILR/SRVCTRPR*100"/>
+          <cl:datacolumn comment="연계" std:sid="d-column-b7934ae7" name="PRTPNT_LINK"/>
+          <cl:datacolumn comment="연계율(%)" std:sid="d-column-7eacc7a2" name="PRTPNT_LINK_RATE" datatype="expression" expression="PRTPNT_LINK/SRVCTRPR*100"/>
+          <cl:datacolumn comment="서비스실행사업번호" std:sid="d-column-df319c12" name="SRVC_EXCN_BIZ_NO"/>
+          <cl:datacolumn comment="서비스실행사업명" std:sid="d-column-8437371a" name="SRVC_EXCN_BIZ_NM"/>
+          <cl:datacolumn comment="기관번호" std:sid="d-column-02a999c2" name="INST_NO"/>
+          <cl:datacolumn comment="학기구분코드" std:sid="d-column-489cc7d1" name="SEMSTR_SE_CD"/>
+          <cl:datacolumn comment="서비스제공대상자수" std:sid="d-column-316d82f1" name="SRVCTRPR"/>
+          <cl:datacolumn std:sid="d-column-000c2416" name="PVSN_BGNG_YMD"/>
+          <cl:datacolumn std:sid="d-column-9a25a099" name="PVSN_END_YMD"/>
+          <cl:datacolumn std:sid="d-column-2eada39b" name="PVSN_YMD" datatype="expression" expression="PVSN_BGNG_YMD + &quot; ~ &quot; + PVSN_END_YMD"/>
+        </cl:datacolumnlist>
+        <cl:datarowlist/>
+      </cl:dataset>
+      <cl:dataset comment="사업연도 콤보 데이터" std:sid="d-set-ac708c85" id="dsBizYr" sortcondition="BIZ_YR DESC">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="사업연도" std:sid="d-column-b247c86a" name="BIZ_YR"/>
+        </cl:datacolumnlist>
+        <cl:datarowlist/>
+      </cl:dataset>
+      <cl:dataset comment="서비스실행사업 콤보 데이터" std:sid="d-set-39d38fff" id="dsSrvcExcnBiz" filtercondition="">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="사업연도" std:sid="d-column-d0525bdd" name="BIZ_YR"/>
+          <cl:datacolumn comment="서비스실행사업번호" std:sid="d-column-19c69f17" info="" name="SRVC_EXCN_BIZ_NO"/>
+          <cl:datacolumn comment="서비스실행사업명" std:sid="d-column-f355f5be" name="SRVC_EXCN_BIZ_NM"/>
+        </cl:datacolumnlist>
+        <cl:datarowlist/>
+      </cl:dataset>
+      <cl:dataset comment="운영기관 콤보 데이터" std:sid="d-set-b96de7b8" id="dsOperInst">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="기관명" std:sid="d-column-6a4ca6ab" name="INST_NM"/>
+          <cl:datacolumn comment="기관번호" std:sid="d-column-49553a0b" name="INST_NO" datatype="string"/>
+          <cl:datacolumn comment="사업연도" std:sid="d-column-1869eb97" name="BIZ_YR" datatype="string" displayonly="false"/>
+          <cl:datacolumn comment="서비스실행사업번호" std:sid="d-column-fb75a7ae" name="SRVC_EXCN_BIZ_NO" datatype="string" displayonly="false"/>
+          <cl:datacolumn comment="필터" std:sid="d-column-04159e22" name="FILTER" datatype="string" displayonly="false"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:dataset comment="학기명 콤보 데이터" std:sid="d-set-98fea68a" id="dsSemstrSeCd" sortcondition="CMMNS_CD_VALUE ASC" filtercondition="">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="학기명" std:sid="d-column-cf5edb06" name="CMMNS_CD_VALUE_NM"/>
+          <cl:datacolumn comment="학기구분코드" std:sid="d-column-a8583e7a" name="CMMNS_CD_VALUE"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:dataset comment="과정선택에따른 학기출력" std:sid="d-set-8d599e82" id="dsSemstr">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-986b57ba" name="SEMSTR_SE_CD"/>
+          <cl:datacolumn std:sid="d-column-8fa74a6d" name="SRVC_EXCN_BIZ_NO"/>
+          <cl:datacolumn std:sid="d-column-03177a8d" name="CMMNS_CD_VALUE_NM"/>
+          <cl:datacolumn std:sid="d-column-0f1b681d" name="CMMNS_CD_VALUE"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:dataset comment="자원명 콤보데이터" std:sid="d-set-7966825f" id="dsResrce" filtercondition="SRVC_RESRCE_LCLAS_SE_CD != '01'">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="사업연도" std:sid="d-column-e206cea6" name="BIZ_YR"/>
+          <cl:datacolumn comment="자원번호" std:sid="d-column-fb7d8127" name="RESRCE_NO"/>
+          <cl:datacolumn comment="제공자원명" std:sid="d-column-cc9aa25e" name="PVSN_RESRCE_NM"/>
+          <cl:datacolumn comment="기관번호" std:sid="d-column-76ce2335" name="INST_NO"/>
+          <cl:datacolumn comment="서비스자원대분류구분코드" std:sid="d-column-805fccf0" name="SRVC_RESRCE_LCLAS_SE_CD"/>
+          <cl:datacolumn comment="서비스실행사업번호" std:sid="d-column-67e0b415" name="SRVC_EXCN_BIZ_NO" datatype="string" displayonly="false"/>
+        </cl:datacolumnlist>
+        <cl:datarowlist/>
+      </cl:dataset>
+      <cl:datamap comment="검색조건" std:sid="d-map-b4343b6b" id="dmSearch">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="사업연도" std:sid="d-column-e4d059b6" name="BIZ_YR"/>
+          <cl:datacolumn comment="서비스실행사업번호" std:sid="d-column-b8af0702" name="SRVC_EXCN_BIZ_NO"/>
+          <cl:datacolumn comment="기관번호" std:sid="d-column-132bf1d7" name="INST_NO"/>
+          <cl:datacolumn comment="학기구분코드" std:sid="d-column-e6dc1383" name="SEMSTR_SE_CD"/>
+          <cl:datacolumn comment="시작일자" std:sid="d-column-c54d158b" name="BGNG_YMD"/>
+          <cl:datacolumn comment="종료일자" std:sid="d-column-fa960278" name="END_YMD" defaultvalue="Today"/>
+          <cl:datacolumn comment="자원번호" std:sid="d-column-8339c9ac" name="RESRCE_NO"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:submission std:sid="submission-dbc0b0ac" id="subOnload" action="/isry/subms/stats/operprfmnc/selectOperPrfmncCombo.do">
+        <cl:responsedata dataid="dsBizYr"/>
+        <cl:responsedata dataid="dsSrvcExcnBiz"/>
+        <cl:responsedata dataid="dsOperInst"/>
+        <cl:responsedata dataid="dsSemstrSeCd"/>
+        <cl:responsedata dataid="dsSemstr"/>
+        <cl:responsedata dataid="dsResrce"/>
+      </cl:submission>
+      <cl:submission std:sid="submission-1f51737d" id="subList" action="/isry/subms/stats/operprfmnc/selectNmprAchivRateList.do">
+        <cl:requestdata dataid="dmSearch"/>
+        <cl:responsedata dataid="dsList"/>
+      </cl:submission>
+    </cl:model>
+    <cl:appspec dev-comment="templates/일반/확장/그리드/01_그리드_단순조회.clx 템플릿 사용하여 작성 함.&#xA;1. 영역 아이디 고정적용&#xD;&#xA;  1) 조회 그룹(버티컬 레이아웃) : grpSearch&#xD;&#xA;    - 조회버튼 그룹 : grpSearchBtn&#xD;&#xA;    - 초기화 버튼 : btnReset&#xD;&#xA;    - 조회버튼 : btnSearch&#xD;&#xA; &#xD;&#xA;  2) 컨텐츠 그룹(폼 레이아웃) : grpData&#xD;&#xA;" title="누적인원 및 달성률"/>
+  </head>
+  <body std:sid="body-0da808ad">
+    <cl:listener std:sid="listener-17fd2778" name="load" handler="onBodyLoad"/>
+    <cl:udc std:sid="ud-control-8b09f4bc" id="appheader" fieldLabel="화면 타이틀" type="udc.com.appHeader">
+      <cl:verticaldata std:sid="v-data-56107d50" width="500px" height="30px"/>
+      <cl:property name="useAutoReSearch" value="false" type="boolean"/>
+    </cl:udc>
+    <cl:group std:sid="group-6dd30c97" id="grpSearch" style="border-top-width:1px; border-bottom-color:#aaaaaa; border-bottom-width:1px; border-top-color:#aaaaaa; border-bottom-style:solid; border-top-style:solid;" class="search-box">
+      <std:metadata>
+        <std:property key="template-uuid" value="89bf6fbe-8253-419b-a287-bfb26120e107"/>
+        <std:property key="template-rev" value="2"/>
+      </std:metadata>
+      <cl:verticaldata std:sid="v-data-ffc87bc9" width="1260px" height="47px" autosize="none"/>
+      <cl:group std:sid="group-5d14a23f" id="grp2">
+        <cl:formdata std:sid="f-data-c7a09a2c" row="0" col="0"/>
+        <cl:group std:sid="group-07879edb" id="grp3">
+          <cl:formdata std:sid="f-data-7ed27769" row="0" col="0"/>
+          <cl:output std:sid="output-20c8c926" id="opt6" style="text-align:left;" class="label require" value="사업연도">
+            <cl:formdata std:sid="f-data-652c8084" row="0" col="0"/>
+          </cl:output>
+          <cl:combobox std:sid="c-box-a289470c" id="cmb1" fieldLabel="사업연도" placeholder="사업연도" preventinput="true">
+            <cl:listener std:sid="listener-d1254cd2" name="selection-change" handler="onCmb1SelectionChange"/>
+            <cl:attribute name="required" value="Y"/>
+            <cl:datamapbind property="value" datacontrolid="dmSearch" columnname="BIZ_YR"/>
+            <cl:formdata std:sid="f-data-03355215" row="0" col="1"/>
+            <cl:item std:sid="t-item-433d0424" label="선택" value=""/>
+            <cl:itemset datasetid="dsBizYr" label="BIZ_YR" value="BIZ_YR"/>
+          </cl:combobox>
+          <cl:formlayout std:sid="f-layout-9740f6b9" scrollable="false">
+            <cl:rows length="1" unit="FRACTION"/>
+            <cl:columns length="61" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          </cl:formlayout>
+        </cl:group>
+        <cl:group std:sid="group-fcb1e0bd" id="grp9">
+          <cl:formdata std:sid="f-data-b552e990" row="0" col="2"/>
+          <cl:output std:sid="output-27bade77" id="opt19" style="text-align:left;" class="label" value="기관">
+            <cl:formdata std:sid="f-data-37467a23" row="0" col="0"/>
+          </cl:output>
+          <cl:combobox std:sid="c-box-f46183a8" id="cmb3" filterexp="value == &quot;&quot; || getValue(&quot;FILTER&quot;) == 'Y'" placeholder="운영기관" preventinput="true">
+            <cl:datamapbind property="value" datacontrolid="dmSearch" columnname="INST_NO"/>
+            <cl:formdata std:sid="f-data-b44ae6da" row="0" col="1"/>
+            <cl:item std:sid="t-item-313cfaae" label="전체" value=""/>
+            <cl:itemset datasetid="dsOperInst" label="INST_NM" value="INST_NO"/>
+          </cl:combobox>
+          <cl:formlayout std:sid="f-layout-e4e647cb" scrollable="false">
+            <cl:rows length="1" unit="FRACTION"/>
+            <cl:columns length="53" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          </cl:formlayout>
+        </cl:group>
+        <cl:group std:sid="group-f737ffc5" id="grp10">
+          <cl:formdata std:sid="f-data-d9cda3c4" row="0" col="4"/>
+          <cl:output std:sid="output-6afea1f3" id="opt20" style="text-align:left;" class="label" value="학기구분">
+            <cl:formdata std:sid="f-data-2a818550" row="0" col="0"/>
+          </cl:output>
+          <cl:combobox std:sid="c-box-067bf231" id="cmb4" placeholder="학기구분" preventinput="true">
+            <cl:datamapbind property="value" datacontrolid="dmSearch" columnname="SEMSTR_SE_CD"/>
+            <cl:formdata std:sid="f-data-2b6b2c0b" row="0" col="1"/>
+            <cl:item std:sid="t-item-8f5e3ac7" label="전체" value=""/>
+            <cl:itemset datasetid="dsSemstrSeCd" label="CMMNS_CD_VALUE_NM" value="CMMNS_CD_VALUE"/>
+          </cl:combobox>
+          <cl:formlayout std:sid="f-layout-c1361ecd" scrollable="false">
+            <cl:rows length="1" unit="FRACTION"/>
+            <cl:columns length="53" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          </cl:formlayout>
+        </cl:group>
+        <cl:group std:sid="group-61b99770" id="grp5">
+          <cl:formdata std:sid="f-data-d647dda0" row="0" col="1"/>
+          <cl:output std:sid="output-33b13531" id="opt27" style="text-align:left;" class="label" value="서비스실행사업">
+            <cl:formdata std:sid="f-data-2a6fc539" row="0" col="0"/>
+          </cl:output>
+          <cl:combobox std:sid="c-box-200101bc" id="cmb2" filterexp="value == &quot;&quot; || getValue(&quot;BIZ_YR&quot;) == #cmb1.value" placeholder="서비스실행사업명" preventinput="true">
+            <cl:datamapbind property="value" datacontrolid="dmSearch" columnname="SRVC_EXCN_BIZ_NO"/>
+            <cl:formdata std:sid="f-data-c201d981" row="0" col="1"/>
+            <cl:item std:sid="t-item-1b223044" label="전체" value=""/>
+            <cl:itemset datasetid="dsSrvcExcnBiz" label="SRVC_EXCN_BIZ_NM" value="SRVC_EXCN_BIZ_NO"/>
+          </cl:combobox>
+          <cl:formlayout std:sid="f-layout-0f7e5674" scrollable="false">
+            <cl:rows length="1" unit="FRACTION"/>
+            <cl:columns length="100" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          </cl:formlayout>
+        </cl:group>
+        <cl:group std:sid="group-61b91581" id="grp4">
+          <cl:formdata std:sid="f-data-ccb12ef4" row="0" col="3"/>
+          <cl:output std:sid="output-1e3ac710" id="opt16" style="text-align:left;" class="label" value="과정명">
+            <cl:formdata std:sid="f-data-18eba939" row="0" col="0"/>
+          </cl:output>
+          <cl:combobox std:sid="c-box-34e9e280" id="cmb5" preventinput="true">
+            <cl:datamapbind property="value" datacontrolid="dmSearch" columnname="RESRCE_NO"/>
+            <cl:formdata std:sid="f-data-eebdd178" row="0" col="1"/>
+            <cl:item std:sid="t-item-f023376a" label="전체" value=""/>
+            <cl:itemset datasetid="dsResrce" label="PVSN_RESRCE_NM" value="RESRCE_NO"/>
+          </cl:combobox>
+          <cl:formlayout std:sid="f-layout-cb75f413" scrollable="false">
+            <cl:rows length="1" unit="FRACTION"/>
+            <cl:columns length="41" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          </cl:formlayout>
+        </cl:group>
+        <cl:formlayout std:sid="f-layout-e1df162b" scrollable="false" hspace="30px">
+          <cl:rows length="1" unit="FRACTION"/>
+          <cl:columns length="130" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="270" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="270" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="200" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="200" unit="PIXEL"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:udc std:sid="ud-control-a733c3ca" id="comBtnSearch1" type="udc.com.comBtnSearch">
+        <cl:listener std:sid="listener-ccb4ca01" name="clear" handler="onBtnResetClick"/>
+        <cl:listener std:sid="listener-ae3062d0" name="search" handler="onBtnSearchSearch"/>
+        <cl:formdata std:sid="f-data-b525606e" row="0" col="1"/>
+      </cl:udc>
+      <cl:formlayout std:sid="f-layout-923d8df3" hspace="30px" vspace="4px" top-margin="10px" right-margin="20px" bottom-margin="10px" left-margin="20px">
+        <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#ffffff" minlength="0"/>
+        <cl:columns length="90" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+      </cl:formlayout>
+    </cl:group>
+    <cl:group std:sid="group-4ba19336" id="grpData">
+      <std:metadata>
+        <std:property key="template-uuid" value="295a8104-84b3-44f7-8d2b-923dfdb2d788"/>
+        <std:property key="template-rev" value="3"/>
+      </std:metadata>
+      <cl:attribute name="fillLayout" value="Y"/>
+      <cl:verticaldata std:sid="v-data-1fe60b06" width="1320px" height="460px" autosize="none"/>
+      <cl:group std:sid="group-f6492ca1" id="grpList">
+        <std:metadata>
+          <std:property key="template-uuid" value="66050a59-7409-46a9-bddf-86d6f4c88887"/>
+          <std:property key="template-rev" value="3"/>
+        </std:metadata>
+        <cl:formdata std:sid="f-data-24dc5663" row="0" col="0"/>
+        <cl:udc std:sid="ud-control-c159b035" id="comGridTitle" type="udc.com.comTitle">
+          <cl:formdata std:sid="f-data-315f1c5d" row="0" col="0"/>
+          <cl:property name="ctrl" value="grdList" type="control"/>
+          <cl:property name="exportExcelTitle" value="누적인원 및 달성률" type="string"/>
+          <cl:property name="title" value="누적인원 및 달성률" type="string"/>
+        </cl:udc>
+        <cl:grid std:sid="grid-f8e6015c" id="grdList" fieldLabel="인원목표달성현황" datasetid="dsList" resizablecolumns="all">
+          <cl:formdata std:sid="f-data-704fae57" row="1" col="0"/>
+          <cl:gridcolumn std:sid="g-column-f99a6fef" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-489d70f9" width="80px"/>
+          <cl:gridcolumn std:sid="g-column-a3467418" width="150px"/>
+          <cl:gridcolumn std:sid="g-column-96f4209b" width="150px"/>
+          <cl:gridcolumn std:sid="g-column-329d838f" width="150px"/>
+          <cl:gridcolumn std:sid="g-column-f26fff28" width="150px"/>
+          <cl:gridcolumn std:sid="g-column-0b82563c"/>
+          <cl:gridcolumn std:sid="g-column-f3c05958" width="110px"/>
+          <cl:gridcolumn std:sid="g-column-c857b8c7" width="110px"/>
+          <cl:gridcolumn std:sid="g-column-916a6c7e" width="110px"/>
+          <cl:gridcolumn std:sid="g-column-bfb466c0" width="110px"/>
+          <cl:gridcolumn std:sid="g-column-2423d60a" width="110px"/>
+          <cl:gridcolumn std:sid="g-column-62ef38bb" width="110px"/>
+          <cl:gridcolumn std:sid="g-column-7b2a0b16" width="110px"/>
+          <cl:gridcolumn std:sid="g-column-b31186fe" width="110px"/>
+          <cl:gridcolumn std:sid="g-column-ae93f3e0" width="110px"/>
+          <cl:gridcolumn std:sid="g-column-249f6f04" width="110px"/>
+          <cl:gridcolumn std:sid="g-column-5399b9d0" width="110px"/>
+          <cl:gridheader std:sid="gh-band-d77f7fec">
+            <cl:gridrow std:sid="g-row-21305661" height="26px"/>
+            <cl:gridcell std:sid="gh-cell-c6a8e024" rowindex="0" colindex="0" sortable="false" filterable="false" text="No"/>
+            <cl:gridcell std:sid="gh-cell-17e85b9d" rowindex="0" colindex="1" targetcolumnname="BIZ_YR" sortable="false" filterable="false" text="사업연도"/>
+            <cl:gridcell std:sid="gh-cell-10d53bc6" rowindex="0" colindex="3" targetcolumnname="PVSN_RESRCE_NM" sortable="false" filterable="false" text="과정명"/>
+            <cl:gridcell std:sid="gh-cell-aaff0312" rowindex="0" colindex="5" targetcolumnname="OPER_INST_NM" sortable="false" filterable="false" text="기관"/>
+            <cl:gridcell std:sid="gh-cell-d4776a84" rowindex="0" colindex="6" targetcolumnname="SEMSTR_SE" sortable="false" filterable="false" text="학기구분"/>
+            <cl:gridcell std:sid="gh-cell-df2ede65" rowindex="0" colindex="7" targetcolumnname="GOAL_NMPR" sortable="false" filterable="false" text="목표"/>
+            <cl:gridcell std:sid="gh-cell-77ec8d1e" rowindex="0" colindex="8" targetcolumnname="TOT_PTCPTN_NOPE" sortable="false" filterable="false" text="재적"/>
+            <cl:gridcell std:sid="gh-cell-81ca1cf6" rowindex="0" colindex="9" targetcolumnname="ACHIV_RATE" sortable="false" filterable="false" text="달성률(%)"/>
+            <cl:gridcell std:sid="gh-cell-9733b5a9" rowindex="0" colindex="10" targetcolumnname="FNSH" sortable="false" filterable="false" text="수료"/>
+            <cl:gridcell std:sid="gh-cell-6d354c2a" rowindex="0" colindex="11" targetcolumnname="FNSH_RATE" sortable="false" filterable="false" text="수료율(%)"/>
+            <cl:gridcell std:sid="gh-cell-eb20d338" rowindex="0" colindex="12" targetcolumnname="DPCN_PTCPTN" sortable="false" filterable="false" text="중복참여"/>
+            <cl:gridcell std:sid="gh-cell-851f5458" rowindex="0" colindex="13" targetcolumnname="DPCN_PTCPTN_RATE" sortable="false" filterable="false" text="중복참여율(%)"/>
+            <cl:gridcell std:sid="gh-cell-fb9fe0a6" rowindex="0" colindex="14" targetcolumnname="MDSTRM_FAILR" sortable="false" filterable="false" text="중도포기"/>
+            <cl:gridcell std:sid="gh-cell-c1154a6d" rowindex="0" colindex="15" targetcolumnname="MDSTRM_FAILR_RATE" sortable="false" filterable="false" text="중도포기율(%)"/>
+            <cl:gridcell std:sid="gh-cell-f0230f94" rowindex="0" colindex="16" targetcolumnname="PRTPNT_LINK" sortable="false" filterable="false" text="연계"/>
+            <cl:gridcell std:sid="gh-cell-2d700ec7" rowindex="0" colindex="17" targetcolumnname="PRTPNT_LINK_RATE" sortable="false" filterable="false" text="연계율(%)"/>
+            <cl:gridcell std:sid="gh-cell-6c9f8def" rowindex="0" colindex="2" text="서비스실행사업명"/>
+            <cl:gridcell std:sid="gh-cell-20e854ba" rowindex="0" colindex="4" text="자원제공기간"/>
+          </cl:gridheader>
+          <cl:griddetail std:sid="gd-band-a26c23d1">
+            <cl:gridrow std:sid="g-row-3c7aabd0" height="26px"/>
+            <cl:gridcell std:sid="gd-cell-e88140cb" rowindex="0" colindex="0" columntype="rowindex"/>
+            <cl:gridcell std:sid="gd-cell-18bd8b61" rowindex="0" colindex="1" columntype="normal" columnname="BIZ_YR">
+              <cl:output std:sid="output-9441694f" id="opt28" style="text-align:center;" value="Output">
+                <cl:celldata std:sid="c-data-91be18bc"/>
+              </cl:output>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-d4c759b9" rowindex="0" colindex="3" style="text-align:left;" columntype="normal" columnname="PVSN_RESRCE_NM">
+              <cl:output std:sid="output-cffcfec2" id="opt29" style="text-align:left;" value="Output">
+                <cl:celldata std:sid="c-data-c5f479e7"/>
+              </cl:output>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-7928f7fc" rowindex="0" colindex="5" style="text-align:left;" columntype="normal" columnname="OPER_INST_NM">
+              <cl:output std:sid="output-3a471d88" id="opt30" style="text-align:left;" value="Output">
+                <cl:celldata std:sid="c-data-649d781b"/>
+              </cl:output>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-f1c8169e" rowindex="0" colindex="6" style="text-align:left;" columntype="normal" columnname="SEMSTR_SE">
+              <cl:output std:sid="output-7cdaafbc" id="opt31" style="text-align:center;" value="Output">
+                <cl:celldata std:sid="c-data-e3422c48"/>
+              </cl:output>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-1b2c8754" rowindex="0" colindex="7" style="text-align:right;" columnname="GOAL_NMPR">
+              <cl:output std:sid="output-6d4be6d5" id="opt4" style="text-align:right;" value="Output" displayexp="text + &quot;명&quot;">
+                <cl:celldata std:sid="c-data-f6e9a20f"/>
+              </cl:output>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-5abaa357" rowindex="0" colindex="8" style="text-align:right;" columnname="TOT_PTCPTN_NOPE">
+              <cl:output std:sid="output-e29493d4" id="opt5" style="text-align:right;" value="Output" displayexp="text + &quot;명&quot;">
+                <cl:celldata std:sid="c-data-b67ff9ca"/>
+              </cl:output>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-5b770dc4" rowindex="0" colindex="9" style="text-align:right;" columnname="ACHIV_RATE">
+              <cl:output std:sid="output-945ac624" id="opt1" style="text-align:right;" value="Output" datatype="number" format="00000.00" displayexp="text + '%'">
+                <cl:celldata std:sid="c-data-58785975"/>
+              </cl:output>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-8903534b" rowindex="0" colindex="10" style="text-align:right;" columnname="FNSH">
+              <cl:output std:sid="output-67a0f620" id="opt23" style="text-align:right;" value="Output" displayexp="text + &quot;명&quot;">
+                <cl:celldata std:sid="c-data-9a7bc4aa"/>
+              </cl:output>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-c59026a1" rowindex="0" colindex="11" style="text-align:right;" columnname="FNSH_RATE">
+              <cl:output std:sid="output-66cc7f0f" id="opt7" style="text-align:right;" value="Output" datatype="number" format="00000.00" displayexp="text + '%'">
+                <cl:celldata std:sid="c-data-3fa27a84"/>
+              </cl:output>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-1e1e9b82" rowindex="0" colindex="12" style="text-align:right;" columnname="DPCN_PTCPTN">
+              <cl:output std:sid="output-6ed7f07d" id="opt24" style="text-align:right;" value="Output" displayexp="text + &quot;명&quot;">
+                <cl:celldata std:sid="c-data-22f3015c"/>
+              </cl:output>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-c7e0438a" rowindex="0" colindex="13" style="text-align:right;" columnname="DPCN_PTCPTN_RATE">
+              <cl:output std:sid="output-91679882" id="opt8" style="text-align:right;" value="Output" datatype="number" format="00000.00" displayexp="text + '%'">
+                <cl:celldata std:sid="c-data-2edad35d"/>
+              </cl:output>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-d0d26e23" rowindex="0" colindex="14" style="text-align:right;" columnname="MDSTRM_FAILR">
+              <cl:output std:sid="output-3de9353f" id="opt25" style="text-align:right;" value="Output" displayexp="text + &quot;명&quot;">
+                <cl:celldata std:sid="c-data-9012715c"/>
+              </cl:output>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-feb42523" rowindex="0" colindex="15" style="text-align:right;" columnname="MDSTRM_FAILR_RATE">
+              <cl:output std:sid="output-5a2c7791" id="opt9" style="text-align:right;" value="Output" datatype="number" format="00000.00" displayexp="text + '%'">
+                <cl:celldata std:sid="c-data-abaae899"/>
+              </cl:output>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-beebcda8" rowindex="0" colindex="16" style="text-align:right;" columnname="PRTPNT_LINK">
+              <cl:output std:sid="output-da89d2ca" id="opt26" style="text-align:right;" value="Output" displayexp="text + &quot;명&quot;">
+                <cl:celldata std:sid="c-data-65fbe37f"/>
+              </cl:output>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-99dca9e1" rowindex="0" colindex="17" style="text-align:right;" columnname="PRTPNT_LINK_RATE">
+              <cl:output std:sid="output-7608d3c9" id="opt10" style="text-align:right;" value="Output" datatype="number" format="00000.00" displayexp="text + '%'">
+                <cl:celldata std:sid="c-data-1074b5e9"/>
+              </cl:output>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-4f6c97cf" rowindex="0" colindex="2" style="text-align:left;" columnname="SRVC_EXCN_BIZ_NM"/>
+            <cl:gridcell std:sid="gd-cell-80e8f3a5" rowindex="0" colindex="4" columnname="PVSN_YMD"/>
+          </cl:griddetail>
+          <cl:gridfooter std:sid="gf-band-9e8c4b58">
+            <cl:gridrow std:sid="g-row-022a93d0" height="26px"/>
+            <cl:gridcell std:sid="gf-cell-1c2f547e" rowindex="0" colindex="0" rowspan="1" colspan="7" expr="&quot;총계&quot;">
+              <cl:output std:sid="output-ab21adf6" id="opt32" style="text-align:center;" value="Output">
+                <cl:celldata std:sid="c-data-5afa02dd"/>
+              </cl:output>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gf-cell-6a0f37f2" rowindex="0" colindex="7" expr="getSum('GOAL_NMPR')">
+              <cl:output std:sid="output-b334a568" id="opt2" style="text-align:right;" value="Output" displayexp="text + &quot;명&quot;">
+                <cl:celldata std:sid="c-data-61fd5d06"/>
+              </cl:output>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gf-cell-6cee7c7a" rowindex="0" colindex="8" expr="getSum('TOT_PTCPTN_NOPE')">
+              <cl:output std:sid="output-f0e6f34d" id="opt3" style="text-align:right;" value="Output" displayexp="text + &quot;명&quot;">
+                <cl:celldata std:sid="c-data-fab0c3ed"/>
+              </cl:output>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gf-cell-eb75f29e" rowindex="0" colindex="9" expr="getSum('TOT_PTCPTN_NOPE')/getSum('GOAL_NMPR')*100">
+              <cl:output std:sid="output-395d562b" id="opt11" style="text-align:right;" value="Output" datatype="number" format="00000.00" displayexp="text + '%'">
+                <cl:celldata std:sid="c-data-8f4b2bf8"/>
+              </cl:output>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gf-cell-151aba58" rowindex="0" colindex="10" expr="getSum('FNSH')">
+              <cl:output std:sid="output-64751d42" id="opt18" style="text-align:right;" value="Output" displayexp="text + &quot;명&quot;">
+                <cl:celldata std:sid="c-data-501819d7"/>
+              </cl:output>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gf-cell-cb6dcb45" rowindex="0" colindex="11" expr="getSum('FNSH')/getSum('GOAL_NMPR')*100">
+              <cl:output std:sid="output-aadf650b" id="opt12" style="text-align:right;" value="Output" datatype="number" format="00000.00" displayexp="text + '%'">
+                <cl:celldata std:sid="c-data-70d8764f"/>
+              </cl:output>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gf-cell-7b505a1a" rowindex="0" colindex="12" expr="getSum('DPCN_PTCPTN')">
+              <cl:output std:sid="output-22985005" id="opt17" style="text-align:right;" value="Output" displayexp="text + &quot;명&quot;">
+                <cl:celldata std:sid="c-data-94437007"/>
+              </cl:output>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gf-cell-71ca9631" rowindex="0" colindex="13" expr="getSum('DPCN_PTCPTN')/getSum('GOAL_NMPR')*100">
+              <cl:output std:sid="output-daadd375" id="opt13" style="text-align:right;" value="Output" datatype="number" format="00000.00" displayexp="text + '%'">
+                <cl:celldata std:sid="c-data-e79e004b"/>
+              </cl:output>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gf-cell-3c3b881d" rowindex="0" colindex="14" expr="getSum('MDSTRM_FAILR')">
+              <cl:output std:sid="output-9229759a" id="opt21" style="text-align:right;" value="Output" displayexp="text + &quot;명&quot;">
+                <cl:celldata std:sid="c-data-2a8d68f1"/>
+              </cl:output>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gf-cell-32777da8" rowindex="0" colindex="15" expr="getSum('MDSTRM_FAILR')/getSum('GOAL_NMPR')*100">
+              <cl:output std:sid="output-bbc9c5e3" id="opt14" style="text-align:right;" value="Output" datatype="number" format="00000.00" displayexp="text + '%'">
+                <cl:celldata std:sid="c-data-6ca45cab"/>
+              </cl:output>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gf-cell-6f5093d9" rowindex="0" colindex="16" expr="getSum('PRTPNT_LINK')">
+              <cl:output std:sid="output-3bcf8f26" id="opt22" style="text-align:right;" value="Output" displayexp="text + &quot;명&quot;">
+                <cl:celldata std:sid="c-data-0a778d95"/>
+              </cl:output>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gf-cell-33714a6b" rowindex="0" colindex="17" expr="getSum('PRTPNT_LINK')/getSum('GOAL_NMPR')*100">
+              <cl:output std:sid="output-1f0a62a5" id="opt15" style="text-align:right;" value="Output" datatype="number" format="00000.00" displayexp="text + '%'">
+                <cl:celldata std:sid="c-data-6b254e95"/>
+              </cl:output>
+            </cl:gridcell>
+          </cl:gridfooter>
+        </cl:grid>
+        <cl:formlayout std:sid="f-layout-39db32fe" scrollable="false" hspace="5px" vspace="5px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px">
+          <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:rows length="1" unit="FRACTION"/>
+          <cl:columns length="1" unit="FRACTION"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:formlayout std:sid="f-layout-becf2dd5" scrollable="false" hspace="10px" vspace="20px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px">
+        <cl:rows length="1" unit="FRACTION"/>
+        <cl:columns length="1" unit="FRACTION"/>
+      </cl:formlayout>
+    </cl:group>
+    <cl:verticallayout std:sid="v-layout-78d3fdc0" spacing="20" leftmargin="10" rightmargin="10" topmargin="20" bottommargin="10"/>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

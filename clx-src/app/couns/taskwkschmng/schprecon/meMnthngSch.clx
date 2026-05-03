@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-36df8d65" version="1.0.3334">
+  <head std:sid="head-6f7da6ff">
+    <screen std:sid="screen-6aaced39" id="default" name="default" minwidth="1280px" width="1280px" height="622px" customHeight="600" customWidth="800"/>
+    <screen std:sid="screen-793fc499" id="tablet" name="tablet" minwidth="700px" maxwidth="1279px" width="700px" height="667px"/>
+    <screen std:sid="screen-37ef75f7" id="mobile" name="mobile" maxwidth="699px" width="350px" height="525px" customHeight="600" customWidth="800"/>
+    <cl:model std:sid="model-87e54bdf">
+      <cl:dataset std:sid="d-set-3beefc06" id="dsList">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-b19d08a8" name="WORK_YMD"/>
+          <cl:datacolumn std:sid="d-column-2d2aa9b8" name="BGNG_HR"/>
+          <cl:datacolumn std:sid="d-column-830f7500" name="END_HR"/>
+          <cl:datacolumn std:sid="d-column-343df677" name="USER_ID"/>
+          <cl:datacolumn std:sid="d-column-dbeaadae" name="USER_NM"/>
+          <cl:datacolumn std:sid="d-column-9251331b" name="CRTR_YM"/>
+          <cl:datacolumn std:sid="d-column-d0a4967e" name="TASKWK_SCHDL_SN"/>
+          <cl:datacolumn std:sid="d-column-19658b6b" name="MBR_NOCS"/>
+          <cl:datacolumn std:sid="d-column-3e0a4712" name="VCATN_SE_NM"/>
+          <cl:datacolumn std:sid="d-column-25d7be05" name="DEPT_CD"/>
+        </cl:datacolumnlist>
+        <cl:datarowlist/>
+      </cl:dataset>
+      <cl:datamap std:sid="d-map-b4343b6b" id="dmSearch">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="일정구분" std:sid="d-column-0f3d4230" name="GB" defaultvalue=""/>
+          <cl:datacolumn comment="부서" std:sid="d-column-d24b7a31" name="DEPT_CD" defaultvalue=""/>
+          <cl:datacolumn comment="년월" std:sid="d-column-2b8fa584" name="CRTR_YM" defaultvalue="Today"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:submission std:sid="submission-1f51737d" id="subList" action="/schprecon/selectMeMnthngSchList.do">
+        <cl:requestdata dataid="dmSearch"/>
+        <cl:responsedata dataid="dsList"/>
+      </cl:submission>
+    </cl:model>
+    <cl:appspec dev-comment="templates/일반/기본/02_기본_프레임_스크롤.clx 템플릿 사용하여 작성 함.&#xA;1. 영역 아이디 고정적용&#xD;&#xA;  1) 조회 그룹(버티컬 레이아웃) : grpSearch&#xD;&#xA;    - 조회버튼 그룹 : grpSearchBtn&#xD;&#xA;    - 초기화 버튼 : btnReset&#xD;&#xA;    - 조회버튼 : btnSearch&#xD;&#xA; &#xD;&#xA;  2) 컨텐츠 그룹(버티컬 레이아웃) : grpData&#xD;&#xA;  &#xD;&#xA;  3) 플로팅 버튼 그룹(버티컬 레이아웃) : grpFltBtns&#xD;&#xA;    " title="본인 월간일정"/>
+  </head>
+  <body std:sid="body-0da808ad">
+    <cl:listener std:sid="listener-f85e3313" name="load" handler="onBodyLoad"/>
+    <cl:udc std:sid="ud-control-8b09f4bc" id="appheader" fieldLabel="화면 타이틀" type="udc.com.appHeader">
+      <cl:verticaldata std:sid="v-data-56107d50" width="500px" height="30px"/>
+    </cl:udc>
+    <cl:group std:sid="group-b59a3d35" id="grpSearch" style="border-top-width:1px; border-bottom-color:#aaaaaa; border-bottom-width:1px; border-top-color:#aaaaaa; border-bottom-style:solid; border-top-style:solid;" class="search-box">
+      <std:metadata>
+        <std:property key="template-uuid" value="881e1042-5ab7-4f24-8dd0-4e24abae81ca"/>
+        <std:property key="template-rev" value="1"/>
+      </std:metadata>
+      <cl:verticaldata std:sid="v-data-9a125088" width="1380px" height="47px" autosize="none"/>
+      <cl:group std:sid="group-29d9634e" id="grp2">
+        <cl:formdata std:sid="f-data-0d1fbe26" row="0" col="0"/>
+        <cl:group std:sid="group-1a48f9da" id="grp3">
+          <cl:formdata std:sid="f-data-62fb1118" row="0" col="0"/>
+          <cl:output std:sid="output-6811109f" id="optCrtrYm" class="label" value="조회일자">
+            <cl:formdata std:sid="f-data-b2e5378f" row="0" col="0"/>
+          </cl:output>
+          <cl:dateinput std:sid="d-input-b3f211fc" id="dtiCrtrYm" fieldLabel="조회일자" calendartype="yearmonth" mask="YYYY년 MM월" format="YYYYMM">
+            <cl:listener std:sid="listener-5c6aa2ed" name="value-change" handler="onDtiCrtrYmValueChange"/>
+            <cl:datamapbind property="value" datacontrolid="dmSearch" columnname="CRTR_YM"/>
+            <cl:formdata std:sid="f-data-69dd4440" row="0" col="1"/>
+          </cl:dateinput>
+          <cl:formlayout std:sid="f-layout-3aafc239" scrollable="false">
+            <cl:rows length="1" unit="FRACTION"/>
+            <cl:columns length="53" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          </cl:formlayout>
+        </cl:group>
+        <cl:formlayout std:sid="f-layout-a35e106b" scrollable="false" hspace="30px">
+          <cl:rows length="1" unit="FRACTION"/>
+          <cl:columns length="223" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:udc std:sid="ud-control-4532cbd0" id="btnSearch" type="udc.com.comBtnSearch">
+        <cl:listener std:sid="listener-2e6bfea4" name="search" handler="onBtnSearchSearch"/>
+        <cl:listener std:sid="listener-f29be7ed" name="clear" handler="onBtnResetClick"/>
+        <cl:formdata std:sid="f-data-b87fe77f" row="0" col="1"/>
+      </cl:udc>
+      <cl:formlayout std:sid="f-layout-24c5db8b" hspace="30px" vspace="4px" top-margin="10px" right-margin="20px" bottom-margin="10px" left-margin="20px">
+        <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#ffffff" minlength="0"/>
+        <cl:columns length="90" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+      </cl:formlayout>
+    </cl:group>
+    <cl:group std:sid="group-9470f8e8" id="grpData">
+      <cl:verticaldata std:sid="v-data-da33cf00" width="501px" height="410px" autosize="height"/>
+      <cl:udc std:sid="ud-control-760f7dce" id="counsWorkScheduler1" type="udc.couns.counsWorkScheduler">
+        <cl:verticaldata std:sid="v-data-fdc6e04b" width="1400px" height="411px" autosize="height"/>
+        <cl:property name="dataSet" value="dsList" type="control"/>
+        <cl:property name="scheldulerType" value="workTime" type="enumeration"/>
+        <cl:property name="colConsName" value="USER_NM" type="string"/>
+        <cl:property name="colYearMonth" value="CRTR_YM" type="string"/>
+        <cl:property name="colDate" value="WORK_YMD" type="string"/>
+        <cl:property name="colValData" value="BGNG_HR,END_HR" type="string"/>
+        <cl:property name="itemTextAlign" value="center" type="enumeration"/>
+        <cl:property name="colHoliReason" value="VCATN_SE_NM" type="string"/>
+        <cl:property name="showInsertButton" value="false" type="boolean"/>
+        <cl:property name="useItemClickEvent" value="false" type="boolean"/>
+        <cl:property name="useDayClickEvent" value="false" type="boolean"/>
+      </cl:udc>
+      <cl:verticallayout std:sid="v-layout-73f34167" scrollable="false" spacing="20"/>
+    </cl:group>
+    <cl:verticallayout std:sid="v-layout-78d3fdc0" spacing="20" leftmargin="10" rightmargin="10" topmargin="20" bottommargin="10"/>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

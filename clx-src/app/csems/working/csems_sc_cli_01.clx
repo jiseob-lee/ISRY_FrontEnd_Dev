@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-1a14ef25" version="1.0.3556">
+  <head std:sid="head-4f7bf07d">
+    <screen std:sid="screen-54caafba" id="default" name="default" minwidth="1280px" width="1280px" height="620px"/>
+    <screen std:sid="screen-3d9f306a" id="tablet" name="tablet" minwidth="700px" maxwidth="1279px" width="700px" height="667px"/>
+    <screen std:sid="screen-4c7f6f14" id="mobile" name="mobile" maxwidth="699px" width="350px" height="525px"/>
+    <cl:model std:sid="model-9ac0cc64">
+      <cl:dataset std:sid="d-set-7d9f056d" id="dsLanDivRCd">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-e648f04c" name="CD"/>
+          <cl:datacolumn std:sid="d-column-ec53ab91" name="CD_NM"/>
+          <cl:datacolumn std:sid="d-column-4e014c03" name="CD_PRP1"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:datamap std:sid="d-map-0d7779e2" id="dsParam">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-c2f71909" name="USER_ID"/>
+          <cl:datacolumn std:sid="d-column-88c63b89" name="PWD"/>
+          <cl:datacolumn std:sid="d-column-54f0118b" name="default.locale"/>
+          <cl:datacolumn std:sid="d-column-0541f15c" info="직접로그인여부" name="directLoginYn" defaultvalue="N"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:datamap comment="로그인 결과" std:sid="d-map-2401c8a3" id="dmLoginResult">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-a369398f" name="loginResult" datatype="number"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:submission std:sid="submission-053fcb6b" id="subLogin" action="/isry/itgcm/sysmgmt/userlogin/userLogin.do" mediatype="application/x-www-form-urlencoded">
+        <cl:requestdata dataid="dsParam"/>
+        <cl:responsedata dataid="dmLoginResult"/>
+      </cl:submission>
+      <cl:submission std:sid="submission-46a06107" id="subLocale" action="/i18n/locale.do" responsetype="javascript"/>
+    </cl:model>
+    <cl:appspec title="신청자 로그인"/>
+  </head>
+  <body std:sid="body-2e8bbc9d">
+    <cl:group std:sid="group-2870db55" id="grp3" class="login-form">
+      <cl:responsivexylayoutdata std:sid="rxyl-data-911e2b89">
+        <cl:xylayoutdata std:sid="sxyl-data-df46b201" width="415px" height="440px" horizontalAnchor="CENTER" verticalAnchor="CENTER" screenid="default"/>
+      </cl:responsivexylayoutdata>
+      <cl:inputbox std:sid="i-box-515f07ae" id="ipbUserNm" class="form-control" placeholder="아이디">
+        <cl:datamapbind property="value" datacontrolid="dsParam" columnname="USER_ID"/>
+        <cl:xylayoutdata std:sid="xyl-data-cb3d8ec2" top="150px" right="40px" left="40px" height="40px" horizontalAnchor="BOTH" verticalAnchor="TOP"/>
+      </cl:inputbox>
+      <cl:inputbox std:sid="i-box-f238cf70" id="ipbPw" class="form-control" secret="true" placeholder="비밀번호">
+        <cl:datamapbind property="value" datacontrolid="dsParam" columnname="PWD"/>
+        <cl:xylayoutdata std:sid="xyl-data-6d3a827b" top="200px" right="40px" left="40px" height="40px" horizontalAnchor="BOTH" verticalAnchor="TOP"/>
+      </cl:inputbox>
+      <cl:checkbox std:sid="c-box-6d26ad20" id="cbxRmbr" style="padding-top:0px; padding-left:0px; padding-bottom:0px; padding-right:0px;" text="아이디 저장">
+        <cl:xylayoutdata std:sid="xyl-data-0ee7bcaf" top="245px" left="40px" width="130px" height="22px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+      </cl:checkbox>
+      <cl:button std:sid="button-b196bbb6" id="btnLogin" class="btn-login" value="로그인">
+        <cl:xylayoutdata std:sid="xyl-data-816cc85d" top="290px" right="40px" left="40px" height="40px" horizontalAnchor="BOTH" verticalAnchor="TOP"/>
+      </cl:button>
+      <cl:group std:sid="group-d32178cc" id="grpLoginOption" class="msg-info">
+        <cl:xylayoutdata std:sid="xyl-data-038f113b" top="340px" right="60px" left="60px" height="30px" horizontalAnchor="BOTH" verticalAnchor="TOP"/>
+        <cl:output std:sid="output-fdda3e3b" id="optId" style="cursor:pointer; font-size:13px; text-align:right;" value="아이디 찾기">
+          <cl:formdata std:sid="f-data-62237e5a" row="0" col="0"/>
+        </cl:output>
+        <cl:output std:sid="output-4d5c8921" id="optStr1" style="font-size:11px; text-align:center;" value="|">
+          <cl:formdata std:sid="f-data-3296340e" row="0" col="1"/>
+        </cl:output>
+        <cl:output std:sid="output-e4b4b1d0" id="optPw" style="cursor:pointer; font-size:13px; text-align:center;" value="비밀번호 찾기">
+          <cl:formdata std:sid="f-data-889f2fef" row="0" col="2"/>
+        </cl:output>
+        <cl:output std:sid="output-9ff17590" id="optStr2" style="font-size:11px; text-align:center;" value="|">
+          <cl:formdata std:sid="f-data-9a24fbb5" row="0" col="3"/>
+        </cl:output>
+        <cl:output std:sid="output-78f8ec9a" id="optJoin" style="cursor:pointer; font-size:13px; text-align:left;" value="회원가입">
+          <cl:formdata std:sid="f-data-785f8081" row="0" col="4"/>
+        </cl:output>
+        <cl:formlayout std:sid="f-layout-b369e3a0" scrollable="false" hspace="8px">
+          <cl:rows length="1" unit="FRACTION"/>
+          <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="10" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="80" unit="PIXEL" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="10" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="1" unit="FRACTION" autoSizing="false" minlength="0"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:output std:sid="output-a744670d" id="optGuide" style="color:#bbbbbb; font-size:12px; text-align:center;" value="회원가입 후 관리자의 승인이 필요합니다.">
+        <cl:xylayoutdata std:sid="xyl-data-1eeddde4" top="370px" right="68px" left="58px" height="20px" horizontalAnchor="BOTH" verticalAnchor="TOP"/>
+      </cl:output>
+      <cl:output std:sid="output-5fba611c" id="opt1" value="국립 청소년 인터넷 드림마을&#xD;&#xA;신청자 로그인">
+        <cl:xylayoutdata std:sid="xyl-data-3fdd3cac" top="39px" left="20px" width="314px" height="50px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+      </cl:output>
+      <cl:xylayout std:sid="xylayout-972c48a1"/>
+    </cl:group>
+    <cl:output std:sid="output-0194577f" id="opt2" value="** 전체 화면을 어떤형태로 하느냐에 따라 레이아웃을 결정해야함... 현재=반응형xy레이아웃">
+      <cl:responsivexylayoutdata std:sid="rxyl-data-3b4ecad1">
+        <cl:xylayoutdata std:sid="sxyl-data-3d6c812f" top="10px" left="10px" width="1260px" height="36px" horizontalAnchor="LEFT" verticalAnchor="TOP" screenid="default"/>
+      </cl:responsivexylayoutdata>
+    </cl:output>
+    <cl:responsivexylayout std:sid="r-xylayout-baa37868"/>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

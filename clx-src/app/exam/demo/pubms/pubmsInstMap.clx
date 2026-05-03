@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-36df8d65" version="1.0.3334">
+  <head std:sid="head-6f7da6ff">
+    <std:metadata>
+      <std:property key="template-file" value="templates/일반/기본/02_기본_프레임_스크롤.clx"/>
+    </std:metadata>
+    <screen std:sid="screen-af26d9a1" id="default" name="default" minwidth="1280px" width="1280px" height="622px" useCustomWidth="false" useCustomHeight="true" customHeight="2000" customWidth="2000"/>
+    <screen std:sid="screen-66ff5556" id="tablet" name="tablet" minwidth="700px" maxwidth="1279px" width="700px" height="667px"/>
+    <screen std:sid="screen-42d5bf76" id="mobile" name="mobile" maxwidth="699px" width="350px" height="525px" customHeight="600" customWidth="800"/>
+    <cl:model std:sid="model-87e54bdf">
+      <cl:dataset std:sid="d-set-3beefc06" id="dsRgnInstList">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-00c90e06" name="SEQ"/>
+          <cl:datacolumn std:sid="d-column-3040c9b5" name="INST_NM"/>
+          <cl:datacolumn std:sid="d-column-d84380bd" name="INST_INFO"/>
+          <cl:datacolumn std:sid="d-column-ff21c24a" name="URL"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:datamap std:sid="d-map-b4343b6b" id="dmSearch">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="" std:sid="d-column-bce65036" name="column1" defaultvalue="주소 : 서울 용산구 만리재로 156-1"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:submission std:sid="submission-dbc0b0ac" id="subOnload" action="/sample/loadSample.do"/>
+      <cl:submission std:sid="submission-1f51737d" id="subList" action="/sample/loadSample.do"/>
+      <cl:submission std:sid="submission-cd95c33d" id="subSave"/>
+    </cl:model>
+    <cl:appspec dev-comment="1. 영역 아이디 고정적용&#xD;&#xA;  1) 조회 그룹(버티컬 레이아웃) : grpSearch&#xD;&#xA;    - 조회버튼 그룹 : grpSearchBtn&#xD;&#xA;    - 초기화 버튼 : btnReset&#xD;&#xA;    - 조회버튼 : btnSearch&#xD;&#xA; &#xD;&#xA;  2) 컨텐츠 그룹(버티컬 레이아웃) : grpData&#xD;&#xA;  &#xD;&#xA;  3) 플로팅 버튼 그룹(버티컬 레이아웃) : grpFltBtns&#xD;&#xA;    " title="청소년쉼터"/>
+  </head>
+  <body std:sid="body-0da808ad">
+    <cl:udc std:sid="ud-control-8b09f4bc" id="appheader" fieldLabel="화면 타이틀" type="udc.com.appHeader">
+      <cl:verticaldata std:sid="v-data-56107d50" width="500px" height="30px"/>
+    </cl:udc>
+    <cl:group std:sid="group-9470f8e8" id="grpData">
+      <cl:verticaldata std:sid="v-data-da33cf00" width="501px" height="1257px" autosize="height"/>
+      <cl:group std:sid="group-63eb43c9" id="grpMapCont">
+        <cl:verticaldata std:sid="v-data-aa4482f8" width="1260px" height="477px" autosize="height"/>
+        <cl:udc std:sid="ud-control-77ccd2b4" id="comFormTitle1" type="udc.com.comFormTitle">
+          <cl:verticaldata std:sid="v-data-74dc5a2a" width="300px" height="25px"/>
+          <cl:property name="title" value="지역선택" type="string"/>
+        </cl:udc>
+        <cl:group std:sid="group-ffec2289" id="grpMap" class="pubms-inst-map">
+          <cl:verticaldata std:sid="v-data-03f994db" width="450px" height="450px" autosize="none"/>
+          <cl:group std:sid="group-b5b08b4c" id="grpRngMap">
+            <cl:formdata std:sid="f-data-87c5f716" row="0" col="1"/>
+            <cl:output std:sid="output-c516204c" id="opt1" class="rgn-item select" value="전국" displayexp="text + &quot;\r\n&quot; + sstr(&quot;136개소&quot;, &quot;sub-title&quot;)">
+              <cl:listener std:sid="listener-134b07f7" name="click" handler="onOptMapClick"/>
+              <cl:attribute name="imgUrl" value="s0301_m03_00.jpg"/>
+              <cl:attribute name="subItem" value="136"/>
+              <cl:formdata std:sid="f-data-aaf08c0f" row="0" col="0"/>
+            </cl:output>
+            <cl:output std:sid="output-aa70462e" id="opt2" class="rgn-item" value="서울" displayexp="text + &quot;\r\n&quot; + sstr(&quot;16개소&quot;, &quot;sub-title&quot;)">
+              <cl:listener std:sid="listener-9783fd60" name="click" handler="onOptMapClick"/>
+              <cl:attribute name="imgUrl" value="s0301_m03_01.jpg"/>
+              <cl:attribute name="subItem" value="16"/>
+              <cl:formdata std:sid="f-data-b18972e4" row="0" col="1"/>
+            </cl:output>
+            <cl:output std:sid="output-fa0d6e65" id="opt3" class="rgn-item" value="부산" displayexp="text + &quot;\r\n&quot; + sstr(&quot;5개소&quot;, &quot;sub-title&quot;)">
+              <cl:listener std:sid="listener-96fe5241" name="click" handler="onOptMapClick"/>
+              <cl:attribute name="imgUrl" value="s0301_m03_02.jpg"/>
+              <cl:attribute name="subItem" value="5"/>
+              <cl:formdata std:sid="f-data-180aa946" row="0" col="2"/>
+            </cl:output>
+            <cl:output std:sid="output-3d36e46e" id="opt4" class="rgn-item" value="대구" displayexp="text + &quot;\r\n&quot; + sstr(&quot;6개소&quot;, &quot;sub-title&quot;)">
+              <cl:listener std:sid="listener-b96e5ae9" name="click" handler="onOptMapClick"/>
+              <cl:attribute name="imgUrl" value="s0301_m03_03.jpg"/>
+              <cl:attribute name="subItem" value="6"/>
+              <cl:formdata std:sid="f-data-ce4f5066" row="0" col="3"/>
+            </cl:output>
+            <cl:output std:sid="output-e4b14c61" id="opt5" class="rgn-item" value="인천" displayexp="text + &quot;\r\n&quot; + sstr(&quot;8개소&quot;, &quot;sub-title&quot;)">
+              <cl:listener std:sid="listener-3f3a9925" name="click" handler="onOptMapClick"/>
+              <cl:attribute name="imgUrl" value="s0301_m03_04.jpg"/>
+              <cl:attribute name="subItem" value="8"/>
+              <cl:formdata std:sid="f-data-02271fb9" row="1" col="0"/>
+            </cl:output>
+            <cl:output std:sid="output-fa97b2ae" id="opt6" class="rgn-item" value="광주" displayexp="text + &quot;\r\n&quot; + sstr(&quot;5개소&quot;, &quot;sub-title&quot;)">
+              <cl:listener std:sid="listener-11fc0fbc" name="click" handler="onOptMapClick"/>
+              <cl:attribute name="imgUrl" value="s0301_m03_05.jpg"/>
+              <cl:attribute name="subItem" value="5"/>
+              <cl:formdata std:sid="f-data-1b18811a" row="1" col="1"/>
+            </cl:output>
+            <cl:output std:sid="output-32e5f8c9" id="opt7" class="rgn-item" value="대전" displayexp="text + &quot;\r\n&quot; + sstr(&quot;6개소&quot;, &quot;sub-title&quot;)">
+              <cl:listener std:sid="listener-6e754d31" name="click" handler="onOptMapClick"/>
+              <cl:attribute name="imgUrl" value="s0301_m03_06.jpg"/>
+              <cl:attribute name="subItem" value="6"/>
+              <cl:formdata std:sid="f-data-616c2b3b" row="1" col="2"/>
+            </cl:output>
+            <cl:output std:sid="output-0ba483f2" id="opt8" class="rgn-item" value="울산" displayexp="text + &quot;\r\n&quot; + sstr(&quot;5개소&quot;, &quot;sub-title&quot;)">
+              <cl:listener std:sid="listener-d87bf847" name="click" handler="onOptMapClick"/>
+              <cl:attribute name="imgUrl" value="s0301_m03_07.jpg"/>
+              <cl:attribute name="subItem" value="5"/>
+              <cl:formdata std:sid="f-data-d2e8603e" row="1" col="3"/>
+            </cl:output>
+            <cl:output std:sid="output-465d5981" id="opt9" class="rgn-item" value="경기" displayexp="text + &quot;\r\n&quot; + sstr(&quot;33개소&quot;, &quot;sub-title&quot;)">
+              <cl:listener std:sid="listener-8ec2e71f" name="click" handler="onOptMapClick"/>
+              <cl:attribute name="imgUrl" value="s0301_m03_08.jpg"/>
+              <cl:attribute name="subItem" value="33"/>
+              <cl:formdata std:sid="f-data-e960c9a1" row="2" col="0"/>
+            </cl:output>
+            <cl:output std:sid="output-3aff8162" id="opt10" class="rgn-item" value="강원" displayexp="text + &quot;\r\n&quot; + sstr(&quot;9개소&quot;, &quot;sub-title&quot;)">
+              <cl:listener std:sid="listener-ee81f40a" name="click" handler="onOptMapClick"/>
+              <cl:attribute name="imgUrl" value="s0301_m03_09.jpg"/>
+              <cl:attribute name="subItem" value="9"/>
+              <cl:formdata std:sid="f-data-ca6d9257" row="2" col="1"/>
+            </cl:output>
+            <cl:output std:sid="output-655768b0" id="opt11" class="rgn-item" value="충북" displayexp="text + &quot;\r\n&quot; + sstr(&quot;7개소&quot;, &quot;sub-title&quot;)">
+              <cl:listener std:sid="listener-4e82eb4f" name="click" handler="onOptMapClick"/>
+              <cl:attribute name="imgUrl" value="s0301_m03_10.jpg"/>
+              <cl:attribute name="subItem" value="7"/>
+              <cl:formdata std:sid="f-data-0bb60182" row="2" col="2"/>
+            </cl:output>
+            <cl:output std:sid="output-6905488c" id="opt12" class="rgn-item" value="충남" displayexp="text + &quot;\r\n&quot; + sstr(&quot;9개소&quot;, &quot;sub-title&quot;)">
+              <cl:listener std:sid="listener-15dd7101" name="click" handler="onOptMapClick"/>
+              <cl:attribute name="imgUrl" value="s0301_m03_11.jpg"/>
+              <cl:attribute name="subItem" value="9"/>
+              <cl:formdata std:sid="f-data-6ca14adf" row="2" col="3"/>
+            </cl:output>
+            <cl:output std:sid="output-e7add5a4" id="opt13" class="rgn-item" value="전북" displayexp="text + &quot;\r\n&quot; + sstr(&quot;6개소&quot;, &quot;sub-title&quot;)">
+              <cl:listener std:sid="listener-990efb3a" name="click" handler="onOptMapClick"/>
+              <cl:attribute name="imgUrl" value="s0301_m03_12.jpg"/>
+              <cl:attribute name="subItem" value="6"/>
+              <cl:formdata std:sid="f-data-f9ec251d" row="3" col="0"/>
+            </cl:output>
+            <cl:output std:sid="output-f354471a" id="opt15" class="rgn-item" value="전남" displayexp="text + &quot;\r\n&quot; + sstr(&quot;4개소&quot;, &quot;sub-title&quot;)">
+              <cl:listener std:sid="listener-793b349a" name="click" handler="onOptMapClick"/>
+              <cl:attribute name="imgUrl" value="s0301_m03_13.jpg"/>
+              <cl:attribute name="subItem" value="4"/>
+              <cl:formdata std:sid="f-data-32282145" row="3" col="1"/>
+            </cl:output>
+            <cl:output std:sid="output-eb495702" id="opt14" class="rgn-item" value="경북" displayexp="text + &quot;\r\n&quot; + sstr(&quot;6개소&quot;, &quot;sub-title&quot;)">
+              <cl:listener std:sid="listener-d621e498" name="click" handler="onOptMapClick"/>
+              <cl:attribute name="imgUrl" value="s0301_m03_14.jpg"/>
+              <cl:attribute name="subItem" value="6"/>
+              <cl:formdata std:sid="f-data-0faf23c2" row="3" col="2"/>
+            </cl:output>
+            <cl:output std:sid="output-8947e039" id="opt16" class="rgn-item" value="경남" displayexp="text + &quot;\r\n&quot; + sstr(&quot;5개소&quot;, &quot;sub-title&quot;)">
+              <cl:listener std:sid="listener-5f24651d" name="click" handler="onOptMapClick"/>
+              <cl:attribute name="imgUrl" value="s0301_m03_15.jpg"/>
+              <cl:attribute name="subItem" value="5"/>
+              <cl:formdata std:sid="f-data-3908077a" row="3" col="3"/>
+            </cl:output>
+            <cl:output std:sid="output-9923fdbc" id="opt17" class="rgn-item" value="제주" displayexp="text + &quot;\r\n&quot; + sstr(&quot;6개소&quot;, &quot;sub-title&quot;)">
+              <cl:listener std:sid="listener-f1dc46b4" name="click" handler="onOptMapClick"/>
+              <cl:attribute name="imgUrl" value="s0301_m03_16.jpg"/>
+              <cl:attribute name="subItem" value="6"/>
+              <cl:formdata std:sid="f-data-ff9a4798" row="4" col="0"/>
+            </cl:output>
+            <cl:output std:sid="output-01c49db3" id="opt18" class="rgn-item" value="세종" displayexp="text + &quot;\r\n&quot; + sstr(&quot;0개소&quot;, &quot;sub-title&quot;)">
+              <cl:listener std:sid="listener-005aa040" name="click" handler="onOptMapClick"/>
+              <cl:attribute name="imgUrl" value="s0301_m03_17.jpg"/>
+              <cl:attribute name="subItem" value="0"/>
+              <cl:formdata std:sid="f-data-aef12859" row="4" col="1"/>
+            </cl:output>
+            <cl:formlayout std:sid="f-layout-d3a8455b" scrollable="false" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px">
+              <cl:rows length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+              <cl:rows length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+              <cl:rows length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+              <cl:rows length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+              <cl:rows length="1" unit="FRACTION"/>
+              <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+              <cl:columns length="1" unit="FRACTION"/>
+              <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+              <cl:columns length="1" unit="FRACTION"/>
+            </cl:formlayout>
+          </cl:group>
+          <cl:group std:sid="group-a8c2e080" id="grpImgMainMap">
+            <cl:formdata std:sid="f-data-8e0888b4" row="0" col="2" rowspan="1" colspan="1"/>
+            <cl:img std:sid="image-2bcbbf86" id="imgMainMap" src="../../../../theme/common/images/pubms/s0301_m03_00.jpg">
+              <cl:xylayoutdata std:sid="xyl-data-4e00465e" top="0px" right="0px" bottom="0px" left="0px" horizontalAnchor="BOTH" verticalAnchor="BOTH"/>
+            </cl:img>
+            <cl:output std:sid="output-ea45718f" id="optImgMainTitle" class="img-title" value="136" displayexp="&quot;전국 &quot; + sstr(text, &quot;img-sub-title&quot;) + &quot;개소&quot;">
+              <cl:xylayoutdata std:sid="xyl-data-112eabbc" right="10px" bottom="10px" width="106px" height="30px" horizontalAnchor="RIGHT" verticalAnchor="BOTTOM"/>
+            </cl:output>
+            <cl:output std:sid="output-d4e4e795" id="opt19" class="rgn-count" tooltip="인천 8개소" value="8">
+              <cl:xylayoutdata std:sid="xyl-data-43b50d97" top="92px" left="137px" width="10px" height="20px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+            </cl:output>
+            <cl:output std:sid="output-15b9ef19" id="opt20" class="rgn-count" tooltip="강원 9개소" value="9">
+              <cl:xylayoutdata std:sid="xyl-data-52250b78" top="67px" left="234px" width="10px" height="20px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+            </cl:output>
+            <cl:output std:sid="output-75911611" id="opt21" class="rgn-count" tooltip="서울 16개소" value="16">
+              <cl:xylayoutdata std:sid="xyl-data-ed1a8e12" top="86px" left="150px" width="20px" height="20px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+            </cl:output>
+            <cl:output std:sid="output-43b89bfd" id="opt22" class="rgn-count" tooltip="경기 33개소" value="33">
+              <cl:xylayoutdata std:sid="xyl-data-6106a84d" top="62px" left="157px" width="20px" height="20px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+            </cl:output>
+            <cl:output std:sid="output-f90cea14" id="opt23" class="rgn-count" tooltip="충북 7개소" value="7">
+              <cl:xylayoutdata std:sid="xyl-data-73ebd745" top="144px" left="195px" width="10px" height="20px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+            </cl:output>
+            <cl:output std:sid="output-db904eeb" id="opt24" class="rgn-count" tooltip="충남 9개소" value="9">
+              <cl:xylayoutdata std:sid="xyl-data-c25eb56e" top="163px" left="146px" width="10px" height="20px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+            </cl:output>
+            <cl:output std:sid="output-51b73992" id="opt25" class="rgn-count" tooltip="세종 0개소" value="0">
+              <cl:xylayoutdata std:sid="xyl-data-7fdadda7" top="155px" left="169px" width="10px" height="20px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+            </cl:output>
+            <cl:output std:sid="output-d817caa1" id="opt26" class="rgn-count" tooltip="대전 6개소" value="6">
+              <cl:xylayoutdata std:sid="xyl-data-db5eb880" top="174px" left="180px" width="10px" height="20px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+            </cl:output>
+            <cl:output std:sid="output-7e92bbd1" id="opt27" class="rgn-count" tooltip="전북 6개소" value="6">
+              <cl:xylayoutdata std:sid="xyl-data-a2236b3a" top="222px" left="169px" width="10px" height="20px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+            </cl:output>
+            <cl:output std:sid="output-1e027314" id="opt28" class="rgn-count" tooltip="광주 4개소" value="5">
+              <cl:xylayoutdata std:sid="xyl-data-000fff51" top="265px" left="146px" width="10px" height="20px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+            </cl:output>
+            <cl:output std:sid="output-dc04a44b" id="opt29" class="rgn-count" tooltip="전남 4개소" value="4">
+              <cl:xylayoutdata std:sid="xyl-data-780bea93" top="278px" left="169px" width="10px" height="20px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+            </cl:output>
+            <cl:output std:sid="output-719abd00" id="opt30" class="rgn-count" tooltip="경남 5개소" value="5">
+              <cl:xylayoutdata std:sid="xyl-data-d995b308" top="252px" left="234px" width="10px" height="20px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+            </cl:output>
+            <cl:output std:sid="output-d72787d8" id="opt31" class="rgn-count" tooltip="대구 6개소" value="6">
+              <cl:xylayoutdata std:sid="xyl-data-f43f4f3a" top="213px" left="254px" width="10px" height="20px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+            </cl:output>
+            <cl:output std:sid="output-7e35919f" id="opt32" class="rgn-count" tooltip="경북 6개소" value="6">
+              <cl:xylayoutdata std:sid="xyl-data-2ea06a9e" top="174px" left="263px" width="10px" height="20px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+            </cl:output>
+            <cl:output std:sid="output-b784f00c" id="opt33" class="rgn-count" tooltip="울산 5개소" value="5">
+              <cl:xylayoutdata std:sid="xyl-data-956caf33" top="232px" left="295px" width="10px" height="20px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+            </cl:output>
+            <cl:output std:sid="output-6891aab7" id="opt34" class="rgn-count" tooltip="부산 5개소" value="5">
+              <cl:xylayoutdata std:sid="xyl-data-2e63f08d" top="260px" left="286px" width="10px" height="20px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+            </cl:output>
+            <cl:output std:sid="output-b34a40dd" id="opt35" class="rgn-count" tooltip="제주 6개소" value="6">
+              <cl:xylayoutdata std:sid="xyl-data-724e61dc" top="378px" left="130px" width="10px" height="20px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+            </cl:output>
+            <cl:xylayout std:sid="xylayout-60b89297"/>
+          </cl:group>
+          <cl:group std:sid="group-70e31069" id="grpImgSubMap">
+            <cl:formdata std:sid="f-data-abf46ac0" row="0" col="3"/>
+            <cl:img std:sid="image-69f9f355" id="imgSubMap">
+              <cl:xylayoutdata std:sid="xyl-data-d8c79c67" top="0px" right="0px" bottom="0px" left="0px" horizontalAnchor="BOTH" verticalAnchor="BOTH"/>
+            </cl:img>
+            <cl:output std:sid="output-8beef55c" id="optImgSubTitle" class="img-title">
+              <cl:xylayoutdata std:sid="xyl-data-b460350a" right="10px" bottom="10px" width="106px" height="30px" horizontalAnchor="RIGHT" verticalAnchor="BOTTOM"/>
+            </cl:output>
+            <cl:xylayout std:sid="xylayout-aecde77b"/>
+          </cl:group>
+          <cl:formlayout std:sid="f-layout-3ba4502c" scrollable="false" hspace="10px" top-margin="15px" right-margin="15px" bottom-margin="15px" left-margin="15px">
+            <cl:rows length="1" unit="FRACTION"/>
+            <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="400" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="420" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="420" unit="PIXEL" autoSizing="false" hidden="true" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="1" unit="FRACTION"/>
+          </cl:formlayout>
+        </cl:group>
+        <cl:verticallayout std:sid="v-layout-b822e5d7"/>
+      </cl:group>
+      <cl:group std:sid="group-245ecb89" id="grpRgnInstCont">
+        <cl:verticaldata std:sid="v-data-81ca93df" width="1260px" height="311px" autosize="height"/>
+        <cl:udc std:sid="ud-control-ef7a32eb" id="comFormRgnTitle" type="udc.com.comFormTitle">
+          <cl:verticaldata std:sid="v-data-59ae6516" width="1260px" height="25px" autosize="none"/>
+          <cl:property name="title" value="[전국] 지역 청소년쉼터 목록" type="string"/>
+        </cl:udc>
+        <cl:group std:sid="group-97022ada" id="grpRgnInstList" class="form-box" fieldLabel="학생상세">
+          <std:metadata>
+            <std:property key="template-uuid" value="627395e5-ef2b-4de5-b2b7-c78a2abb51e3"/>
+            <std:property key="template-rev" value="1"/>
+          </std:metadata>
+          <cl:verticaldata std:sid="v-data-3ce02a0f" width="1280px" height="266px" autosize="height"/>
+          <cl:output std:sid="output-9c33d489" id="opt36" style="padding-top:0px; padding-left:0px; padding-bottom:0px; text-align:center; padding-right:0px;" class="label" value="쉼터명">
+            <cl:formdata std:sid="f-data-8303b7f9" row="0" col="1" rowspan="1" colspan="1"/>
+          </cl:output>
+          <cl:output std:sid="output-9273f5e9" id="opt37" style="padding-top:0px; padding-left:0px; padding-bottom:0px; text-align:center; padding-right:0px;" class="label" value="정보">
+            <cl:formdata std:sid="f-data-d0117be7" row="0" col="2"/>
+          </cl:output>
+          <cl:output std:sid="output-86518dd9" id="opt39" style="text-align:center;" value="서울시립용산일시청소년쉼터">
+            <cl:formdata std:sid="f-data-bb97a8ad" row="1" col="1"/>
+          </cl:output>
+          <cl:output std:sid="output-05857fda" id="opt40" value="주소 : 서울 용산구 만리재로 156-1&#xD;&#xA;전화번호 : 02-718-1318&#xD;&#xA;[대상] 공용, [유형]일시, [정원]10">
+            <cl:formdata std:sid="f-data-3cafd1eb" row="1" col="2"/>
+          </cl:output>
+          <cl:output std:sid="output-f7a31483" id="opt38" style="padding-top:0px; padding-left:0px; padding-bottom:0px; text-align:center; padding-right:0px;" class="label" value="1">
+            <cl:formdata std:sid="f-data-2682ff82" row="1" col="0"/>
+          </cl:output>
+          <cl:formlayout std:sid="f-layout-5fe656f6" hspace="10px" vspace="8px" top-margin="4px" right-margin="4px" bottom-margin="4px" left-margin="4px" hseparatorwidth="1" hseparatortype="BY_CLASS" vseparatorwidth="1" vseparatortype="BY_CLASS">
+            <cl:rows length="25" unit="PIXEL" autoSizing="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+            <cl:rows length="50" unit="PIXEL" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="40" unit="PIXEL" autoSizing="false" hidden="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="250" unit="PIXEL" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="1" unit="FRACTION" shadetype="NONE" shadecolor="transparent"/>
+          </cl:formlayout>
+        </cl:group>
+        <cl:verticallayout std:sid="v-layout-2aa92ba7"/>
+      </cl:group>
+      <cl:verticallayout std:sid="v-layout-73f34167" scrollable="false" spacing="20"/>
+    </cl:group>
+    <cl:verticallayout std:sid="v-layout-78d3fdc0" spacing="20" leftmargin="10" rightmargin="10" topmargin="20" bottommargin="10"/>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

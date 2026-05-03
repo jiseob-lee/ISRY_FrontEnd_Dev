@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-36df8d65" version="1.0.3334">
+  <head std:sid="head-6f7da6ff">
+    <std:metadata>
+      <std:property key="template-file" value="templates/일반/기본/02_기본_프레임_스크롤.clx"/>
+    </std:metadata>
+    <screen std:sid="screen-6aaced39" id="default" name="default" minwidth="1280px" width="1280px" height="622px" customHeight="600" customWidth="800"/>
+    <screen std:sid="screen-793fc499" id="tablet" name="tablet" minwidth="700px" maxwidth="1279px" width="700px" height="667px"/>
+    <screen std:sid="screen-37ef75f7" id="mobile" name="mobile" maxwidth="699px" width="350px" height="525px" customHeight="600" customWidth="800"/>
+    <cl:model std:sid="model-87e54bdf">
+      <cl:dataset std:sid="d-set-3beefc06" id="dsWebTrlInspResultList">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="심리검사중분류 추가값" std:sid="d-column-181499b5" name="NO"/>
+          <cl:datacolumn comment="웹심리검사종류명" std:sid="d-column-315ca316" name="NM"/>
+          <cl:datacolumn comment="학업중단" std:sid="d-column-118cda89" name="PROBM_STTS_01"/>
+          <cl:datacolumn comment="가출" std:sid="d-column-56c581c9" name="PROBM_STTS_02"/>
+          <cl:datacolumn comment="대인관계" std:sid="d-column-2476af82" name="PROBM_STTS_03"/>
+          <cl:datacolumn comment="학업·진로" std:sid="d-column-67d8226f" info="" name="PROBM_STTS_04"/>
+          <cl:datacolumn comment="과의존·중독" std:sid="d-column-ca583b05" name="PROBM_STTS_05"/>
+          <cl:datacolumn comment="정신건강" std:sid="d-column-cb73da52" name="PROBM_STTS_06"/>
+          <cl:datacolumn comment="폭력피해" std:sid="d-column-43c0086e" name="PROBM_STTS_07"/>
+          <cl:datacolumn comment="폭력가해·비행" std:sid="d-column-61a13706" name="PROBM_STTS_08"/>
+          <cl:datacolumn comment="성" std:sid="d-column-4ca6b8a2" name="PROBM_STTS_09"/>
+          <cl:datacolumn comment="노동·근로" std:sid="d-column-ebd34e4f" name="PROBM_STTS_10"/>
+          <cl:datacolumn comment="결핍·빈곤" std:sid="d-column-8a38ae18" name="PROBM_STTS_11"/>
+          <cl:datacolumn comment="신체건강·인식" std:sid="d-column-501c571c" name="PROBM_STTS_12"/>
+          <cl:datacolumn comment="한국문화적응·체류" std:sid="d-column-52a1e83b" name="PROBM_STTS_13"/>
+          <cl:datacolumn comment="법적처분" std:sid="d-column-f9e6616d" name="PROBM_STTS_14"/>
+          <cl:datacolumn comment="기타" std:sid="d-column-caf8c44a" name="PROBM_STTS_99"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:datamap std:sid="d-map-b4343b6b" id="dmSearch">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="시작일자" std:sid="d-column-a68762c5" name="START_DT"/>
+          <cl:datacolumn comment="종료일자" std:sid="d-column-393e440a" name="END_DT"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:submission std:sid="submission-1f51737d" id="subList" action="/isry/couns/stats/dscsnstats/selectWebTrlInspProbmSttsList.do">
+        <cl:requestdata dataid="dmSearch"/>
+        <cl:responsedata dataid="dsWebTrlInspResultList"/>
+      </cl:submission>
+    </cl:model>
+    <cl:appspec dev-comment="1. 영역 아이디 고정적용&#xD;&#xA;  1) 조회 그룹(버티컬 레이아웃) : grpSearch&#xD;&#xA;    - 조회버튼 그룹 : grpSearchBtn&#xD;&#xA;    - 초기화 버튼 : btnReset&#xD;&#xA;    - 조회버튼 : btnSearch&#xD;&#xA; &#xD;&#xA;  2) 컨텐츠 그룹(버티컬 레이아웃) : grpData&#xD;&#xA;  &#xD;&#xA;  3) 플로팅 버튼 그룹(버티컬 레이아웃) : grpFltBtns&#xD;&#xA;    " title="웹심리검사 문제상태 통계"/>
+  </head>
+  <body std:sid="body-0da808ad">
+    <cl:listener std:sid="listener-f85e3313" name="load" handler="onBodyLoad"/>
+    <cl:udc std:sid="ud-control-8b09f4bc" id="appheader" fieldLabel="화면 타이틀" type="udc.com.appHeader">
+      <cl:verticaldata std:sid="v-data-56107d50" width="500px" height="30px"/>
+      <cl:property name="isNotColumnSortable" value="true" type="boolean"/>
+      <cl:property name="isAutoSelect" value="false" type="boolean"/>
+    </cl:udc>
+    <cl:group std:sid="group-ad41a272" id="grpSearch" style="border-top-width:1px; border-bottom-color:#aaaaaa; border-bottom-width:1px; border-top-color:#aaaaaa; border-bottom-style:solid; border-top-style:solid;" class="search-box">
+      <std:metadata>
+        <std:property key="template-uuid" value="89bf6fbe-8253-419b-a287-bfb26120e107"/>
+        <std:property key="template-rev" value="2"/>
+      </std:metadata>
+      <cl:verticaldata std:sid="v-data-780bae83" width="1480px" height="47px" autosize="none"/>
+      <cl:group std:sid="group-ed6c5555" id="grp1">
+        <cl:formdata std:sid="f-data-9a33283f" row="0" col="0"/>
+        <cl:group std:sid="group-f17c18e8" id="grp2">
+          <cl:formdata std:sid="f-data-626605b4" row="0" col="0"/>
+          <cl:output std:sid="output-c991cb26" id="opt1" style="text-align:left;" class="label" value="통계기간">
+            <cl:formdata std:sid="f-data-aafe2870" row="0" col="0"/>
+          </cl:output>
+          <cl:group std:sid="group-ed9b9640" id="grp3">
+            <cl:formdata std:sid="f-data-8c060153" halign="FILL" width="700" row="0" col="1"/>
+            <cl:udc std:sid="ud-control-30e46e5b" id="cmnDaterangePicker2" type="udc.cmn.cmnDateRangePicker">
+              <cl:datamapbind property="startDate" datacontrolid="dmSearch" columnname="START_DT"/>
+              <cl:datamapbind property="endDate" datacontrolid="dmSearch" columnname="END_DT"/>
+              <cl:formdata std:sid="f-data-a664dd07" row="0" col="0"/>
+            </cl:udc>
+            <cl:formlayout std:sid="f-layout-25791663" scrollable="false" vspace="0px">
+              <cl:rows length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+              <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#ffffff" minlength="0"/>
+            </cl:formlayout>
+          </cl:group>
+          <cl:formlayout std:sid="f-layout-7e7bd80e" scrollable="false">
+            <cl:rows length="1" unit="FRACTION"/>
+            <cl:columns length="53" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="1" unit="FRACTION"/>
+          </cl:formlayout>
+        </cl:group>
+        <cl:formlayout std:sid="f-layout-548a9614" scrollable="false" hspace="30px">
+          <cl:rows length="1" unit="FRACTION"/>
+          <cl:columns length="293" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="1" unit="FRACTION"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:udc std:sid="ud-control-e682f398" id="comBtnSearch" type="udc.com.comBtnSearch">
+        <cl:listener std:sid="listener-86fad89c" name="search" handler="onBtnSearchSearch"/>
+        <cl:listener std:sid="listener-d4bb6084" name="clear" handler="onBtnResetClick"/>
+        <cl:formdata std:sid="f-data-3998a597" row="0" col="1"/>
+      </cl:udc>
+      <cl:formlayout std:sid="f-layout-7ed156f8" hspace="30px" vspace="4px" top-margin="10px" right-margin="20px" bottom-margin="10px" left-margin="20px">
+        <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#ffffff" minlength="0"/>
+        <cl:columns length="90" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+      </cl:formlayout>
+    </cl:group>
+    <cl:group std:sid="group-9470f8e8" id="grpData">
+      <cl:verticaldata std:sid="v-data-da33cf00" width="501px" height="410px" autosize="none"/>
+      <cl:group std:sid="group-75dafdac" id="grp4">
+        <cl:formdata std:sid="f-data-469875f6" row="0" col="0" rowspan="1" colspan="1"/>
+        <cl:grid std:sid="grid-b10389e0" id="grd1" fieldLabel="웹심리검사 문제상태 통계" readonly="true" datasetid="dsWebTrlInspResultList" autofit="1">
+          <cl:formdata std:sid="f-data-049f629b" row="1" col="0"/>
+          <cl:gridcolumn std:sid="g-column-02c8bba2" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-c44e133c" width="200px"/>
+          <cl:gridcolumn std:sid="g-column-0c158372" width="90px"/>
+          <cl:gridcolumn std:sid="g-column-20781a63" width="70px"/>
+          <cl:gridcolumn std:sid="g-column-db02c874" width="90px"/>
+          <cl:gridcolumn std:sid="g-column-871ee1fc" width="90px"/>
+          <cl:gridcolumn std:sid="g-column-0679157a"/>
+          <cl:gridcolumn std:sid="g-column-2eb0bc7f" width="90px"/>
+          <cl:gridcolumn std:sid="g-column-f44400e3" width="90px"/>
+          <cl:gridcolumn std:sid="g-column-a45542ab"/>
+          <cl:gridcolumn std:sid="g-column-1fc07c2c" width="70px"/>
+          <cl:gridcolumn std:sid="g-column-ea3ccea9" width="90px"/>
+          <cl:gridcolumn std:sid="g-column-c54e6d05" width="90px"/>
+          <cl:gridcolumn std:sid="g-column-68f37715"/>
+          <cl:gridcolumn std:sid="g-column-7ad1de40" width="120px"/>
+          <cl:gridcolumn std:sid="g-column-c747b4c8" width="90px"/>
+          <cl:gridcolumn std:sid="g-column-18f1ac22" width="70px"/>
+          <cl:gridheader std:sid="gh-band-1937aa0f">
+            <cl:gridrow std:sid="g-row-c31f7816" height="26px"/>
+            <cl:gridcell std:sid="gh-cell-c9ba2c8a" rowindex="0" colindex="0" text="번호"/>
+            <cl:gridcell std:sid="gh-cell-c94973bc" rowindex="0" colindex="1" text="웹심리검사 종류"/>
+            <cl:gridcell std:sid="gh-cell-37939b77" rowindex="0" colindex="2" text="학업중단"/>
+            <cl:gridcell std:sid="gh-cell-7ffbc599" rowindex="0" colindex="3" text="가출"/>
+            <cl:gridcell std:sid="gh-cell-056f92fd" rowindex="0" colindex="4" text="대인관계"/>
+            <cl:gridcell std:sid="gh-cell-61e5faaf" rowindex="0" colindex="5" text="학업·진로"/>
+            <cl:gridcell std:sid="gh-cell-ea504e43" rowindex="0" colindex="6" text="과의존·중독"/>
+            <cl:gridcell std:sid="gh-cell-b15d7a90" rowindex="0" colindex="7" text="정신건강"/>
+            <cl:gridcell std:sid="gh-cell-015b6950" rowindex="0" colindex="8" text="폭력피해"/>
+            <cl:gridcell std:sid="gh-cell-6eac36b7" rowindex="0" colindex="9" text="폭력가해·비행"/>
+            <cl:gridcell std:sid="gh-cell-68ea549d" rowindex="0" colindex="10" text="성"/>
+            <cl:gridcell std:sid="gh-cell-f57059dd" rowindex="0" colindex="11" text="노동·근로"/>
+            <cl:gridcell std:sid="gh-cell-fe82ecc5" rowindex="0" colindex="12" text="결핍·빈곤"/>
+            <cl:gridcell std:sid="gh-cell-92848e73" rowindex="0" colindex="13" text="신체건강·인식"/>
+            <cl:gridcell std:sid="gh-cell-3b53ed02" rowindex="0" colindex="14" text="한국문화적응·체류"/>
+            <cl:gridcell std:sid="gh-cell-996aae31" rowindex="0" colindex="15" text="법적처분"/>
+            <cl:gridcell std:sid="gh-cell-512bea23" rowindex="0" colindex="16" text="기타"/>
+          </cl:gridheader>
+          <cl:griddetail std:sid="gd-band-ed5ec8fd">
+            <cl:gridrow std:sid="g-row-73ee2bd2" height="26px"/>
+            <cl:gridcell std:sid="gd-cell-9547bfa0" rowindex="0" colindex="0" columntype="rowindex"/>
+            <cl:gridcell std:sid="gd-cell-aa998af4" rowindex="0" colindex="1" style="text-align:left;" columnname="NM"/>
+            <cl:gridcell std:sid="gd-cell-5d8dfcb2" rowindex="0" colindex="2" columnname="PROBM_STTS_01">
+              <cl:numbereditor std:sid="n-editor-773883cd" id="nbe1" readonly="true" displayexp="text + &quot; 건&quot;" preventinput="true">
+                <cl:expbind property="color" category="STYLER" expression="getValue(&quot;PROBM_STTS_01&quot;) != '0' ? &quot;#0000ff&quot; : &quot;#111111&quot;"/>
+                <cl:celldata std:sid="c-data-c1d9e53b"/>
+              </cl:numbereditor>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-c3773447" rowindex="0" colindex="3" columnname="PROBM_STTS_02">
+              <cl:numbereditor std:sid="n-editor-6d5fd9fa" id="nbe2" readonly="true" displayexp="text + &quot; 건&quot;" preventinput="true">
+                <cl:expbind property="color" category="STYLER" expression="getValue(&quot;PROBM_STTS_02&quot;) != '0' ? &quot;#0000ff&quot; : &quot;#111111&quot;"/>
+                <cl:celldata std:sid="c-data-3a2be222"/>
+              </cl:numbereditor>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-05342fb8" rowindex="0" colindex="4" columnname="PROBM_STTS_03">
+              <cl:numbereditor std:sid="n-editor-73f79179" id="nbe3" readonly="true" displayexp="text + &quot; 건&quot;" preventinput="true">
+                <cl:expbind property="color" category="STYLER" expression="getValue(&quot;PROBM_STTS_03&quot;) != '0' ? &quot;#0000ff&quot; : &quot;#111111&quot;"/>
+                <cl:celldata std:sid="c-data-bddc9c97"/>
+              </cl:numbereditor>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-ba1d05a8" rowindex="0" colindex="5" columnname="PROBM_STTS_04">
+              <cl:numbereditor std:sid="n-editor-120c56f4" id="nbe4" readonly="true" displayexp="text + &quot; 건&quot;" preventinput="true">
+                <cl:expbind property="color" category="STYLER" expression="getValue(&quot;PROBM_STTS_04&quot;) != '0' ? &quot;#0000ff&quot; : &quot;#111111&quot;"/>
+                <cl:celldata std:sid="c-data-ff885e11"/>
+              </cl:numbereditor>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-87450cee" rowindex="0" colindex="6" columnname="PROBM_STTS_05">
+              <cl:numbereditor std:sid="n-editor-1fe79cf0" id="nbe5" readonly="true" displayexp="text + &quot; 건&quot;" preventinput="true">
+                <cl:expbind property="color" category="STYLER" expression="getValue(&quot;PROBM_STTS_05&quot;) != '0' ? &quot;#0000ff&quot; : &quot;#111111&quot;"/>
+                <cl:celldata std:sid="c-data-14391d6a"/>
+              </cl:numbereditor>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-066d0d8d" rowindex="0" colindex="7" columnname="PROBM_STTS_06">
+              <cl:numbereditor std:sid="n-editor-4293f381" id="nbe6" readonly="true" displayexp="text + &quot; 건&quot;" preventinput="true">
+                <cl:expbind property="color" category="STYLER" expression="getValue(&quot;PROBM_STTS_06&quot;) != '0' ? &quot;#0000ff&quot; : &quot;#111111&quot;"/>
+                <cl:celldata std:sid="c-data-2b9651ce"/>
+              </cl:numbereditor>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-1cbef508" rowindex="0" colindex="8" columnname="PROBM_STTS_07">
+              <cl:numbereditor std:sid="n-editor-c1ee2edc" id="nbe7" readonly="true" displayexp="text + &quot; 건&quot;" preventinput="true">
+                <cl:expbind property="color" category="STYLER" expression="getValue(&quot;PROBM_STTS_07&quot;) != '0' ? &quot;#0000ff&quot; : &quot;#111111&quot;"/>
+                <cl:celldata std:sid="c-data-35ebce13"/>
+              </cl:numbereditor>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-f71e2d5a" rowindex="0" colindex="9" columnname="PROBM_STTS_08">
+              <cl:numbereditor std:sid="n-editor-27ebdeea" id="nbe8" readonly="true" displayexp="text + &quot; 건&quot;" preventinput="true">
+                <cl:expbind property="color" category="STYLER" expression="getValue(&quot;PROBM_STTS_08&quot;) != '0' ? &quot;#0000ff&quot; : &quot;#111111&quot;"/>
+                <cl:celldata std:sid="c-data-a796ff72"/>
+              </cl:numbereditor>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-5c5f7bac" rowindex="0" colindex="10" columnname="PROBM_STTS_09">
+              <cl:numbereditor std:sid="n-editor-904a0a3f" id="nbe9" readonly="true" displayexp="text + &quot; 건&quot;" preventinput="true">
+                <cl:expbind property="color" category="STYLER" expression="getValue(&quot;PROBM_STTS_09&quot;) != '0' ? &quot;#0000ff&quot; : &quot;#111111&quot;"/>
+                <cl:celldata std:sid="c-data-38353606"/>
+              </cl:numbereditor>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-ede0cf0d" rowindex="0" colindex="11" columnname="PROBM_STTS_10">
+              <cl:numbereditor std:sid="n-editor-8101a92a" id="nbe10" readonly="true" displayexp="text + &quot; 건&quot;" preventinput="true">
+                <cl:expbind property="color" category="STYLER" expression="getValue(&quot;PROBM_STTS_10&quot;) != '0' ? &quot;#0000ff&quot; : &quot;#111111&quot;"/>
+                <cl:celldata std:sid="c-data-563ffa7a"/>
+              </cl:numbereditor>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-2b497db1" rowindex="0" colindex="12" columnname="PROBM_STTS_11">
+              <cl:numbereditor std:sid="n-editor-8fb891b7" id="nbe11" readonly="true" displayexp="text + &quot; 건&quot;" preventinput="true">
+                <cl:expbind property="color" category="STYLER" expression="getValue(&quot;PROBM_STTS_11&quot;) != '0' ? &quot;#0000ff&quot; : &quot;#111111&quot;"/>
+                <cl:celldata std:sid="c-data-c33133bf"/>
+              </cl:numbereditor>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-755f1941" rowindex="0" colindex="13" columnname="PROBM_STTS_12">
+              <cl:numbereditor std:sid="n-editor-688673d4" id="nbe12" readonly="true" displayexp="text + &quot; 건&quot;" preventinput="true">
+                <cl:expbind property="color" category="STYLER" expression="getValue(&quot;PROBM_STTS_12&quot;) != '0' ? &quot;#0000ff&quot; : &quot;#111111&quot;"/>
+                <cl:celldata std:sid="c-data-a35bd0da"/>
+              </cl:numbereditor>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-feb6e9ed" rowindex="0" colindex="14" columnname="PROBM_STTS_13">
+              <cl:numbereditor std:sid="n-editor-4935bd03" id="nbe13" readonly="true" displayexp="text + &quot; 건&quot;" preventinput="true">
+                <cl:expbind property="color" category="STYLER" expression="getValue(&quot;PROBM_STTS_13&quot;) != '0' ? &quot;#0000ff&quot; : &quot;#111111&quot;"/>
+                <cl:celldata std:sid="c-data-b8d71df4"/>
+              </cl:numbereditor>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-ec471cf5" rowindex="0" colindex="15" columnname="PROBM_STTS_14">
+              <cl:numbereditor std:sid="n-editor-41c1cd34" id="nbe14" readonly="true" displayexp="text + &quot; 건&quot;" preventinput="true">
+                <cl:expbind property="color" category="STYLER" expression="getValue(&quot;PROBM_STTS_14&quot;) != '0' ? &quot;#0000ff&quot; : &quot;#111111&quot;"/>
+                <cl:celldata std:sid="c-data-07a3b157"/>
+              </cl:numbereditor>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-9fec0307" rowindex="0" colindex="16" columnname="PROBM_STTS_99">
+              <cl:numbereditor std:sid="n-editor-7e5455a1" id="nbe15" readonly="true" displayexp="text + &quot; 건&quot;" preventinput="true">
+                <cl:expbind property="color" category="STYLER" expression="getValue(&quot;PROBM_STTS_99&quot;) != '0' ? &quot;#0000ff&quot; : &quot;#111111&quot;"/>
+                <cl:celldata std:sid="c-data-2afe8c8f"/>
+              </cl:numbereditor>
+            </cl:gridcell>
+          </cl:griddetail>
+        </cl:grid>
+        <cl:udc std:sid="ud-control-5c0e1e01" id="comstatstitle1" type="udc.com.comStatsTitle">
+          <cl:formdata std:sid="f-data-1aa61c20" row="0" col="0"/>
+          <cl:property name="ctrl" value="grd1" type="control"/>
+          <cl:property name="useFormat" value="false" type="boolean"/>
+        </cl:udc>
+        <cl:formlayout std:sid="f-layout-3a036098" scrollable="false" hspace="5px" vspace="5px">
+          <cl:rows length="25" unit="PIXEL"/>
+          <cl:rows length="1" unit="FRACTION"/>
+          <cl:columns length="1" unit="FRACTION"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:formlayout std:sid="f-layout-af4e2383" scrollable="false" hspace="10px" vspace="10px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px">
+        <cl:rows length="1" unit="FRACTION"/>
+        <cl:columns length="1" unit="FRACTION"/>
+      </cl:formlayout>
+    </cl:group>
+    <cl:verticallayout std:sid="v-layout-78d3fdc0" spacing="20" leftmargin="10" rightmargin="10" topmargin="20" bottommargin="10"/>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

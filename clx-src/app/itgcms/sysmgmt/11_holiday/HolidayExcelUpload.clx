@@ -1,0 +1,124 @@
+<?xml version="1.1" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-36df8d65" version="1.0.3334">
+  <head std:sid="head-6f7da6ff">
+    <std:metadata>
+      <std:property key="template-file" value="templates/일반/확장/그리드/01_그리드_단순조회.clx"/>
+    </std:metadata>
+    <screen std:sid="screen-6aaced39" id="default" name="default" width="1280px" height="622px" customHeight="600" customWidth="800"/>
+    <screen std:sid="screen-793fc499" id="tablet" name="tablet" width="700px" height="667px"/>
+    <screen std:sid="screen-37ef75f7" id="mobile" name="mobile" width="350px" height="525px" customHeight="600" customWidth="800"/>
+    <cl:model std:sid="model-87e54bdf">
+      <cl:dataset std:sid="d-set-3beefc06" id="dsList">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-adc6a0e9" name="일정 명칭"/>
+          <cl:datacolumn std:sid="d-column-9dfdb605" name="시작일"/>
+          <cl:datacolumn std:sid="d-column-62918dd1" name="종료일"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:datamap std:sid="d-map-b4343b6b" id="dmSearch"/>
+      <cl:datamap std:sid="d-map-3f6bd775" id="dmMessage">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-4a38b0a7" name="msg"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:submission std:sid="submission-dbc0b0ac" id="subOnload" action="/sample/loadSample.do"/>
+      <cl:submission std:sid="submission-1f51737d" id="subList" action="/sample/loadSample.do"/>
+      <cl:submission std:sid="submission-cd95c33d" id="subSave" action="/isry/itgcm/syscmmn/holiday/saveHoliday.do">
+        <cl:requestdata dataid="dsList"/>
+      </cl:submission>
+      <cl:submission std:sid="submission-373b5356" id="subCheckDuplicate" action="/isry/itgcm/syscmmn/holiday/selectDuplicate.do">
+        <cl:requestdata dataid="dsList" payload="all"/>
+        <cl:responsedata dataid="dmMessage"/>
+      </cl:submission>
+    </cl:model>
+    <cl:appspec dev-comment="1. 영역 아이디 고정적용&#xD;&#xA;  1) 조회 그룹(버티컬 레이아웃) : grpSearch&#xD;&#xA;    - 조회버튼 그룹 : grpSearchBtn&#xD;&#xA;    - 초기화 버튼 : btnReset&#xD;&#xA;    - 조회버튼 : btnSearch&#xD;&#xA; &#xD;&#xA;  2) 컨텐츠 그룹(폼 레이아웃) : grpData&#xD;&#xA;"/>
+  </head>
+  <body std:sid="body-0da808ad">
+    <cl:listener std:sid="listener-17fd2778" name="load" handler="onBodyLoad"/>
+    <cl:group std:sid="group-4ba19336" id="grpData">
+      <std:metadata>
+        <std:property key="template-uuid" value="295a8104-84b3-44f7-8d2b-923dfdb2d788"/>
+        <std:property key="template-rev" value="3"/>
+      </std:metadata>
+      <cl:verticaldata std:sid="v-data-1fe60b06" width="1320px" height="460px" autosize="none"/>
+      <cl:group std:sid="group-f6492ca1" id="grpList">
+        <std:metadata>
+          <std:property key="template-uuid" value="66050a59-7409-46a9-bddf-86d6f4c88887"/>
+          <std:property key="template-rev" value="3"/>
+        </std:metadata>
+        <cl:formdata std:sid="f-data-24dc5663" row="0" col="0"/>
+        <cl:udc std:sid="ud-control-c159b035" id="comGridTitle" type="udc.com.comTitle">
+          <cl:expbind property="rowCount" category="PROPERTY" expression="#dsList.getRowCount()"/>
+          <cl:formdata std:sid="f-data-315f1c5d" row="0" col="0"/>
+          <cl:property name="ctrl" value="grdList" type="control"/>
+          <cl:property name="showExportExcel" value="false" type="boolean"/>
+        </cl:udc>
+        <cl:grid std:sid="grid-f8e6015c" id="grdList" fieldLabel="엑셀 업로드" datasetid="dsList">
+          <cl:formdata std:sid="f-data-c6edf944" row="1" col="0"/>
+          <cl:gridcolumn std:sid="g-column-08ad2635" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-bdc179d4"/>
+          <cl:gridcolumn std:sid="g-column-f9ef16df"/>
+          <cl:gridcolumn std:sid="g-column-f92ffcdb"/>
+          <cl:gridheader std:sid="gh-band-8161d5c5">
+            <cl:gridrow std:sid="g-row-19eb1384" height="26px"/>
+            <cl:gridcell std:sid="gh-cell-fd870be5" rowindex="0" colindex="0" sortable="false" filterable="false"/>
+            <cl:gridcell std:sid="gh-cell-3b72ace9" rowindex="0" colindex="1" targetcolumnname="일정 명칭" sortable="false" filterable="false" text="일정 명칭"/>
+            <cl:gridcell std:sid="gh-cell-a19ca691" rowindex="0" colindex="2" targetcolumnname="시작일" sortable="false" filterable="false" text="시작일"/>
+            <cl:gridcell std:sid="gh-cell-9bda986b" rowindex="0" colindex="3" targetcolumnname="종료일" sortable="false" filterable="false" text="종료일"/>
+          </cl:gridheader>
+          <cl:griddetail std:sid="gd-band-4c2a2298">
+            <cl:gridrow std:sid="g-row-da8a0471" height="26px"/>
+            <cl:gridcell std:sid="gd-cell-f0c81ddc" rowindex="0" colindex="0" columntype="rowindex"/>
+            <cl:gridcell std:sid="gd-cell-b49b4b25" rowindex="0" colindex="1" columnname="일정 명칭"/>
+            <cl:gridcell std:sid="gd-cell-bc6ec33c" rowindex="0" colindex="2" columnname="시작일"/>
+            <cl:gridcell std:sid="gd-cell-f04532e4" rowindex="0" colindex="3" columnname="종료일"/>
+          </cl:griddetail>
+        </cl:grid>
+        <cl:formlayout std:sid="f-layout-39db32fe" scrollable="false" hspace="5px" vspace="5px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px">
+          <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:rows length="1" unit="FRACTION"/>
+          <cl:columns length="1" unit="FRACTION"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:formlayout std:sid="f-layout-becf2dd5" scrollable="false" hspace="10px" vspace="20px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px">
+        <cl:rows length="1" unit="FRACTION"/>
+        <cl:columns length="1" unit="FRACTION"/>
+      </cl:formlayout>
+    </cl:group>
+    <cl:group std:sid="group-7f60c071" id="grp1" class="floating-form-box">
+      <std:metadata>
+        <std:property key="template-uuid" value="5f3ebda0-4d04-4693-9eeb-d9785603ca09"/>
+        <std:property key="template-rev" value="3"/>
+      </std:metadata>
+      <cl:verticaldata std:sid="v-data-30a7e7a8" width="1260px" height="48px" autosize="height"/>
+      <cl:group std:sid="group-037b643b" id="grp11">
+        <cl:verticaldata std:sid="v-data-f2d58508" width="1220px" height="29px" autosize="none"/>
+        <cl:udc std:sid="ud-control-a5318ff3" id="comBtnExcelUpload1" type="udc.com.comBtnExcelUpload">
+          <cl:flowlayoutdata std:sid="f-data-9e5e4360" width="100px" height="28px"/>
+          <cl:property name="grid" value="grdList" type="control"/>
+        </cl:udc>
+        <cl:udc std:sid="ud-control-8d43218e" id="cmnfiledownweb1" type="udc.cmn.cmnFileDownWeb">
+          <cl:flowlayoutdata std:sid="f-data-18f2a7a5" width="90px" height="28px"/>
+          <cl:property name="file" value="/ui/app/itgcms/sysmgmt/11_holiday/file/holiday.zip" type="string"/>
+          <cl:property name="filename" value="공휴일 정보.zip" type="string"/>
+          <cl:property name="buttonTitle" value="샘플 엑셀파일" type="string"/>
+        </cl:udc>
+        <cl:button std:sid="button-6d8d5b4b" id="btn3" class="btn-primary" value="저장">
+          <cl:listener std:sid="listener-a84ee617" name="click" handler="onBtn3Click"/>
+          <cl:flowlayoutdata std:sid="f-data-1a4d727f" width="70px" height="28px" autosize="none"/>
+        </cl:button>
+        <cl:button std:sid="button-bf2fee93" id="btn8" value="닫기">
+          <cl:listener std:sid="listener-ee1b62f0" name="click" handler="onBtn8Click2"/>
+          <cl:flowlayoutdata std:sid="f-data-67ac7cdd" width="70px" height="28px" autosize="none"/>
+        </cl:button>
+        <cl:flowlayout std:sid="f-layout-7d8226de" scrollable="false" vspacing="0" halign="right" valign="middle"/>
+      </cl:group>
+      <cl:verticallayout std:sid="v-layout-4e69b2b9" scrollable="false" leftmargin="20" rightmargin="20" topmargin="10" bottommargin="10"/>
+    </cl:group>
+    <cl:verticallayout std:sid="v-layout-78d3fdc0" spacing="20" leftmargin="10" rightmargin="10" topmargin="20" bottommargin="10"/>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

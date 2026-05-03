@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-57e6ed32" version="1.0.3388">
+  <head std:sid="head-cbb49031">
+    <screen std:sid="screen-481f152d" id="default" name="default" minwidth="1280px" width="1280px" height="602px" useCustomWidth="true" useCustomHeight="true" customHeight="1500" customWidth="940"/>
+    <screen std:sid="screen-c4de54e8" id="tablet" name="tablet" minwidth="700px" maxwidth="1279px" width="700px" height="667px"/>
+    <screen std:sid="screen-d5e34da0" id="mobile" name="mobile" maxwidth="699px" width="350px" height="525px"/>
+    <cl:model std:sid="model-4c759e06">
+      <cl:dataset std:sid="d-set-6c689dca" id="dsList" info="OFFCS_SGNNG_NO,MNG_SN">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="직인서명번호" std:sid="d-column-adcc0e7d" name="OFFCS_SGNNG_NO"/>
+          <cl:datacolumn comment="관리일련번호" std:sid="d-column-aa9f378c" name="MNG_SN"/>
+          <cl:datacolumn comment="직인서명구분코드" std:sid="d-column-f9e1a84c" name="OFFCS_SGNNG_SE_CD" datatype="string"/>
+          <cl:datacolumn comment="첨부파일번호" std:sid="d-column-54cf83bb" name="ATFINO"/>
+          <cl:datacolumn comment="첨부파일관리일련번호" std:sid="d-column-1801dfda" name="ATCMFL_MNG_SN"/>
+          <cl:datacolumn comment="사용시작일시" std:sid="d-column-97aca2ec" name="USE_BGNG_DT"/>
+          <cl:datacolumn comment="사용종료일시" std:sid="d-column-062f0267" name="USE_END_DT"/>
+          <cl:datacolumn comment="날인수" std:sid="d-column-e263e3f8" name="SLNG_CNT"/>
+          <cl:datacolumn comment="사용여부" std:sid="d-column-71051acd" name="USE_YN"/>
+        </cl:datacolumnlist>
+        <cl:datarowlist/>
+      </cl:dataset>
+      <cl:dataset std:sid="d-set-45077772" id="dsList2" info="OFFCS_SGNNG_NO,MNG_SN">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="직인서명번호" std:sid="d-column-c57b3d36" name="OFFCS_SGNNG_NO"/>
+          <cl:datacolumn comment="관리일련번호" std:sid="d-column-ccd2400a" name="MNG_SN"/>
+          <cl:datacolumn comment="직인서명구분코드" std:sid="d-column-a85803da" name="OFFCS_SGNNG_SE_CD" datatype="string"/>
+          <cl:datacolumn comment="첨부파일번호" std:sid="d-column-9ed1429e" name="ATFINO"/>
+          <cl:datacolumn comment="첨부파일관리일련번호" std:sid="d-column-c525f7f2" name="ATCMFL_MNG_SN"/>
+          <cl:datacolumn comment="사용시작일시" std:sid="d-column-113cfcd7" name="USE_BGNG_DT"/>
+          <cl:datacolumn comment="사용종료일시" std:sid="d-column-b9ec7f16" name="USE_END_DT"/>
+          <cl:datacolumn comment="날인수" std:sid="d-column-15d67d44" name="SLNG_CNT"/>
+          <cl:datacolumn comment="사용여부" std:sid="d-column-fdee620a" name="USE_YN"/>
+        </cl:datacolumnlist>
+        <cl:datarowlist/>
+      </cl:dataset>
+      <cl:datamap std:sid="d-map-f6fa7325" id="dmParam">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="직인서명번호" std:sid="d-column-7959a0f2" name="OFFCS_SGNNG_NO"/>
+          <cl:datacolumn comment="직인서명구분코드" std:sid="d-column-a418c256" name="OFFCS_SGNNG_SE_CD"/>
+          <cl:datacolumn comment="기관번호" std:sid="d-column-91778631" name="INST_NO"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:submission std:sid="submission-9de64cc8" id="subList" action="/isry/itgcm/sysmgmt/userauth/selectOffcsSgnngList.do">
+        <cl:requestdata dataid="dmParam"/>
+        <cl:responsedata dataid="dsList2"/>
+      </cl:submission>
+      <cl:submission std:sid="submission-a2f35c8a" id="subSave" action="/isry/itgcm/sysmgmt/userauth/saveOffcsSgnng.do">
+        <cl:requestdata dataid="dsList"/>
+        <cl:requestdata dataid="dmParam"/>
+        <cl:responsedata dataid="dmParam"/>
+      </cl:submission>
+    </cl:model>
+    <cl:appspec dev-comment="templates/팝업/기본 팝업(940x760)/기본/01_기본팝업_프레임_스크롤.clx 템플릿 사용하여 작성 함.&#xA;1. 구성정보&#xD;&#xA; 1) 컨텐츠에 스크롤이 필요할 경우 적용되는 팝업 템플릿 입니다.    &#xD;&#xA; 2) 호출하는 화면에서 width : 940px, height: 760px 적용하며&#xD;&#xA;      팝업화면 구성에 따라 팝업 크기 변경은 가능하지만 UI 통일성을 위해 권장하지 않습니다.&#xD;&#xA; 3) 앱 헤더 영역은 hidden : true로 설정되어 숨김처리 되어있으며 추후 공통 동작을 위해 필수로 구성합니다.&#xD;&#xA; &#xD;&#xA;2. 영역 아이디 고정적용    &#xD;&#xA; 1) 컨텐츠 그룹(버티컬 레이아웃) : grpData &#xD;&#xA; 2) 하단 플로팅 적용할 버튼 그룹(버티컬 레이아웃) : grpFltBtns&#xD;&#xA;" title="직인서명관리"/>
+  </head>
+  <body comment="직인서명관리" std:sid="body-a68d911f">
+    <cl:listener std:sid="listener-77270128" name="load" handler="onBodyLoad"/>
+    <cl:udc comment="숨김" std:sid="ud-control-b274e03f" id="appheader" visible="false" type="udc.com.appHeader">
+      <std:metadata>
+        <std:property key="hidden" value="true"/>
+      </std:metadata>
+      <cl:verticaldata std:sid="v-data-d5d3619a" width="900px" height="30px" autosize="none"/>
+    </cl:udc>
+    <cl:group std:sid="group-6e69532f" id="grpData">
+      <cl:verticaldata std:sid="v-data-91e385e2" width="400px" height="650px"/>
+      <cl:group std:sid="group-20ade5a2" id="grp7">
+        <cl:formdata std:sid="f-data-81846716" row="0" col="0"/>
+        <cl:group std:sid="group-f28944d7" id="grp3" style="border-right-style:solid; border-top-width:2px; border-left-style:solid; border-right-width:2px; border-bottom-width:2px; border-bottom-style:solid; border-left-width:2px; border-top-style:solid;">
+          <cl:formdata std:sid="f-data-aff22a2d" halign="CENTER" width="500" row="0" col="0"/>
+          <cl:udc std:sid="ud-control-3e5d0384" id="cmnimageviewer1" type="udc.cmn.cmnImageViewer">
+            <cl:formdata std:sid="f-data-6754a4e4" halign="CENTER" valign="CENTER" width="400" height="400" row="0" col="0"/>
+            <cl:property name="viewImageSize" value="386" type="number"/>
+          </cl:udc>
+          <cl:formlayout std:sid="f-layout-d17e7dd1" scrollable="false" hspace="0px" vspace="0px" top-margin="10px" right-margin="20px" bottom-margin="10px" left-margin="20px">
+            <cl:rows length="1" unit="FRACTION"/>
+            <cl:columns length="1" unit="FRACTION"/>
+          </cl:formlayout>
+        </cl:group>
+        <cl:group std:sid="group-40407459" id="grp4">
+          <cl:formdata std:sid="f-data-87dff8a8" row="0" col="1" rowspan="2" colspan="1"/>
+          <cl:img std:sid="image-db9eca34" id="img1" style="cursor:pointer;" class="matn-rate" src="../../../../theme/common/images/controls/tree/icon-chevron-up.png">
+            <cl:listener std:sid="listener-b1e8233d" name="click" handler="onImg1Click"/>
+            <cl:formdata std:sid="f-data-252ed3db" halign="CENTER" width="50" row="0" col="0"/>
+          </cl:img>
+          <cl:group std:sid="group-ec07ca0d" id="grp5" style="border-right-style:solid; border-top-width:2px; border-left-style:solid; border-right-width:2px; border-bottom-width:2px; border-bottom-style:solid; border-left-width:2px; border-top-style:solid;">
+            <cl:listener std:sid="listener-689e6cee" name="click" handler="onGrp5Click"/>
+            <cl:formdata std:sid="f-data-22dce57d" halign="CENTER" width="200" row="1" col="0"/>
+            <cl:udc std:sid="ud-control-ba017110" id="cmnimageviewer2" style="cursor:pointer;" type="udc.cmn.cmnImageViewer">
+              <cl:formdata std:sid="f-data-bc1c5566" halign="CENTER" width="134" row="0" col="0"/>
+              <cl:property name="viewImageSize" value="120" type="number"/>
+            </cl:udc>
+            <cl:formlayout std:sid="f-layout-72233f4b" scrollable="false" hspace="0px" vspace="0px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px">
+              <cl:rows length="1" unit="FRACTION"/>
+              <cl:columns length="1" unit="FRACTION"/>
+            </cl:formlayout>
+          </cl:group>
+          <cl:group std:sid="group-9477b0b4" id="grp6" style="border-right-style:solid; border-top-width:2px; border-left-style:solid; border-right-width:2px; border-bottom-width:2px; border-bottom-style:solid; border-left-width:2px; border-top-style:solid;">
+            <cl:listener std:sid="listener-e33fec3b" name="click" handler="onGrp6Click"/>
+            <cl:formdata std:sid="f-data-a7ea3382" halign="CENTER" width="200" row="2" col="0"/>
+            <cl:udc std:sid="ud-control-3bbc7a41" id="cmnimageviewer3" type="udc.cmn.cmnImageViewer">
+              <cl:formdata std:sid="f-data-8c394c41" halign="CENTER" width="134" row="0" col="0"/>
+              <cl:property name="viewImageSize" value="120" type="number"/>
+            </cl:udc>
+            <cl:formlayout std:sid="f-layout-504e473e" scrollable="false" hspace="0px" vspace="0px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px">
+              <cl:rows length="1" unit="FRACTION"/>
+              <cl:columns length="1" unit="FRACTION"/>
+            </cl:formlayout>
+          </cl:group>
+          <cl:group std:sid="group-fae4ff36" id="grp8" style="border-right-style:solid; border-top-width:2px; border-left-style:solid; border-right-width:2px; border-bottom-width:2px; border-bottom-style:solid; border-left-width:2px; border-top-style:solid;">
+            <cl:listener std:sid="listener-8b7b1e9b" name="click" handler="onGrp8Click"/>
+            <cl:formdata std:sid="f-data-7204d889" halign="CENTER" width="200" row="3" col="0"/>
+            <cl:udc std:sid="ud-control-21c137c7" id="cmnimageviewer4" type="udc.cmn.cmnImageViewer">
+              <cl:formdata std:sid="f-data-31b22dff" halign="CENTER" width="134" row="0" col="0"/>
+              <cl:property name="viewImageSize" value="120" type="number"/>
+            </cl:udc>
+            <cl:formlayout std:sid="f-layout-ce8ee644" scrollable="false" hspace="0px" vspace="0px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px">
+              <cl:rows length="1" unit="FRACTION"/>
+              <cl:columns length="1" unit="FRACTION"/>
+            </cl:formlayout>
+          </cl:group>
+          <cl:img std:sid="image-1cdef244" id="img2" style="cursor:pointer;" class="matn-rate" src="../../../../theme/common/images/controls/grid/icon-chevron-down.png">
+            <cl:listener std:sid="listener-0e365c99" name="click" handler="onImg2Click2"/>
+            <cl:formdata std:sid="f-data-967af114" halign="CENTER" width="50" row="4" col="0"/>
+          </cl:img>
+          <cl:formlayout std:sid="f-layout-37f7afdc" scrollable="false" hspace="10px" vspace="8px" top-margin="4px" right-margin="5px" bottom-margin="4px" left-margin="5px">
+            <cl:rows length="40" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:rows length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:rows length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:rows length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:rows length="40" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="1" unit="FRACTION"/>
+          </cl:formlayout>
+        </cl:group>
+        <cl:group std:sid="group-9b7dd719" id="grp2" style="border-right-style:solid; border-right-width:1px; border-left-style:solid; border-left-color:#dddddd; border-right-color:#dddddd; border-left-width:1px;" class="form-box" fieldLabel="학생상세">
+          <std:metadata>
+            <std:property key="template-uuid" value="5f7fdd95-c517-49a0-9153-bf74189f321e"/>
+            <std:property key="template-rev" value="3"/>
+          </std:metadata>
+          <cl:datarowcontext datacontrolid="dsList"/>
+          <cl:formdata std:sid="f-data-b2a99ab9" row="1" col="0"/>
+          <cl:output std:sid="output-662e5756" id="opt3" style="font-size:10pt;" class="label" value="이미지">
+            <cl:formdata std:sid="f-data-ea5172cc" row="0" col="0"/>
+          </cl:output>
+          <cl:output std:sid="output-44a336e7" id="opt65" style="font-size:10pt;" class="label" value="사용기간">
+            <cl:formdata std:sid="f-data-17dc4d5c" row="1" col="0"/>
+          </cl:output>
+          <cl:udc std:sid="ud-control-51f15d31" id="cmnDaterangePicker1" readonly="true" type="udc.cmn.cmnDateRangePicker">
+            <cl:relativebind property="startDate" columnname="USE_BGNG_DT"/>
+            <cl:relativebind property="endDate" columnname="USE_END_DT"/>
+            <cl:formdata std:sid="f-data-a5630c5c" row="1" col="1" rowspan="1" colspan="3"/>
+          </cl:udc>
+          <cl:output std:sid="output-1f0497f9" id="opt33" style="font-size:10pt;" class="label" value="날인수">
+            <cl:formdata std:sid="f-data-19dde71b" row="2" col="0"/>
+          </cl:output>
+          <cl:output std:sid="output-d42e170a" id="opt1">
+            <cl:relativebind property="value" columnname="SLNG_CNT"/>
+            <cl:formdata std:sid="f-data-67d6b627" row="2" col="1"/>
+          </cl:output>
+          <cl:output std:sid="output-433c6b0b" id="opt29" style="font-size:10pt;" class="label" value="사용여부">
+            <cl:formdata std:sid="f-data-cd255d05" row="2" col="2"/>
+          </cl:output>
+          <cl:output std:sid="output-11e51c59" id="opt2">
+            <cl:relativebind property="value" columnname="USE_YN"/>
+            <cl:formdata std:sid="f-data-c025e56c" row="2" col="3"/>
+          </cl:output>
+          <cl:udc std:sid="ud-control-5fb3af75" id="cmnsinglefileuploadweb1" type="udc.cmn.cmnSingleFileUploadWeb">
+            <cl:listener std:sid="listener-70eb77ce" name="file-change" handler="onCmnsinglefileupload1FileChange2"/>
+            <cl:expbind property="readOnly" category="PROPERTY" expression="getValue(&quot;USE_YN&quot;) != '' ? true : false"/>
+            <cl:relativebind property="atfino" category="PROPERTY" columnname="ATFINO"/>
+            <cl:relativebind property="atcmflClNm" category="PROPERTY" columnname="MNG_SN"/>
+            <cl:formdata std:sid="f-data-e8647650" row="0" col="1" rowspan="1" colspan="3"/>
+            <cl:property name="useDownload" value="false" type="boolean"/>
+            <cl:property name="acceptFile" value=".png, .jpg, .gif" type="string"/>
+          </cl:udc>
+          <cl:formlayout std:sid="f-layout-c11c6eb0" hspace="10px" vspace="8px" top-margin="4px" right-margin="5px" bottom-margin="4px" left-margin="5px" hseparatorwidth="1" hseparatortype="BY_CLASS">
+            <cl:rows length="25" unit="PIXEL" autoSizing="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:rows length="25" unit="PIXEL" autoSizing="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:rows length="25" unit="PIXEL" autoSizing="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="140" unit="PIXEL" autoSizing="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="1" unit="FRACTION"/>
+            <cl:columns length="140" unit="PIXEL" autoSizing="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="1" unit="FRACTION"/>
+          </cl:formlayout>
+        </cl:group>
+        <cl:formlayout std:sid="f-layout-545cddf2" scrollable="false" hspace="10px" vspace="8px" top-margin="4px" right-margin="5px" bottom-margin="4px" left-margin="5px">
+          <cl:rows length="3" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:rows length="99" unit="PIXEL" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="2" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="1" unit="FRACTION"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:udc std:sid="ud-control-ee8641fd" id="cmnsinglefileuploadweb2" visible="false" type="udc.cmn.cmnSingleFileUploadWeb">
+        <cl:listener std:sid="listener-0617c622" name="file-change" handler="onCmnsinglefileupload2FileChange"/>
+        <cl:relativebind property="atfino" category="PROPERTY" columnname="ATFINO"/>
+        <cl:relativebind property="atcmflClNm" category="PROPERTY" columnname="MNG_SN"/>
+        <cl:datarowcontext datacontrolid="dsList2"/>
+        <cl:formdata std:sid="f-data-ca983e1f" row="1" col="0"/>
+      </cl:udc>
+      <cl:udc std:sid="ud-control-3985b2c0" id="cmnsinglefileuploadweb3" visible="false" type="udc.cmn.cmnSingleFileUploadWeb">
+        <cl:listener std:sid="listener-9a01945c" name="file-change" handler="onCmnsinglefileupload3FileChange"/>
+        <cl:relativebind property="atcmflClNm" category="PROPERTY" columnname="MNG_SN"/>
+        <cl:relativebind property="atfino" category="PROPERTY" columnname="ATFINO"/>
+        <cl:datarowcontext datacontrolid="dsList2" rowindex="1"/>
+        <cl:formdata std:sid="f-data-440d0e36" row="2" col="0"/>
+      </cl:udc>
+      <cl:udc std:sid="ud-control-f1de9571" id="cmnsinglefileuploadweb4" visible="false" type="udc.cmn.cmnSingleFileUploadWeb">
+        <cl:listener std:sid="listener-7a0e131f" name="file-change" handler="onCmnsinglefileupload4FileChange"/>
+        <cl:relativebind property="atcmflClNm" category="PROPERTY" columnname="MNG_SN"/>
+        <cl:relativebind property="atfino" category="PROPERTY" columnname="ATFINO"/>
+        <cl:datarowcontext datacontrolid="dsList2" rowindex="2"/>
+        <cl:formdata std:sid="f-data-78cb72f7" row="3" col="0"/>
+      </cl:udc>
+      <cl:formlayout std:sid="f-layout-28be6640" scrollable="false" hspace="5px" vspace="5px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px">
+        <cl:rows length="1" unit="FRACTION"/>
+        <cl:rows length="25" unit="PIXEL" hidden="true"/>
+        <cl:rows length="25" unit="PIXEL" hidden="true"/>
+        <cl:rows length="25" unit="PIXEL" hidden="true"/>
+        <cl:columns length="1" unit="FRACTION"/>
+      </cl:formlayout>
+    </cl:group>
+    <cl:group std:sid="group-378a4c36" id="grpFltBtns" class="floating-form-box pop-innr">
+      <cl:verticaldata std:sid="v-data-1ad4620f" width="900px" height="48px" autosize="none"/>
+      <cl:group std:sid="group-69438e5b" id="grpBtns">
+        <cl:verticaldata std:sid="v-data-efd93eb2" width="860px" height="28px" autosize="none"/>
+        <cl:button std:sid="button-782fb939" id="btnSave" class="btn-primary" value="저장">
+          <cl:listener std:sid="listener-5b6f8654" name="click" handler="onBtnSaveClick"/>
+          <cl:flowlayoutdata std:sid="f-data-bd0108e7" width="70px" height="100%" autosize="none"/>
+        </cl:button>
+        <cl:button std:sid="button-52da784a" id="btnDelete" value="삭제">
+          <cl:listener std:sid="listener-ab46ed3f" name="click" handler="onBtnDeleteClick"/>
+          <cl:flowlayoutdata std:sid="f-data-073d3df0" width="70px" height="28px" autosize="none"/>
+        </cl:button>
+        <cl:button std:sid="button-380c4638" id="btnClose" value="닫기">
+          <cl:listener std:sid="listener-60da899f" name="click" handler="onBtnCloseClick"/>
+          <cl:flowlayoutdata std:sid="f-data-bdc1049a" width="70px" height="100%" autosize="none"/>
+        </cl:button>
+        <cl:flowlayout std:sid="f-layout-294af12a" scrollable="false" vspacing="0" halign="right" valign="middle"/>
+      </cl:group>
+      <cl:verticallayout std:sid="v-layout-a3c1a75d" scrollable="false" leftmargin="20" rightmargin="20" topmargin="10" bottommargin="10"/>
+    </cl:group>
+    <cl:verticallayout std:sid="v-layout-fa1c0ee0" spacing="20" leftmargin="20" rightmargin="20" topmargin="15" bottommargin="10"/>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

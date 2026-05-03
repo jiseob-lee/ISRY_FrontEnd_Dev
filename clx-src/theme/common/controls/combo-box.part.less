@@ -1,0 +1,178 @@
+@import "../custom-settings.part.less";
+
+/* 콤보 박스 루트 */
+.cl-combobox {
+	font: @font-base;
+	background-color: @component-background-color;
+	border: @component-border-base;
+	border-radius: @component-border-radius-0;
+	color: @component-text-color;
+	transition: @transition-base;
+	
+	/*선택된 아이템의 아이콘*/
+	.cl-icon {
+	}
+	
+	.cl-text {
+		padding: @input-padding-0 @input-padding-x;
+		
+		&.cl-placeholder {
+			color: @input-placeholder-text-color !important;
+		}
+		
+		/* preventInput속성일때 스타일*/
+		&.cl-preventinput {
+		}
+	}
+	
+	/* 콤보 박스 펼침 버튼 */
+	.cl-combobox-button {
+		background-image: url("../images/controls/combobox/comboArrow.svg");
+		background-size: 20px 20px;
+		background-position: right center;
+		padding-left: 4px;
+		//width: 15px;
+	}
+	
+	/* 포커스 상태 */
+	&.cl-focus {
+		border-color: @input-focus-border-color;
+	}
+	
+	/* 콤보박스 readOnly 상태*/
+	&.cl-readonly {
+		&:not(.non-readonly) {
+			border: none;			
+			background-color: @transparent;
+			color: @input-text-color;
+			text-align: left;			
+		}
+		
+		/* 콤보 박스 펼침 버튼 */
+		.cl-combobox-button {			
+			background-image: none;
+			width: 0px;
+		}
+	}
+	
+	/* 콤보 박스 disabled 상태 */
+	&.cl-disabled {
+		border-color: @component-disabled-border-color;
+		background-color: @component-disabled-background-color;
+		color: @component-disabled-text-color;
+		
+		.cl-combobox-button {
+			background-image: url("../images/controls/combobox/comboArrow.svg");
+		}
+	}
+}
+
+/* 콤보 박스 리스트 박스 */
+.cl-combobox-list {
+	font: @font-base;
+	//font-weight: @font-weight-regular;
+	border: 1px solid @primary;
+	color: @list-text-color;
+	background-color: @component-background-color;
+	
+	/*리스트박스의 쉐도우*/
+	&.cl-popup {
+		box-shadow: @list-box-shadow;
+	}
+	
+	/* 콤보박스 위에 표시될때 상태 */
+	&.cl-top {
+		margin-bottom: -1px;
+		
+		&.cl-popup {
+			box-shadow: @list-inverted-box-shadow !important;
+		}
+	}
+	
+	/* 콤보박스 아래에 표시될때 상태 */
+	&.cl-bottom {
+		margin-top: -1px;
+	}
+	
+	/* 리스박스의 최대 높이*/
+	.cl-viewport {
+		//max-height:150px;
+	}
+	
+	/* 콤보 박스 리스트 아이템 */
+	.cl-combobox-item {
+		min-height: @list-item-height;
+		padding: 3px 5px;
+		
+		/* 콤보 박스 리스트 아이템 체크박스 */
+		.cl-checkbox {
+			border: @component-border-base;		
+			background-image: none;
+			background-color: @component-background-color;
+			width: 16px;
+			height: 16px;
+			transition: @transition-base;
+			
+			&.cl-checked {
+				border-color: @component-icon-background-color;				
+				background-image: url("../images/controls/checkbox/icon-checkbox-custom.png");
+				background-repeat: no-repeat;
+				background-position: center 3px;
+				background-color: @component-background-color;
+				background-size: 10px;
+			}
+		}
+		
+		/* 콤보 박스 리스트 아이템 아이콘 */
+		.cl-icon {
+		}
+		
+		/* 콤보 박스 리스트 아이템 텍스트 */
+		.cl-text {
+			padding : 0px 3px;
+		}
+		
+		/* 콤보 박스 리스트 아이템 - 선택 됨 */
+		&.cl-selected {
+			background-color: @list-item-selected-background-color;
+			color: @list-item-selected-text-color;
+		}
+		
+		/* disabled 상태 콤보 박스 리스트 아이템 */
+		&.cl-disabled {
+			color: @list-item-disabled-text-color;
+			
+			/* disabled 상태에서 선택된 콤보 박스 리스트 아이템 */
+			&.cl-selected {
+				background-color: @list-item-disabled-selected-background-color;
+				color: @list-item-disabled-selected-text-color;
+			}
+		}
+		
+		&:not(.cl-disabled) {
+			/* 콤보 박스 리스트 아이템 - 호버 */
+			&:not(.cl-selected):hover,
+			&:not(.cl-selected).cl-hover {
+				background-color: @list-item-hover-background-color;
+				color: @list-item-hover-text-color;
+			}
+		}
+	}
+	
+	/*체크박스 다중선택 리스트박스 스타일*/
+	&.cl-multi-select {
+		.cl-combobox-item {
+			&:not(.cl-disabled) {
+				&.cl-selected:hover {
+					background-color: @list-item-hover-background-color;
+					color: @list-item-hover-text-color;
+				}
+				
+				&.cl-hover.cl-selected {
+					background-color: @list-item-selected-background-color;
+					color: @list-item-selected-text-color;
+				}
+			}
+		}
+	}
+}

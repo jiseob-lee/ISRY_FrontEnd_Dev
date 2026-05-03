@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-5bd21a28" version="1.0.3556">
+  <head std:sid="head-6e537d0e">
+    <screen std:sid="screen-120c2d0b" id="default" name="default" minwidth="1280px" width="1280px" height="602px"/>
+    <screen std:sid="screen-c2f00315" id="tablet" name="tablet" minwidth="700px" maxwidth="1279px" width="700px" height="667px"/>
+    <screen std:sid="screen-d44c8870" id="mobile" name="mobile" maxwidth="699px" width="350px" height="525px"/>
+    <cl:model std:sid="model-50878a02">
+      <cl:dataset std:sid="d-set-c75f26b1" id="dsCodeValueUnitSystem">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-960ef5b5" name="CMMNS_CD_ID"/>
+          <cl:datacolumn std:sid="d-column-69ac1c8b" name="CMMNS_CD_VALUE"/>
+          <cl:datacolumn std:sid="d-column-142be45e" name="UNT_TASKWK_SE_CD"/>
+          <cl:datacolumn std:sid="d-column-36d59252" name="UNIT_SYSTEM_NAME"/>
+          <cl:datacolumn std:sid="d-column-c7f9efd9" name="FRST_RGTR_ID"/>
+          <cl:datacolumn std:sid="d-column-6df05b7e" name="FRST_REG_DT"/>
+          <cl:datacolumn std:sid="d-column-c070aa14" name="LAST_MDFR_ID"/>
+          <cl:datacolumn std:sid="d-column-e641b5c8" name="LAST_MDFCN_DT"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:dataset std:sid="d-set-a6348f3e" id="dsUnitSystemList">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-77316ae2" name="CMMNS_CD_ID"/>
+          <cl:datacolumn std:sid="d-column-d6b702a4" name="CMMNS_CD_VALUE"/>
+          <cl:datacolumn std:sid="d-column-35a8e346" name="CMMNS_CD_VALUE_NM"/>
+          <cl:datacolumn std:sid="d-column-1ee1ad9a" name="ADDTNG_MNG_VALUE1"/>
+          <cl:datacolumn std:sid="d-column-aa603cf9" name="ADDTNG_MNG_VALUE2"/>
+          <cl:datacolumn std:sid="d-column-85ea3164" name="ADDTNG_MNG_VALUE3"/>
+          <cl:datacolumn std:sid="d-column-1e327857" name="ADDTNG_MNG_VALUE4"/>
+          <cl:datacolumn std:sid="d-column-fce37d60" name="ADDTNG_MNG_VALUE5"/>
+          <cl:datacolumn std:sid="d-column-53052fb1" name="USE_YN"/>
+          <cl:datacolumn std:sid="d-column-bde7acb2" name="SRTNG_SQNCE"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:datamap comment="코드 정보" std:sid="d-map-e26845ed" id="dmCodeInfo">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-b8cae696" name="CODE_ID" datatype="string"/>
+          <cl:datacolumn std:sid="d-column-37a0d997" name="CODE_NAME"/>
+          <cl:datacolumn std:sid="d-column-61b5c6b9" name="CODE_LABEL"/>
+          <cl:datacolumn std:sid="d-column-f7e8be28" name="CODE_VALUE"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:submission std:sid="submission-4b5917ae" id="subCodeValueUnitSystem" action="/isry/itgcm/sysmgmt/cmmncode/selectCodeValueUnitSystem.do">
+        <cl:requestdata dataid="dmCodeInfo"/>
+        <cl:responsedata dataid="dsCodeValueUnitSystem"/>
+        <cl:responsedata dataid="dsUnitSystemList"/>
+      </cl:submission>
+      <cl:submission std:sid="submission-7bb5de8d" id="subSaveCodeValueUnitSystem" action="/isry/itgcm/sysmgmt/cmmncode/saveCodeValueUnitSystem.do">
+        <cl:requestdata dataid="dsCodeValueUnitSystem" payload="all"/>
+        <cl:requestdata dataid="dmCodeInfo"/>
+      </cl:submission>
+    </cl:model>
+    <cl:appspec title="공통코드값 시스템 관리"/>
+  </head>
+  <body std:sid="body-bd944764">
+    <cl:listener std:sid="listener-5e6c1a94" name="load" handler="onBodyLoad"/>
+    <cl:output std:sid="output-8d4b205b" id="opt1" class="label" value="공통코드 값 단위 시스템">
+      <cl:xylayoutdata std:sid="xyl-data-c6aeff67" top="20px" left="20px" width="172px" height="28px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+    </cl:output>
+    <cl:combobox std:sid="c-box-fdbb2caf" id="cmb1" maxvisibleitems="6">
+      <cl:xylayoutdata std:sid="xyl-data-733d6181" top="220px" left="85px" width="252px" height="28px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+      <cl:itemset datasetid="dsUnitSystemList" label="CMMNS_CD_VALUE_NM" value="CMMNS_CD_VALUE"/>
+    </cl:combobox>
+    <cl:button std:sid="button-562a6b1c" id="btn1" style="font-size:10pt;" value="추가">
+      <cl:listener std:sid="listener-c7db8f42" name="click" handler="onBtn1Click"/>
+      <cl:xylayoutdata std:sid="xyl-data-503e6345" top="220px" left="347px" width="70px" height="28px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+    </cl:button>
+    <cl:grid std:sid="grid-faeaadf3" id="grd1" datasetid="dsCodeValueUnitSystem" resizablecolumns="all">
+      <cl:xylayoutdata std:sid="xyl-data-d583d0eb" top="258px" left="20px" width="400px" height="270px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+      <cl:gridcolumn std:sid="g-column-5043d46e" width="50px"/>
+      <cl:gridcolumn std:sid="g-column-572b8ba2" visible="false"/>
+      <cl:gridcolumn std:sid="g-column-77d06b90" width="213px"/>
+      <cl:gridcolumn std:sid="g-column-ce259afb" width="67px"/>
+      <cl:gridheader std:sid="gh-band-acf86094">
+        <cl:gridrow std:sid="g-row-1c5aed73" height="26px"/>
+        <cl:gridcell std:sid="gh-cell-1633e0f6" rowindex="0" colindex="0" style="font-size:10pt;" sortable="false" filterable="false" text="no."/>
+        <cl:gridcell std:sid="gh-cell-5dd1939c" rowindex="0" colindex="1" style="font-size:10pt;" targetcolumnname="UNT_TASKWK_SE_CD" sortable="false" filterable="false" text="UNT_TASKWK_SE_CD"/>
+        <cl:gridcell std:sid="gh-cell-b1627f22" rowindex="0" colindex="2" style="font-size:10pt;" targetcolumnname="UNIT_SYSTEM_NAME" sortable="false" filterable="false" text="시스템"/>
+        <cl:gridcell std:sid="gh-cell-7c4b1b7b" rowindex="0" colindex="3" style="font-size:10pt;" targetcolumnname="DEL" sortable="false" filterable="false" text="DEL"/>
+      </cl:gridheader>
+      <cl:griddetail std:sid="gd-band-60587182">
+        <cl:gridrow std:sid="g-row-ddd795ce" height="26px"/>
+        <cl:gridcell std:sid="gd-cell-06f8210a" rowindex="0" colindex="0" style="font-size:10pt;" columntype="rowindex"/>
+        <cl:gridcell std:sid="gd-cell-33e1ca16" rowindex="0" colindex="1" style="font-size:10pt;" columnname="UNT_TASKWK_SE_CD"/>
+        <cl:gridcell std:sid="gd-cell-0e7a05a4" rowindex="0" colindex="2" style="font-size:10pt;" columnname="UNIT_SYSTEM_NAME"/>
+        <cl:gridcell std:sid="gd-cell-54b4be4c" rowindex="0" colindex="3" style="font-size:10pt;">
+          <cl:button std:sid="button-6e8e86c2" id="btn3" style="font-size:10pt;" value="삭제">
+            <cl:listener std:sid="listener-2c809dd0" name="click" handler="onBtn3Click"/>
+            <cl:celldata std:sid="c-data-bed8b2cd"/>
+          </cl:button>
+        </cl:gridcell>
+      </cl:griddetail>
+    </cl:grid>
+    <cl:output std:sid="output-c39a1049" id="opt4" style="font-size:10pt;" class="label" value="시스템">
+      <cl:xylayoutdata std:sid="xyl-data-3a208a39" top="220px" left="20px" width="55px" height="28px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+    </cl:output>
+    <cl:group std:sid="group-0fcec3c0" id="grp2">
+      <cl:xylayoutdata std:sid="xyl-data-7f93d9e9" top="58px" left="20px" width="400px" height="140px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+      <cl:output std:sid="output-7ab41db3" id="opt2" style="font-size:10pt;" class="label" value="공통 코드 ID :">
+        <cl:formdata std:sid="f-data-23c5b180" row="0" col="0"/>
+      </cl:output>
+      <cl:output std:sid="output-d2d458c8" id="opt5" style="font-size:10pt;" class="label" value="공통 코드명 :">
+        <cl:formdata std:sid="f-data-ff22de06" row="1" col="0"/>
+      </cl:output>
+      <cl:inputbox std:sid="i-box-e24d6528" id="ipb1" readonly="true">
+        <cl:datamapbind property="value" category="PROPERTY" datacontrolid="dmCodeInfo" columnname="CODE_ID"/>
+        <cl:datamapbind property="tooltip" category="PROPERTY" datacontrolid="dmCodeInfo" columnname="CODE_ID"/>
+        <cl:formdata std:sid="f-data-a92efdc7" row="0" col="1"/>
+      </cl:inputbox>
+      <cl:inputbox std:sid="i-box-79594293" id="ipb3" readonly="true">
+        <cl:datamapbind property="value" category="PROPERTY" datacontrolid="dmCodeInfo" columnname="CODE_NAME"/>
+        <cl:datamapbind property="tooltip" category="PROPERTY" datacontrolid="dmCodeInfo" columnname="CODE_NAME"/>
+        <cl:formdata std:sid="f-data-17395281" row="1" col="1"/>
+      </cl:inputbox>
+      <cl:output std:sid="output-f1eae413" id="opt3" style="font-size:10pt;" class="label" value="코드 레이블 :">
+        <cl:formdata std:sid="f-data-ff0b66cf" row="2" col="0"/>
+      </cl:output>
+      <cl:output std:sid="output-45a42444" id="opt6" style="font-size:10pt;" class="label" value="코드 값 :">
+        <cl:formdata std:sid="f-data-57125ff7" row="3" col="0"/>
+      </cl:output>
+      <cl:inputbox std:sid="i-box-78cfa542" id="ipb2" readonly="true">
+        <cl:datamapbind property="value" category="PROPERTY" datacontrolid="dmCodeInfo" columnname="CODE_LABEL"/>
+        <cl:datamapbind property="tooltip" category="PROPERTY" datacontrolid="dmCodeInfo" columnname="CODE_LABEL"/>
+        <cl:formdata std:sid="f-data-e6a19c63" row="2" col="1"/>
+      </cl:inputbox>
+      <cl:inputbox std:sid="i-box-7d730872" id="ipb4" readonly="true">
+        <cl:datamapbind property="value" category="PROPERTY" datacontrolid="dmCodeInfo" columnname="CODE_VALUE"/>
+        <cl:datamapbind property="tooltip" category="PROPERTY" datacontrolid="dmCodeInfo" columnname="CODE_VALUE"/>
+        <cl:formdata std:sid="f-data-b7682f08" row="3" col="1"/>
+      </cl:inputbox>
+      <cl:formlayout std:sid="f-layout-b770dd6a" scrollable="false" hspace="0px" vspace="10px" top-margin="5px" right-margin="5px" bottom-margin="5px" left-margin="5px">
+        <cl:rows length="25" unit="PIXEL"/>
+        <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        <cl:columns length="94" unit="PIXEL" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        <cl:columns length="1" unit="FRACTION"/>
+      </cl:formlayout>
+    </cl:group>
+    <cl:group std:sid="group-7c182a93" id="grpBtns">
+      <cl:xylayoutdata std:sid="xyl-data-7e99be22" top="538px" left="20px" width="400px" height="28px" horizontalAnchor="LEFT" verticalAnchor="TOP"/>
+      <cl:button std:sid="button-c405de08" id="btn2" style="font-size:10pt;" class="btn-primary" value="저장">
+        <cl:listener std:sid="listener-fe197aa7" name="click" handler="onBtn2Click"/>
+        <cl:flowlayoutdata std:sid="f-data-1d0c34e3" width="70px" height="28px" autosize="none"/>
+      </cl:button>
+      <cl:button std:sid="button-e6bed1ef" id="btn4" style="font-size:10pt;" value="닫기">
+        <cl:listener std:sid="listener-38c69c30" name="click" handler="onBtn4Click"/>
+        <cl:flowlayoutdata std:sid="f-data-8c300db2" width="70px" height="28px" autosize="none"/>
+      </cl:button>
+      <cl:flowlayout std:sid="f-layout-16997727" scrollable="false" halign="right"/>
+    </cl:group>
+    <cl:xylayout std:sid="xylayout-16654972"/>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

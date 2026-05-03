@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-36df8d65" version="1.0.3334">
+  <head std:sid="head-6f7da6ff">
+    <std:metadata>
+      <std:property key="template-file" value="templates/일반/확장/그리드/02_그리드_수정삭제 + 버튼 그룹.clx"/>
+    </std:metadata>
+    <screen std:sid="screen-6aaced39" id="default" name="default" minwidth="1280px" width="1280px" height="622px" customHeight="600" customWidth="800"/>
+    <screen std:sid="screen-793fc499" id="tablet" name="tablet" minwidth="700px" maxwidth="1279px" width="700px" height="667px"/>
+    <screen std:sid="screen-37ef75f7" id="mobile" name="mobile" maxwidth="699px" width="350px" height="525px" customHeight="600" customWidth="800"/>
+    <cl:model std:sid="model-87e54bdf">
+      <cl:dataset std:sid="d-set-3beefc06" id="dsList">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-044dbd20" name="IP_NO" datatype="string"/>
+          <cl:datacolumn std:sid="d-column-87d40aed" name="IP1"/>
+          <cl:datacolumn std:sid="d-column-9e3ce91b" name="IP2"/>
+          <cl:datacolumn std:sid="d-column-29c8824a" name="IP3"/>
+          <cl:datacolumn std:sid="d-column-b2dd4fe9" name="IP4"/>
+          <cl:datacolumn std:sid="d-column-eff15c0e" name="USE_YN"/>
+          <cl:datacolumn std:sid="d-column-03e4dca6" name="RM_DTL_CN"/>
+          <cl:datacolumn std:sid="d-column-09a4f9c0" name="DOT"/>
+          <cl:datacolumn std:sid="d-column-3eda37b7" name="IP_STR" datatype="expression" expression="IP1 + &quot;.&quot; + IP2 + &quot;.&quot; + IP3 + &quot;.&quot; + IP4"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:dataset std:sid="d-set-f31219a6" id="dsUseYN">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-25e58602" name="CMMNS_CD_ID"/>
+          <cl:datacolumn std:sid="d-column-b7877bf2" name="CMMNS_CD_VALUE"/>
+          <cl:datacolumn std:sid="d-column-09333ccb" name="CMMNS_CD_VALUE_NM"/>
+          <cl:datacolumn std:sid="d-column-b19c7bc5" name="ADDTNG_MNG_VALUE1"/>
+          <cl:datacolumn std:sid="d-column-dba0aa88" name="ADDTNG_MNG_VALUE2"/>
+          <cl:datacolumn std:sid="d-column-0f9d5a02" name="ADDTNG_MNG_VALUE3"/>
+          <cl:datacolumn std:sid="d-column-81fe647f" name="ADDTNG_MNG_VALUE4"/>
+          <cl:datacolumn std:sid="d-column-d2397721" name="ADDTNG_MNG_VALUE5"/>
+          <cl:datacolumn std:sid="d-column-34a79741" name="USE_YN"/>
+          <cl:datacolumn std:sid="d-column-7e5d8c19" name="SRTNG_SQNCE"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:datamap std:sid="d-map-b4343b6b" id="dmSearch"/>
+      <cl:submission std:sid="submission-dbc0b0ac" id="subOnload" action="/isry/itgcm/sysmgmt/systemenv/onloadAdminIp.do">
+        <cl:responsedata dataid="dsList"/>
+        <cl:responsedata dataid="dsUseYN"/>
+      </cl:submission>
+      <cl:submission std:sid="submission-1f51737d" id="subList" action="/isry/itgcm/sysmgmt/systemenv/selectAdminIp.do">
+        <cl:responsedata dataid="dsList"/>
+      </cl:submission>
+      <cl:submission std:sid="submission-cd95c33d" id="subSave" action="/isry/itgcm/sysmgmt/systemenv/saveAdminIp.do">
+        <cl:requestdata dataid="dsList" payload="all"/>
+      </cl:submission>
+    </cl:model>
+    <cl:appspec dev-comment="1. 영역 아이디 고정적용&#xD;&#xA;  1) 조회 그룹(버티컬 레이아웃) : grpSearch&#xD;&#xA;    - 조회버튼 그룹 : grpSearchBtn&#xD;&#xA;    - 초기화 버튼 : btnReset&#xD;&#xA;    - 조회버튼 : btnSearch&#xD;&#xA; &#xD;&#xA;  2) 컨텐츠 그룹(폼 레이아웃) : grpData&#xD;&#xA;" title="관리자 IP 설정"/>
+  </head>
+  <body std:sid="body-0da808ad">
+    <cl:listener std:sid="listener-3f1e8597" name="load" handler="onBodyLoad"/>
+    <cl:udc std:sid="ud-control-8b09f4bc" id="appheader" type="udc.com.appHeader">
+      <cl:verticaldata std:sid="v-data-56107d50" width="500px" height="30px"/>
+    </cl:udc>
+    <cl:group std:sid="group-4ba19336" id="grpData">
+      <std:metadata>
+        <std:property key="template-uuid" value="295a8104-84b3-44f7-8d2b-923dfdb2d788"/>
+        <std:property key="template-rev" value="3"/>
+      </std:metadata>
+      <cl:verticaldata std:sid="v-data-1fe60b06" width="1320px" height="456px" autosize="none"/>
+      <cl:group std:sid="group-9c3f4ec1" id="grp1">
+        <cl:formdata std:sid="f-data-fb9e30ff" height="40" row="0" col="0"/>
+        <cl:output std:sid="output-0b545fcc" id="opt1" class="info-contents" value="IP 에 끝부분부터 3단계까지 순차적으로 '*' 입력이 가능합니다. 예) 10.33.2.*, 10.33.*.*, 10.*.*.*">
+          <cl:formdata std:sid="f-data-33cc99c5" row="0" col="1"/>
+        </cl:output>
+        <cl:output std:sid="output-89b73f40" id="opt2" class="info-title" value="IP 세팅 사항">
+          <cl:formdata std:sid="f-data-7dbd8b8c" row="0" col="0"/>
+        </cl:output>
+        <cl:formlayout std:sid="f-layout-4ab387eb" scrollable="false" hspace="10px" vspace="10px" top-margin="5px" right-margin="5px" bottom-margin="5px" left-margin="5px">
+          <cl:rows length="30" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="100" unit="PIXEL"/>
+          <cl:columns length="1" unit="FRACTION"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:group std:sid="group-f6492ca1" id="grpList">
+        <std:metadata>
+          <std:property key="template-uuid" value="66050a59-7409-46a9-bddf-86d6f4c88887"/>
+          <std:property key="template-rev" value="3"/>
+        </std:metadata>
+        <cl:formdata std:sid="f-data-7013c532" row="1" col="0"/>
+        <cl:group std:sid="group-c6c3eef9" id="grpTitle">
+          <cl:formdata std:sid="f-data-787655a2" row="0" col="0"/>
+          <cl:udc std:sid="ud-control-24810974" id="comtitle3" type="udc.com.comTitle">
+            <cl:formdata std:sid="f-data-897f0967" row="0" col="0"/>
+            <cl:property name="ctrl" value="grdList" type="control"/>
+            <cl:property name="exportExcelTitle" value="관리자 IP 목록" type="string"/>
+          </cl:udc>
+          <cl:udc std:sid="ud-control-300269f3" id="comBtnGrid1" type="udc.com.comBtnGrid">
+            <cl:listener std:sid="listener-434e2125" name="insert" handler="onComBtnGrid1Insert2"/>
+            <cl:listener std:sid="listener-bad3db06" name="save" handler="onComBtnGrid1Save"/>
+            <cl:listener std:sid="listener-c94a0da2" name="delete" handler="onComBtnGrid1Delete"/>
+            <cl:listener std:sid="listener-779f05f3" name="restore" handler="onComBtnGrid1Restore"/>
+            <cl:formdata std:sid="f-data-acf75224" row="0" col="1"/>
+          </cl:udc>
+          <cl:formlayout std:sid="f-layout-64c2daa0" scrollable="false">
+            <cl:rows length="1" unit="FRACTION"/>
+            <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="225" unit="PIXEL" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0" syncminlength="false"/>
+          </cl:formlayout>
+        </cl:group>
+        <cl:grid std:sid="grid-f8e6015c" id="grdList" fieldLabel="관리자 IP" datasetid="dsList" resizablecolumns="all">
+          <cl:formdata std:sid="f-data-a0678eea" row="1" col="0"/>
+          <cl:gridcolumn std:sid="g-column-20f3f031" width="199px"/>
+          <cl:gridcolumn std:sid="g-column-df13ebb0" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-539f7b48" width="72px"/>
+          <cl:gridcolumn std:sid="g-column-5114408e" width="19px"/>
+          <cl:gridcolumn std:sid="g-column-f0858fc2" width="75px"/>
+          <cl:gridcolumn std:sid="g-column-fe8d44f2" width="18px"/>
+          <cl:gridcolumn std:sid="g-column-d38fe4ea" width="76px"/>
+          <cl:gridcolumn std:sid="g-column-da2c47ba" width="17px"/>
+          <cl:gridcolumn std:sid="g-column-fa3e6e50" width="78px"/>
+          <cl:gridcolumn std:sid="g-column-bc055d41" width="45px"/>
+          <cl:gridcolumn std:sid="g-column-6a17d737" width="92px"/>
+          <cl:gridcolumn std:sid="g-column-c2f108c1" width="343px"/>
+          <cl:gridcolumn std:sid="g-column-67cec674" width="204px"/>
+          <cl:gridheader std:sid="gh-band-2151f877">
+            <cl:gridrow std:sid="g-row-4e298ad8" height="32px"/>
+            <cl:gridcell std:sid="gh-cell-1a145460" rowindex="0" colindex="2" targetcolumnname="IP1" text="IP1"/>
+            <cl:gridcell std:sid="gh-cell-f03c9067" rowindex="0" colindex="4" targetcolumnname="IP2" text="IP2"/>
+            <cl:gridcell std:sid="gh-cell-ffb5f527" rowindex="0" colindex="6" targetcolumnname="IP3" text="IP3"/>
+            <cl:gridcell std:sid="gh-cell-b3111689" rowindex="0" colindex="8" style="padding-bottom:0px; padding-right:0px;" targetcolumnname="IP4" text="IP4"/>
+            <cl:gridcell std:sid="gh-cell-9bcfe581" rowindex="0" colindex="12" text=""/>
+            <cl:gridcell std:sid="gh-cell-5d0913ef" rowindex="0" colindex="1" text="번호"/>
+            <cl:gridcell std:sid="gh-cell-9592d52f" rowindex="0" colindex="0"/>
+            <cl:gridcell std:sid="gh-cell-0e483113" rowindex="0" colindex="3" targetcolumnname="DOT"/>
+            <cl:gridcell std:sid="gh-cell-3e7d9509" rowindex="0" colindex="5" targetcolumnname="DOT"/>
+            <cl:gridcell std:sid="gh-cell-fd6cf38c" rowindex="0" colindex="7" targetcolumnname="DOT"/>
+            <cl:gridcell std:sid="gh-cell-f90178c2" rowindex="0" colindex="9" targetcolumnname="DOT"/>
+            <cl:gridcell std:sid="gh-cell-e98ffd61" rowindex="0" colindex="10" text="사용 여부"/>
+            <cl:gridcell std:sid="gh-cell-13942cbb" rowindex="0" colindex="11" text="비고"/>
+          </cl:gridheader>
+          <cl:griddetail std:sid="gd-band-e984c3e1">
+            <cl:gridrow std:sid="g-row-6e34206d" height="32px"/>
+            <cl:gridcell std:sid="gd-cell-ed6dc02f" rowindex="0" colindex="2" columnname="IP1">
+              <cl:inputbox std:sid="i-box-6373d9fa" id="ipb3" style="text-align:center;" maxlength="3" inputfilter="[0-9]">
+                <cl:listener std:sid="listener-87a6c594" name="value-change" handler="onIpb3ValueChange"/>
+                <cl:celldata std:sid="c-data-913d296a"/>
+              </cl:inputbox>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-90e1b5d7" rowindex="0" colindex="4" columnname="IP2">
+              <cl:inputbox std:sid="i-box-2eae7956" id="ipb4" style="text-align:center;" maxlength="3" inputfilter="[0-9\*]">
+                <cl:listener std:sid="listener-ae276ee7" name="value-change" handler="onIpb4ValueChange"/>
+                <cl:celldata std:sid="c-data-1a1ef2b8"/>
+              </cl:inputbox>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-0623be52" rowindex="0" colindex="6" columnname="IP3">
+              <cl:inputbox std:sid="i-box-cf0c286a" id="ipb5" style="text-align:center;" maxlength="3" inputfilter="[0-9\*]">
+                <cl:listener std:sid="listener-8246700b" name="value-change" handler="onIpb5ValueChange"/>
+                <cl:celldata std:sid="c-data-b4b46c2b"/>
+              </cl:inputbox>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-58227d90" rowindex="0" colindex="8" columnname="IP4">
+              <cl:inputbox std:sid="i-box-fad4b06a" id="ipb6" style="text-align:center;" maxlength="3" inputfilter="[0-9\*]">
+                <cl:listener std:sid="listener-1b51b706" name="value-change" handler="onIpb6ValueChange"/>
+                <cl:celldata std:sid="c-data-8b423084"/>
+              </cl:inputbox>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-6223e615" rowindex="0" colindex="12"/>
+            <cl:gridcell std:sid="gd-cell-8234bcb1" rowindex="0" colindex="1" columntype="rowindex"/>
+            <cl:gridcell std:sid="gd-cell-e8c70562" rowindex="0" colindex="0"/>
+            <cl:gridcell std:sid="gd-cell-9db89d55" rowindex="0" colindex="3" style="font-weight:bold; text-align:center;" columnname="DOT"/>
+            <cl:gridcell std:sid="gd-cell-c1cd7d05" rowindex="0" colindex="5" style="font-weight:bold; text-align:center;" columntype="normal" columnname="DOT" suppressible="false" suppressref="-1" keepmerged="false"/>
+            <cl:gridcell std:sid="gd-cell-7b2ee5e5" rowindex="0" colindex="7" style="font-weight:bold; text-align:center;" columntype="normal" columnname="DOT" suppressible="false" suppressref="-1" keepmerged="false"/>
+            <cl:gridcell std:sid="gd-cell-a7c57ad8" rowindex="0" colindex="9" style="font-weight:bold; text-align:center;" columntype="normal" suppressible="false" suppressref="-1" keepmerged="false"/>
+            <cl:gridcell std:sid="gd-cell-25f78d9a" rowindex="0" colindex="10" columnname="USE_YN">
+              <cl:combobox std:sid="c-box-ca8b86a3" id="cmb1">
+                <cl:celldata std:sid="c-data-9cd8db3e"/>
+                <cl:itemset datasetid="dsUseYN" label="CMMNS_CD_VALUE_NM" value="CMMNS_CD_VALUE"/>
+              </cl:combobox>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-6c0b134e" rowindex="0" colindex="11" columnname="RM_DTL_CN">
+              <cl:inputbox std:sid="i-box-e1b4ac45" id="ipb1" maxlength="3000">
+                <cl:celldata std:sid="c-data-855d2810"/>
+              </cl:inputbox>
+            </cl:gridcell>
+          </cl:griddetail>
+        </cl:grid>
+        <cl:formlayout std:sid="f-layout-3d8dd9b5" scrollable="false" hspace="5px" vspace="5px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px">
+          <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:rows length="1" unit="FRACTION"/>
+          <cl:columns length="1" unit="FRACTION"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:formlayout std:sid="f-layout-21aa8fbd" scrollable="false" hspace="10px" vspace="20px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px">
+        <cl:rows length="35" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        <cl:rows length="1" unit="FRACTION"/>
+        <cl:columns length="1" unit="FRACTION"/>
+      </cl:formlayout>
+    </cl:group>
+    <cl:verticallayout std:sid="v-layout-78d3fdc0" spacing="20" leftmargin="10" rightmargin="10" topmargin="20" bottommargin="10"/>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

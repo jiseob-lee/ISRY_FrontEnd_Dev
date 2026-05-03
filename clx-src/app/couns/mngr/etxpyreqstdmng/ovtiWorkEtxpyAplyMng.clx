@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-36df8d65" version="1.0.3334">
+  <head std:sid="head-6f7da6ff">
+    <screen std:sid="screen-6aaced39" id="default" name="default" minwidth="1280px" width="1280px" height="622px" customHeight="600" customWidth="800"/>
+    <screen std:sid="screen-793fc499" id="tablet" name="tablet" minwidth="700px" maxwidth="1279px" width="700px" height="667px"/>
+    <screen std:sid="screen-37ef75f7" id="mobile" name="mobile" maxwidth="699px" width="350px" height="525px" customHeight="600" customWidth="800"/>
+    <cl:model std:sid="model-87e54bdf">
+      <cl:dataset std:sid="d-set-3beefc06" id="dsList">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="근무자ID" std:sid="d-column-af420502" name="CONSTT_ID"/>
+          <cl:datacolumn comment="근무자" std:sid="d-column-279f5399" name="CONSTT_NM"/>
+          <cl:datacolumn comment="소속부서코드" std:sid="d-column-35109e83" name="DEPT_CD"/>
+          <cl:datacolumn comment="주야구분" std:sid="d-column-89562821" name="OVTIME_WORK_SHAPE_SE_CD"/>
+          <cl:datacolumn comment="총근무시간(분)" std:sid="d-column-a00aed6a" name="EXCESS_WORK_HR"/>
+          <cl:datacolumn comment="인정시간(분)" std:sid="d-column-215e887a" name="PENSN_RCGNTN_HR"/>
+          <cl:datacolumn comment="총금액" std:sid="d-column-848749b0" name="PENSN_SUM_AMT"/>
+          <cl:datacolumn comment="확인여부" std:sid="d-column-42624d04" name="APRV_YN"/>
+          <cl:datacolumn comment="총 건수" std:sid="d-column-17e735cb" name="TOTAL_COUNT"/>
+          <cl:datacolumn comment="주간총근무시간" std:sid="d-column-50abfd62" name="EXCESS_WORK_JU_SUM_HR"/>
+          <cl:datacolumn comment="야간총근무시간" std:sid="d-column-1871e33c" name="EXCESS_WORK_YA_SUM_HR"/>
+          <cl:datacolumn comment="주간총인정시간" std:sid="d-column-1f6894a0" name="PENSN_RCGNTN_JU_SUM_HR"/>
+          <cl:datacolumn comment="야간총인정시간" std:sid="d-column-31ab5391" name="PENSN_RCGNTN_YA_SUM_HR"/>
+          <cl:datacolumn comment="주간총금액" std:sid="d-column-67f0a880" name="PENSN_JU_SUM_AMT"/>
+          <cl:datacolumn comment="야간총금액" std:sid="d-column-f92fc70d" name="PENSN_YA_SUM_AMT"/>
+        </cl:datacolumnlist>
+        <cl:datarowlist/>
+      </cl:dataset>
+      <cl:dataset std:sid="d-set-742a891b" id="dsCommParam">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-ef714982" name="CMMNS_ID"/>
+          <cl:datacolumn std:sid="d-column-8d4323cd" name="DS_NAME"/>
+        </cl:datacolumnlist>
+        <cl:datarowlist>
+          <cl:datarow>
+            <cl:datavalue columnname="CMMNS_ID"><![CDATA[OVTIME_WORK_SHAPE_SE_CD]]></cl:datavalue>
+            <cl:datavalue columnname="DS_NAME"><![CDATA[dsOvtimeWorkCd]]></cl:datavalue>
+          </cl:datarow>
+        </cl:datarowlist>
+      </cl:dataset>
+      <cl:dataset std:sid="d-set-e6715dcf" id="dsOvtimeWorkCd">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-2625b115" name="CMMNS_CD_VALUE"/>
+          <cl:datacolumn std:sid="d-column-3b8979a5" name="CMMNS_CD_VALUE_NM"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:datamap std:sid="d-map-b4343b6b" id="dmSearch">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-0b178781" name="yyyyMm"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:datamap std:sid="d-map-3e8cde47" id="dmPage">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-33737c62" name="totalCount" defaultvalue="0"/>
+          <cl:datacolumn std:sid="d-column-92ee306f" name="pageRowCount" defaultvalue="20"/>
+          <cl:datacolumn std:sid="d-column-81aea681" name="pageNo" defaultvalue="1"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:submission std:sid="submission-dbc0b0ac" id="subOnload" action="/isry/itgcms/common/commcode/selectCommCdList.do">
+        <cl:requestdata dataid="dsCommParam" payload="all"/>
+        <cl:responsedata dataid="dsOvtimeWorkCd"/>
+      </cl:submission>
+      <cl:submission std:sid="submission-1f51737d" id="subList" action="/ovtiWorkEtxpyAplyMng/selectOvtiWorkEtxpyAplyMngList.do">
+        <cl:requestdata dataid="dmSearch"/>
+        <cl:requestdata dataid="dmPage"/>
+        <cl:responsedata dataid="dsList"/>
+        <cl:responsedata dataid="dmPage"/>
+      </cl:submission>
+    </cl:model>
+    <cl:appspec dev-comment="templates/일반/확장/그리드/01_그리드_단순조회.clx 템플릿 사용하여 작성 함.&#xA;1. 영역 아이디 고정적용&#xD;&#xA;  1) 조회 그룹(버티컬 레이아웃) : grpSearch&#xD;&#xA;    - 조회버튼 그룹 : grpSearchBtn&#xD;&#xA;    - 초기화 버튼 : btnReset&#xD;&#xA;    - 조회버튼 : btnSearch&#xD;&#xA; &#xD;&#xA;  2) 컨텐츠 그룹(폼 레이아웃) : grpData&#xD;&#xA;" title="시간외근무수당 신청서 관리"/>
+  </head>
+  <body std:sid="body-0da808ad">
+    <cl:listener std:sid="listener-17fd2778" name="load" handler="onBodyLoad"/>
+    <cl:udc std:sid="ud-control-8b09f4bc" id="appheader" fieldLabel="화면 타이틀" type="udc.com.appHeader">
+      <cl:verticaldata std:sid="v-data-56107d50" width="500px" height="30px"/>
+    </cl:udc>
+    <cl:group std:sid="group-388ec594" id="grpSearch" style="border-top-width:1px; border-bottom-color:#aaaaaa; border-bottom-width:1px; border-top-color:#aaaaaa; border-bottom-style:solid; border-top-style:solid;" class="search-box">
+      <std:metadata>
+        <std:property key="template-uuid" value="881e1042-5ab7-4f24-8dd0-4e24abae81ca"/>
+        <std:property key="template-rev" value="1"/>
+      </std:metadata>
+      <cl:verticaldata std:sid="v-data-decd91da" width="1380px" height="47px" autosize="none"/>
+      <cl:group std:sid="group-f16ff1fe" id="grp2">
+        <cl:formdata std:sid="f-data-24872c79" row="0" col="0"/>
+        <cl:group std:sid="group-9219e01e" id="grpCrtrYm">
+          <cl:formdata std:sid="f-data-f7a2db6b" row="0" col="0"/>
+          <cl:output std:sid="output-cea12bd8" id="optCrtrYm" class="label" value="조회일자">
+            <cl:formdata std:sid="f-data-c07507e9" row="0" col="0"/>
+          </cl:output>
+          <cl:dateinput std:sid="d-input-3866974f" id="dtiCrtrYm" fieldLabel="조회일자" calendartype="yearmonth" mask="YYYY-MM" format="YYYYMM">
+            <cl:datamapbind property="value" datacontrolid="dmSearch" columnname="yyyyMm"/>
+            <cl:formdata std:sid="f-data-c61e8c6f" row="0" col="1"/>
+          </cl:dateinput>
+          <cl:formlayout std:sid="f-layout-8eb85402" scrollable="false">
+            <cl:rows length="1" unit="FRACTION"/>
+            <cl:columns length="58" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="105" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          </cl:formlayout>
+        </cl:group>
+        <cl:formlayout std:sid="f-layout-7a97f682" scrollable="false" hspace="30px">
+          <cl:rows length="1" unit="FRACTION"/>
+          <cl:columns length="168" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="1" unit="FRACTION"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:udc std:sid="ud-control-4532cbd0" id="btnSearch" type="udc.com.comBtnSearch">
+        <cl:listener std:sid="listener-2c920d04" name="search" handler="onBtnSearchSearch"/>
+        <cl:listener std:sid="listener-3861cd6c" name="clear" handler="onBtnResetClick"/>
+        <cl:formdata std:sid="f-data-7260cdc3" row="0" col="1"/>
+      </cl:udc>
+      <cl:formlayout std:sid="f-layout-c3e39163" hspace="30px" vspace="4px" top-margin="10px" right-margin="20px" bottom-margin="10px" left-margin="20px">
+        <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#ffffff" minlength="0"/>
+        <cl:columns length="90" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+      </cl:formlayout>
+    </cl:group>
+    <cl:group std:sid="group-4ba19336" id="grpData">
+      <std:metadata>
+        <std:property key="template-uuid" value="295a8104-84b3-44f7-8d2b-923dfdb2d788"/>
+        <std:property key="template-rev" value="3"/>
+      </std:metadata>
+      <cl:attribute name="fillLayout" value="Y"/>
+      <cl:verticaldata std:sid="v-data-1fe60b06" width="1320px" height="460px" syncminheight="false" autosize="none"/>
+      <cl:group std:sid="group-f6492ca1" id="grpList">
+        <std:metadata>
+          <std:property key="template-uuid" value="66050a59-7409-46a9-bddf-86d6f4c88887"/>
+          <std:property key="template-rev" value="3"/>
+        </std:metadata>
+        <cl:formdata std:sid="f-data-ddc96b94" row="0" col="0"/>
+        <cl:udc std:sid="ud-control-c159b035" id="comGridTitle" type="udc.com.comTitle">
+          <cl:formdata std:sid="f-data-315f1c5d" row="0" col="0"/>
+          <cl:property name="ctrl" value="grdList" type="control"/>
+          <cl:property name="exportHiddenColumns" value="true" type="boolean"/>
+          <cl:property name="showExportExcel" value="false" type="boolean"/>
+        </cl:udc>
+        <cl:grid std:sid="grid-f8e6015c" id="grdList" fieldLabel="시간외근무수당 신청서 목록" datasetid="dsList" resizablecolumns="all">
+          <cl:listener std:sid="listener-5e49cd32" name="row-dblclick" handler="onGrdListRowDblclick"/>
+          <cl:attribute name="isListType" value="Y"/>
+          <cl:formdata std:sid="f-data-17fb46d3" row="1" col="0" rowspan="1" colspan="1"/>
+          <cl:footerstyle style="background-color:#ffffff;"/>
+          <cl:gridcolumn std:sid="g-column-9b5865b6" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-b9ce2954" width="120px"/>
+          <cl:gridcolumn std:sid="g-column-57b895a2" width="130px"/>
+          <cl:gridcolumn std:sid="g-column-873d3b64"/>
+          <cl:gridcolumn std:sid="g-column-3492614a" width="120px" visible="true"/>
+          <cl:gridcolumn std:sid="g-column-91ff5bef"/>
+          <cl:gridcolumn std:sid="g-column-b9021ac4"/>
+          <cl:gridcolumn std:sid="g-column-5ca97c5a"/>
+          <cl:gridheader std:sid="gh-band-573dcbc2">
+            <cl:gridrow std:sid="g-row-f35c50de" height="26px"/>
+            <cl:gridcell std:sid="gh-cell-353a4c31" rowindex="0" colindex="1" targetcolumnname="CONSTT_ID" sortable="false" filterable="false" text="근무자ID"/>
+            <cl:gridcell std:sid="gh-cell-0e473277" rowindex="0" colindex="2" targetcolumnname="CONSTT_NM" sortable="false" filterable="false" text="근무자"/>
+            <cl:gridcell std:sid="gh-cell-dca6e55f" rowindex="0" colindex="3" targetcolumnname="OVTIME_WORK_SHAPE_SE_CD" sortable="false" filterable="false" text="주야구분"/>
+            <cl:gridcell std:sid="gh-cell-7df616c9" rowindex="0" colindex="4" targetcolumnname="PENSN_RCGNTN_HR" sortable="false" filterable="false" text="총근무시간(분)"/>
+            <cl:gridcell std:sid="gh-cell-775e9fd6" rowindex="0" colindex="5" targetcolumnname="EXCESS_WORK_HR" sortable="false" filterable="false" text="인정시간(분)"/>
+            <cl:gridcell std:sid="gh-cell-eda76ed9" rowindex="0" colindex="6" targetcolumnname="PENSN_SUM_AMT" sortable="false" filterable="false" text="총금액"/>
+            <cl:gridcell std:sid="gh-cell-5a27d11b" rowindex="0" colindex="7" targetcolumnname="APRV_YN" sortable="false" filterable="false" text="확인여부"/>
+            <cl:gridcell std:sid="gh-cell-4c8f0450" rowindex="0" colindex="0"/>
+          </cl:gridheader>
+          <cl:griddetail std:sid="gd-band-4bc35e81">
+            <cl:gridrow std:sid="g-row-e46aa6b1" height="26px"/>
+            <cl:gridcell std:sid="gd-cell-1458620a" rowindex="0" colindex="1" columnname="CONSTT_ID"/>
+            <cl:gridcell std:sid="gd-cell-2e7a6e17" rowindex="0" colindex="2" columnname="CONSTT_NM"/>
+            <cl:gridcell std:sid="gd-cell-91feec55" rowindex="0" colindex="3" columnname="OVTIME_WORK_SHAPE_SE_CD">
+              <cl:combobox std:sid="c-box-ce7e8bdc" id="cmb1" readonly="true">
+                <cl:celldata std:sid="c-data-a1787ae6"/>
+                <cl:itemset datasetid="dsOvtimeWorkCd" label="CMMNS_CD_VALUE_NM" value="CMMNS_CD_VALUE"/>
+              </cl:combobox>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-7bcfc593" rowindex="0" colindex="4" columnname="EXCESS_WORK_HR">
+              <cl:numbereditor std:sid="n-editor-cfd96af8" id="nbe8" style="text-align:right;" readonly="true">
+                <cl:celldata std:sid="c-data-02844fdf"/>
+              </cl:numbereditor>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-d38f1f72" rowindex="0" colindex="5" columnname="PENSN_RCGNTN_HR">
+              <cl:numbereditor std:sid="n-editor-5bc55499" id="nbe5" style="text-align:right;" readonly="true">
+                <cl:celldata std:sid="c-data-e41c20b0"/>
+              </cl:numbereditor>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-598ac806" rowindex="0" colindex="6" formula="s#,##0" columnname="PENSN_SUM_AMT">
+              <cl:numbereditor std:sid="n-editor-aaf2d446" id="nbe4" style="text-align:right;" readonly="true">
+                <cl:celldata std:sid="c-data-9e5378c4"/>
+              </cl:numbereditor>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-eaeb4aa3" rowindex="0" colindex="7" columnname="APRV_YN"/>
+            <cl:gridcell std:sid="gd-cell-66d0e4e6" rowindex="0" colindex="0" columntype="rowindex"/>
+          </cl:griddetail>
+          <cl:gridfooter std:sid="gf-band-3c66145f">
+            <cl:gridrow std:sid="g-row-db4b3661" height="26px"/>
+            <cl:gridrow std:sid="g-row-0e1258bd" height="26px"/>
+            <cl:gridcell std:sid="gf-cell-1e65cae7" rowindex="0" colindex="0" rowspan="1" colspan="4" style="background-color:#ffffff;" expr="">
+              <cl:output std:sid="output-d877edc8" id="opt3" style="text-align:center;" value="월간 주간 근무시간 합계">
+                <cl:celldata std:sid="c-data-b5c7607f"/>
+              </cl:output>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gf-cell-4a0e10b0" rowindex="0" colindex="4" style="background-color:#ffffff;" expr="getConditionalSum(&quot;OVTIME_WORK_SHAPE_SE_CD == 1&quot;, &quot;EXCESS_WORK_HR&quot;)">
+              <cl:numbereditor std:sid="n-editor-cb53e581" id="nbe6" style="text-align:right;" readonly="true">
+                <cl:celldata std:sid="c-data-6b6168cc"/>
+              </cl:numbereditor>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gf-cell-5c77e9f1" rowindex="0" colindex="5" style="background-color:#ffffff;" expr="getConditionalSum(&quot;OVTIME_WORK_SHAPE_SE_CD == 1&quot;, &quot;PENSN_RCGNTN_HR&quot;)">
+              <cl:numbereditor std:sid="n-editor-2738925b" id="nbe1" style="text-align:right;" readonly="true">
+                <cl:celldata std:sid="c-data-63813d8a"/>
+              </cl:numbereditor>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gf-cell-b15678af" rowindex="0" colindex="6" style="background-color:#ffffff;" expr="getConditionalSum(&quot;OVTIME_WORK_SHAPE_SE_CD == 1&quot;, &quot;PENSN_SUM_AMT&quot;)">
+              <cl:numbereditor std:sid="n-editor-fdbc244a" id="JU_AAMT" style="text-align:right;" readonly="true">
+                <cl:celldata std:sid="c-data-1c0f12c6"/>
+              </cl:numbereditor>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gf-cell-607a6a32" rowindex="0" colindex="7" style="background-color:#ffffff;" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-5eeef7ae" rowindex="1" colindex="0" rowspan="1" colspan="4" style="background-color:#ffffff;" expr="">
+              <cl:output std:sid="output-b992f446" id="opt5" style="text-align:center;" value="월간 야간 근무시간 합계">
+                <cl:celldata std:sid="c-data-6ae59ad6"/>
+              </cl:output>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gf-cell-21b2b56c" rowindex="1" colindex="4" style="background-color:#ffffff;" expr="getConditionalSum(&quot;OVTIME_WORK_SHAPE_SE_CD == 2&quot;, &quot;EXCESS_WORK_HR&quot;)">
+              <cl:numbereditor std:sid="n-editor-4f549736" id="nbe7" style="text-align:right;" readonly="true">
+                <cl:celldata std:sid="c-data-95b71d08"/>
+              </cl:numbereditor>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gf-cell-911be5dc" rowindex="1" colindex="5" style="background-color:#ffffff;" expr="getConditionalSum(&quot;OVTIME_WORK_SHAPE_SE_CD == 2&quot;, &quot;PENSN_RCGNTN_HR&quot;)">
+              <cl:numbereditor std:sid="n-editor-3339e630" id="nbe3" style="text-align:right;" readonly="true">
+                <cl:celldata std:sid="c-data-d6bbaa65"/>
+              </cl:numbereditor>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gf-cell-ce0dd21c" rowindex="1" colindex="6" style="background-color:#ffffff;" expr="getConditionalSum(&quot;OVTIME_WORK_SHAPE_SE_CD == 2&quot;, &quot;PENSN_SUM_AMT&quot;)">
+              <cl:numbereditor std:sid="n-editor-8a03302b" id="nbe2" style="text-align:right;" readonly="true">
+                <cl:celldata std:sid="c-data-d096855c"/>
+              </cl:numbereditor>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gf-cell-fccd59a3" rowindex="1" colindex="7" style="background-color:#ffffff;" expr="&quot;&quot;"/>
+          </cl:gridfooter>
+        </cl:grid>
+        <cl:formlayout std:sid="f-layout-39db32fe" scrollable="false" hspace="5px" vspace="5px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px">
+          <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:rows length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="125"/>
+          <cl:columns length="1" unit="FRACTION"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:formlayout std:sid="f-layout-644fed90" scrollable="false" hspace="10px" vspace="20px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px">
+        <cl:rows length="1" unit="FRACTION"/>
+        <cl:columns length="1" unit="FRACTION"/>
+      </cl:formlayout>
+    </cl:group>
+    <cl:verticallayout std:sid="v-layout-78d3fdc0" spacing="20" leftmargin="10" rightmargin="10" topmargin="20" bottommargin="10"/>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

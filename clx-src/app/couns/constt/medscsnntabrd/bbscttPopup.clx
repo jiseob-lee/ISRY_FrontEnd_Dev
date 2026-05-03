@@ -1,0 +1,390 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-57e6ed32" version="1.0.3388">
+  <head std:sid="head-cbb49031">
+    <screen std:sid="screen-a64812c2" id="default" name="default" minwidth="1280px" width="1280px" height="602px" useCustomWidth="true" useCustomHeight="true" customHeight="1000" customWidth="940"/>
+    <screen std:sid="screen-79f9785d" id="tablet" name="tablet" minwidth="700px" maxwidth="1279px" width="700px" height="667px"/>
+    <screen std:sid="screen-3b6fdf7f" id="mobile" name="mobile" maxwidth="699px" width="350px" height="525px"/>
+    <cl:model std:sid="model-4c759e06">
+      <cl:dataset std:sid="d-set-3beefc06" id="dsList">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="문항고유번호" std:sid="d-column-0b0c5571" name="QESITM_ESNTAL_NO"/>
+          <cl:datacolumn comment="문항내용" std:sid="d-column-e6753a73" name="QESITM_CN"/>
+          <cl:datacolumn comment="응답내용" std:sid="d-column-58acfe74" name="RSPNS_CN"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:dataset std:sid="d-set-d1af8aa8" id="dsList2">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="문항고유번호" std:sid="d-column-90f7629e" name="QESITM_ESNTAL_NO"/>
+          <cl:datacolumn comment="문항내용" std:sid="d-column-44dbcce3" name="QESITM_CN"/>
+          <cl:datacolumn comment="응답내용" std:sid="d-column-9fabd7b5" name="RSPNS_CN"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:datamap std:sid="d-map-b4343b6b" id="dmSearch">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="게시글번호" std:sid="d-column-1a8a9e0a" name="BBSCTT_ESNTAL_NO"/>
+          <cl:datacolumn comment="채팅방번호" std:sid="d-column-9b33538d" name="CHRO_NO"/>
+          <cl:datacolumn std:sid="d-column-ad1f1a70" name="BBSCTT_TYPE_SE_CD"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:datamap std:sid="d-map-28c61bac" id="dmValue">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-2b7dd76e" name="RSPNS_CN1"/>
+          <cl:datacolumn std:sid="d-column-31a70732" name="RSPNS_CN2"/>
+          <cl:datacolumn std:sid="d-column-16b25f73" name="RSPNS_CN3"/>
+          <cl:datacolumn std:sid="d-column-c20839e4" name="RSPNS_CN4"/>
+          <cl:datacolumn std:sid="d-column-718d0fe6" name="RSPNS_CN5"/>
+          <cl:datacolumn std:sid="d-column-a7052877" name="RSPNS_CN6"/>
+          <cl:datacolumn std:sid="d-column-378c51e0" name="RSPNS_CN7"/>
+          <cl:datacolumn std:sid="d-column-bdbf6cd5" name="RSPNS_CN8"/>
+          <cl:datacolumn std:sid="d-column-dbb232de" name="RSPNS_CN9"/>
+          <cl:datacolumn std:sid="d-column-00917e44" name="RSPNS_CN10"/>
+          <cl:datacolumn std:sid="d-column-eb748dbd" name="RSPNS_CN11"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:submission std:sid="submission-dbc0b0ac" id="subOnload" action="/sample/loadSample.do"/>
+      <cl:submission std:sid="submission-1f51737d" id="subList" action="/bbscttList/selectSulmun.do">
+        <cl:requestdata dataid="dmSearch"/>
+        <cl:responsedata dataid="dsList"/>
+      </cl:submission>
+      <cl:submission std:sid="submission-cd95c33d" id="subSave"/>
+    </cl:model>
+    <cl:appspec dev-comment="templates/팝업/기본 팝업(940x760)/기본/02_기본팝업_프레임_고정.clx 템플릿 사용하여 작성 함.&#xA;1. 구성정보&#xD;&#xA; ※ 고정 컨텐츠의 경우 grpData의 height를 640으로 고정합니다.(940x760 기준)&#xD;&#xA; &#xD;&#xA; 1) 컨텐츠에 스크롤이 없이 고정크기로 적용되는 팝업 템플릿 입니다.&#xD;&#xA;    (브라우저 크기가 작을 경우 스크롤이 생성될 수 있습니다)&#xD;&#xA; 2) 호출하는 화면에서 width : 940px, height: 760px 적용하며&#xD;&#xA;       팝업화면 구성에 따라 팝업 크기 변경은 가능하지만 UI 통일성을 위해 권장하지 않습니다.&#xD;&#xA; 3) 앱 헤더 영역은 hidden : true로 설정되어 숨김처리 되어있으며 추후 공통 동작을 위해 필수로 구성합니다.&#xD;&#xA; &#xD;&#xA;2. 영역 아이디 고정적용    &#xD;&#xA; 1) 컨텐츠 그룹(버티컬 레이아웃) : grpData &#xD;&#xA; 2) 하단 플로팅 적용할 버튼 그룹(버티컬 레이아웃) : grpFltBtns&#xD;&#xA;&#xD;&#xA;" title="설문결과(팝업)"/>
+  </head>
+  <body std:sid="body-a68d911f">
+    <cl:listener std:sid="listener-77270128" name="load" handler="onBodyLoad"/>
+    <cl:udc comment="숨김" std:sid="ud-control-b274e03f" id="appheader" visible="false" type="udc.com.appHeader">
+      <std:metadata>
+        <std:property key="hidden" value="true"/>
+      </std:metadata>
+      <cl:verticaldata std:sid="v-data-95bc2910" width="900px" height="28px"/>
+    </cl:udc>
+    <cl:group std:sid="group-9333a255" id="grpData">
+      <cl:verticaldata std:sid="v-data-22a85864" width="900px" height="1000px"/>
+      <cl:group std:sid="group-ae279628" id="grp1">
+        <cl:verticaldata std:sid="v-data-84e4deb5" width="900px" height="932px"/>
+        <cl:udc std:sid="ud-control-96dc12d3" id="comFormTitle1" type="udc.com.comFormTitle">
+          <cl:formdata std:sid="f-data-8609803c" row="0" col="0"/>
+        </cl:udc>
+        <cl:group std:sid="group-01147144" id="grp2" class="form-box" fieldLabel="학생상세">
+          <std:metadata>
+            <std:property key="template-uuid" value="e0d3e4ed-e0a2-497d-8cfb-c8390165c0f8"/>
+            <std:property key="template-rev" value="5"/>
+          </std:metadata>
+          <cl:formdata std:sid="f-data-412f5708" height="936" row="1" col="0" rowspan="3" colspan="1"/>
+          <cl:output std:sid="output-eaf1e5b7" id="optClienaIndvIdntfcNo" class="label" value="설문조사 결과 : 평균점수(10점/10점 만점)">
+            <cl:listener std:sid="listener-e8d06839" name="value-change" handler="onOptClienaIndvIdntfcNoValueChange"/>
+            <cl:verticaldata std:sid="v-data-97221a8a" width="890px" height="25px"/>
+          </cl:output>
+          <cl:group std:sid="group-78b6b469" id="grp3" class="cl-form-group">
+            <cl:verticaldata std:sid="v-data-086a617d" width="400px" height="54px"/>
+            <cl:output std:sid="output-47ac0f4e" id="optCntn1" class="label">
+              <cl:formdata std:sid="f-data-e220823f" row="0" col="0"/>
+            </cl:output>
+            <cl:radiobutton std:sid="r-button-48ae3f4e" id="rdb1" readonly="true" iconalign="right">
+              <cl:datamapbind property="value" datacontrolid="dmValue" columnname="RSPNS_CN1"/>
+              <cl:formdata std:sid="f-data-73c1821d" row="1" col="0"/>
+              <cl:item std:sid="item-23451369" label="      " value="1"/>
+              <cl:item std:sid="item-ee4f8291" label="" value="2"/>
+              <cl:item std:sid="item-aeaac9b1" label="" value="3"/>
+              <cl:item std:sid="item-e8964ab7" label="" value="4"/>
+              <cl:item std:sid="item-2a15d502" label="" value="5"/>
+              <cl:item std:sid="item-bfd71420" label="" value="6"/>
+              <cl:item std:sid="item-462ae951" label="" value="7"/>
+              <cl:item std:sid="item-57824652" label="" value="8"/>
+              <cl:item std:sid="item-eb63c8c0" label="" value="9"/>
+              <cl:item std:sid="item-5ba15076" label="" value="10"/>
+            </cl:radiobutton>
+            <cl:formlayout std:sid="f-layout-06b4f679" scrollable="false" hspace="2px" vspace="2px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px" hseparatorwidth="1" hseparatortype="BY_CLASS" vseparatorwidth="1" vseparatortype="BY_CLASS">
+              <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+              <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+              <cl:columns length="1" unit="FRACTION"/>
+            </cl:formlayout>
+          </cl:group>
+          <cl:group std:sid="group-d989c2dc" id="grp4" class="cl-form-group">
+            <cl:verticaldata std:sid="v-data-d26d5845" width="900px" height="54px" autosize="none"/>
+            <cl:output std:sid="output-d4a3d6b5" id="optCntn2" class="label">
+              <cl:formdata std:sid="f-data-a8994845" row="0" col="0"/>
+            </cl:output>
+            <cl:radiobutton std:sid="r-button-c753b366" id="rdb22" readonly="true" iconalign="right">
+              <cl:datamapbind property="value" category="PROPERTY" datacontrolid="dmValue" columnname="RSPNS_CN2"/>
+              <cl:formdata std:sid="f-data-cceb88b8" row="1" col="0"/>
+              <cl:item std:sid="item-d45aac11" label="      " value="1"/>
+              <cl:item std:sid="item-4ae1aad7" label="" value="2"/>
+              <cl:item std:sid="item-1cf9bd39" label="" value="3"/>
+              <cl:item std:sid="item-e9f6492b" label="" value="4"/>
+              <cl:item std:sid="item-88e829e3" label="" value="5"/>
+              <cl:item std:sid="item-1400ba77" label="" value="6"/>
+              <cl:item std:sid="item-a4274bc2" label="" value="7"/>
+              <cl:item std:sid="item-c6fa2d3a" label="" value="8"/>
+              <cl:item std:sid="item-b7e62657" label="" value="9"/>
+              <cl:item std:sid="item-45bc0f64" label="" value="10"/>
+            </cl:radiobutton>
+            <cl:formlayout std:sid="f-layout-2ddefcf6" scrollable="false" hspace="2px" vspace="2px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px" hseparatorwidth="1" hseparatortype="BY_CLASS" vseparatorwidth="1" vseparatortype="BY_CLASS">
+              <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+              <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+              <cl:rows length="1" unit="FRACTION"/>
+              <cl:columns length="1" unit="FRACTION"/>
+            </cl:formlayout>
+          </cl:group>
+          <cl:group std:sid="group-687db940" id="grp8" class="cl-form-group">
+            <cl:verticaldata std:sid="v-data-350d1e3d" width="900px" height="60px" autosize="none"/>
+            <cl:output std:sid="output-78d150e7" id="optCntn3" class="label">
+              <cl:formdata std:sid="f-data-236d5ff7" row="0" col="0"/>
+            </cl:output>
+            <cl:radiobutton std:sid="r-button-8b347b0d" id="rdb3" readonly="true" iconalign="right">
+              <cl:datamapbind property="value" datacontrolid="dmValue" columnname="RSPNS_CN3"/>
+              <cl:formdata std:sid="f-data-b5d2625f" row="1" col="0"/>
+              <cl:item std:sid="item-b2b0368f" label="      " value="1"/>
+              <cl:item std:sid="item-b19a4369" label="" value="2"/>
+              <cl:item std:sid="item-9bbc2196" label="" value="3"/>
+              <cl:item std:sid="item-28c48cce" label="" value="4"/>
+              <cl:item std:sid="item-f945a9f0" label="" value="5"/>
+              <cl:item std:sid="item-2a0b1cac" label="" value="6"/>
+              <cl:item std:sid="item-8d8242d2" label="" value="7"/>
+              <cl:item std:sid="item-2f7be544" label="" value="8"/>
+              <cl:item std:sid="item-859d3fff" label="" value="9"/>
+              <cl:item std:sid="item-c73209a1" label="" value="10"/>
+            </cl:radiobutton>
+            <cl:formlayout std:sid="f-layout-fb51fc64" scrollable="false" hspace="2px" vspace="2px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px" hseparatorwidth="1" hseparatortype="BY_CLASS" vseparatorwidth="1" vseparatortype="BY_CLASS">
+              <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+              <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+              <cl:columns length="1" unit="FRACTION"/>
+            </cl:formlayout>
+          </cl:group>
+          <cl:group std:sid="group-266d0628" id="grp9" class="cl-form-group">
+            <cl:verticaldata std:sid="v-data-43c402a7" width="900px" height="60px" autosize="none"/>
+            <cl:output std:sid="output-a691ff5f" id="optCntn4" class="label">
+              <cl:formdata std:sid="f-data-64391841" row="0" col="0"/>
+            </cl:output>
+            <cl:radiobutton std:sid="r-button-f094ce6c" id="rdb4" readonly="true" iconalign="right">
+              <cl:datamapbind property="value" datacontrolid="dmValue" columnname="RSPNS_CN4"/>
+              <cl:formdata std:sid="f-data-cdb2e011" row="1" col="0"/>
+              <cl:item std:sid="item-c9374222" label="      " value="1"/>
+              <cl:item std:sid="item-c7885795" label="" value="2"/>
+              <cl:item std:sid="item-69111c95" label="" value="3"/>
+              <cl:item std:sid="item-cfda4a26" label="" value="4"/>
+              <cl:item std:sid="item-da2ae883" label="" value="5"/>
+              <cl:item std:sid="item-f7d307e7" label="" value="6"/>
+              <cl:item std:sid="item-0f21a71b" label="" value="7"/>
+              <cl:item std:sid="item-4d49ca51" label="" value="8"/>
+              <cl:item std:sid="item-f2bedde9" label="" value="9"/>
+              <cl:item std:sid="item-5470467a" label="" value="10"/>
+            </cl:radiobutton>
+            <cl:formlayout std:sid="f-layout-fced85f2" scrollable="false" hspace="2px" vspace="2px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px" hseparatorwidth="1" hseparatortype="BY_CLASS" vseparatorwidth="1" vseparatortype="BY_CLASS">
+              <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+              <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+              <cl:columns length="1" unit="FRACTION"/>
+            </cl:formlayout>
+          </cl:group>
+          <cl:group std:sid="group-57d68d89" id="grp10" class="cl-form-group">
+            <cl:verticaldata std:sid="v-data-3073183f" width="900px" height="60px" autosize="none"/>
+            <cl:output std:sid="output-244295f6" id="optCntn5" class="label">
+              <cl:formdata std:sid="f-data-0a1f4168" row="0" col="0"/>
+            </cl:output>
+            <cl:radiobutton std:sid="r-button-85502c8e" id="rdb5" readonly="true" iconalign="right">
+              <cl:datamapbind property="value" datacontrolid="dmValue" columnname="RSPNS_CN5"/>
+              <cl:formdata std:sid="f-data-9f0bf4e7" row="1" col="0"/>
+              <cl:item std:sid="item-a1b0aa48" label="      " value="1"/>
+              <cl:item std:sid="item-1a327a31" label="" value="2"/>
+              <cl:item std:sid="item-56033472" label="" value="3"/>
+              <cl:item std:sid="item-767cf0ed" label="" value="4"/>
+              <cl:item std:sid="item-21048ec5" label="" value="5"/>
+              <cl:item std:sid="item-506b7ec0" label="" value="6"/>
+              <cl:item std:sid="item-46bd335a" label="" value="7"/>
+              <cl:item std:sid="item-26ca307f" label="" value="8"/>
+              <cl:item std:sid="item-36148a95" label="" value="9"/>
+              <cl:item std:sid="item-1a2261d7" label="" value="10"/>
+            </cl:radiobutton>
+            <cl:formlayout std:sid="f-layout-d17e4d85" scrollable="false" hspace="2px" vspace="2px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px" hseparatorwidth="1" hseparatortype="BY_CLASS" vseparatorwidth="1" vseparatortype="BY_CLASS">
+              <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+              <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+              <cl:columns length="1" unit="FRACTION"/>
+            </cl:formlayout>
+          </cl:group>
+          <cl:group std:sid="group-0736899c" id="grp11" class="cl-form-group">
+            <cl:verticaldata std:sid="v-data-9e6b674e" width="900px" height="60px" autosize="none"/>
+            <cl:output std:sid="output-68906661" id="optCntn6" class="label">
+              <cl:formdata std:sid="f-data-d8409e8d" row="0" col="0"/>
+            </cl:output>
+            <cl:radiobutton std:sid="r-button-913b060c" id="rdb6" readonly="true" iconalign="right">
+              <cl:datamapbind property="value" datacontrolid="dmValue" columnname="RSPNS_CN6"/>
+              <cl:formdata std:sid="f-data-205bfddf" row="1" col="0"/>
+              <cl:item std:sid="item-d6e7d47f" label="      " value="1"/>
+              <cl:item std:sid="item-0cfdeaed" label="" value="2"/>
+              <cl:item std:sid="item-e620108f" label="" value="3"/>
+              <cl:item std:sid="item-cfc62daf" label="" value="4"/>
+              <cl:item std:sid="item-f56b8be0" label="" value="5"/>
+              <cl:item std:sid="item-d5a065c3" label="" value="6"/>
+              <cl:item std:sid="item-76dfc159" label="" value="7"/>
+              <cl:item std:sid="item-ed11a205" label="" value="8"/>
+              <cl:item std:sid="item-37bce755" label="" value="9"/>
+              <cl:item std:sid="item-e2138ed6" label="" value="10"/>
+            </cl:radiobutton>
+            <cl:formlayout std:sid="f-layout-347bfdbc" scrollable="false" hspace="2px" vspace="2px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px" hseparatorwidth="1" hseparatortype="BY_CLASS" vseparatorwidth="1" vseparatortype="BY_CLASS">
+              <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+              <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+              <cl:columns length="1" unit="FRACTION"/>
+            </cl:formlayout>
+          </cl:group>
+          <cl:group std:sid="group-2c4509aa" id="grp12" class="cl-form-group">
+            <cl:verticaldata std:sid="v-data-98ebc5a3" width="900px" height="60px" autosize="none"/>
+            <cl:output std:sid="output-6a766cd9" id="optCntn7" class="label">
+              <cl:formdata std:sid="f-data-da6a5f27" row="0" col="0"/>
+            </cl:output>
+            <cl:radiobutton std:sid="r-button-d766a4cc" id="rdb7" readonly="true" iconalign="right">
+              <cl:datamapbind property="value" datacontrolid="dmValue" columnname="RSPNS_CN7"/>
+              <cl:formdata std:sid="f-data-843dcb9b" row="1" col="0"/>
+              <cl:item std:sid="item-93c0a7f0" label="      " value="1"/>
+              <cl:item std:sid="item-0863154e" label="" value="2"/>
+              <cl:item std:sid="item-4abd4d24" label="" value="3"/>
+              <cl:item std:sid="item-e35f3368" label="" value="4"/>
+              <cl:item std:sid="item-4e404874" label="" value="5"/>
+              <cl:item std:sid="item-cbff37aa" label="" value="6"/>
+              <cl:item std:sid="item-79575c5b" label="" value="7"/>
+              <cl:item std:sid="item-db00bd27" label="" value="8"/>
+              <cl:item std:sid="item-ab6e1df3" label="" value="9"/>
+              <cl:item std:sid="item-70663a24" label="" value="10"/>
+            </cl:radiobutton>
+            <cl:formlayout std:sid="f-layout-deaf14a9" scrollable="false" hspace="2px" vspace="2px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px" hseparatorwidth="1" hseparatortype="BY_CLASS" vseparatorwidth="1" vseparatortype="BY_CLASS">
+              <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+              <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+              <cl:columns length="1" unit="FRACTION"/>
+            </cl:formlayout>
+          </cl:group>
+          <cl:group std:sid="group-130b94bc" id="grp13" class="cl-form-group">
+            <cl:verticaldata std:sid="v-data-f3f3127a" width="900px" height="60px" autosize="none"/>
+            <cl:output std:sid="output-6211790c" id="optCntn8" class="label">
+              <cl:formdata std:sid="f-data-c59a6fbf" row="0" col="0"/>
+            </cl:output>
+            <cl:radiobutton std:sid="r-button-d0cd40e3" id="rdb8" readonly="true" iconalign="right">
+              <cl:datamapbind property="value" datacontrolid="dmValue" columnname="RSPNS_CN8"/>
+              <cl:formdata std:sid="f-data-0398ee15" row="1" col="0"/>
+              <cl:item std:sid="item-59a8104f" label="      " value="1"/>
+              <cl:item std:sid="item-872e77e7" label="" value="2"/>
+              <cl:item std:sid="item-650aef85" label="" value="3"/>
+              <cl:item std:sid="item-b3854e96" label="" value="4"/>
+              <cl:item std:sid="item-f26471e9" label="" value="5"/>
+              <cl:item std:sid="item-241c8f68" label="" value="6"/>
+              <cl:item std:sid="item-cf0cb34c" label="" value="7"/>
+              <cl:item std:sid="item-7bc5d795" label="" value="8"/>
+              <cl:item std:sid="item-21986f98" label="" value="9"/>
+              <cl:item std:sid="item-d2924a2e" label="" value="10"/>
+            </cl:radiobutton>
+            <cl:formlayout std:sid="f-layout-1da68679" scrollable="false" hspace="2px" vspace="2px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px" hseparatorwidth="1" hseparatortype="BY_CLASS" vseparatorwidth="1" vseparatortype="BY_CLASS">
+              <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+              <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+              <cl:columns length="1" unit="FRACTION"/>
+            </cl:formlayout>
+          </cl:group>
+          <cl:group std:sid="group-5020deb8" id="grp14" class="cl-form-group">
+            <cl:verticaldata std:sid="v-data-7cfbabd2" width="900px" height="60px" autosize="none"/>
+            <cl:output std:sid="output-200abdaa" id="optCntn9" class="label" value="9">
+              <cl:formdata std:sid="f-data-414e26f4" row="0" col="0"/>
+            </cl:output>
+            <cl:radiobutton std:sid="r-button-f18e1834" id="rdb9" readonly="true" iconalign="right">
+              <cl:datamapbind property="value" datacontrolid="dmValue" columnname="RSPNS_CN9"/>
+              <cl:formdata std:sid="f-data-d7bba5f8" row="1" col="0"/>
+              <cl:item std:sid="item-940a6af7" label="      " value="1"/>
+              <cl:item std:sid="item-3baa1fa4" label="" value="2"/>
+              <cl:item std:sid="item-21ef0793" label="" value="3"/>
+              <cl:item std:sid="item-ea03d5ca" label="" value="4"/>
+              <cl:item std:sid="item-34ad273d" label="" value="5"/>
+              <cl:item std:sid="item-02f79301" label="" value="6"/>
+              <cl:item std:sid="item-02d738b7" label="" value="7"/>
+              <cl:item std:sid="item-97278a1d" label="" value="8"/>
+              <cl:item std:sid="item-6a7fa65a" label="" value="9"/>
+              <cl:item std:sid="item-ff699ae6" label="" value="10"/>
+            </cl:radiobutton>
+            <cl:formlayout std:sid="f-layout-56b0851e" scrollable="false" hspace="2px" vspace="2px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px" hseparatorwidth="1" hseparatortype="BY_CLASS" vseparatorwidth="1" vseparatortype="BY_CLASS">
+              <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+              <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+              <cl:columns length="1" unit="FRACTION"/>
+            </cl:formlayout>
+          </cl:group>
+          <cl:group std:sid="group-ef3ca6b0" id="grp15" class="cl-form-group">
+            <cl:verticaldata std:sid="v-data-50fc4668" width="900px" height="60px" autosize="none"/>
+            <cl:output std:sid="output-4d128e46" id="optCntn10" class="label">
+              <cl:formdata std:sid="f-data-cee583c2" row="0" col="0"/>
+            </cl:output>
+            <cl:radiobutton std:sid="r-button-bd88eef2" id="rdb10" readonly="true" iconalign="right">
+              <cl:datamapbind property="value" category="PROPERTY" datacontrolid="dmValue" columnname="RSPNS_CN10"/>
+              <cl:formdata std:sid="f-data-18551463" row="1" col="0"/>
+              <cl:item std:sid="item-76b60abe" label="      " value="1"/>
+              <cl:item std:sid="item-28cdf6a9" label="" value="2"/>
+              <cl:item std:sid="item-7de4a38b" label="" value="3"/>
+              <cl:item std:sid="item-fa9f99c4" label="" value="4"/>
+              <cl:item std:sid="item-4a61a111" label="" value="5"/>
+              <cl:item std:sid="item-77f17583" label="" value="6"/>
+              <cl:item std:sid="item-d97d710c" label="" value="7"/>
+              <cl:item std:sid="item-c82e21d8" label="" value="8"/>
+              <cl:item std:sid="item-07ea329c" label="" value="9"/>
+              <cl:item std:sid="item-d7f75e8e" label="" value="10"/>
+            </cl:radiobutton>
+            <cl:formlayout std:sid="f-layout-d2f8f908" scrollable="false" hspace="2px" vspace="2px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px" hseparatorwidth="1" hseparatortype="BY_CLASS" vseparatorwidth="1" vseparatortype="BY_CLASS">
+              <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+              <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+              <cl:columns length="1" unit="FRACTION"/>
+            </cl:formlayout>
+          </cl:group>
+          <cl:group std:sid="group-7c82856b" id="grpCCCCC">
+            <cl:verticaldata std:sid="v-data-56cdf310" width="900px" height="200px" autosize="none"/>
+            <cl:output std:sid="output-1b96b239" id="optCntn11" class="label" value="11.사이버상담센터에 바라는 점이 있다면 구체적으로 적어주세요.">
+              <cl:formdata std:sid="f-data-30adb3dd" row="0" col="0"/>
+            </cl:output>
+            <cl:textarea std:sid="t-area-84154ebc" id="txaoptDscsnCn" fieldLabel="내용">
+              <cl:datamapbind property="value" category="PROPERTY" datacontrolid="dmValue" columnname="RSPNS_CN11"/>
+              <cl:formdata std:sid="f-data-d123bd01" row="1" col="0"/>
+            </cl:textarea>
+            <cl:formlayout std:sid="f-layout-4c2cf945" scrollable="false" hspace="10px" vspace="10px" top-margin="5px" right-margin="5px" bottom-margin="5px" left-margin="5px">
+              <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+              <cl:rows length="1" unit="FRACTION"/>
+              <cl:columns length="1" unit="FRACTION"/>
+            </cl:formlayout>
+          </cl:group>
+          <cl:verticallayout std:sid="v-layout-37344f42"/>
+        </cl:group>
+        <cl:formlayout std:sid="f-layout-d2a94049" scrollable="true" vspace="5px">
+          <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:rows length="1" unit="FRACTION"/>
+          <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:rows length="100" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="1" unit="FRACTION"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:group std:sid="group-6c1b2415" id="grpFltBtns" class="floating-form-box pop-innr">
+        <std:metadata>
+          <std:property key="template-uuid" value="5f3ebda0-4d04-4693-9eeb-d9785603ca09"/>
+          <std:property key="template-rev" value="2"/>
+        </std:metadata>
+        <cl:verticaldata std:sid="v-data-761a04c4" width="900px" height="48px" autosize="height"/>
+        <cl:group std:sid="group-fc54faee" id="grp5">
+          <cl:verticaldata std:sid="v-data-2ae577d8" width="1220px" height="28px" autosize="none"/>
+          <cl:group std:sid="group-54850a7f" id="grp6">
+            <cl:formdata std:sid="f-data-95a8e5b5" row="0" col="0"/>
+            <cl:flowlayout std:sid="f-layout-87d6ce51" scrollable="false" vspacing="0" valign="middle"/>
+          </cl:group>
+          <cl:group std:sid="group-e91ff091" id="grp7">
+            <cl:formdata std:sid="f-data-036b5628" row="0" col="1"/>
+            <cl:button std:sid="button-b8f27118" id="btnClose" value="닫기">
+              <cl:listener std:sid="listener-d4cc96c1" name="click" handler="onBtnCloseClick"/>
+              <cl:flowlayoutdata std:sid="f-data-10a27852" width="70px" height="28px" autosize="none"/>
+            </cl:button>
+            <cl:flowlayout std:sid="f-layout-4d40b313" scrollable="false" vspacing="0" halign="right" valign="middle"/>
+          </cl:group>
+          <cl:formlayout std:sid="f-layout-953898e4" scrollable="false">
+            <cl:rows length="1" unit="FRACTION"/>
+            <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          </cl:formlayout>
+        </cl:group>
+        <cl:verticallayout std:sid="v-layout-76eff0f7" scrollable="false" leftmargin="20" rightmargin="20" topmargin="10" bottommargin="10"/>
+      </cl:group>
+      <cl:verticallayout std:sid="v-layout-c223723c" spacing="5"/>
+    </cl:group>
+    <cl:verticallayout std:sid="v-layout-06602a9d" spacing="20" leftmargin="20" rightmargin="20" topmargin="15" bottommargin="10"/>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

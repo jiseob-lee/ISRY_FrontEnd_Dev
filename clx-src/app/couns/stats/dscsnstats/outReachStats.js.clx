@@ -1,0 +1,453 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-36df8d65" version="1.0.3334">
+  <head std:sid="head-6f7da6ff">
+    <screen std:sid="screen-6aaced39" id="default" name="default" minwidth="1280px" width="1280px" height="622px" customHeight="600" customWidth="800"/>
+    <screen std:sid="screen-793fc499" id="tablet" name="tablet" minwidth="700px" maxwidth="1279px" width="700px" height="667px"/>
+    <screen std:sid="screen-37ef75f7" id="mobile" name="mobile" maxwidth="699px" width="350px" height="525px" customHeight="600" customWidth="800"/>
+    <cl:model std:sid="model-87e54bdf">
+      <cl:dataset std:sid="d-set-46bedeab" id="dsMethodStateList">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="연월" std:sid="d-column-853358a4" name="YM"/>
+          <cl:datacolumn comment="메신저상담_페이스북" std:sid="d-column-1c384569" name="CNT11"/>
+          <cl:datacolumn comment="메신저상담_인스타" std:sid="d-column-4d0858a9" name="CNT12"/>
+          <cl:datacolumn comment="메신저상담_트위터" std:sid="d-column-789abfe2" name="CNT13"/>
+          <cl:datacolumn comment="메신저상담_합계" std:sid="d-column-7beef256" name="CNT14"/>
+          <cl:datacolumn comment="댓글상담_유튜브" std:sid="d-column-3c9e40fd" name="CNT21"/>
+          <cl:datacolumn comment="홍보_유튜브" std:sid="d-column-f3b97974" name="CNT31"/>
+          <cl:datacolumn comment="홍보_카페/블로그" std:sid="d-column-3c6ed540" name="CNT32"/>
+          <cl:datacolumn comment="홍보_기타" std:sid="d-column-2cf3bf8d" name="CNT33"/>
+          <cl:datacolumn comment="홍보_합계" std:sid="d-column-20c4997a" name="CNT34"/>
+          <cl:datacolumn comment="총계" std:sid="d-column-77060a00" name="TCNT"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:dataset std:sid="d-set-f25d2e42" id="dsCnsltntPrfmncStateList">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="성명" std:sid="d-column-7841b803" name="NM"/>
+          <cl:datacolumn comment="메신저상담_페이스북" std:sid="d-column-569d9ef4" name="CNT11"/>
+          <cl:datacolumn comment="메신저상담_인스타" std:sid="d-column-187ea22a" name="CNT12"/>
+          <cl:datacolumn comment="메신저상담_트위터" std:sid="d-column-e8357419" name="CNT13"/>
+          <cl:datacolumn comment="메신저상담_합계" std:sid="d-column-0be13ded" name="CNT14"/>
+          <cl:datacolumn comment="댓글상담_유튜브" std:sid="d-column-2829ad4a" name="CNT21"/>
+          <cl:datacolumn comment="홍보_유튜브" std:sid="d-column-27e9c957" name="CNT31"/>
+          <cl:datacolumn comment="홍보_카페/블로그" std:sid="d-column-ebf7b6cc" name="CNT32"/>
+          <cl:datacolumn comment="홍보_기타" std:sid="d-column-61e2bc0d" name="CNT33"/>
+          <cl:datacolumn comment="홍보_합계" std:sid="d-column-0aaaa187" name="CNT34"/>
+          <cl:datacolumn comment="총계" std:sid="d-column-d20fccb3" name="TCNT"/>
+          <cl:datacolumn comment="할당량" std:sid="d-column-62c5e36a" name="CNT"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:datamap std:sid="d-map-523dad0f" id="dmSearch">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="업무유형부서코드" std:sid="d-column-fc74ec64" name="TASKWK_TYPE_DEPT_CD" defaultvalue="325"/>
+          <cl:datacolumn comment="게시글유형구분코드" std:sid="d-column-be349fe0" name="BBSCTT_TYPE_SE_CD" defaultvalue="35"/>
+          <cl:datacolumn comment="시작일자" std:sid="d-column-68901d4a" name="START_DT"/>
+          <cl:datacolumn comment="종료일자" std:sid="d-column-33dfc2af" name="END_DT"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:submission std:sid="submission-ed007e8d" id="subOutrcStatsList" action="/isry/couns/stats/dscsnstats/selectoutReachStats.do">
+        <cl:requestdata dataid="dmSearch"/>
+        <cl:responsedata dataid="dsMethodStateList"/>
+        <cl:responsedata dataid="dsCnsltntPrfmncStateList"/>
+      </cl:submission>
+    </cl:model>
+    <cl:appspec dev-comment="통계관리 --> 아웃리치통계&#xA;&#xA;templates/일반/확장/그리드/01_그리드_단순조회.clx 템플릿 사용하여 작성 함.&#xA;1. 영역 아이디 고정적용&#xD;&#xA;  1) 조회 그룹(버티컬 레이아웃) : grpSearch&#xD;&#xA;    - 조회버튼 그룹 : grpSearchBtn&#xD;&#xA;    - 초기화 버튼 : btnReset&#xD;&#xA;    - 조회버튼 : btnSearch&#xD;&#xA; &#xD;&#xA;  2) 컨텐츠 그룹(폼 레이아웃) : grpData&#xD;&#xA;" title="아웃리치통계"/>
+  </head>
+  <body std:sid="body-0da808ad">
+    <cl:listener std:sid="listener-17fd2778" name="load" handler="onBodyLoad"/>
+    <cl:udc std:sid="ud-control-8b09f4bc" id="appheader" fieldLabel="화면 타이틀" type="udc.com.appHeader">
+      <cl:verticaldata std:sid="v-data-56107d50" width="500px" height="30px"/>
+      <cl:property name="isNotColumnSortable" value="true" type="boolean"/>
+    </cl:udc>
+    <cl:group std:sid="group-5b489b87" id="grpSearch" style="border-top-width:1px; border-bottom-color:#aaaaaa; border-bottom-width:1px; border-top-color:#aaaaaa; border-bottom-style:solid; border-top-style:solid;" class="search-box">
+      <std:metadata>
+        <std:property key="template-uuid" value="881e1042-5ab7-4f24-8dd0-4e24abae81ca"/>
+        <std:property key="template-rev" value="1"/>
+      </std:metadata>
+      <cl:verticaldata std:sid="v-data-77fd6853" width="1380px" height="47px" autosize="none"/>
+      <cl:group std:sid="group-4bd351cf" id="grp7">
+        <cl:formdata std:sid="f-data-f78bba9f" row="0" col="0"/>
+        <cl:group std:sid="group-abc6ae44" id="grp8">
+          <cl:formdata std:sid="f-data-bdecb839" row="0" col="0"/>
+          <cl:output std:sid="output-3c534053" id="optConDate" class="label" value="통계기간">
+            <cl:formdata std:sid="f-data-05b0e797" row="0" col="0"/>
+          </cl:output>
+          <cl:udc std:sid="ud-control-4fc3e931" id="cmnDaterangePickerConDate" fieldLabel="통계기간" type="udc.cmn.cmnDateRangePicker">
+            <cl:datamapbind property="startDate" datacontrolid="dmSearch" columnname="START_DT"/>
+            <cl:datamapbind property="endDate" datacontrolid="dmSearch" columnname="END_DT"/>
+            <cl:formdata std:sid="f-data-718a2b31" row="0" col="1"/>
+          </cl:udc>
+          <cl:formlayout std:sid="f-layout-75a2a2ca" scrollable="false">
+            <cl:rows length="1" unit="FRACTION"/>
+            <cl:columns length="53" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="230" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          </cl:formlayout>
+        </cl:group>
+        <cl:formlayout std:sid="f-layout-b0e105c1" scrollable="false" hspace="30px">
+          <cl:rows length="1" unit="FRACTION"/>
+          <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:udc std:sid="ud-control-4532cbd0" id="btnSearch" type="udc.com.comBtnSearch">
+        <cl:listener std:sid="listener-56305f0c" name="search" handler="onBtnSearchSearch2"/>
+        <cl:listener std:sid="listener-80f01ad4" name="clear" handler="onBtnSearchClear"/>
+        <cl:formdata std:sid="f-data-89fb44eb" row="0" col="1"/>
+      </cl:udc>
+      <cl:formlayout std:sid="f-layout-c4467ad9" hspace="30px" vspace="4px" top-margin="10px" right-margin="20px" bottom-margin="10px" left-margin="20px">
+        <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#ffffff" minlength="0"/>
+        <cl:columns length="90" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+      </cl:formlayout>
+    </cl:group>
+    <cl:group std:sid="group-4ba19336" id="grpData">
+      <std:metadata>
+        <std:property key="template-uuid" value="295a8104-84b3-44f7-8d2b-923dfdb2d788"/>
+        <std:property key="template-rev" value="3"/>
+      </std:metadata>
+      <cl:attribute name="fillLayout" value="Y"/>
+      <cl:verticaldata std:sid="v-data-1fe60b06" width="1320px" height="460px" autosize="none"/>
+      <cl:tabfolder std:sid="t-folder-8628eea4" id="tab1">
+        <cl:formdata std:sid="f-data-a59257ff" row="0" col="0"/>
+        <cl:tabitem std:sid="t-item-ee47ca29" selected="true" text="방법별 실적">
+          <std:metadata>
+            <std:property key="is-active-item" value="true"/>
+          </std:metadata>
+          <cl:group std:sid="group-4db398aa" id="grpMethodStats">
+            <std:metadata>
+              <std:property key="locked" value="true"/>
+            </std:metadata>
+            <cl:group std:sid="group-b6bf5ce7" id="grpMethodStatsDtl">
+              <cl:formdata std:sid="f-data-7038e54e" row="0" col="0"/>
+              <cl:grid std:sid="grid-f8e6015c" id="grdMethodStatsList" fieldLabel="방법별 실적" readonly="true" datasetid="dsMethodStateList" resizablecolumns="all">
+                <cl:formdata std:sid="f-data-2f3ba016" row="1" col="0"/>
+                <cl:gridcolumn std:sid="g-column-539f7b48" width="120px"/>
+                <cl:gridcolumn std:sid="g-column-f0858fc2"/>
+                <cl:gridcolumn std:sid="g-column-d38fe4ea"/>
+                <cl:gridcolumn std:sid="g-column-fa3e6e50"/>
+                <cl:gridcolumn std:sid="g-column-67cec674"/>
+                <cl:gridcolumn std:sid="g-column-0d456815"/>
+                <cl:gridcolumn std:sid="g-column-2b6750f8"/>
+                <cl:gridcolumn std:sid="g-column-46e08f02"/>
+                <cl:gridcolumn std:sid="g-column-3cc4a3a9"/>
+                <cl:gridcolumn std:sid="g-column-75b440f4"/>
+                <cl:gridcolumn std:sid="g-column-7dea99a2"/>
+                <cl:gridheader std:sid="gh-band-2151f877">
+                  <cl:gridrow std:sid="g-row-4e298ad8" height="26px"/>
+                  <cl:gridrow std:sid="g-row-506d5529" height="26px"/>
+                  <cl:gridcell std:sid="gh-cell-1a145460" rowindex="0" colindex="0" rowspan="2" colspan="1" text="월"/>
+                  <cl:gridcell std:sid="gh-cell-f03c9067" rowindex="0" colindex="1" rowspan="1" colspan="4" text="메신저상담"/>
+                  <cl:gridcell std:sid="gh-cell-db6aa182" rowindex="1" colindex="1" text="페이스북"/>
+                  <cl:gridcell std:sid="gh-cell-4b23c88f" rowindex="1" colindex="2" text="인스타그램"/>
+                  <cl:gridcell std:sid="gh-cell-93401bbb" rowindex="1" colindex="3" text="트위터"/>
+                  <cl:gridcell std:sid="gh-cell-f2fa059f" rowindex="1" colindex="4" text="합계"/>
+                  <cl:gridcell std:sid="gh-cell-9e5128f1" rowindex="0" colindex="5" text="댓글상담"/>
+                  <cl:gridcell std:sid="gh-cell-2cbf4b0b" rowindex="0" colindex="6" rowspan="1" colspan="4" text="홍보"/>
+                  <cl:gridcell std:sid="gh-cell-11cb82f2" rowindex="0" colindex="10" rowspan="2" colspan="1" text="총계"/>
+                  <cl:gridcell std:sid="gh-cell-f96f6193" rowindex="1" colindex="5" text="유튜브"/>
+                  <cl:gridcell std:sid="gh-cell-def29112" rowindex="1" colindex="7" text="카페/블로그"/>
+                  <cl:gridcell std:sid="gh-cell-108b7085" rowindex="1" colindex="8" text="기타"/>
+                  <cl:gridcell std:sid="gh-cell-15193494" rowindex="1" colindex="9" text="합계"/>
+                  <cl:gridcell std:sid="gh-cell-0bdd0c36" rowindex="1" colindex="6" text="유튜브"/>
+                </cl:gridheader>
+                <cl:griddetail std:sid="gd-band-e984c3e1">
+                  <cl:gridrow std:sid="g-row-6e34206d" height="26px"/>
+                  <cl:gridcell std:sid="gd-cell-ed6dc02f" rowindex="0" colindex="0" columnname="YM"/>
+                  <cl:gridcell std:sid="gd-cell-90e1b5d7" rowindex="0" colindex="1" columnname="CNT11">
+                    <cl:numbereditor std:sid="n-editor-b2230702" id="nbe1" readonly="true" displayexp="text + &quot; 건&quot;" preventinput="true">
+                      <cl:celldata std:sid="c-data-25301e81"/>
+                    </cl:numbereditor>
+                  </cl:gridcell>
+                  <cl:gridcell std:sid="gd-cell-0623be52" rowindex="0" colindex="2" columnname="CNT12">
+                    <cl:numbereditor std:sid="n-editor-33f35445" id="nbe2" readonly="true" displayexp="text + &quot; 건&quot;" preventinput="true">
+                      <cl:celldata std:sid="c-data-414de4ac"/>
+                    </cl:numbereditor>
+                  </cl:gridcell>
+                  <cl:gridcell std:sid="gd-cell-58227d90" rowindex="0" colindex="3" columnname="CNT13">
+                    <cl:numbereditor std:sid="n-editor-c7f88025" id="nbe3" readonly="true" displayexp="text + &quot; 건&quot;" preventinput="true">
+                      <cl:celldata std:sid="c-data-a2445613"/>
+                    </cl:numbereditor>
+                  </cl:gridcell>
+                  <cl:gridcell std:sid="gd-cell-6223e615" rowindex="0" colindex="4" columnname="CNT14">
+                    <cl:numbereditor std:sid="n-editor-dfd84d56" id="nbe4" readonly="true" displayexp="text + &quot; 건&quot;" preventinput="true">
+                      <cl:celldata std:sid="c-data-10b5f5c9"/>
+                    </cl:numbereditor>
+                  </cl:gridcell>
+                  <cl:gridcell std:sid="gd-cell-3d8e00fc" rowindex="0" colindex="5" columnname="CNT21">
+                    <cl:numbereditor std:sid="n-editor-b731485f" id="nbe5" readonly="true" displayexp="text + &quot; 건&quot;" preventinput="true">
+                      <cl:celldata std:sid="c-data-36623026"/>
+                    </cl:numbereditor>
+                  </cl:gridcell>
+                  <cl:gridcell std:sid="gd-cell-e1ca8572" rowindex="0" colindex="7" columnname="CNT32">
+                    <cl:numbereditor std:sid="n-editor-6305c7a8" id="nbe7" readonly="true" displayexp="text + &quot; 건&quot;" preventinput="true">
+                      <cl:celldata std:sid="c-data-8aee29bf"/>
+                    </cl:numbereditor>
+                  </cl:gridcell>
+                  <cl:gridcell std:sid="gd-cell-d6b5101a" rowindex="0" colindex="8" columnname="CNT33">
+                    <cl:numbereditor std:sid="n-editor-cc87f7d6" id="nbe8" readonly="true" displayexp="text + &quot; 건&quot;" preventinput="true">
+                      <cl:celldata std:sid="c-data-c5ade4ff"/>
+                    </cl:numbereditor>
+                  </cl:gridcell>
+                  <cl:gridcell std:sid="gd-cell-c817f860" rowindex="0" colindex="9" columntype="normal" columnname="CNT34" suppressible="false" suppressref="-1" keepmerged="false">
+                    <cl:numbereditor std:sid="n-editor-d3e5c3f7" id="nbe9" readonly="true" displayexp="text + &quot; 건&quot;" preventinput="true">
+                      <cl:celldata std:sid="c-data-63484c37"/>
+                    </cl:numbereditor>
+                  </cl:gridcell>
+                  <cl:gridcell std:sid="gd-cell-52b629b1" rowindex="0" colindex="10" columnname="TCNT">
+                    <cl:numbereditor std:sid="n-editor-d5ffda86" id="nbe10" readonly="true" displayexp="text + &quot; 건&quot;" preventinput="true">
+                      <cl:celldata std:sid="c-data-577398fc"/>
+                    </cl:numbereditor>
+                  </cl:gridcell>
+                  <cl:gridcell std:sid="gd-cell-3f8b9689" rowindex="0" colindex="6" columnname="CNT31">
+                    <cl:numbereditor std:sid="n-editor-66268e8b" id="nbe6" readonly="true" displayexp="text + &quot; 건&quot;" preventinput="true">
+                      <cl:celldata std:sid="c-data-59824bc2"/>
+                    </cl:numbereditor>
+                  </cl:gridcell>
+                </cl:griddetail>
+                <cl:gridfooter std:sid="gf-band-b3478c80">
+                  <cl:gridrow std:sid="g-row-db3962af" height="26px"/>
+                  <cl:gridcell std:sid="gf-cell-f46444e9" rowindex="0" colindex="0" expr="&quot;합계&quot;"/>
+                  <cl:gridcell std:sid="gf-cell-3f1f174d" rowindex="0" colindex="1" expr="getSum(&quot;CNT11&quot;)">
+                    <cl:numbereditor std:sid="n-editor-b7163bd4" id="nbe11" readonly="true" displayexp="text + &quot; 건&quot;" preventinput="true">
+                      <cl:celldata std:sid="c-data-9dd33642"/>
+                    </cl:numbereditor>
+                  </cl:gridcell>
+                  <cl:gridcell std:sid="gf-cell-e477c131" rowindex="0" colindex="2" expr="getSum(&quot;CNT12&quot;)">
+                    <cl:numbereditor std:sid="n-editor-8cb36800" id="nbe12" readonly="true" displayexp="text + &quot; 건&quot;" preventinput="true">
+                      <cl:celldata std:sid="c-data-4d0af2e4"/>
+                    </cl:numbereditor>
+                  </cl:gridcell>
+                  <cl:gridcell std:sid="gf-cell-139e95e1" rowindex="0" colindex="3" expr="getSum(&quot;CNT13&quot;)">
+                    <cl:numbereditor std:sid="n-editor-c9b9d62a" id="nbe13" readonly="true" displayexp="text + &quot; 건&quot;" preventinput="true">
+                      <cl:celldata std:sid="c-data-4a74312d"/>
+                    </cl:numbereditor>
+                  </cl:gridcell>
+                  <cl:gridcell std:sid="gf-cell-f75c8dbc" rowindex="0" colindex="4" expr="getSum(&quot;CNT14&quot;)">
+                    <cl:numbereditor std:sid="n-editor-7c3dd7ae" id="nbe14" readonly="true" displayexp="text + &quot; 건&quot;" preventinput="true">
+                      <cl:celldata std:sid="c-data-25859278"/>
+                    </cl:numbereditor>
+                  </cl:gridcell>
+                  <cl:gridcell std:sid="gf-cell-8d23f95d" rowindex="0" colindex="5" expr="getSum(&quot;CNT21&quot;)">
+                    <cl:numbereditor std:sid="n-editor-da4ffb61" id="nbe15" readonly="true" displayexp="text + &quot; 건&quot;" preventinput="true">
+                      <cl:celldata std:sid="c-data-f4a8d666"/>
+                    </cl:numbereditor>
+                  </cl:gridcell>
+                  <cl:gridcell std:sid="gf-cell-23f19e89" rowindex="0" colindex="7" expr="getSum(&quot;CNT32&quot;)">
+                    <cl:numbereditor std:sid="n-editor-a7e3ebac" id="nbe17" readonly="true" displayexp="text + &quot; 건&quot;" preventinput="true">
+                      <cl:celldata std:sid="c-data-66130941"/>
+                    </cl:numbereditor>
+                  </cl:gridcell>
+                  <cl:gridcell std:sid="gf-cell-1d749cd1" rowindex="0" colindex="8" expr="getSum(&quot;CNT33&quot;)">
+                    <cl:numbereditor std:sid="n-editor-c64e1fef" id="nbe18" readonly="true" displayexp="text + &quot; 건&quot;" preventinput="true">
+                      <cl:celldata std:sid="c-data-0c90d9b6"/>
+                    </cl:numbereditor>
+                  </cl:gridcell>
+                  <cl:gridcell std:sid="gf-cell-8ff57d11" rowindex="0" colindex="9" expr="getSum(&quot;CNT34&quot;)">
+                    <cl:numbereditor std:sid="n-editor-0fe6669f" id="nbe19" readonly="true" displayexp="text + &quot; 건&quot;" preventinput="true">
+                      <cl:celldata std:sid="c-data-8d2448f8"/>
+                    </cl:numbereditor>
+                  </cl:gridcell>
+                  <cl:gridcell std:sid="gf-cell-02df2d46" rowindex="0" colindex="10" expr="getSum(&quot;TCNT&quot;)">
+                    <cl:numbereditor std:sid="n-editor-a1c4b090" id="nbe20" readonly="true" displayexp="text + &quot; 건&quot;" preventinput="true">
+                      <cl:celldata std:sid="c-data-02b97756"/>
+                    </cl:numbereditor>
+                  </cl:gridcell>
+                  <cl:gridcell std:sid="gf-cell-cca252d2" rowindex="0" colindex="6" expr="getSum(&quot;CNT31&quot;)">
+                    <cl:numbereditor std:sid="n-editor-bd4c7836" id="nbe16" readonly="true" displayexp="text + &quot; 건&quot;" preventinput="true">
+                      <cl:celldata std:sid="c-data-bda73736"/>
+                    </cl:numbereditor>
+                  </cl:gridcell>
+                </cl:gridfooter>
+              </cl:grid>
+              <cl:udc std:sid="ud-control-455bfe6e" id="comstatstitle2" type="udc.com.comStatsTitle">
+                <cl:formdata std:sid="f-data-8c442fb0" row="0" col="0"/>
+                <cl:property name="ctrl" value="grdMethodStatsList" type="control"/>
+                <cl:property name="useFormat" value="false" type="boolean"/>
+              </cl:udc>
+              <cl:formlayout std:sid="f-layout-7cb805a5" scrollable="false" hspace="5px" vspace="5px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px">
+                <cl:rows length="25" unit="PIXEL"/>
+                <cl:rows length="1" unit="FRACTION"/>
+                <cl:columns length="1" unit="FRACTION"/>
+              </cl:formlayout>
+            </cl:group>
+            <cl:formlayout std:sid="f-layout-c7c7e733" scrollable="false" hspace="10px" vspace="20px" top-margin="10px" right-margin="10px" bottom-margin="10px" left-margin="10px">
+              <cl:rows length="1" unit="FRACTION"/>
+              <cl:columns length="1" unit="FRACTION"/>
+            </cl:formlayout>
+          </cl:group>
+        </cl:tabitem>
+        <cl:tabitem std:sid="t-item-1ce4dccc" text="상담사별 실적">
+          <cl:group std:sid="group-3baad3f2" id="grpPrfmncStats">
+            <std:metadata>
+              <std:property key="locked" value="true"/>
+            </std:metadata>
+            <cl:group std:sid="group-bcd7d9cd" id="grpPrfmncStatsDtl">
+              <cl:formdata std:sid="f-data-97eb8083" row="0" col="0"/>
+              <cl:grid std:sid="grid-60eef624" id="grdPrfmncStatsList" fieldLabel="상담사별 실적" readonly="true" datasetid="dsCnsltntPrfmncStateList" resizablecolumns="all">
+                <cl:formdata std:sid="f-data-8cc98952" row="1" col="0"/>
+                <cl:gridcolumn std:sid="g-column-fd532cde" width="120px"/>
+                <cl:gridcolumn std:sid="g-column-83ac12ac"/>
+                <cl:gridcolumn std:sid="g-column-a9f1a837"/>
+                <cl:gridcolumn std:sid="g-column-fb84185f"/>
+                <cl:gridcolumn std:sid="g-column-c423f13f"/>
+                <cl:gridcolumn std:sid="g-column-5ee58cff"/>
+                <cl:gridcolumn std:sid="g-column-3d39f79c"/>
+                <cl:gridcolumn std:sid="g-column-26221173"/>
+                <cl:gridcolumn std:sid="g-column-0064afb7"/>
+                <cl:gridcolumn std:sid="g-column-a4dcccb2"/>
+                <cl:gridcolumn std:sid="g-column-7b691d32"/>
+                <cl:gridheader std:sid="gh-band-b425b92f">
+                  <cl:gridrow std:sid="g-row-a9b223ba" height="26px"/>
+                  <cl:gridrow std:sid="g-row-83f147e2" height="26px"/>
+                  <cl:gridcell std:sid="gh-cell-fea67235" rowindex="0" colindex="0" rowspan="2" colspan="1" text="상담사"/>
+                  <cl:gridcell std:sid="gh-cell-901d442c" rowindex="0" colindex="1" rowspan="1" colspan="4" text="메신저상담"/>
+                  <cl:gridcell std:sid="gh-cell-39d50243" rowindex="1" colindex="1" text="페이스북"/>
+                  <cl:gridcell std:sid="gh-cell-bda74306" rowindex="1" colindex="2" text="인스타그램"/>
+                  <cl:gridcell std:sid="gh-cell-44c4e144" rowindex="1" colindex="3" text="트위터"/>
+                  <cl:gridcell std:sid="gh-cell-9025d96e" rowindex="1" colindex="4" text="합계"/>
+                  <cl:gridcell std:sid="gh-cell-9c7b3aa9" rowindex="0" colindex="5" rowspan="1" colspan="1" text="댓글상담"/>
+                  <cl:gridcell std:sid="gh-cell-c7e32051" rowindex="0" colindex="6" rowspan="1" colspan="4" text="홍보"/>
+                  <cl:gridcell std:sid="gh-cell-84912225" rowindex="0" colindex="10" rowspan="2" colspan="1" text="총계&#xD;&#xA;(/할당량)"/>
+                  <cl:gridcell std:sid="gh-cell-caa84294" rowindex="1" colindex="5" text="유튜브"/>
+                  <cl:gridcell std:sid="gh-cell-f7a2427b" rowindex="1" colindex="6" text="유튜브"/>
+                  <cl:gridcell std:sid="gh-cell-44e8d06f" rowindex="1" colindex="7" text="카페/블로그"/>
+                  <cl:gridcell std:sid="gh-cell-b43b36ac" rowindex="1" colindex="8" text="기타"/>
+                  <cl:gridcell std:sid="gh-cell-9511a43a" rowindex="1" colindex="9" text="합계"/>
+                </cl:gridheader>
+                <cl:griddetail std:sid="gd-band-50cf6767">
+                  <cl:gridrow std:sid="g-row-5a470426" height="26px"/>
+                  <cl:gridcell std:sid="gd-cell-3105ada1" rowindex="0" colindex="0" columnname="NM"/>
+                  <cl:gridcell std:sid="gd-cell-80924b8f" rowindex="0" colindex="1" columnname="CNT11">
+                    <cl:numbereditor std:sid="n-editor-44391043" id="nbe21" readonly="true" displayexp="text + &quot; 건&quot;" preventinput="true">
+                      <cl:celldata std:sid="c-data-3c2e0fb0"/>
+                    </cl:numbereditor>
+                  </cl:gridcell>
+                  <cl:gridcell std:sid="gd-cell-d03982bd" rowindex="0" colindex="2" columnname="CNT12">
+                    <cl:numbereditor std:sid="n-editor-b8dffd8b" id="nbe22" readonly="true" displayexp="text + &quot; 건&quot;" preventinput="true">
+                      <cl:celldata std:sid="c-data-1c4b57c1"/>
+                    </cl:numbereditor>
+                  </cl:gridcell>
+                  <cl:gridcell std:sid="gd-cell-b4ebac3e" rowindex="0" colindex="3" columnname="CNT13">
+                    <cl:numbereditor std:sid="n-editor-16ed1c77" id="nbe23" readonly="true" displayexp="text + &quot; 건&quot;" preventinput="true">
+                      <cl:celldata std:sid="c-data-e014f984"/>
+                    </cl:numbereditor>
+                  </cl:gridcell>
+                  <cl:gridcell std:sid="gd-cell-7531f964" rowindex="0" colindex="4" columnname="CNT14">
+                    <cl:numbereditor std:sid="n-editor-c07187d4" id="nbe24" readonly="true" displayexp="text + &quot; 건&quot;" preventinput="true">
+                      <cl:celldata std:sid="c-data-bd4cce54"/>
+                    </cl:numbereditor>
+                  </cl:gridcell>
+                  <cl:gridcell std:sid="gd-cell-8f1528d7" rowindex="0" colindex="5" columnname="CNT21">
+                    <cl:numbereditor std:sid="n-editor-86a2f9a9" id="nbe25" readonly="true" displayexp="text + &quot; 건&quot;" preventinput="true">
+                      <cl:celldata std:sid="c-data-681e8603"/>
+                    </cl:numbereditor>
+                  </cl:gridcell>
+                  <cl:gridcell std:sid="gd-cell-30d2ca3f" rowindex="0" colindex="6" columnname="CNT31">
+                    <cl:numbereditor std:sid="n-editor-0f242d5e" id="nbe26" readonly="true" displayexp="text + &quot; 건&quot;" preventinput="true">
+                      <cl:celldata std:sid="c-data-e1b8cb83"/>
+                    </cl:numbereditor>
+                  </cl:gridcell>
+                  <cl:gridcell std:sid="gd-cell-9812f251" rowindex="0" colindex="7" columnname="CNT32">
+                    <cl:numbereditor std:sid="n-editor-a0d6c846" id="nbe27" readonly="true" displayexp="text + &quot; 건&quot;" preventinput="true">
+                      <cl:celldata std:sid="c-data-6ee82d33"/>
+                    </cl:numbereditor>
+                  </cl:gridcell>
+                  <cl:gridcell std:sid="gd-cell-d6e1ca19" rowindex="0" colindex="8" columnname="CNT33">
+                    <cl:numbereditor std:sid="n-editor-8e350049" id="nbe28" readonly="true" displayexp="text + &quot; 건&quot;" preventinput="true">
+                      <cl:celldata std:sid="c-data-f66f38e9"/>
+                    </cl:numbereditor>
+                  </cl:gridcell>
+                  <cl:gridcell std:sid="gd-cell-4087c480" rowindex="0" colindex="9" columnname="CNT34">
+                    <cl:numbereditor std:sid="n-editor-dba5b1be" id="nbe29" readonly="true" displayexp="text + &quot; 건&quot;" preventinput="true">
+                      <cl:celldata std:sid="c-data-6c5e5c21"/>
+                    </cl:numbereditor>
+                  </cl:gridcell>
+                  <cl:gridcell std:sid="gd-cell-2fbc127f" rowindex="0" colindex="10" columnname="TCNT">
+                    <cl:numbereditor std:sid="n-editor-9cbfd0b7" id="nbe30" style="text-align:center;" readonly="true" displayexp="text + &quot; / &quot; + CNT" preventinput="true">
+                      <cl:celldata std:sid="c-data-f35cd305"/>
+                    </cl:numbereditor>
+                  </cl:gridcell>
+                </cl:griddetail>
+                <cl:gridfooter std:sid="gf-band-1f1bee7c">
+                  <cl:gridrow std:sid="g-row-2fe489a7" height="26px"/>
+                  <cl:gridcell std:sid="gf-cell-0a5195c6" rowindex="0" colindex="0" expr="&quot;합계&quot;"/>
+                  <cl:gridcell std:sid="gf-cell-e9fcd052" rowindex="0" colindex="1" expr="getSum(&quot;CNT11&quot;)">
+                    <cl:numbereditor std:sid="n-editor-432cef52" id="nbe31" readonly="true" displayexp="text + &quot; 건&quot;" preventinput="true">
+                      <cl:celldata std:sid="c-data-8ac4d525"/>
+                    </cl:numbereditor>
+                  </cl:gridcell>
+                  <cl:gridcell std:sid="gf-cell-f11039a0" rowindex="0" colindex="2" expr="getSum(&quot;CNT12&quot;)">
+                    <cl:numbereditor std:sid="n-editor-017d41c3" id="nbe32" readonly="true" displayexp="text + &quot; 건&quot;" preventinput="true">
+                      <cl:celldata std:sid="c-data-f92d4d1b"/>
+                    </cl:numbereditor>
+                  </cl:gridcell>
+                  <cl:gridcell std:sid="gf-cell-f77c9a5f" rowindex="0" colindex="3" expr="getSum(&quot;CNT13&quot;)">
+                    <cl:numbereditor std:sid="n-editor-78d1ea32" id="nbe33" readonly="true" displayexp="text + &quot; 건&quot;" preventinput="true">
+                      <cl:celldata std:sid="c-data-0fae506a"/>
+                    </cl:numbereditor>
+                  </cl:gridcell>
+                  <cl:gridcell std:sid="gf-cell-36b4103b" rowindex="0" colindex="4" expr="getSum(&quot;CNT14&quot;)">
+                    <cl:numbereditor std:sid="n-editor-8818b9b1" id="nbe34" readonly="true" displayexp="text + &quot; 건&quot;" preventinput="true">
+                      <cl:celldata std:sid="c-data-0ca14f5c"/>
+                    </cl:numbereditor>
+                  </cl:gridcell>
+                  <cl:gridcell std:sid="gf-cell-f72e4edb" rowindex="0" colindex="5" expr="getSum(&quot;CNT21&quot;)">
+                    <cl:numbereditor std:sid="n-editor-3a63c8c6" id="nbe35" readonly="true" displayexp="text + &quot; 건&quot;" preventinput="true">
+                      <cl:celldata std:sid="c-data-2baf20ad"/>
+                    </cl:numbereditor>
+                  </cl:gridcell>
+                  <cl:gridcell std:sid="gf-cell-67649aa3" rowindex="0" colindex="6" expr="getSum(&quot;CNT31&quot;)">
+                    <cl:numbereditor std:sid="n-editor-ccf8a165" id="nbe36" readonly="true" displayexp="text + &quot; 건&quot;" preventinput="true">
+                      <cl:celldata std:sid="c-data-dac3b344"/>
+                    </cl:numbereditor>
+                  </cl:gridcell>
+                  <cl:gridcell std:sid="gf-cell-ad265d42" rowindex="0" colindex="7" expr="getSum(&quot;CNT32&quot;)">
+                    <cl:numbereditor std:sid="n-editor-2537fd4b" id="nbe37" readonly="true" displayexp="text + &quot; 건&quot;" preventinput="true">
+                      <cl:celldata std:sid="c-data-7e0ee045"/>
+                    </cl:numbereditor>
+                  </cl:gridcell>
+                  <cl:gridcell std:sid="gf-cell-684215a4" rowindex="0" colindex="8" expr="getSum(&quot;CNT33&quot;)">
+                    <cl:numbereditor std:sid="n-editor-e906a719" id="nbe38" readonly="true" displayexp="text + &quot; 건&quot;" preventinput="true">
+                      <cl:celldata std:sid="c-data-5f0ba243"/>
+                    </cl:numbereditor>
+                  </cl:gridcell>
+                  <cl:gridcell std:sid="gf-cell-fe27ddc3" rowindex="0" colindex="9" expr="getSum(&quot;CNT34&quot;)">
+                    <cl:numbereditor std:sid="n-editor-9168a9a2" id="nbe39" readonly="true" displayexp="text + &quot; 건&quot;" preventinput="true">
+                      <cl:celldata std:sid="c-data-5b796a62"/>
+                    </cl:numbereditor>
+                  </cl:gridcell>
+                  <cl:gridcell std:sid="gf-cell-406ca42d" rowindex="0" colindex="10" expr="getSum(&quot;TCNT&quot;)">
+                    <cl:numbereditor std:sid="n-editor-4dacf84a" id="nbe40" style="text-align:center;" readonly="true" displayexp="text + &quot; / &quot; + getSum(&quot;CNT&quot;)" preventinput="true">
+                      <cl:celldata std:sid="c-data-152f7a9f"/>
+                    </cl:numbereditor>
+                  </cl:gridcell>
+                </cl:gridfooter>
+              </cl:grid>
+              <cl:udc std:sid="ud-control-9bcbbaa6" id="comstatstitle1" type="udc.com.comStatsTitle">
+                <cl:formdata std:sid="f-data-d828a3fa" row="0" col="0"/>
+                <cl:property name="ctrl" value="grdPrfmncStatsList" type="control"/>
+                <cl:property name="useFormat" value="false" type="boolean"/>
+              </cl:udc>
+              <cl:formlayout std:sid="f-layout-7849b9a5" scrollable="false" hspace="5px" vspace="5px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px">
+                <cl:rows length="25" unit="PIXEL"/>
+                <cl:rows length="1" unit="FRACTION"/>
+                <cl:columns length="1" unit="FRACTION"/>
+              </cl:formlayout>
+            </cl:group>
+            <cl:formlayout std:sid="f-layout-c4fbfc2e" scrollable="false" hspace="10px" vspace="20px" top-margin="10px" right-margin="10px" bottom-margin="10px" left-margin="10px">
+              <cl:rows length="1" unit="FRACTION"/>
+              <cl:columns length="1" unit="FRACTION"/>
+            </cl:formlayout>
+          </cl:group>
+        </cl:tabitem>
+      </cl:tabfolder>
+      <cl:formlayout std:sid="f-layout-becf2dd5" scrollable="false" hspace="10px" vspace="20px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px">
+        <cl:rows length="1" unit="FRACTION"/>
+        <cl:columns length="1" unit="FRACTION"/>
+      </cl:formlayout>
+    </cl:group>
+    <cl:verticallayout std:sid="v-layout-78d3fdc0" spacing="20" leftmargin="10" rightmargin="10" topmargin="20" bottommargin="10"/>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-36df8d65" version="1.0.3334">
+  <head std:sid="head-6f7da6ff">
+    <screen std:sid="screen-6aaced39" id="default" name="default" minwidth="1280px" width="1280px" height="622px" customHeight="600" customWidth="800"/>
+    <screen std:sid="screen-793fc499" id="tablet" name="tablet" minwidth="700px" maxwidth="1279px" width="700px" height="667px"/>
+    <screen std:sid="screen-37ef75f7" id="mobile" name="mobile" maxwidth="699px" width="350px" height="525px" customHeight="600" customWidth="800"/>
+    <cl:model std:sid="model-87e54bdf">
+      <cl:dataset std:sid="d-set-3beefc06" id="dsList">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="제목" std:sid="d-column-cd45228d" name="NM"/>
+          <cl:datacolumn comment="게시글 건수" std:sid="d-column-ad4bcbba" name="CNT"/>
+          <cl:datacolumn comment="게시글 남성 건수" std:sid="d-column-8b223e72" name="MCNT"/>
+          <cl:datacolumn comment="게시글 여성 건수" std:sid="d-column-b29cd7d8" name="FCNT"/>
+          <cl:datacolumn comment="게시글 미확인 건수" std:sid="d-column-2e60d2a8" name="XCNT"/>
+          <cl:datacolumn comment="댓글 건수" std:sid="d-column-b8fa1555" name="BBCNT"/>
+          <cl:datacolumn comment="댓글 남성 건수" std:sid="d-column-35fdea09" name="BBMCNT"/>
+          <cl:datacolumn comment="댓글 여성 건수" std:sid="d-column-37a201a2" name="BBFCNT"/>
+          <cl:datacolumn comment="댓글 미확인 건수" std:sid="d-column-0baf615d" name="BBXCNT"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:datamap std:sid="d-map-b4343b6b" id="dmSearch">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="게시글유형구분코드" std:sid="d-column-e10bebe6" name="BBSCTT_TYPE_SE_CD" defaultvalue="15"/>
+          <cl:datacolumn comment="시작일자" std:sid="d-column-9cc89693" name="startDate"/>
+          <cl:datacolumn comment="종료일자" std:sid="d-column-9cb78987" info="" name="endDate"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:submission std:sid="submission-1f51737d" id="subList" action="/momTouchStats/selectmomTouchStats.do">
+        <cl:requestdata dataid="dmSearch"/>
+        <cl:responsedata dataid="dsList"/>
+      </cl:submission>
+    </cl:model>
+    <cl:appspec dev-comment="상담통계 --> 자녀맘터치법상담통계&#xA;&#xA;templates/일반/확장/그리드/01_그리드_단순조회.clx 템플릿 사용하여 작성 함.&#xA;1. 영역 아이디 고정적용&#xD;&#xA;  1) 조회 그룹(버티컬 레이아웃) : grpSearch&#xD;&#xA;    - 조회버튼 그룹 : grpSearchBtn&#xD;&#xA;    - 초기화 버튼 : btnReset&#xD;&#xA;    - 조회버튼 : btnSearch&#xD;&#xA; &#xD;&#xA;  2) 컨텐츠 그룹(폼 레이아웃) : grpData&#xD;&#xA;" title="자녀맘터치법상담통계"/>
+  </head>
+  <body std:sid="body-0da808ad">
+    <cl:listener std:sid="listener-17fd2778" name="load" handler="onBodyLoad"/>
+    <cl:udc std:sid="ud-control-8b09f4bc" id="appheader" fieldLabel="화면 타이틀" type="udc.com.appHeader">
+      <cl:verticaldata std:sid="v-data-56107d50" width="500px" height="30px"/>
+      <cl:property name="isNotColumnSortable" value="true" type="boolean"/>
+      <cl:property name="isAutoSelect" value="false" type="boolean"/>
+    </cl:udc>
+    <cl:group std:sid="group-90cd5ebe" id="grpSearch" style="border-top-width:1px; border-bottom-color:#aaaaaa; border-bottom-width:1px; border-top-color:#aaaaaa; border-bottom-style:solid; border-top-style:solid;" class="search-box">
+      <std:metadata>
+        <std:property key="template-uuid" value="881e1042-5ab7-4f24-8dd0-4e24abae81ca"/>
+        <std:property key="template-rev" value="1"/>
+      </std:metadata>
+      <cl:verticaldata std:sid="v-data-058f1db7" width="1380px" height="47px" autosize="none"/>
+      <cl:group std:sid="group-a1df0ede" id="grp2">
+        <cl:formdata std:sid="f-data-f0b51cfb" row="0" col="0"/>
+        <cl:group std:sid="group-fac240d4" id="grp3">
+          <cl:formdata std:sid="f-data-7c125492" row="0" col="0"/>
+          <cl:output std:sid="output-3c534053" id="optConDate" class="label" value="통계기간">
+            <cl:formdata std:sid="f-data-34cf72a9" row="0" col="0"/>
+          </cl:output>
+          <cl:udc std:sid="ud-control-4fc3e931" id="cmnDaterangePickerConDate" fieldLabel="통계기간" type="udc.cmn.cmnDateRangePicker">
+            <cl:datamapbind property="startDate" datacontrolid="dmSearch" columnname="startDate"/>
+            <cl:datamapbind property="endDate" datacontrolid="dmSearch" columnname="endDate"/>
+            <cl:formdata std:sid="f-data-0d479c39" row="0" col="1"/>
+          </cl:udc>
+          <cl:formlayout std:sid="f-layout-486b1c2c" scrollable="false">
+            <cl:rows length="1" unit="FRACTION"/>
+            <cl:columns length="53" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="230" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          </cl:formlayout>
+        </cl:group>
+        <cl:formlayout std:sid="f-layout-0b067d44" scrollable="false" hspace="30px">
+          <cl:rows length="1" unit="FRACTION"/>
+          <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:udc std:sid="ud-control-4532cbd0" id="btnSearch" type="udc.com.comBtnSearch">
+        <cl:listener std:sid="listener-a9d6f62c" name="search" handler="onBtnSearchSearch"/>
+        <cl:listener std:sid="listener-02616012" name="clear" handler="onBtnResetClick"/>
+        <cl:formdata std:sid="f-data-0698ba7d" row="0" col="1"/>
+      </cl:udc>
+      <cl:formlayout std:sid="f-layout-7624b920" hspace="30px" vspace="4px" top-margin="10px" right-margin="20px" bottom-margin="10px" left-margin="20px">
+        <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#ffffff" minlength="0"/>
+        <cl:columns length="90" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+      </cl:formlayout>
+    </cl:group>
+    <cl:group std:sid="group-4ba19336" id="grpData">
+      <std:metadata>
+        <std:property key="template-uuid" value="295a8104-84b3-44f7-8d2b-923dfdb2d788"/>
+        <std:property key="template-rev" value="3"/>
+      </std:metadata>
+      <cl:attribute name="fillLayout" value="Y"/>
+      <cl:verticaldata std:sid="v-data-1fe60b06" width="1320px" height="460px" autosize="none"/>
+      <cl:group std:sid="group-f6492ca1" id="grpList">
+        <std:metadata>
+          <std:property key="template-uuid" value="66050a59-7409-46a9-bddf-86d6f4c88887"/>
+          <std:property key="template-rev" value="3"/>
+        </std:metadata>
+        <cl:formdata std:sid="f-data-24dc5663" row="0" col="0"/>
+        <cl:grid std:sid="grid-f8e6015c" id="grdList" fieldLabel="자녀맘 터치법 상담통계" datasetid="dsList" resizablecolumns="all">
+          <cl:formdata std:sid="f-data-c6edf944" row="1" col="0"/>
+          <cl:gridcolumn std:sid="g-column-539f7b48" width="380px"/>
+          <cl:gridcolumn std:sid="g-column-f0858fc2" width="180px"/>
+          <cl:gridcolumn std:sid="g-column-d38fe4ea" width="180px"/>
+          <cl:gridheader std:sid="gh-band-2151f877">
+            <cl:gridrow std:sid="g-row-4e298ad8" height="26px"/>
+            <cl:gridcell std:sid="gh-cell-1a145460" rowindex="0" colindex="0" text="구분"/>
+            <cl:gridcell std:sid="gh-cell-f03c9067" rowindex="0" colindex="1" text="실시건수"/>
+            <cl:gridcell std:sid="gh-cell-ffb5f527" rowindex="0" colindex="2" text="댓글답변"/>
+          </cl:gridheader>
+          <cl:griddetail std:sid="gd-band-e984c3e1">
+            <cl:gridrow std:sid="g-row-7e235768" height="50px"/>
+            <cl:gridcell std:sid="gd-cell-6899a73c" rowindex="0" colindex="0" rowspan="1" colspan="1" style="text-align:left;" columnname="NM"/>
+            <cl:gridcell std:sid="gd-cell-967b33ac" rowindex="0" colindex="1" columnname="CNT">
+              <cl:numbereditor std:sid="n-editor-0d35b0f2" id="nbe1" readonly="true" displayexp="text + &quot; 건\n&quot; + &quot;( 남 : &quot; + getValue(&quot;MCNT&quot;) + &quot; 건 / 여 : &quot; + getValue(&quot;FCNT&quot;) + &quot; 건 / 미 : &quot; + getValue(&quot;XCNT&quot;) + &quot; 건 )&quot;" preventinput="true">
+                <cl:celldata std:sid="c-data-b2860401"/>
+              </cl:numbereditor>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-f9971113" rowindex="0" colindex="2" columnname="BBCNT">
+              <cl:numbereditor std:sid="n-editor-67c51b59" id="nbe2" readonly="true" displayexp="text + &quot; 건\n&quot; + &quot;( 남 : &quot; + getValue(&quot;BBMCNT&quot;) + &quot; 건 / 여 : &quot; + getValue(&quot;BBFCNT&quot;) + &quot; 건 / 미 : &quot; + getValue(&quot;BBXCNT&quot;) + &quot; 건 )&quot;" preventinput="true">
+                <cl:celldata std:sid="c-data-57e5d8ec"/>
+              </cl:numbereditor>
+            </cl:gridcell>
+          </cl:griddetail>
+          <cl:gridfooter std:sid="gf-band-3b09f5cf">
+            <cl:gridrow std:sid="g-row-cd1bbe2a" height="50px"/>
+            <cl:gridcell std:sid="gf-cell-abc791cf" rowindex="0" colindex="0" expr="&quot;합 계&quot;"/>
+            <cl:gridcell std:sid="gf-cell-53fb6ba1" rowindex="0" colindex="1" expr="getSum(&quot;CNT&quot;)">
+              <cl:numbereditor std:sid="n-editor-5310de24" id="nbe3" readonly="true" displayexp="text + &quot; 건\n&quot; + &quot;( 남 : &quot; + getSum(&quot;MCNT&quot;) + &quot; 건 / 여 : &quot; + getSum(&quot;FCNT&quot;) + &quot; 건 / 미 : &quot; + getSum(&quot;XCNT&quot;) + &quot; 건 )&quot;" preventinput="true">
+                <cl:celldata std:sid="c-data-b2e9414d"/>
+              </cl:numbereditor>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gf-cell-cc25471b" rowindex="0" colindex="2" expr="getSum(&quot;BBCNT&quot;)">
+              <cl:numbereditor std:sid="n-editor-9c3fcc1f" id="nbe4" readonly="true" displayexp="text + &quot; 건\n&quot; + &quot;( 남 : &quot; + getSum(&quot;BBMCNT&quot;) + &quot; 건 / 여 : &quot; + getSum(&quot;BBFCNT&quot;) + &quot; 건 / 미 : &quot; + getSum(&quot;BBXCNT&quot;) + &quot; 건 )&quot;" preventinput="true">
+                <cl:celldata std:sid="c-data-ecd08d65"/>
+              </cl:numbereditor>
+            </cl:gridcell>
+          </cl:gridfooter>
+        </cl:grid>
+        <cl:udc std:sid="ud-control-7aa4d3db" id="comstatstitle1" type="udc.com.comStatsTitle">
+          <cl:formdata std:sid="f-data-90801d6b" row="0" col="0"/>
+          <cl:property name="ctrl" value="grdList" type="control"/>
+          <cl:property name="useFormat" value="false" type="boolean"/>
+        </cl:udc>
+        <cl:formlayout std:sid="f-layout-39db32fe" scrollable="false" hspace="5px" vspace="5px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px">
+          <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:rows length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="75"/>
+          <cl:columns length="1" unit="FRACTION"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:formlayout std:sid="f-layout-becf2dd5" scrollable="false" hspace="10px" vspace="20px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px">
+        <cl:rows length="1" unit="FRACTION"/>
+        <cl:columns length="1" unit="FRACTION"/>
+      </cl:formlayout>
+    </cl:group>
+    <cl:verticallayout std:sid="v-layout-78d3fdc0" spacing="20" leftmargin="10" rightmargin="10" topmargin="20" bottommargin="10"/>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

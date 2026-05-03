@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-36df8d65" version="1.0.3334">
+  <head std:sid="head-6f7da6ff">
+    <std:metadata>
+      <std:property key="template-file" value="templates/일반/확장/혼합/03_프리폼 + 탭.clx"/>
+    </std:metadata>
+    <screen std:sid="screen-883d295c" id="default" name="default" minwidth="1280px" width="1280px" height="622px" useCustomHeight="true" customHeight="1000" customWidth="800"/>
+    <screen std:sid="screen-39d541db" id="tablet" name="tablet" minwidth="700px" maxwidth="1279px" width="700px" height="667px"/>
+    <screen std:sid="screen-a44558be" id="mobile" name="mobile" maxwidth="699px" width="350px" height="525px" customHeight="600" customWidth="800"/>
+    <cl:model std:sid="model-87e54bdf">
+      <cl:dataset std:sid="d-set-3beefc06" id="dsList">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="번호" std:sid="d-column-0d44be2f" name="NO" datatype="number"/>
+          <cl:datacolumn comment="시도" std:sid="d-column-c3e70ea7" name="CTPV"/>
+          <cl:datacolumn comment="센터" std:sid="d-column-09bb4b07" name="CNTER_NM"/>
+          <cl:datacolumn std:sid="d-column-4e3ddd26" name="PRGRS_PRECON"/>
+          <cl:datacolumn comment="최종제출" std:sid="d-column-e9e48e0d" name="LAST_SBMSN"/>
+          <cl:datacolumn comment="합계" std:sid="d-column-8d1ed7fc" name="SUM" datatype="number"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:dataset std:sid="d-set-545acbc7" id="dsList2"/>
+      <cl:dataset std:sid="d-set-3ffcd596" id="ds1">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-9d22bf58" name="column1"/>
+          <cl:datacolumn std:sid="d-column-1907d4dc" name="column2"/>
+          <cl:datacolumn std:sid="d-column-ec1ca2ca" name="column3"/>
+          <cl:datacolumn std:sid="d-column-b703a9be" name="column4"/>
+          <cl:datacolumn std:sid="d-column-9b467dc0" name="column5"/>
+          <cl:datacolumn std:sid="d-column-1461450f" name="column6"/>
+          <cl:datacolumn std:sid="d-column-4a7bf14c" name="column7"/>
+          <cl:datacolumn std:sid="d-column-c23d56fb" name="column8"/>
+          <cl:datacolumn std:sid="d-column-8fd4c905" name="column9"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:datamap std:sid="d-map-7660c2b8" id="dmInfo">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="기관번호" std:sid="d-column-1bf5e3a2" name="INST_NO"/>
+          <cl:datacolumn comment="기준년도" std:sid="d-column-7484d22c" name="CRTR_YR"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:datamap std:sid="d-map-b4343b6b" id="dmSearch"/>
+      <cl:submission std:sid="submission-dbc0b0ac" id="subOnload" action="/sample/loadSample.do"/>
+      <cl:submission std:sid="submission-1f51737d" id="subList" action="/sample/loadSample.do"/>
+      <cl:submission std:sid="submission-cd95c33d" id="subSave"/>
+    </cl:model>
+    <cl:appspec dev-comment="1. 영역 아이디 고정적용&#xD;&#xA;  1) 조회 그룹(버티컬 레이아웃) : grpSearch&#xD;&#xA;    - 조회버튼 그룹 : grpSearchBtn&#xD;&#xA;    - 초기화 버튼 : btnReset&#xD;&#xA;    - 조회버튼 : btnSearch&#xD;&#xA; &#xD;&#xA;  2) 컨텐츠 그룹(버티컬 레이아웃) : grpData&#xD;&#xA;    " title="센터현황조사"/>
+  </head>
+  <body std:sid="body-0da808ad">
+    <cl:listener std:sid="listener-f85e3313" name="load" handler="onBodyLoad"/>
+    <cl:listener std:sid="listener-6bb5ff82" name="init" handler="onBodyInit"/>
+    <cl:udc std:sid="ud-control-8b09f4bc" id="appheader" type="udc.com.appHeader">
+      <cl:verticaldata std:sid="v-data-56107d50" width="500px" height="30px"/>
+    </cl:udc>
+    <cl:group std:sid="group-9470f8e8" id="grpData">
+      <cl:verticaldata std:sid="v-data-da33cf00" width="900px" height="3800px" autosize="both"/>
+      <cl:tabfolder std:sid="t-folder-8957cfde" id="tab">
+        <cl:verticaldata std:sid="v-data-94fd6356" width="900px" height="3800px" autosize="both"/>
+        <cl:tabitem std:sid="t-item-eb15e22f" selected="true" text="Ⅰ. 센터 정보">
+          <std:metadata>
+            <std:property key="is-active-item" value="true"/>
+          </std:metadata>
+          <cl:group std:sid="group-0d87b370" id="grp1">
+            <std:metadata>
+              <std:property key="locked" value="true"/>
+            </std:metadata>
+            <cl:listener std:sid="listener-c8494e8d" name="before-draw" handler="onGrp1BeforeDraw"/>
+            <cl:embeddedapp std:sid="e-app-389e9ea3" id="embapp1" src="cnterprecoexmn_1.clx">
+              <cl:verticaldata std:sid="v-data-0fc05d74" width="320px" height="882px" autosize="height"/>
+            </cl:embeddedapp>
+            <cl:verticallayout std:sid="v-layout-e4edfd29" spacing="20" leftmargin="10" rightmargin="10" topmargin="10" bottommargin="10"/>
+          </cl:group>
+        </cl:tabitem>
+        <cl:tabitem std:sid="t-item-96344634" text="Ⅱ. 센터장 정보">
+          <cl:group std:sid="group-3b1ddd79" id="grp2">
+            <std:metadata>
+              <std:property key="locked" value="true"/>
+            </std:metadata>
+            <cl:listener std:sid="listener-18448299" name="before-draw" handler="onGrp2BeforeDraw"/>
+            <cl:embeddedapp std:sid="e-app-3426439c" id="embapp2" src="cnterprecoexmn_2.clx">
+              <cl:verticaldata std:sid="v-data-bb044b0a" width="1238px" height="882px" autosize="height"/>
+            </cl:embeddedapp>
+            <cl:verticallayout std:sid="v-layout-d08d394e" spacing="20" leftmargin="10" rightmargin="10" topmargin="10" bottommargin="10"/>
+          </cl:group>
+        </cl:tabitem>
+        <cl:tabitem std:sid="t-item-f01925b3" text="Ⅲ. 팀장 정보">
+          <cl:group std:sid="group-72a9e82d" id="grp3">
+            <std:metadata>
+              <std:property key="locked" value="true"/>
+            </std:metadata>
+            <cl:listener std:sid="listener-6427f24e" name="before-draw" handler="onGrp3BeforeDraw"/>
+            <cl:embeddedapp std:sid="e-app-cce4e764" id="embapp3" src="cnterprecoexmn_3.clx">
+              <cl:verticaldata std:sid="v-data-e485f899" width="1238px" height="882px" autosize="height"/>
+            </cl:embeddedapp>
+            <cl:verticallayout std:sid="v-layout-6925c59b" spacing="20" leftmargin="10" rightmargin="10" topmargin="10" bottommargin="10"/>
+          </cl:group>
+        </cl:tabitem>
+        <cl:tabitem std:sid="t-item-4bde5ca4" text="Ⅳ. 종사자 정보">
+          <cl:group std:sid="group-dc463340" id="grp4">
+            <std:metadata>
+              <std:property key="locked" value="true"/>
+            </std:metadata>
+            <cl:listener std:sid="listener-a3fa5c53" name="before-draw" handler="onGrp4BeforeDraw"/>
+            <cl:embeddedapp std:sid="e-app-c2f7343f" id="embapp4" src="cnterprecoexmn_4.clx">
+              <cl:verticaldata std:sid="v-data-8a3e9f47" width="1238px" height="882px" autosize="height"/>
+            </cl:embeddedapp>
+            <cl:verticallayout std:sid="v-layout-64b3ff35" spacing="20" leftmargin="10" rightmargin="10" topmargin="10" bottommargin="10"/>
+          </cl:group>
+        </cl:tabitem>
+        <cl:tabitem std:sid="t-item-f5be6a84" text="Ⅴ. 학교밖청소년전용공간">
+          <cl:group std:sid="group-c09aaa28" id="grp5">
+            <std:metadata>
+              <std:property key="locked" value="true"/>
+            </std:metadata>
+            <cl:listener std:sid="listener-ffa1545b" name="before-draw" handler="onGrp5BeforeDraw"/>
+            <cl:embeddedapp std:sid="e-app-b7ec0575" id="embapp5" src="cnterprecoexmn_5.clx">
+              <cl:verticaldata std:sid="v-data-579ff2a0" width="1238px" height="882px" autosize="height"/>
+            </cl:embeddedapp>
+            <cl:verticallayout std:sid="v-layout-95990b2e" spacing="20" leftmargin="10" rightmargin="10" topmargin="10" bottommargin="10"/>
+          </cl:group>
+        </cl:tabitem>
+        <cl:tabitem std:sid="t-item-00c78c75" text="Ⅵ. 분소운영현황">
+          <cl:group std:sid="group-5b061c5f" id="grp6">
+            <std:metadata>
+              <std:property key="locked" value="true"/>
+            </std:metadata>
+            <cl:listener std:sid="listener-19aa1be0" name="before-draw" handler="onGrp6BeforeDraw"/>
+            <cl:embeddedapp std:sid="e-app-231019a6" id="embapp6" src="cnterprecoexmn_6.clx">
+              <cl:verticaldata std:sid="v-data-5b3d2fcb" width="1238px" height="882px" autosize="height"/>
+            </cl:embeddedapp>
+            <cl:verticallayout std:sid="v-layout-b8f9f659" spacing="20" leftmargin="10" rightmargin="10" topmargin="10" bottommargin="10"/>
+          </cl:group>
+        </cl:tabitem>
+        <cl:group std:sid="group-19be0322" id="grp155" style="text-align:right;">
+          <cl:headercontroldata std:sid="thc-data-b38fc0cf" width="70" position="inner-right"/>
+          <cl:button std:sid="button-5802b7b3" id="btnLastSbmsn" style="text-align:center;" class="btn-primary" value="최종제출">
+            <cl:verticaldata std:sid="v-data-cb80ca99" width="70px" height="28px"/>
+          </cl:button>
+          <cl:verticallayout std:sid="v-layout-9c68c47e"/>
+        </cl:group>
+      </cl:tabfolder>
+      <cl:verticallayout std:sid="v-layout-73f34167" scrollable="false" spacing="20"/>
+    </cl:group>
+    <cl:group std:sid="group-11c78179" id="grpFltBtns" class="floating-form-box">
+      <cl:verticaldata std:sid="v-data-5cb72f7e" width="1260px" height="48px" autosize="none"/>
+      <cl:group std:sid="group-d3c43467" id="grpFltBtn">
+        <cl:verticaldata std:sid="v-data-8e10b9a3" width="860px" height="28px" autosize="none"/>
+        <cl:group std:sid="group-80cbaef4" id="grpLeftBtns">
+          <cl:formdata std:sid="f-data-78c96257" row="0" col="0"/>
+          <cl:flowlayout std:sid="f-layout-5998a62e" scrollable="false" vspacing="0" valign="middle"/>
+        </cl:group>
+        <cl:group std:sid="group-69438e5b" id="grpRightBtns">
+          <cl:formdata std:sid="f-data-46b0a8d1" row="0" col="1"/>
+          <cl:button std:sid="button-782fb939" id="btnSave" class="btn-primary" value="저장">
+            <cl:flowlayoutdata std:sid="f-data-bd0108e7" width="70px" height="100%" autosize="none"/>
+          </cl:button>
+          <cl:flowlayout std:sid="f-layout-294af12a" scrollable="false" vspacing="0" halign="right" valign="middle"/>
+        </cl:group>
+        <cl:formlayout std:sid="f-layout-1ff397ae" scrollable="false">
+          <cl:rows length="1" unit="FRACTION"/>
+          <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:verticallayout std:sid="v-layout-8f0b0a82" scrollable="false" leftmargin="20" rightmargin="20" topmargin="10" bottommargin="10"/>
+    </cl:group>
+    <cl:verticallayout std:sid="v-layout-78d3fdc0" spacing="20" leftmargin="10" rightmargin="10" topmargin="20" bottommargin="10"/>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler>
+      <std:guide position="1505"/>
+      <std:guide position="579"/>
+    </std:vruler>
+  </std:studiosetting>
+</html>

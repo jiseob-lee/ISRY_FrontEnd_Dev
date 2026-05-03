@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-57e6ed32" version="1.0.3388">
+  <head std:sid="head-cbb49031">
+    <std:metadata>
+      <std:property key="template-file" value="templates/팝업/소형 팝업(440x540)/01_소형팝업_빈페이지.clx"/>
+    </std:metadata>
+    <screen std:sid="screen-72b95dd3" id="default" name="default" minwidth="1280px" width="1280px" height="602px" useCustomWidth="true" useCustomHeight="true" customHeight="540" customWidth="440"/>
+    <screen std:sid="screen-861a79b5" id="tablet" name="tablet" minwidth="700px" maxwidth="1279px" width="700px" height="667px"/>
+    <screen std:sid="screen-fe3e0cac" id="mobile" name="mobile" maxwidth="699px" width="350px" height="525px"/>
+    <cl:model std:sid="model-4c759e06">
+      <cl:dataset std:sid="d-set-3beefc06" id="dsList"/>
+      <cl:datamap std:sid="d-map-2a799a23" id="dmSearch">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="수퍼비전 일련번호" std:sid="d-column-006c1037" name="SUPERV_CASE_SN"/>
+          <cl:datacolumn comment="상담사 아이디" std:sid="d-column-562450ab" name="CNSLTNT_ID"/>
+          <cl:datacolumn comment="해당연도" std:sid="d-column-6e92194f" name="RLVT_YR"/>
+          <cl:datacolumn comment="첨부파일" std:sid="d-column-75b82d60" name="ATFINO"/>
+          <cl:datacolumn comment="첨부파일분류명" std:sid="d-column-94fb55de" name="ATCMFL_CL_NM"/>
+          <cl:datacolumn comment="첨부파일 삭제 여부" std:sid="d-column-0d5f24c9" name="ATCMFL_YN" datatype="string" defaultvalue=""/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:submission std:sid="submission-1d2130a6" id="subSaveSuperVisionMm" action="/isry/couns/mngr/consultantabltymng/subSaveSuperVisionMm.do">
+        <cl:requestdata dataid="dmSearch"/>
+      </cl:submission>
+      <cl:submission std:sid="submission-d3d35351" id="subDeleteSuperVisionMm" action="/isry/couns/mngr/consultantabltymng/subDeleteSuperVisionMm.do">
+        <cl:requestdata dataid="dmSearch"/>
+      </cl:submission>
+    </cl:model>
+    <cl:appspec dev-comment="1. 구성정보&#xD;&#xA; 1) 소형 팝업의 경우 폼 레이아웃으로 구성하며 팝업화면 자체의 스크롤 사용은 권장하지 않습니다.&#xD;&#xA; 2) 추가해야할 컨텐츠가 있을경우 레이아웃의 행추가 기능을 사용하여 컨텐츠 영역을 고정으로 작성합니다.&#xD;&#xA; 3) 호출하는 화면에서 width : 440px, height: 550px 적용하며 팝업화면 구성에따라 팝업 크기는 변경 가능합니다.&#xD;&#xA; 4) 앱 헤더 영역은 hidden : true로 설정되어 숨김처리 되어있으며 추후 공통 동작을 위해 필수로 구성합니다." title="수퍼비전 양식등록"/>
+  </head>
+  <body std:sid="body-a68d911f">
+    <cl:listener std:sid="listener-77270128" name="load" handler="onBodyLoad"/>
+    <cl:udc comment="숨김" std:sid="ud-control-596c648b" id="appheader" visible="false" type="udc.com.appHeader">
+      <cl:formdata std:sid="f-data-d74bf23f" row="0" col="0"/>
+    </cl:udc>
+    <cl:group std:sid="group-0a911afc" id="grpData">
+      <std:metadata>
+        <std:property key="template-uuid" value="cdd26666-0236-4cea-bda6-d95e920c3b60"/>
+        <std:property key="template-rev" value="1"/>
+      </std:metadata>
+      <cl:formdata std:sid="f-data-e2713692" row="1" col="0"/>
+      <cl:group std:sid="group-d5c22b2a" id="grp2" class="form-box" fieldLabel="학생상세">
+        <std:metadata>
+          <std:property key="template-uuid" value="d564cf9f-400a-4151-b08a-97bb6499fd34"/>
+          <std:property key="template-rev" value="5"/>
+        </std:metadata>
+        <cl:verticaldata std:sid="v-data-89fc12dc" width="400px" height="101px" autosize="height"/>
+        <cl:output std:sid="output-5a2204d5" id="opt1" class="label" value="연도">
+          <cl:formdata std:sid="f-data-87d3eca5" row="0" col="0"/>
+        </cl:output>
+        <cl:output std:sid="output-d0961028" id="opt4" value="Output">
+          <cl:formdata std:sid="f-data-634f967b" row="0" col="1"/>
+        </cl:output>
+        <cl:output std:sid="output-93a80051" id="opt2" class="label" value="차수">
+          <cl:formdata std:sid="f-data-20ffa5e6" row="1" col="0"/>
+        </cl:output>
+        <cl:output std:sid="output-06364c61" id="opt5" value="Output">
+          <cl:formdata std:sid="f-data-ed628827" row="1" col="1"/>
+        </cl:output>
+        <cl:output std:sid="output-361b1bec" id="opt3" class="label" value="첨부파일">
+          <cl:formdata std:sid="f-data-17794a31" row="2" col="0"/>
+        </cl:output>
+        <cl:udc std:sid="ud-control-cc467036" id="cmnsinglefileupload1" type="udc.cmn.cmnSingleFileUpload">
+          <cl:datamapbind property="atfino" datacontrolid="dmSearch" columnname="ATFINO"/>
+          <cl:formdata std:sid="f-data-76b8b440" row="2" col="1"/>
+        </cl:udc>
+        <cl:formlayout std:sid="f-layout-7a09bec9" hspace="10px" vspace="8px" top-margin="4px" right-margin="5px" bottom-margin="4px" left-margin="5px" hseparatorwidth="1" hseparatortype="BY_CLASS">
+          <cl:rows length="25" unit="PIXEL" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:rows length="25" unit="PIXEL" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:rows length="25" unit="PIXEL" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="58" unit="PIXEL" autoSizing="true" hidden="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="1" unit="FRACTION"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:verticallayout std:sid="v-layout-29a1a8e1"/>
+    </cl:group>
+    <cl:group std:sid="group-7c182a93" id="grpBtns">
+      <cl:formdata std:sid="f-data-00212fa1" row="2" col="0"/>
+      <cl:button std:sid="button-35b1a65f" id="btn1" class="btn-primary" visible="false" value="저장">
+        <cl:listener std:sid="listener-b3289e44" name="click" handler="onBtn1Click"/>
+        <cl:flowlayoutdata std:sid="f-data-2a35765e" width="70px" height="28px"/>
+      </cl:button>
+      <cl:button std:sid="button-eda08b26" id="btnUpdate" class="btn-primary" visible="false" value="수정">
+        <cl:listener std:sid="listener-c0f60116" name="click" handler="onBtnUpdateClick"/>
+        <cl:flowlayoutdata std:sid="f-data-4ad1044e" width="70px" height="28px" autosize="none"/>
+      </cl:button>
+      <cl:button std:sid="button-b1760895" id="btnDelete" class="btn-gray" visible="false" value="삭제">
+        <cl:listener std:sid="listener-6f0f2f75" name="click" handler="onBtnDeleteClick"/>
+        <cl:flowlayoutdata std:sid="f-data-492cbfb3" width="70px" height="28px" autosize="none"/>
+      </cl:button>
+      <cl:button std:sid="button-94a4d028" id="btnCancel" class="btn-gray" visible="false" value="취소">
+        <cl:listener std:sid="listener-f2f91ee1" name="click" handler="onBtnCancelClick"/>
+        <cl:flowlayoutdata std:sid="f-data-20f040ab" width="70px" height="28px" autosize="none"/>
+      </cl:button>
+      <cl:button std:sid="button-eb674d81" id="btn2" visible="false" value="닫기">
+        <cl:listener std:sid="listener-61b63f92" name="click" handler="onBtn2Click"/>
+        <cl:flowlayoutdata std:sid="f-data-998c5052" width="70px" height="28px" autosize="none"/>
+      </cl:button>
+      <cl:flowlayout std:sid="f-layout-16997727" scrollable="false" halign="right"/>
+    </cl:group>
+    <cl:formlayout std:sid="f-layout-c038cdb6" scrollable="true" hspace="10px" vspace="10px" top-margin="15px" right-margin="20px" bottom-margin="10px" left-margin="20px">
+      <cl:rows length="30" unit="PIXEL" autoSizing="false" hidden="true" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+      <cl:rows length="1" unit="FRACTION"/>
+      <cl:rows length="28" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+      <cl:columns length="1" unit="FRACTION"/>
+    </cl:formlayout>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

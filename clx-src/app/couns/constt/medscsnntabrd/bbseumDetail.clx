@@ -1,0 +1,992 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-36df8d65" version="1.0.3334">
+  <head std:sid="head-6f7da6ff">
+    <screen std:sid="screen-9c9bdde3" id="default" name="default" minwidth="1280px" width="1280px" height="622px" useCustomHeight="true" customHeight="1500" customWidth="800"/>
+    <screen std:sid="screen-c663936d" id="tablet" name="tablet" minwidth="700px" maxwidth="1279px" width="700px" height="667px"/>
+    <screen std:sid="screen-95dcfea3" id="mobile" name="mobile" maxwidth="699px" width="350px" height="525px" customHeight="600" customWidth="800"/>
+    <cl:model std:sid="model-87e54bdf">
+      <cl:dataset comment="게시글 리스트" std:sid="d-set-fb8f9bde" id="dsBoardList" info="NTABRD_ESNTAL_NO,BBSCTT_ESNTAL_NO">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="게시판 ID" std:sid="d-column-e27f2958" name="NTABRD_ESNTAL_NO"/>
+          <cl:datacolumn comment="게시글 순번" std:sid="d-column-8c3ebf75" name="BBSCTT_ESNTAL_NO"/>
+          <cl:datacolumn comment="제목" std:sid="d-column-b985e378" name="BBSCTT_TTL_NM"/>
+          <cl:datacolumn comment="내용" std:sid="d-column-d9ebae09" name="BBSCTT_CN"/>
+          <cl:datacolumn comment="첨부파일 시퀀스" std:sid="d-column-50dc6d5a" name="ATFINO"/>
+          <cl:datacolumn comment="등록일" std:sid="d-column-c6d44b41" name="WRT_DT"/>
+          <cl:datacolumn comment="작성자" std:sid="d-column-29f9177c" name="WRTR_NM_ENCPT"/>
+          <cl:datacolumn comment="조회수" std:sid="d-column-243f8365" name="RDCNT_NOCS"/>
+          <cl:datacolumn comment="상속" std:sid="d-column-bacde787" name="NUM" datatype="number"/>
+          <cl:datacolumn comment="상담자명" std:sid="d-column-e18ba164" name="CNSLTNT_NM_ENCPT"/>
+          <cl:datacolumn comment="위기상담" std:sid="d-column-37c4563b" name="USE_YN"/>
+          <cl:datacolumn comment="설문결과여부" std:sid="d-column-fb7dcda8" name="SRVY_RESULT_YN"/>
+          <cl:datacolumn comment="아이피" std:sid="d-column-a35e4fac" name="CNTN_IP_ADDR"/>
+          <cl:datacolumn comment="성별" std:sid="d-column-92013b7e" name="SXDC_SE_CD"/>
+          <cl:datacolumn comment="게시글비번" std:sid="d-column-37bf96f2" name="NTABRD_PSWD_ENCPT"/>
+          <cl:datacolumn comment="홈페이지" std:sid="d-column-638ad942" name="HPGE_URL_ADDR"/>
+          <cl:datacolumn comment="이메일주소" std:sid="d-column-0b7df632" name="EML_ADDR_ENCPT"/>
+          <cl:datacolumn comment="출생년도" std:sid="d-column-3bf4471e" name="BRTH_YR"/>
+          <cl:datacolumn comment="위기유형구분" std:sid="d-column-1681efb0" name="CRISIS_TYPE_SE_CD"/>
+          <cl:datacolumn comment="내담자아이디" std:sid="d-column-353d2bc3" name="CLIENA_ID"/>
+          <cl:datacolumn std:sid="d-column-d9236180" name="USER_ID"/>
+          <cl:datacolumn std:sid="d-column-309459c9" name="WORK_YMD" datatype="string" displayonly="false"/>
+          <cl:datacolumn comment="상담사배정일련번호" std:sid="d-column-c40e9372" name="INDEX_SN" datatype="string" displayonly="false"/>
+          <cl:datacolumn std:sid="d-column-fa419d56" name="REG_DT" datatype="string" displayonly="false"/>
+          <cl:datacolumn std:sid="d-column-87eef65a" name="CONSTT_ID" datatype="string" displayonly="false"/>
+          <cl:datacolumn std:sid="d-column-26570f4b" name="MEMO_NM" datatype="string" displayonly="false"/>
+          <cl:datacolumn std:sid="d-column-fe5613d7" name="CNCT_NTABRD_CTGRYB_SE_CD" datatype="string" displayonly="false"/>
+          <cl:datacolumn std:sid="d-column-23347212" name="SESN_MNG_NO" datatype="string" displayonly="false"/>
+          <cl:datacolumn std:sid="d-column-e53d6473" name="ANS_CN" datatype="string" displayonly="false"/>
+          <cl:datacolumn std:sid="d-column-cfe489c1" name="CNCT_NTABRD_CTGRYB_SE_NM" datatype="string" displayonly="false"/>
+          <cl:datacolumn std:sid="d-column-78c4966c" name="SESN_MNG_NM" datatype="string" displayonly="false"/>
+        </cl:datacolumnlist>
+        <cl:datarowlist/>
+      </cl:dataset>
+      <cl:dataset comment="위기유형관리" std:sid="d-set-f9642adb" id="dsCriTySeCdCmb">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-1d00fdcf" name="CMMNS_CD_VALUE_NM"/>
+          <cl:datacolumn std:sid="d-column-7fe4bf3b" name="CMMNS_CD_VALUE"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:dataset std:sid="d-set-7ddc0557" id="dsCouns">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="상담원명" std:sid="d-column-06be20cd" name="CNSLTNT_NM"/>
+          <cl:datacolumn comment="상담원아이디" std:sid="d-column-f0baabc7" name="INDV_IDNTFC_NO"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:dataset comment="성별구분코드" std:sid="d-set-163329f1" id="dsSxdcSeCd">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-f11c8588" name="CMMNS_CD_VALUE_NM"/>
+          <cl:datacolumn std:sid="d-column-e74bfa30" name="CMMNS_CD_VALUE"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:dataset std:sid="d-set-e6270788" id="dsDtlReply">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="게시글번호" std:sid="d-column-9faeaaf2" name="BBSCTT_ESNTAL_NO"/>
+          <cl:datacolumn comment="게시글유형구분" std:sid="d-column-6b243393" name="BBSCTT_TYPE_SE_CD"/>
+          <cl:datacolumn comment="답글고유번호" std:sid="d-column-c15dcf8d" name="RETE_ESNTAL_NO"/>
+          <cl:datacolumn comment="작성자명" std:sid="d-column-946564fc" name="WRTR_NM_ENCPT"/>
+          <cl:datacolumn comment="아이피" std:sid="d-column-6da207a4" name="CNTN_IP_ADDR"/>
+          <cl:datacolumn comment="상담영역구분코드" std:sid="d-column-08d82de8" name="DSCSN_RELM_SE_CD"/>
+          <cl:datacolumn comment="성별구분코드" std:sid="d-column-4d6bbee3" name="SXDC_SE_CD"/>
+          <cl:datacolumn comment="직업구분코드" std:sid="d-column-87d0e669" name="NTABRD_CSC_OCCP_SE_CD"/>
+          <cl:datacolumn comment="학력구분코드" std:sid="d-column-60134238" name="ACBG_SE_CD"/>
+          <cl:datacolumn comment="학년구분코드" std:sid="d-column-0ea318e6" name="GRADE_SE_CD"/>
+          <cl:datacolumn comment="문제상태대분류구분코드" std:sid="d-column-25be5fea" name="PROBM_STTS_LCLAS_SE_CD"/>
+          <cl:datacolumn comment="문제상태중분류구분코드" std:sid="d-column-c97cb29f" name="PROBM_STTS_MLSFC_SE_CD"/>
+          <cl:datacolumn comment="문제상태소분류구분코드" std:sid="d-column-838bde4b" name="PROBM_STTS_SCLAS_SE_CD"/>
+          <cl:datacolumn comment="문제원인대분류구분코드" std:sid="d-column-56be3cc5" name="PROBM_CAS_LCLAS_SE_CD"/>
+          <cl:datacolumn comment="문제원인소분류구분코드" std:sid="d-column-44a6447a" name="PROBM_CAS_SCLAS_SE_CD"/>
+          <cl:datacolumn comment="학교폭력여부" std:sid="d-column-1ad11965" name="SCHL_VIOLNC_YN"/>
+          <cl:datacolumn comment="근로여부" std:sid="d-column-16cba2d2" name="LABOR_YN"/>
+          <cl:datacolumn comment="사이버폭력여부" std:sid="d-column-77b3a4ab" name="CYBER_VIOLNC_YN"/>
+          <cl:datacolumn comment="답글제목명" std:sid="d-column-122f24f1" name="RETE_TTL_NM"/>
+          <cl:datacolumn comment="답글내용" std:sid="d-column-8beba253" name="RETE_CN"/>
+          <cl:datacolumn comment="문제상세" std:sid="d-column-0b47583e" name="ETC_CN"/>
+          <cl:datacolumn comment="처리기관번호" std:sid="d-column-2b19d98a" name="PRCS_INST_NO"/>
+          <cl:datacolumn comment="처리기관명" std:sid="d-column-68a175fd" name="PRCS_INST_NM"/>
+          <cl:datacolumn comment="작성자아이디" std:sid="d-column-d5a5b606" name="WRTR_ID"/>
+          <cl:datacolumn comment="출생년도" std:sid="d-column-c835d2f8" name="BRTH_YR"/>
+          <cl:datacolumn comment="조회건수" std:sid="d-column-51527cdd" name="RDCNT_NOCS"/>
+          <cl:datacolumn comment="글비번" std:sid="d-column-1e625e6e" name="NTABRD_PSWD_ENCPT"/>
+          <cl:datacolumn comment="작성일자" std:sid="d-column-b814ebef" name="WRT_DT"/>
+          <cl:datacolumn comment="이슈문제구분코드" std:sid="d-column-186e4d82" name="ISSUE_PROBM_SE_CD"/>
+          <cl:datacolumn comment="첨부파일번호" std:sid="d-column-cb51f942" name="ATFINO"/>
+          <cl:datacolumn comment="이음게시판카테고리구분코드" std:sid="d-column-08378f44" name="CNCT_NTABRD_CTGRYB_SE_CD"/>
+          <cl:datacolumn comment="회기관리번호" std:sid="d-column-539e0f92" name="SESN_MNG_NO"/>
+          <cl:datacolumn comment="이메일발송주기일수" std:sid="d-column-1677c37a" name="EML_SNDNG_CYCL_DAYCNT"/>
+          <cl:datacolumn comment="이음게시판카테고리명" std:sid="d-column-a3c7a36b" name="CNCT_NTABRD_CTGRYB_NM"/>
+          <cl:datacolumn comment="현재 회기 제목" std:sid="d-column-db381f93" name="CURR_SESN_NM"/>
+          <cl:datacolumn comment="다음 회기 제목" std:sid="d-column-6414a681" name="NEXT_SESN_NM"/>
+          <cl:datacolumn comment="게시글 작성자명" std:sid="d-column-a41b59ea" name="BOARD_WRTR_NM"/>
+          <cl:datacolumn comment="작성자 이메일" std:sid="d-column-0f8d97c7" name="WRTR_EMAIL"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:dataset comment="문제상태 대분류" std:sid="d-set-2fd0bf41" id="dsSttsLclas">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-2fba2dc6" name="CMMNS_CD_VALUE_NM"/>
+          <cl:datacolumn std:sid="d-column-e524b130" name="CMMNS_CD_VALUE"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:dataset comment="문제상태 중분류" std:sid="d-set-cbaf13f6" id="dsSttsMlsfc">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-49292a78" name="CMMNS_CD_VALUE_NM"/>
+          <cl:datacolumn std:sid="d-column-0eae5e6e" name="CMMNS_CD_VALUE"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:dataset comment="문제상태 소분류" std:sid="d-set-dfed9ffc" id="dsSttsSclas">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-857c5239" name="CMMNS_CD_VALUE_NM"/>
+          <cl:datacolumn std:sid="d-column-bd716684" name="CMMNS_CD_VALUE"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:dataset comment="문제원인 대분류" std:sid="d-set-e3b719f7" id="dsCasLclas">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-adb06f12" name="CMMNS_CD_VALUE_NM"/>
+          <cl:datacolumn std:sid="d-column-ee849cb9" name="CMMNS_CD_VALUE"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:dataset comment="문제상태 소분류" std:sid="d-set-1ac01d72" id="dsCasSclas">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-001ea921" name="CMMNS_CD_VALUE_NM"/>
+          <cl:datacolumn std:sid="d-column-146cae7e" name="CMMNS_CD_VALUE"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:dataset comment="게시판상담실 직업구분코드" std:sid="d-set-44698248" id="dsNtCsOcSeCd">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-7805925d" name="CMMNS_CD_VALUE_NM"/>
+          <cl:datacolumn std:sid="d-column-4a4e5ed8" name="CMMNS_CD_VALUE"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:dataset comment="상담영역" std:sid="d-set-16657cf5" id="dsReSeCd">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-0157c8bc" name="CMMNS_CD_VALUE_NM"/>
+          <cl:datacolumn std:sid="d-column-4d1ca410" name="CMMNS_CD_VALUE"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:dataset comment="이슈문제구분코드" std:sid="d-set-3c0dd967" id="dsIssProSeCd">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-fae6feeb" name="CMMNS_CD_VALUE_NM"/>
+          <cl:datacolumn std:sid="d-column-ec52921a" name="CMMNS_CD_VALUE"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:dataset comment="학교구분코드" std:sid="d-set-2b19560d" id="dsAcbgSeCd">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-a5140985" name="CMMNS_CD_VALUE_NM"/>
+          <cl:datacolumn std:sid="d-column-a5e44eb4" name="CMMNS_CD_VALUE"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:dataset comment="학년구분코드" std:sid="d-set-d03fe6e1" id="dsGradeSeCd">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-44f280e7" name="CMMNS_CD_VALUE_NM"/>
+          <cl:datacolumn std:sid="d-column-c96b2b5d" name="CMMNS_CD_VALUE"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:datamap std:sid="d-map-7f243420" id="dmDtlParam">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-3a7dbd63" name="BBSCTT_ESNTAL_NO"/>
+          <cl:datacolumn std:sid="d-column-ad1f1a70" name="BBSCTT_TYPE_SE_CD"/>
+          <cl:datacolumn std:sid="d-column-4105c422" name="NUM"/>
+          <cl:datacolumn std:sid="d-column-eb1d86fc" name="NNO"/>
+          <cl:datacolumn std:sid="d-column-43530178" name="RETE_ESNTAL_NO"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:datamap std:sid="d-map-604e506c" id="dmIp">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-e46ffec6" name="CNTN_IP_ADDR"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:datamap std:sid="d-map-d022536a" id="dmCouns">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-53adeb54" name="WORK_YMD"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:datamap std:sid="d-map-b84e254a" id="dmSaveCounselor">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-3cd38ed1" name="BBSCTT_ESNTAL_NO"/>
+          <cl:datacolumn std:sid="d-column-b9edd157" name="CONSTT_ID"/>
+          <cl:datacolumn std:sid="d-column-758af61c" name="REG_DT"/>
+          <cl:datacolumn std:sid="d-column-9041f505" name="INDEX_SN"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:datamap std:sid="d-map-b1e9aa73" id="dmMemo">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-eb809d3d" name="RFRNC_NO" datatype="string" displayonly="false"/>
+          <cl:datacolumn std:sid="d-column-1dfa8368" name="BBSCTT_ESNTAL_NO" datatype="string" displayonly="false"/>
+          <cl:datacolumn std:sid="d-column-f905dc00" name="CONSTT_ID" datatype="string" displayonly="false"/>
+          <cl:datacolumn std:sid="d-column-430ceebd" name="MEMO_NM" datatype="string" displayonly="false"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:datamap std:sid="d-map-3d5a000b" id="dmRoleCd">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-69f4b23d" name="loginRoleCd"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:datamap std:sid="d-map-3db2f04f" id="dmMail">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-e635d9e4" name="BBSCTT_ESNTAL_NO"/>
+          <cl:datacolumn std:sid="d-column-50715a7b" name="BBSCTT_TYPE_SE_CD"/>
+          <cl:datacolumn std:sid="d-column-74b71b2c" name="RETE_ESNTAL_NO"/>
+          <cl:datacolumn comment="답글내용" std:sid="d-column-5a99ae10" name="RETE_CN"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:submission std:sid="submission-930d2075" id="subDtlList" action="/bbseumList/selectBbseumDetail.do">
+        <cl:requestdata dataid="dmDtlParam"/>
+        <cl:responsedata dataid="dsBoardList"/>
+        <cl:responsedata dataid="dmRoleCd"/>
+      </cl:submission>
+      <cl:submission std:sid="submission-dbc0b0ac" id="subOnload" action="/bbseumList/onLoadBbseum.do">
+        <cl:responsedata dataid="dsCriTySeCdCmb"/>
+        <cl:responsedata dataid="dsSxdcSeCd"/>
+      </cl:submission>
+      <cl:submission std:sid="submission-f9c4a2cf" id="subInsertCrisis" action="/bbseumList/insertBbseumCrisis.do">
+        <cl:requestdata dataid="dsBoardList"/>
+      </cl:submission>
+      <cl:submission std:sid="submission-3e001d6f" id="subInsertCounselor" action="/bbseumList/insertBbseumCounselor.do">
+        <cl:requestdata dataid="dmCouns"/>
+        <cl:responsedata dataid="dsCouns"/>
+      </cl:submission>
+      <cl:submission std:sid="submission-cb891ee3" id="subDtlSave" action="/bbseumList/saveBbseumList.do">
+        <cl:requestdata dataid="dsBoardList"/>
+      </cl:submission>
+      <cl:submission std:sid="submission-158a47b9" id="subReOnload" action="/bbseumList/onLoadBbseum.do">
+        <cl:responsedata dataid="dsCriTySeCdCmb"/>
+        <cl:responsedata dataid="dsSttsLclas"/>
+        <cl:responsedata dataid="dsSttsMlsfc"/>
+        <cl:responsedata dataid="dsSttsSclas"/>
+        <cl:responsedata dataid="dsCasLclas"/>
+        <cl:responsedata dataid="dsCasSclas"/>
+        <cl:responsedata dataid="dsNtCsOcSeCd"/>
+        <cl:responsedata dataid="dsReSeCd"/>
+        <cl:responsedata dataid="dsSxdcSeCd"/>
+        <cl:responsedata dataid="dsIssProSeCd"/>
+        <cl:responsedata dataid="dsGradeSeCd"/>
+        <cl:responsedata dataid="dsAcbgSeCd"/>
+        <cl:responsedata dataid="dsDtlReply"/>
+        <cl:responsedata dataid="dmIp"/>
+      </cl:submission>
+      <cl:submission std:sid="submission-1fcbbf28" id="subRespodSave" action="/bbseumList/saveBbseumRespod.do">
+        <cl:requestdata dataid="dsDtlReply"/>
+      </cl:submission>
+      <cl:submission std:sid="submission-e8abdfa1" id="subSelectRespodDetail" action="/bbseumList/selectBbseumRespodDetail.do">
+        <cl:requestdata dataid="dmDtlParam"/>
+        <cl:responsedata dataid="dsDtlReply"/>
+      </cl:submission>
+      <cl:submission std:sid="submission-e5b7d937" id="subSaveCounselor" action="/bbseumList/saveBbbEumCounselor.do">
+        <cl:requestdata dataid="dmSaveCounselor"/>
+        <cl:responsedata dataid="dmRoleCd"/>
+      </cl:submission>
+      <cl:submission std:sid="submission-ac0a2687" id="subInsertMemo" action="/bbseumList/insertBbsEumMemo.do">
+        <cl:requestdata dataid="dmMemo"/>
+      </cl:submission>
+      <cl:submission std:sid="submission-abcfdb52" id="subMailProcess" action="/bbseumList/saveMail.do">
+        <cl:requestdata dataid="dmMail"/>
+      </cl:submission>
+    </cl:model>
+    <cl:appspec dev-comment="templates/일반/전환/게시판/답글 게시판/03_전환_답글 게시판형(상세).clx 템플릿 사용하여 작성 함.&#xA;1. 구성정보&#xA; 1) 화면을 전환하는 첫 페이지는 탭 아이템 컨텐츠에 작성하고 전환되는 페이지는 &#xA;      단일 페이지로 구성 후 앱으로 탭 아이템을 추가하세요&#xA; 2) 답글 게시판은 아코디언으로 표현하며 실제 개발시에는 동적으로 내부 컨텐츠를 작성합니다.&#xA; &#xA;2. 컨텐츠 영역 아이디 고정적용&#xA; 1) 조회 그룹(버티컬 레이아웃) : grpSearch&#xA;   - 조회버튼 그룹 : grpSearchBtn&#xA;   - 초기화 버튼 : btnReset&#xA;   - 조회버튼 : btnSearch&#xA; &#xA; 2) 컨텐츠 그룹(폼 레이아웃) : grpData&#xA;   - 화면 고정크기시 폼 레이아웃 적용(레이아웃 -> 자동체크 해제)&#xA;   - 화면 스크롤 사용시 버티컬 레이아웃 사용(레이아웃 -> 자동체크)&#xA;    &#xA; 3) 플로팅 버튼 그룹(버티컬 레이아웃) : grpFltBtns" title="이음-e 상세"/>
+  </head>
+  <body std:sid="body-0da808ad">
+    <cl:listener std:sid="listener-92fa74f1" name="load" handler="onBodyLoad"/>
+    <cl:udc std:sid="ud-control-8b09f4bc" id="appheader" fieldLabel="화면 타이틀" type="udc.com.appHeader">
+      <cl:verticaldata std:sid="v-data-56107d50" width="500px" height="30px"/>
+      <cl:property name="useBtnBookMark" value="false" type="boolean"/>
+      <cl:property name="title" value="이음-e 상세" type="string"/>
+    </cl:udc>
+    <cl:group std:sid="group-9470f8e8" id="grpData">
+      <cl:verticaldata std:sid="v-data-da33cf00" width="501px" height="1250px" autosize="height"/>
+      <cl:group std:sid="group-1a684591" id="grpDetail">
+        <cl:verticaldata std:sid="v-data-34bb13dd" width="1260px" height="599px" autosize="height"/>
+        <cl:udc std:sid="ud-control-9773fbdf" id="comFormTitle" type="udc.com.comFormTitle">
+          <cl:verticaldata std:sid="v-data-9b24c81d" width="1260px" height="25px" autosize="none"/>
+          <cl:property name="title" value="게시글 상세" type="string"/>
+          <cl:property name="useInfo" value="true" type="boolean"/>
+          <cl:property name="InfoMessage" value="※ 200자 이내의 답변작성(공감과 격려, 다음 회기 초청안내)" type="string"/>
+        </cl:udc>
+        <cl:accordion std:sid="accordion-bded3f12" id="acdDetail" style="border-right-style:none; padding-top:0px; border-left-style:none; padding-left:0px; padding-bottom:0px; border-bottom-style:none; border-top-style:none; padding-right:0px;" multiple="true">
+          <std:metadata>
+            <std:property key="active-index" value="2"/>
+          </std:metadata>
+          <cl:verticaldata std:sid="v-data-1dff9c6a" width="1260px" height="564px" autosize="height"/>
+          <cl:sectionitem std:sid="s-item-4702114e" selected="true" title="게시글 제목">
+            <std:metadata>
+              <std:property key="is-active-item" value="true"/>
+            </std:metadata>
+            <cl:group std:sid="group-f15561a0" id="grpCont1">
+              <std:metadata>
+                <std:property key="locked" value="true"/>
+              </std:metadata>
+              <cl:group std:sid="group-20fe713e" id="grpBoardDtl" style="border-right-style:none; border-radius:0px; border-left-style:none; border-bottom-style:none; border-top-style:none;" class="form-box" fieldLabel="게시글 상세">
+                <std:metadata>
+                  <std:property key="template-uuid" value="d564cf9f-400a-4151-b08a-97bb6499fd34"/>
+                  <std:property key="template-rev" value="2"/>
+                </std:metadata>
+                <cl:attribute name="mobile-column-count" value=""/>
+                <cl:attribute name="tablet-column-count" value=""/>
+                <cl:verticaldata std:sid="v-data-0ed50d4e" width="1260px" height="470px" autosize="height"/>
+                <cl:group std:sid="group-77d38b0e" id="grp1">
+                  <cl:formdata std:sid="f-data-ef9d390e" row="0" col="0" rowspan="1" colspan="6"/>
+                  <cl:formlayout std:sid="f-layout-72571203" scrollable="false" hspace="5px" vspace="5px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px">
+                    <cl:rows length="1" unit="FRACTION"/>
+                    <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+                  </cl:formlayout>
+                </cl:group>
+                <cl:output std:sid="output-f2bc24f1" id="optBbscttTtlNm" class="label require" value="제목">
+                  <cl:formdata std:sid="f-data-2e82fc02" row="1" col="0"/>
+                </cl:output>
+                <cl:inputbox std:sid="i-box-32460920" id="ipbBbscttTtlNm" fieldLabel="제목" lengthunit="utf8" maxlength="500">
+                  <cl:attribute name="required" value="Y"/>
+                  <cl:datasetbind property="value" datacontrolid="dsBoardList" columnname="BBSCTT_TTL_NM" rowindex="0"/>
+                  <cl:formdata std:sid="f-data-e839c5fb" halign="FILL" width="300" row="1" col="1" rowspan="1" colspan="3"/>
+                </cl:inputbox>
+                <cl:output std:sid="output-614c03a6" id="optWrtrNm" class="label" value="작성자">
+                  <cl:formdata std:sid="f-data-85ed2f2d" row="1" col="4"/>
+                </cl:output>
+                <cl:output std:sid="output-a1a3ebb7" id="optBrthYr" class="label" value="출생년도">
+                  <cl:formdata std:sid="f-data-43c52544" row="2" col="0"/>
+                </cl:output>
+                <cl:inputbox std:sid="i-box-9c60ab06" id="ipbBrthYr" fieldLabel="출생년도" maxlength="8" inputfilter="[0-9]">
+                  <cl:datasetbind property="value" datacontrolid="dsBoardList" columnname="BRTH_YR" rowindex="0"/>
+                  <cl:formdata std:sid="f-data-10f9c823" halign="LEFT" width="105" row="2" col="1"/>
+                </cl:inputbox>
+                <cl:output std:sid="output-917a6671" id="optRdcntNocs" class="label" value="조회수">
+                  <cl:formdata std:sid="f-data-9ac89b55" row="2" col="2"/>
+                </cl:output>
+                <cl:output std:sid="output-e98b383f" id="optWrtDt" class="label" value="작성일자">
+                  <cl:formdata std:sid="f-data-f4a4e7e8" row="2" col="4"/>
+                </cl:output>
+                <cl:output std:sid="output-1419b890" id="optSxdcSeNm" class="label" value="성별">
+                  <cl:formdata std:sid="f-data-a8f6af7c" row="3" col="0"/>
+                </cl:output>
+                <cl:output std:sid="output-580b3ecc" id="optPswd" class="label" value="글 비번">
+                  <cl:formdata std:sid="f-data-f9a39073" row="3" col="2"/>
+                </cl:output>
+                <cl:inputbox std:sid="i-box-a8794dbe" id="ipbPswd" fieldLabel="글비번" lengthunit="utf8" maxlength="128">
+                  <cl:datasetbind property="value" datacontrolid="dsBoardList" columnname="NTABRD_PSWD_ENCPT" rowindex="0"/>
+                  <cl:formdata std:sid="f-data-8d648b68" halign="LEFT" width="150" row="3" col="3"/>
+                </cl:inputbox>
+                <cl:output std:sid="output-9ec3e8e5" id="optCntnIpAddr" class="label" value="아이피">
+                  <cl:formdata std:sid="f-data-b0c96b7b" row="3" col="4"/>
+                </cl:output>
+                <cl:output std:sid="output-6dae2ac8" id="optHmpg" class="label" value="이음 종류">
+                  <cl:formdata std:sid="f-data-aca35db5" row="4" col="0"/>
+                </cl:output>
+                <cl:output std:sid="output-71749998" id="optExpertEmlAddr" class="label" value="홈페이지">
+                  <cl:formdata std:sid="f-data-383dc69d" row="4" col="4"/>
+                </cl:output>
+                <cl:output std:sid="output-224ee151" id="optCont" class="label" value="내용">
+                  <cl:formdata std:sid="f-data-78e152a1" row="5" col="0" rowspan="1" colspan="1"/>
+                </cl:output>
+                <cl:group std:sid="group-b6112690" id="grpCont">
+                  <cl:formdata std:sid="f-data-57d57d78" row="5" col="1" rowspan="1" colspan="5"/>
+                  <cl:htmlsnippet std:sid="htmlsnippet-19a92b84" id="hsptCont">
+                    <cl:datasetbind property="value" datacontrolid="dsBoardList" columnname="ANS_CN" rowindex="0"/>
+                    <cl:formdata std:sid="f-data-d98691b5" row="2" col="1" rowspan="1" colspan="4"/>
+                  </cl:htmlsnippet>
+                  <cl:udc std:sid="ud-control-6781df90" id="cmnHtmlEditor" type="udc.cmn.cmnHtmlEditor">
+                    <cl:relativebind property="value" columnname="CONT"/>
+                    <cl:formdata std:sid="f-data-8a1c99b7" row="3" col="0" rowspan="1" colspan="5"/>
+                  </cl:udc>
+                  <cl:output std:sid="output-b1be6cdf" id="opt11" style="background-color:#f6f8f8;" class="label" visible="true" value="E-Mail">
+                    <cl:formdata std:sid="f-data-c9f9f41b" halign="FILL" row="0" col="0"/>
+                  </cl:output>
+                  <cl:output std:sid="output-c0c3bbf0" id="opt20" style="background-color:#f6f8f8;" class="label" value="게시글 내용">
+                    <cl:formdata std:sid="f-data-87480c83" row="1" col="0"/>
+                  </cl:output>
+                  <cl:output std:sid="output-d7f3b720" id="opt21" style="background-color:#f6f8f8;" class="label" value="이음-e 답변내용">
+                    <cl:formdata std:sid="f-data-e11e126b" row="2" col="0"/>
+                  </cl:output>
+                  <cl:htmlsnippet std:sid="htmlsnippet-a31d7d1a" id="hspt1">
+                    <cl:datasetbind property="value" datacontrolid="dsBoardList" columnname="BBSCTT_CN" rowindex="0"/>
+                    <cl:formdata std:sid="f-data-e3fc4e87" row="1" col="1" rowspan="1" colspan="4"/>
+                  </cl:htmlsnippet>
+                  <cl:htmlsnippet std:sid="htmlsnippet-4fb0e0d1" id="hspt2">
+                    <cl:datasetbind property="value" datacontrolid="dsBoardList" columnname="EML_ADDR_ENCPT" rowindex="0"/>
+                    <cl:formdata std:sid="f-data-2e3655bb" row="0" col="1" rowspan="1" colspan="4"/>
+                  </cl:htmlsnippet>
+                  <cl:formlayout std:sid="f-layout-723a771e" user-resizing-mode="none" hspace="10px" vspace="8px" hseparatorwidth="1" hseparatortype="BY_CLASS" vseparatorwidth="1" vseparatortype="BY_CLASS">
+                    <cl:rows length="1" unit="FRACTION" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+                    <cl:rows length="1" unit="FRACTION" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+                    <cl:rows length="1" unit="FRACTION" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+                    <cl:rows length="1" unit="FRACTION" autoSizing="true" hidden="true" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+                    <cl:columns length="1" unit="FRACTION"/>
+                    <cl:columns length="90" unit="PIXEL" autoSizing="true" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+                    <cl:columns length="1" unit="FRACTION"/>
+                    <cl:columns length="90" unit="PIXEL" autoSizing="true" hidden="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+                    <cl:columns length="1" unit="FRACTION"/>
+                  </cl:formlayout>
+                </cl:group>
+                <cl:output std:sid="output-7f5291fe" id="optCont3" class="label" value="상담자할당">
+                  <cl:formdata std:sid="f-data-fda9fb1c" row="6" col="0"/>
+                </cl:output>
+                <cl:group std:sid="group-e312ec5b" id="grp9">
+                  <cl:formdata std:sid="f-data-066f8eb9" row="6" col="1"/>
+                  <cl:dateinput std:sid="d-input-796ddeda" id="dti2">
+                    <cl:listener std:sid="listener-d480d4d6" name="before-value-change" handler="onDti2BeforeValueChange"/>
+                    <cl:listener std:sid="listener-a7a000ce" name="before-context-value-change" handler="onHsptContValueChange"/>
+                    <cl:listener std:sid="listener-a2b3deb2" name="value-change" handler="onDti2ValueChange"/>
+                    <cl:datamapbind property="value" datacontrolid="dmCouns" columnname="WORK_YMD"/>
+                    <cl:formdata std:sid="f-data-fea848bf" row="0" col="0"/>
+                  </cl:dateinput>
+                  <cl:combobox std:sid="c-box-a7a5e9ef" id="cmb1" preventinput="true">
+                    <cl:datamapbind property="value" datacontrolid="dmSaveCounselor" columnname="CONSTT_ID"/>
+                    <cl:formdata std:sid="f-data-9cfa16d7" row="0" col="1"/>
+                    <cl:itemset datasetid="dsCouns" label="CNSLTNT_NM" value="INDV_IDNTFC_NO"/>
+                  </cl:combobox>
+                  <cl:button std:sid="button-7638bdc7" id="btn1" value="저장">
+                    <cl:listener std:sid="listener-7d5db4a1" name="click" handler="onBtn1Click"/>
+                    <cl:formdata std:sid="f-data-e3174c33" row="0" col="2"/>
+                  </cl:button>
+                  <cl:formlayout std:sid="f-layout-efaef867" scrollable="false" vspace="5px">
+                    <cl:rows length="1" unit="FRACTION" shadetype="NONE" shadecolor="transparent"/>
+                    <cl:columns length="105" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="200"/>
+                    <cl:columns length="100" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+                    <cl:columns length="70" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+                  </cl:formlayout>
+                </cl:group>
+                <cl:output std:sid="output-205cc968" id="optCont5" class="label" value="위기관리구분">
+                  <cl:formdata std:sid="f-data-133781a8" row="6" col="2"/>
+                </cl:output>
+                <cl:group std:sid="group-cb922824" id="grp11">
+                  <cl:formdata std:sid="f-data-a162f3cf" row="6" col="3" rowspan="1" colspan="2"/>
+                  <cl:combobox std:sid="c-box-c131a792" id="cmb4" preventinput="true">
+                    <cl:datasetbind property="value" datacontrolid="dsBoardList" columnname="CRISIS_TYPE_SE_CD" rowindex="0"/>
+                    <cl:formdata std:sid="f-data-43999bcb" halign="LEFT" width="150" row="0" col="0"/>
+                    <cl:item std:sid="t-item-4f7c37ec" label="해당없음" value=""/>
+                    <cl:itemset datasetid="dsCriTySeCdCmb" label="CMMNS_CD_VALUE_NM" value="CMMNS_CD_VALUE"/>
+                  </cl:combobox>
+                  <cl:button std:sid="button-174f039f" id="btn8" value="저장">
+                    <cl:listener std:sid="listener-5b4c3eb1" name="click" handler="onBtn8Click"/>
+                    <cl:listener std:sid="listener-662e80b1" name="value-change" handler="onBtn8ValueChange"/>
+                    <cl:formdata std:sid="f-data-51b32a9d" row="0" col="1"/>
+                  </cl:button>
+                  <cl:button std:sid="button-1ef72edc" id="btn7" value="메모">
+                    <cl:listener std:sid="listener-bc9200c3" name="click" handler="onBtn7Click2"/>
+                    <cl:listener std:sid="listener-fe0c5c04" name="click" handler="onBtn7Click3"/>
+                    <cl:formdata std:sid="f-data-b1236e41" row="0" col="2"/>
+                  </cl:button>
+                  <cl:button std:sid="button-8ee951de" id="btn2" value="저장">
+                    <cl:listener std:sid="listener-59be94f9" name="click" handler="onBtn2Click2"/>
+                    <cl:formdata std:sid="f-data-5e9e4645" row="0" col="3"/>
+                  </cl:button>
+                  <cl:formlayout std:sid="f-layout-5dc5cf78" scrollable="false">
+                    <cl:rows length="1" unit="FRACTION" shadetype="NONE" shadecolor="transparent"/>
+                    <cl:columns length="150" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+                    <cl:columns length="70" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+                    <cl:columns length="70" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+                    <cl:columns length="70" unit="PIXEL" autoSizing="false" hidden="false" minlength="0"/>
+                  </cl:formlayout>
+                </cl:group>
+                <cl:output std:sid="output-19d2df12" id="opt9" class="label" value="첨부파일">
+                  <cl:formdata std:sid="f-data-7bff0577" row="8" col="0"/>
+                </cl:output>
+                <cl:udc std:sid="ud-control-ecef2036" id="cmnMultifileupload" type="udc.cmn.cmnMultiFileUpload">
+                  <cl:datasetbind property="atfino" datacontrolid="dsBoardList" columnname="ATFINO" rowindex="0"/>
+                  <cl:formdata std:sid="f-data-86942bd6" row="8" col="1" rowspan="1" colspan="5"/>
+                </cl:udc>
+                <cl:output std:sid="output-e989d9e4" id="opt1">
+                  <cl:datasetbind property="value" datacontrolid="dsBoardList" columnname="RDCNT_NOCS" rowindex="0"/>
+                  <cl:formdata std:sid="f-data-3590201d" halign="LEFT" width="150" row="2" col="3" rowspan="1" colspan="1"/>
+                </cl:output>
+                <cl:output std:sid="output-c49552cf" id="opt3">
+                  <cl:datasetbind property="value" datacontrolid="dsBoardList" columnname="WRTR_NM_ENCPT" rowindex="0"/>
+                  <cl:formdata std:sid="f-data-d920e260" halign="LEFT" width="150" row="1" col="5"/>
+                </cl:output>
+                <cl:output std:sid="output-4c03bb07" id="opt7">
+                  <cl:datasetbind property="value" datacontrolid="dsBoardList" columnname="WRT_DT" rowindex="0"/>
+                  <cl:formdata std:sid="f-data-fc7bdcf8" halign="LEFT" width="200" row="2" col="5"/>
+                </cl:output>
+                <cl:output std:sid="output-4f23fa90" id="opt8">
+                  <cl:datasetbind property="value" datacontrolid="dsBoardList" columnname="CNTN_IP_ADDR" rowindex="0"/>
+                  <cl:formdata std:sid="f-data-77c032da" halign="LEFT" width="150" row="3" col="5"/>
+                </cl:output>
+                <cl:output std:sid="output-3e18a7ed" id="opt10">
+                  <cl:datasetbind property="value" datacontrolid="dsBoardList" columnname="HPGE_URL_ADDR" rowindex="0"/>
+                  <cl:formdata std:sid="f-data-400a2505" halign="LEFT" width="150" row="4" col="5"/>
+                </cl:output>
+                <cl:combobox std:sid="c-box-c7632a45" id="cmb7" fieldLabel="성별" preventinput="true">
+                  <cl:datasetbind property="value" datacontrolid="dsBoardList" columnname="SXDC_SE_CD" rowindex="0"/>
+                  <cl:formdata std:sid="f-data-13874dcb" halign="LEFT" row="3" col="1"/>
+                  <cl:itemset datasetid="dsSxdcSeCd" label="CMMNS_CD_VALUE_NM" value="CMMNS_CD_VALUE"/>
+                </cl:combobox>
+                <cl:output std:sid="output-d35cf723" id="optCont7" class="label" value="메모">
+                  <cl:formdata std:sid="f-data-22e5786c" row="7" col="0"/>
+                </cl:output>
+                <cl:udc std:sid="ud-control-4d9b55d7" id="cmnAutoHeightTextarea1" type="udc.cmn.cmnAutoHeightTextArea">
+                  <cl:datasetbind property="value" datacontrolid="dsBoardList" columnname="MEMO_NM" rowindex="0"/>
+                  <cl:formdata std:sid="f-data-aadb396a" row="7" col="1" rowspan="1" colspan="5"/>
+                  <cl:property name="maxLength" value="200" type="number"/>
+                </cl:udc>
+                <cl:output std:sid="output-fd745945" id="opt22" class="label" value="이음-e 회기">
+                  <cl:formdata std:sid="f-data-73354a07" row="4" col="2"/>
+                </cl:output>
+                <cl:inputbox std:sid="i-box-0153d0c3" id="ipb2" fieldLabel="글비번" lengthunit="utf8" maxlength="128">
+                  <cl:datasetbind property="value" datacontrolid="dsBoardList" columnname="SESN_MNG_NO" rowindex="0"/>
+                  <cl:formdata std:sid="f-data-ff36d3ac" row="4" col="3"/>
+                </cl:inputbox>
+                <cl:inputbox std:sid="i-box-7858f5e5" id="ipb4" fieldLabel="출생년도" maxlength="8" inputfilter="[0-9]">
+                  <cl:datasetbind property="value" datacontrolid="dsBoardList" columnname="CNCT_NTABRD_CTGRYB_SE_CD" rowindex="0"/>
+                  <cl:formdata std:sid="f-data-7817616d" row="4" col="1"/>
+                </cl:inputbox>
+                <cl:formlayout std:sid="f-layout-9b14d510" user-resizing-mode="none" hspace="10px" vspace="8px" top-margin="4px" right-margin="5px" bottom-margin="4px" left-margin="5px" hseparatorwidth="1" hseparatortype="BY_CLASS">
+                  <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+                  <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+                  <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+                  <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+                  <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+                  <cl:rows length="1" unit="FRACTION" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="400"/>
+                  <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="400"/>
+                  <cl:rows length="50" unit="PIXEL" autoSizing="true" hidden="true" shadetype="NONE" shadecolor="#000000" minlength="400"/>
+                  <cl:rows length="100" unit="PIXEL" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+                  <cl:columns length="71" unit="PIXEL" autoSizing="true" hidden="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+                  <cl:columns length="1" unit="FRACTION"/>
+                  <cl:columns length="84" unit="PIXEL" autoSizing="true" hidden="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+                  <cl:columns length="1" unit="FRACTION"/>
+                  <cl:columns length="74" unit="PIXEL" autoSizing="true" hidden="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+                  <cl:columns length="1" unit="FRACTION"/>
+                </cl:formlayout>
+              </cl:group>
+              <cl:verticallayout std:sid="v-layout-6ae93e39"/>
+            </cl:group>
+          </cl:sectionitem>
+          <cl:sectionitem std:sid="s-item-84c2cc13" selected="true" title="RE: 답글 제목">
+            <cl:group std:sid="group-b8eaec9c" id="grpCont2">
+              <std:metadata>
+                <std:property key="locked" value="true"/>
+              </std:metadata>
+              <cl:group std:sid="group-3a208d9e" id="grpBoardDtl2" style="border-right-style:none; border-radius:0px; border-left-style:none; border-bottom-style:none; border-top-style:none;" class="form-box" fieldLabel="게시글 상세">
+                <std:metadata>
+                  <std:property key="template-uuid" value="d564cf9f-400a-4151-b08a-97bb6499fd34"/>
+                  <std:property key="template-rev" value="2"/>
+                </std:metadata>
+                <cl:attribute name="mobile-column-count" value=""/>
+                <cl:attribute name="tablet-column-count" value=""/>
+                <cl:verticaldata std:sid="v-data-fe22cf16" width="1250px" height="498px" autosize="height"/>
+                <cl:output std:sid="output-34c6eefe" id="optBbscttTtlNm2" class="label require" value="제목">
+                  <cl:formdata std:sid="f-data-2c12d1e7" row="0" col="0"/>
+                </cl:output>
+                <cl:inputbox std:sid="i-box-7666263c" id="ipbBbscttTtlNm2" fieldLabel="제목">
+                  <cl:attribute name="required" value="Y"/>
+                  <cl:datasetbind property="value" datacontrolid="dsDtlReply" columnname="RETE_TTL_NM" rowindex="0"/>
+                  <cl:formdata std:sid="f-data-5d1b0b10" halign="FILL" width="300" row="0" col="1" rowspan="1" colspan="3"/>
+                </cl:inputbox>
+                <cl:output std:sid="output-f45ad3c2" id="optWrtrNm2" class="label" value="작성자">
+                  <cl:formdata std:sid="f-data-a99a6496" row="0" col="4"/>
+                </cl:output>
+                <cl:output std:sid="output-e1f9f656" id="optBrthYr2" class="label" value="출생년도">
+                  <cl:formdata std:sid="f-data-fb48d465" row="1" col="0"/>
+                </cl:output>
+                <cl:inputbox std:sid="i-box-8c9f9568" id="ipbBrthYr2" fieldLabel="출생년도">
+                  <cl:datasetbind property="value" datacontrolid="dsDtlReply" columnname="BRTH_YR" rowindex="0"/>
+                  <cl:formdata std:sid="f-data-5f6e8d50" halign="LEFT" width="105" row="1" col="1"/>
+                </cl:inputbox>
+                <cl:output std:sid="output-c2b576dd" id="optRdcntNocs2" class="label" value="조회수">
+                  <cl:formdata std:sid="f-data-08bd9adf" row="1" col="2"/>
+                </cl:output>
+                <cl:output std:sid="output-15bc03da" id="optWrtDt2" class="label" value="작성일자">
+                  <cl:formdata std:sid="f-data-46ed68ce" row="1" col="4"/>
+                </cl:output>
+                <cl:output std:sid="output-1b7fd709" id="optSxdcSeNm2" class="label" value="성별">
+                  <cl:formdata std:sid="f-data-b85912b7" row="2" col="0"/>
+                </cl:output>
+                <cl:output std:sid="output-d98b3261" id="optPswd2" class="label" value="글 비번">
+                  <cl:formdata std:sid="f-data-544ed4a8" row="2" col="2"/>
+                </cl:output>
+                <cl:inputbox std:sid="i-box-687f2b6c" id="ipbPswd2" fieldLabel="글비번">
+                  <cl:datasetbind property="value" datacontrolid="dsDtlReply" columnname="NTABRD_PSWD_ENCPT" rowindex="0"/>
+                  <cl:formdata std:sid="f-data-2e5ac79e" halign="LEFT" width="150" row="2" col="3"/>
+                </cl:inputbox>
+                <cl:output std:sid="output-256cc289" id="optCntnIpAddr3" class="label" value="아이피">
+                  <cl:formdata std:sid="f-data-74d15de1" row="2" col="4"/>
+                </cl:output>
+                <cl:output std:sid="output-097fee16" id="opt2" style="text-align:right;" value="[상담신청서가 등록되지 않았습니다.]">
+                  <cl:formdata std:sid="f-data-0278fbcf" row="3" col="0" rowspan="1" colspan="6"/>
+                </cl:output>
+                <cl:output std:sid="output-2de0c801" id="optCont2" class="label" value="내용">
+                  <cl:formdata std:sid="f-data-7de758a6" row="4" col="0" rowspan="1" colspan="1"/>
+                </cl:output>
+                <cl:group std:sid="group-26cfc99b" id="grpContNm3">
+                  <cl:formdata std:sid="f-data-4ba8c00c" row="4" col="1" rowspan="1" colspan="5"/>
+                  <cl:htmlsnippet std:sid="htmlsnippet-f41a442b" id="hsptCont2">
+                    <cl:datasetbind property="value" datacontrolid="dsDtlReply" columnname="RETE_CN" rowindex="0"/>
+                    <cl:formdata std:sid="f-data-6dcd398b" row="0" col="0" rowspan="2" colspan="5"/>
+                  </cl:htmlsnippet>
+                  <cl:formlayout std:sid="f-layout-457be0b2" user-resizing-mode="none" hspace="10px" vspace="8px" hseparatorwidth="1" hseparatortype="BY_CLASS" vseparatorwidth="1" vseparatortype="BY_CLASS">
+                    <cl:rows length="1" unit="FRACTION" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+                    <cl:rows length="1" unit="FRACTION" autoSizing="true" hidden="true" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+                    <cl:columns length="1" unit="FRACTION"/>
+                    <cl:columns length="90" unit="PIXEL" autoSizing="true" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+                    <cl:columns length="1" unit="FRACTION"/>
+                    <cl:columns length="90" unit="PIXEL" autoSizing="true" hidden="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+                    <cl:columns length="1" unit="FRACTION"/>
+                  </cl:formlayout>
+                </cl:group>
+                <cl:output std:sid="output-dce75fb0" id="opt4" class="label" value="첨부파일">
+                  <cl:formdata std:sid="f-data-7b5e7808" row="5" col="0"/>
+                </cl:output>
+                <cl:udc std:sid="ud-control-4a81beed" id="cmnMultifileupload2" type="udc.cmn.cmnMultiFileUpload">
+                  <cl:datasetbind property="atfino" datacontrolid="dsDtlReply" columnname="ATFINO" rowindex="0"/>
+                  <cl:formdata std:sid="f-data-8c713fdc" row="5" col="1" rowspan="1" colspan="5"/>
+                </cl:udc>
+                <cl:output std:sid="output-04035001" id="opt13">
+                  <cl:datasetbind property="value" datacontrolid="dsDtlReply" columnname="WRTR_NM_ENCPT" rowindex="0"/>
+                  <cl:formdata std:sid="f-data-0c4743f8" halign="LEFT" width="150" row="0" col="5"/>
+                </cl:output>
+                <cl:output std:sid="output-962a806a" id="opt14">
+                  <cl:datasetbind property="value" datacontrolid="dsDtlReply" columnname="WRT_DT" rowindex="0"/>
+                  <cl:formdata std:sid="f-data-88f93ab2" halign="LEFT" width="200" row="1" col="5"/>
+                </cl:output>
+                <cl:output std:sid="output-260ca709" id="opt15">
+                  <cl:datasetbind property="value" datacontrolid="dsDtlReply" columnname="CNTN_IP_ADDR" rowindex="0"/>
+                  <cl:formdata std:sid="f-data-99843329" row="2" col="5"/>
+                </cl:output>
+                <cl:output std:sid="output-ebc73cb3" id="opt12">
+                  <cl:datasetbind property="value" datacontrolid="dsDtlReply" columnname="RDCNT_NOCS" rowindex="0"/>
+                  <cl:formdata std:sid="f-data-a3d34265" halign="LEFT" width="150" row="1" col="3"/>
+                </cl:output>
+                <cl:combobox std:sid="c-box-baa108c0" id="cmb6" fieldLabel="성별" preventinput="true">
+                  <cl:datasetbind property="value" datacontrolid="dsDtlReply" columnname="SXDC_SE_CD" rowindex="0"/>
+                  <cl:formdata std:sid="f-data-8b66def0" halign="LEFT" row="2" col="1"/>
+                  <cl:itemset datasetid="dsSxdcSeCd" label="CMMNS_CD_VALUE_NM" value="CMMNS_CD_VALUE"/>
+                </cl:combobox>
+                <cl:formlayout std:sid="f-layout-cfb2be7d" user-resizing-mode="none" hspace="10px" vspace="8px" top-margin="4px" right-margin="5px" bottom-margin="4px" left-margin="5px" hseparatorwidth="1" hseparatortype="BY_CLASS">
+                  <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+                  <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+                  <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+                  <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+                  <cl:rows length="1" unit="FRACTION" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="400"/>
+                  <cl:rows length="100" unit="PIXEL" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+                  <cl:columns length="58" unit="PIXEL" autoSizing="true" hidden="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+                  <cl:columns length="1" unit="FRACTION"/>
+                  <cl:columns length="45" unit="PIXEL" autoSizing="true" hidden="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+                  <cl:columns length="1" unit="FRACTION"/>
+                  <cl:columns length="58" unit="PIXEL" autoSizing="true" hidden="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+                  <cl:columns length="1" unit="FRACTION"/>
+                </cl:formlayout>
+              </cl:group>
+              <cl:verticallayout std:sid="v-layout-d0bc768d"/>
+            </cl:group>
+          </cl:sectionitem>
+          <cl:headerstyle style="font-weight:bold;"/>
+        </cl:accordion>
+        <cl:verticallayout std:sid="v-layout-005d069f"/>
+      </cl:group>
+      <cl:group std:sid="group-6ff2bf56" id="grpReply">
+        <cl:verticaldata std:sid="v-data-c377dadf" width="1260px" height="590px" autosize="height"/>
+        <cl:udc std:sid="ud-control-3e388ce1" id="comReplyTitle" type="udc.com.comFormTitle">
+          <cl:verticaldata std:sid="v-data-698e46a4" width="1260px" height="25px" autosize="none"/>
+          <cl:property name="title" value="답변" type="string"/>
+        </cl:udc>
+        <cl:group std:sid="group-06f3d1fc" id="grpCont5">
+          <std:metadata>
+            <std:property key="locked" value="true"/>
+          </std:metadata>
+          <cl:verticaldata std:sid="v-data-608ef867" width="1260px" height="581px" autosize="height"/>
+          <cl:group std:sid="group-ab1a3116" id="grpBoardDtl3" class="form-box" fieldLabel="게시글 상세">
+            <std:metadata>
+              <std:property key="template-uuid" value="d564cf9f-400a-4151-b08a-97bb6499fd34"/>
+              <std:property key="template-rev" value="2"/>
+            </std:metadata>
+            <cl:attribute name="mobile-column-count" value=""/>
+            <cl:attribute name="tablet-column-count" value=""/>
+            <cl:verticaldata std:sid="v-data-9bfa0ae7" width="1250px" height="550px" syncminheight="true" autosize="height"/>
+            <cl:output std:sid="output-ff4272fb" id="optWrtrId" class="label" value="작성자 아이디">
+              <cl:formdata std:sid="f-data-65602677" row="0" col="0"/>
+            </cl:output>
+            <cl:output std:sid="output-174c3f28" id="opt16">
+              <cl:datasetbind property="value" datacontrolid="dsDtlReply" columnname="WRTR_ID" rowindex="0"/>
+              <cl:formdata std:sid="f-data-ab2297ee" row="0" col="1"/>
+            </cl:output>
+            <cl:output std:sid="output-b386a88f" id="optWrtrNm3" class="label" value="작성자명">
+              <cl:formdata std:sid="f-data-3adc86d9" row="0" col="2"/>
+            </cl:output>
+            <cl:output std:sid="output-1fcc7574" id="opt17">
+              <cl:datasetbind property="value" datacontrolid="dsDtlReply" columnname="WRTR_NM_ENCPT" rowindex="0"/>
+              <cl:formdata std:sid="f-data-7efeec3c" row="0" col="3"/>
+            </cl:output>
+            <cl:output std:sid="output-ba885ded" id="optWriNm18" class="label" value="아이피주소">
+              <cl:formdata std:sid="f-data-ef1e692e" row="0" col="4"/>
+            </cl:output>
+            <cl:output std:sid="output-12e7e7c7" id="opt18">
+              <cl:datasetbind property="value" datacontrolid="dsDtlReply" columnname="CNTN_IP_ADDR" rowindex="0"/>
+              <cl:formdata std:sid="f-data-41d78dc5" row="0" col="5" rowspan="1" colspan="2"/>
+            </cl:output>
+            <cl:output std:sid="output-132c75f8" id="optWriNm7" class="label" value="직업">
+              <cl:formdata std:sid="f-data-4bf6bf90" row="1" col="0"/>
+            </cl:output>
+            <cl:radiobutton std:sid="r-button-26f87ba0" id="rdb1" fieldLabel="직업 라디오 박스" fixedwidth="true">
+              <cl:datasetbind property="value" datacontrolid="dsDtlReply" columnname="NTABRD_CSC_OCCP_SE_CD" rowindex="0"/>
+              <cl:formdata std:sid="f-data-3eb38c3b" halign="LEFT" width="900" row="1" col="1" rowspan="1" colspan="7"/>
+              <cl:itemset datasetid="dsNtCsOcSeCd" label="CMMNS_CD_VALUE_NM" value="CMMNS_CD_VALUE"/>
+            </cl:radiobutton>
+            <cl:output std:sid="output-dc1fe867" id="optWriNm8" class="label" value="현재학력">
+              <cl:formdata std:sid="f-data-3761778a" row="2" col="0"/>
+            </cl:output>
+            <cl:group std:sid="group-cee7a6f1" id="grp2" fieldLabel="현재학력">
+              <cl:formdata std:sid="f-data-9b06c39c" width="430" row="2" col="1" rowspan="1" colspan="7"/>
+              <cl:output std:sid="output-d75f0031" id="opt5" value="학년">
+                <cl:formdata std:sid="f-data-da6f568d" row="0" col="2"/>
+              </cl:output>
+              <cl:combobox std:sid="c-box-f003859a" id="cmb2" fieldLabel="현재학력" preventinput="true">
+                <cl:datasetbind property="value" datacontrolid="dsDtlReply" columnname="ACBG_SE_CD" rowindex="0"/>
+                <cl:formdata std:sid="f-data-aeec828d" row="0" col="0"/>
+                <cl:itemset datasetid="dsAcbgSeCd" label="CMMNS_CD_VALUE_NM" value="CMMNS_CD_VALUE"/>
+              </cl:combobox>
+              <cl:combobox std:sid="c-box-55e6c5ba" id="cmb5" fieldLabel="학년" preventinput="true">
+                <cl:datasetbind property="value" datacontrolid="dsDtlReply" columnname="GRADE_SE_CD" rowindex="0"/>
+                <cl:formdata std:sid="f-data-77174d2a" row="0" col="1"/>
+                <cl:itemset datasetid="dsGradeSeCd" label="CMMNS_CD_VALUE_NM" value="CMMNS_CD_VALUE"/>
+              </cl:combobox>
+              <cl:formlayout std:sid="f-layout-990c6d0b" scrollable="false">
+                <cl:rows length="1" unit="FRACTION"/>
+                <cl:columns length="150" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+                <cl:columns length="150" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+                <cl:columns length="100" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+              </cl:formlayout>
+            </cl:group>
+            <cl:output std:sid="output-dc6ac140" id="optWriNm9" class="label" value="상담영역">
+              <cl:formdata std:sid="f-data-821c2633" row="3" col="0"/>
+            </cl:output>
+            <cl:radiobutton std:sid="r-button-e492187e" id="rdb2" fieldLabel="상담영역" colcount="6">
+              <cl:datasetbind property="value" datacontrolid="dsDtlReply" columnname="DSCSN_RELM_SE_CD" rowindex="0"/>
+              <cl:formdata std:sid="f-data-2a7ee471" halign="FILL" width="700" row="3" col="1" rowspan="1" colspan="7"/>
+              <cl:itemset datasetid="dsReSeCd" label="CMMNS_CD_VALUE_NM" value="CMMNS_CD_VALUE"/>
+            </cl:radiobutton>
+            <cl:output std:sid="output-181d3d27" id="optWriNm10" class="label" value="성별">
+              <cl:formdata std:sid="f-data-46917bcb" row="4" col="0"/>
+            </cl:output>
+            <cl:radiobutton std:sid="r-button-e2f118a9" id="rdb3" fieldLabel="성별">
+              <cl:datasetbind property="value" datacontrolid="dsDtlReply" columnname="SXDC_SE_CD" rowindex="0"/>
+              <cl:formdata std:sid="f-data-5c3e6df9" halign="LEFT" width="200" row="4" col="1" rowspan="1" colspan="1"/>
+              <cl:itemset datasetid="dsSxdcSeCd" label="CMMNS_CD_VALUE_NM" value="CMMNS_CD_VALUE"/>
+            </cl:radiobutton>
+            <cl:output std:sid="output-223d59e5" id="optWriNm11" class="label" value="이슈문제확인">
+              <cl:formdata std:sid="f-data-d8daa51e" row="4" col="2"/>
+            </cl:output>
+            <cl:radiobutton std:sid="r-button-64073254" id="rdb4" fieldLabel="이슈문제확인">
+              <cl:datasetbind property="value" datacontrolid="dsDtlReply" columnname="ISSUE_PROBM_SE_CD" rowindex="0"/>
+              <cl:formdata std:sid="f-data-f0e0ef31" halign="LEFT" width="400" row="4" col="3" rowspan="1" colspan="5"/>
+              <cl:itemset datasetid="dsIssProSeCd" label="CMMNS_CD_VALUE_NM" value="CMMNS_CD_VALUE"/>
+            </cl:radiobutton>
+            <cl:output std:sid="output-664b6379" id="optWriNm12" class="label" value="문제상태">
+              <cl:formdata std:sid="f-data-aa4fadd9" row="5" col="0" rowspan="2" colspan="1"/>
+            </cl:output>
+            <cl:group std:sid="group-aaf54ce4" id="grp4" class="form-box vertical-all" fieldLabel="학생상세">
+              <std:metadata>
+                <std:property key="template-uuid" value="c94e66eb-4000-420d-88b2-c1fdaaea6d91"/>
+                <std:property key="template-rev" value="1"/>
+              </std:metadata>
+              <cl:formdata std:sid="f-data-6aa2ade1" row="5" col="1" rowspan="1" colspan="7"/>
+              <cl:output std:sid="output-e81cfc19" id="optWriNm5" class="label" value="문제상태 대분류">
+                <cl:formdata std:sid="f-data-1e37ffef" row="0" col="0"/>
+              </cl:output>
+              <cl:output std:sid="output-7980a3c9" id="optWriNm4" class="label" value="문제상태 중분류">
+                <cl:formdata std:sid="f-data-934b28ef" row="0" col="1"/>
+              </cl:output>
+              <cl:output std:sid="output-4ce7ee41" id="optWriNm6" class="label" value="문제상태 소분류">
+                <cl:formdata std:sid="f-data-177b400d" row="0" col="2"/>
+              </cl:output>
+              <cl:output std:sid="output-bf4b295d" id="optWriNm15" class="label" value="문제원인 대분류">
+                <cl:formdata std:sid="f-data-2f61d0f9" row="0" col="3"/>
+              </cl:output>
+              <cl:output std:sid="output-f2efb9ef" id="optWriNm16" class="label" value="문제원인 소분류">
+                <cl:formdata std:sid="f-data-e9e139ab" row="0" col="4"/>
+              </cl:output>
+              <cl:output std:sid="output-d83d9b44" id="optWriNm17" class="label" value="문제 상세">
+                <cl:formdata std:sid="f-data-b62a08ac" row="0" col="5"/>
+              </cl:output>
+              <cl:combobox std:sid="c-box-ae463eed" id="cmb13" fieldLabel="문제상태 대분류" preventinput="true">
+                <cl:listener std:sid="listener-373558a0" name="selection-change" handler="onCmb13SelectionChange"/>
+                <cl:datasetbind property="value" datacontrolid="dsDtlReply" columnname="PROBM_STTS_LCLAS_SE_CD" rowindex="0"/>
+                <cl:formdata std:sid="f-data-6dc74398" row="1" col="0"/>
+                <cl:item std:sid="t-item-81c0cc20" label="선택" value=""/>
+                <cl:itemset datasetid="dsSttsLclas" label="CMMNS_CD_VALUE_NM" value="CMMNS_CD_VALUE"/>
+              </cl:combobox>
+              <cl:combobox std:sid="c-box-e4c22e36" id="cmb14" fieldLabel="문제상태 중분류" filterexp="value == &quot;&quot; || getValue(&quot;CMMNS_CD_VALUE&quot;).substring(0,2) == #cmb13.value" preventinput="true">
+                <cl:listener std:sid="listener-217112dc" name="selection-change" handler="onCmb14SelectionChange"/>
+                <cl:datasetbind property="value" datacontrolid="dsDtlReply" columnname="PROBM_STTS_MLSFC_SE_CD" rowindex="0"/>
+                <cl:formdata std:sid="f-data-f529584a" row="1" col="1"/>
+                <cl:item std:sid="t-item-a6df9fb0" label="선택" value=""/>
+                <cl:itemset datasetid="dsSttsMlsfc" label="CMMNS_CD_VALUE_NM" value="CMMNS_CD_VALUE"/>
+              </cl:combobox>
+              <cl:combobox std:sid="c-box-c7574a95" id="cmb15" fieldLabel="문제상태 소분류" filterexp="value == &quot;&quot; || getValue(&quot;CMMNS_CD_VALUE&quot;).substring(0,4) == #cmb14.value" preventinput="true">
+                <cl:datasetbind property="value" datacontrolid="dsDtlReply" columnname="PROBM_STTS_SCLAS_SE_CD" rowindex="0"/>
+                <cl:formdata std:sid="f-data-a9727ac9" row="1" col="2"/>
+                <cl:item std:sid="t-item-ff738f22" label="선택" value=""/>
+                <cl:itemset datasetid="dsSttsSclas" label="CMMNS_CD_VALUE_NM" value="CMMNS_CD_VALUE"/>
+              </cl:combobox>
+              <cl:combobox std:sid="c-box-a5252673" id="cmb16" fieldLabel="문제원의 대분류" preventinput="true">
+                <cl:listener std:sid="listener-62a7bdae" name="selection-change" handler="onCmb16SelectionChange"/>
+                <cl:datasetbind property="value" datacontrolid="dsDtlReply" columnname="PROBM_CAS_LCLAS_SE_CD" rowindex="0"/>
+                <cl:formdata std:sid="f-data-b8d8f789" row="1" col="3"/>
+                <cl:item std:sid="t-item-4f0b896f" label="선택" value=""/>
+                <cl:itemset datasetid="dsCasLclas" label="CMMNS_CD_VALUE_NM" value="CMMNS_CD_VALUE"/>
+              </cl:combobox>
+              <cl:combobox std:sid="c-box-7bcc5cb9" id="cmb17" fieldLabel="문제원의 소분류" filterexp="value == &quot;&quot; || getValue(&quot;CMMNS_CD_VALUE&quot;).substring(0,3) == #cmb16.value" preventinput="true">
+                <cl:datasetbind property="value" datacontrolid="dsDtlReply" columnname="PROBM_CAS_SCLAS_SE_CD" rowindex="0"/>
+                <cl:formdata std:sid="f-data-e1a73324" row="1" col="4"/>
+                <cl:item std:sid="t-item-6936d9a7" label="선택" value=""/>
+                <cl:itemset datasetid="dsCasSclas" label="CMMNS_CD_VALUE_NM" value="CMMNS_CD_VALUE"/>
+              </cl:combobox>
+              <cl:inputbox std:sid="i-box-c9e013f4" id="ipb3" fieldLabel="문제 상세">
+                <cl:datasetbind property="value" datacontrolid="dsDtlReply" columnname="ETC_CN" rowindex="0"/>
+                <cl:formdata std:sid="f-data-6f866b40" row="1" col="5"/>
+              </cl:inputbox>
+              <cl:formlayout std:sid="f-layout-eafaa119" hspace="10px" vspace="8px" top-margin="4px" right-margin="4px" bottom-margin="4px" left-margin="4px" hseparatorwidth="1" hseparatortype="BY_CLASS" vseparatorwidth="1" vseparatortype="BY_CLASS">
+                <cl:rows length="24" unit="PIXEL" autoSizing="false" hidden="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+                <cl:rows length="25" unit="PIXEL" autoSizing="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+                <cl:columns length="1" unit="FRACTION" autoSizing="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+                <cl:columns length="1" unit="FRACTION"/>
+                <cl:columns length="1" unit="FRACTION" autoSizing="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+                <cl:columns length="1" unit="FRACTION"/>
+                <cl:columns length="1" unit="FRACTION"/>
+                <cl:columns length="2" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+              </cl:formlayout>
+            </cl:group>
+            <cl:group std:sid="group-1b247fd0" id="grp6">
+              <cl:formdata std:sid="f-data-26e2f65f" row="6" col="1" rowspan="1" colspan="7"/>
+              <cl:checkbox std:sid="c-box-9ca60ba6" id="cbx2" truevalue="Y" falsevalue="N" text="학교폭력">
+                <cl:datasetbind property="value" datacontrolid="dsDtlReply" columnname="SCHL_VIOLNC_YN" rowindex="0"/>
+                <cl:flowlayoutdata std:sid="f-data-58a45a92" width="100px" height="25px"/>
+              </cl:checkbox>
+              <cl:checkbox std:sid="c-box-e51df76a" id="cbx3" truevalue="Y" falsevalue="N" text="근로">
+                <cl:datasetbind property="value" datacontrolid="dsDtlReply" columnname="LABOR_YN" rowindex="0"/>
+                <cl:flowlayoutdata std:sid="f-data-8874cf1d" width="100px" height="25px"/>
+              </cl:checkbox>
+              <cl:checkbox std:sid="c-box-8e2c6b83" id="cbx4" truevalue="Y" falsevalue="N" text="사이버폭력">
+                <cl:datasetbind property="value" datacontrolid="dsDtlReply" columnname="CYBER_VIOLNC_YN" rowindex="0"/>
+                <cl:flowlayoutdata std:sid="f-data-c954e081" width="100px" height="25px"/>
+              </cl:checkbox>
+              <cl:flowlayout std:sid="f-layout-dddb2560" vspacing="0"/>
+            </cl:group>
+            <cl:output std:sid="output-2b6d6b8a" id="optWriNm14" class="label require" value="제목">
+              <cl:formdata std:sid="f-data-1a442e18" row="7" col="0"/>
+            </cl:output>
+            <cl:group std:sid="group-387046d3" id="grp8">
+              <cl:formdata std:sid="f-data-c615bbc7" row="7" col="1" rowspan="1" colspan="7"/>
+              <cl:inputbox std:sid="i-box-1ccab142" id="ipb1" fieldLabel="제목">
+                <cl:attribute name="required" value="Y"/>
+                <cl:datasetbind property="value" datacontrolid="dsDtlReply" columnname="RETE_TTL_NM" rowindex="0"/>
+                <cl:formdata std:sid="f-data-8c161c58" row="0" col="0" rowspan="1" colspan="2"/>
+              </cl:inputbox>
+              <cl:button std:sid="button-a51d49bd" id="btn4" visible="false" enabled="false" value="상담이력">
+                <cl:listener std:sid="listener-51ec7153" name="click" handler="onBtn4Click"/>
+                <cl:listener std:sid="listener-ff93b127" name="click" handler="onBtn4Click2"/>
+                <cl:formdata std:sid="f-data-0fe584f0" row="0" col="2"/>
+              </cl:button>
+              <cl:formlayout std:sid="f-layout-868668fc" scrollable="false" hspace="5px" vspace="5px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px">
+                <cl:rows length="1" unit="FRACTION"/>
+                <cl:columns length="1" unit="FRACTION"/>
+                <cl:columns length="83" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+                <cl:columns length="70" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+              </cl:formlayout>
+            </cl:group>
+            <cl:output std:sid="output-6952ffaa" id="optCont4" class="label require" value="내용">
+              <cl:formdata std:sid="f-data-70121571" row="8" col="0"/>
+            </cl:output>
+            <cl:group std:sid="group-f86d695a" id="grpContNm2">
+              <cl:formdata std:sid="f-data-4f396a95" row="8" col="1" rowspan="1" colspan="7"/>
+              <cl:htmlsnippet std:sid="htmlsnippet-5a6991b0" id="hsptCont3">
+                <cl:datasetbind property="value" datacontrolid="dsDtlReply" columnname="RETE_CN" rowindex="0"/>
+                <cl:formdata std:sid="f-data-d73a4b6f" row="0" col="0" rowspan="1" colspan="5"/>
+              </cl:htmlsnippet>
+              <cl:udc std:sid="ud-control-da48473c" id="cmnHtmlEditor3" type="udc.cmn.cmnHtmlEditor">
+                <cl:relativebind property="value" columnname="CONT"/>
+                <cl:formdata std:sid="f-data-40f90bc4" row="1" col="0" rowspan="1" colspan="5"/>
+              </cl:udc>
+              <cl:formlayout std:sid="f-layout-fcccc39a" user-resizing-mode="none" hspace="10px" vspace="8px" hseparatorwidth="1" hseparatortype="BY_CLASS" vseparatorwidth="1" vseparatortype="BY_CLASS">
+                <cl:rows length="1" unit="FRACTION" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+                <cl:rows length="1" unit="FRACTION" autoSizing="true" hidden="true" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+                <cl:columns length="1" unit="FRACTION"/>
+                <cl:columns length="90" unit="PIXEL" autoSizing="true" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+                <cl:columns length="1" unit="FRACTION"/>
+                <cl:columns length="90" unit="PIXEL" autoSizing="true" hidden="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+                <cl:columns length="1" unit="FRACTION"/>
+              </cl:formlayout>
+            </cl:group>
+            <cl:output std:sid="output-79d41ca6" id="opt6" class="label" value="첨부파일">
+              <cl:formdata std:sid="f-data-14f70d9f" row="9" col="0"/>
+            </cl:output>
+            <cl:udc std:sid="ud-control-4fe61379" id="cmnMultifileupload3" type="udc.cmn.cmnMultiFileUpload">
+              <cl:datasetbind property="atfino" datacontrolid="dsDtlReply" columnname="ATFINO" rowindex="0"/>
+              <cl:formdata std:sid="f-data-66f1d0d0" halign="FILL" valign="FILL" row="9" col="1" rowspan="1" colspan="7"/>
+            </cl:udc>
+            <cl:formlayout std:sid="f-layout-b12b48ef" user-resizing-mode="none" hspace="10px" vspace="8px" top-margin="4px" right-margin="5px" bottom-margin="4px" left-margin="5px" hseparatorwidth="1" hseparatortype="BY_CLASS">
+              <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+              <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+              <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+              <cl:rows length="25" unit="PIXEL" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+              <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+              <cl:rows length="64" unit="PIXEL" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+              <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+              <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+              <cl:rows length="1" unit="FRACTION" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="400"/>
+              <cl:rows length="100" unit="PIXEL" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+              <cl:columns length="87" unit="PIXEL" autoSizing="true" hidden="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+              <cl:columns length="300" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+              <cl:columns length="84" unit="PIXEL" autoSizing="true" hidden="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+              <cl:columns length="1" unit="FRACTION"/>
+              <cl:columns length="71" unit="PIXEL" autoSizing="true" hidden="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+              <cl:columns length="1" unit="FRACTION" shadetype="NONE" shadecolor="transparent"/>
+              <cl:columns length="90" unit="PIXEL" autoSizing="true" hidden="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+              <cl:columns length="2" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            </cl:formlayout>
+          </cl:group>
+          <cl:verticallayout std:sid="v-layout-880b1fe7"/>
+        </cl:group>
+        <cl:verticallayout std:sid="v-layout-4d40e07d"/>
+      </cl:group>
+      <cl:verticallayout std:sid="v-layout-cc038f24" spacing="20"/>
+    </cl:group>
+    <cl:group std:sid="group-11c78179" id="grpFltBtns" class="floating-form-box">
+      <cl:verticaldata std:sid="v-data-a7b678bf" width="1260px" height="48px" autosize="none"/>
+      <cl:group std:sid="group-7f8b4e38" id="grp10">
+        <cl:verticaldata std:sid="v-data-336ee33b" width="1220px" height="28px"/>
+        <cl:group std:sid="group-008ce60c" id="grpBtns2">
+          <cl:formdata std:sid="f-data-26ee2a0c" row="0" col="0"/>
+          <cl:button std:sid="button-9addf3d2" id="btn6" value="설문결과" class="btn-footer-left">
+            <cl:listener std:sid="listener-6ea5f699" name="click" handler="onBtn6Click"/>
+            <cl:flowlayoutdata std:sid="f-data-e6870e6b" width="70px" height="28px" autosize="width"/>
+          </cl:button>
+          <cl:button std:sid="button-f9a69077" id="btn16" value="센터 의뢰" class="btn-footer-left">
+            <cl:listener std:sid="listener-cbb18965" name="click" handler="onBtn16Click2"/>
+            <cl:flowlayoutdata std:sid="f-data-8809f95e" width="114px" height="28px" autosize="width"/>
+          </cl:button>
+          <cl:button std:sid="button-a607e708" id="btn18" value="메일발송" class="btn-footer-left">
+            <cl:listener std:sid="listener-4a7211eb" name="click" handler="onBtn18Click"/>
+            <cl:flowlayoutdata std:sid="f-data-4a967667" width="70px" height="28px" autosize="width"/>
+          </cl:button>
+          <cl:button std:sid="button-7cdc8fee" id="btn19" value="문자발송" class="btn-footer-left">
+            <cl:listener std:sid="listener-c4ab8793" name="click" handler="onBtn19Click"/>
+            <cl:flowlayoutdata std:sid="f-data-43f964a1" width="70px" height="28px" autosize="width"/>
+          </cl:button>
+          <cl:button std:sid="button-d3f3a586" id="btn20" visible="false" value="출력하기" class="btn-footer-left">
+            <cl:flowlayoutdata std:sid="f-data-35819743" width="70px" height="28px" autosize="width"/>
+          </cl:button>
+          <cl:button std:sid="button-1dc3c165" id="btnReply2" value="답변쓰기" class="btn-footer-left">
+            <cl:listener std:sid="listener-e84eeeba" name="click" handler="onBtnReply2Click"/>
+            <cl:flowlayoutdata std:sid="f-data-3a7f552c" width="70px" height="28px" autosize="width"/>
+          </cl:button>
+          <cl:flowlayout std:sid="f-layout-8743f72f" scrollable="false" vspacing="0" halign="left" valign="middle"/>
+        </cl:group>
+        <cl:group std:sid="group-69438e5b" id="grpBtns">
+          <cl:formdata std:sid="f-data-3bf873df" row="0" col="1"/>
+          <cl:button std:sid="button-782fb939" id="btnSave" class="btn-primary" value="저장">
+            <cl:listener std:sid="listener-b4150e2d" name="click" handler="onBtnSaveClick"/>
+            <cl:flowlayoutdata std:sid="f-data-bd0108e7" width="70px" height="100%" autosize="none"/>
+          </cl:button>
+          <cl:button std:sid="button-aa8173f9" id="btnRevise" class="btn-primary" value="수정">
+            <cl:listener std:sid="listener-42f97f47" name="click" handler="onBtnReviseClick"/>
+            <cl:flowlayoutdata std:sid="f-data-ac765c2e" width="70px" height="28px" autosize="none"/>
+          </cl:button>
+          <cl:button std:sid="button-6e948d9a" id="btnDelete" class="btn-gray" value="삭제" iconalign="left">
+            <cl:listener std:sid="listener-dcd850da" name="click" handler="onBtnDeleteClick"/>
+            <cl:flowlayoutdata std:sid="f-data-f83c423d" width="70px" height="28px" autosize="none"/>
+          </cl:button>
+          <cl:button std:sid="button-c220ebb3" id="btnRestore" class="btn-gray" visible="false" value="취소">
+            <cl:listener std:sid="listener-dc62c3b2" name="click" handler="onBtnRestoreClick"/>
+            <cl:flowlayoutdata std:sid="f-data-ff7d02b3" width="70px" height="28px" autosize="none"/>
+          </cl:button>
+          <cl:button std:sid="button-62c9b06b" id="btnList" value="목록">
+            <cl:listener std:sid="listener-ab0aeac0" name="click" handler="onBtnListClick"/>
+            <cl:flowlayoutdata std:sid="f-data-65f68138" width="70px" height="28px" autosize="none"/>
+          </cl:button>
+          <cl:flowlayout std:sid="f-layout-294af12a" scrollable="false" vspacing="0" halign="right" valign="middle"/>
+        </cl:group>
+        <cl:formlayout std:sid="f-layout-99d75c0e" scrollable="false" hspace="5px" vspace="5px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px">
+          <cl:rows length="1" unit="FRACTION"/>
+          <cl:columns length="2" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="1" unit="FRACTION"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:verticallayout std:sid="v-layout-8f0b0a82" scrollable="false" leftmargin="20" rightmargin="20" topmargin="10" bottommargin="10"/>
+    </cl:group>
+    <cl:verticallayout std:sid="v-layout-78d3fdc0" spacing="20" leftmargin="10" rightmargin="10" topmargin="20" bottommargin="10"/>
+  </body>
+  <std:studiosetting>
+    <std:hruler>
+      <std:guide position="1062"/>
+    </std:hruler>
+    <std:vruler>
+      <std:guide position="397"/>
+    </std:vruler>
+  </std:studiosetting>
+</html>

@@ -1,0 +1,476 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-57e6ed32" version="1.0.3388">
+  <head std:sid="head-cbb49031">
+    <std:metadata>
+      <std:property key="template-file" value="templates/팝업/기본 팝업(940x760)/기본/01_기본팝업_프레임_스크롤.clx"/>
+    </std:metadata>
+    <screen std:sid="screen-31ccf842" id="default" name="default" minwidth="1280px" width="1280px" height="602px" useCustomWidth="true" useCustomHeight="true" customHeight="760" customWidth="940"/>
+    <screen std:sid="screen-1f8945b0" id="tablet" name="tablet" minwidth="700px" maxwidth="1279px" width="700px" height="667px"/>
+    <screen std:sid="screen-408fbab5" id="mobile" name="mobile" maxwidth="699px" width="350px" height="525px"/>
+    <cl:model std:sid="model-4c759e06">
+      <cl:dataset std:sid="d-set-3beefc06" id="dsWrtcns">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="대상자정보번호" std:sid="d-column-6298be0d" name="TRPR_INFO_NO"/>
+          <cl:datacolumn comment="신청접수일련번호" std:sid="d-column-290e1aa0" name="APLY_RCPT_SN"/>
+          <cl:datacolumn comment="참가동의여부" std:sid="d-column-2e5ebd5d" name="PTCPT_AGRE_YN"/>
+          <cl:datacolumn comment="영상물이용허가동의여부" std:sid="d-column-f2490815" name="VLDT_UTZTN_PRMSN_AGRE_YN" datatype="string"/>
+          <cl:datacolumn comment="연구참여자료활용동의여부" std:sid="d-column-d089225c" name="RSRCH_PTCPTN_DATA_PRCUSE_AGRE_YN" datatype="string"/>
+          <cl:datacolumn comment="동반자배정사후프로그램참여동의여부" std:sid="d-column-8d108668" name="CMPN_ALTMNT_AFTFCT_PROGRM_PTCPTN_AGRE_YN" datatype="string"/>
+          <cl:datacolumn comment="응급처치동의여부" std:sid="d-column-63fca46d" name="FRSAID_AGRE_YN" datatype="string"/>
+          <cl:datacolumn comment="개인정보동의여부" std:sid="d-column-70c60971" name="PRVC_AGRE_YN" datatype="string"/>
+          <cl:datacolumn comment="보호자기관참가동의여부" std:sid="d-column-eacbba23" name="PRTCR_INST_PTCPT_AGRE_YN" datatype="string"/>
+          <cl:datacolumn comment="혈액형명" std:sid="d-column-57d65c03" name="BDP_NM" datatype="string"/>
+          <cl:datacolumn comment="특이질병명" std:sid="d-column-0f22abbf" name="PRTCLR_DISS_NM" datatype="string"/>
+          <cl:datacolumn comment="입소생성명암호화" std:sid="d-column-2efe114b" name="ETRSTD_FLNM_ENCPT" datatype="string"/>
+          <cl:datacolumn comment="주민등록번호암호화" std:sid="d-column-dc0f2aae" name="RRNO_ENCPT" datatype="string"/>
+          <cl:datacolumn comment="법적대리인성명암호화" std:sid="d-column-9361fc81" name="LGL_AGT_FLNM_ENCPT" datatype="string"/>
+          <cl:datacolumn comment="관계" std:sid="d-column-3ca41dd3" name="REL_NM" datatype="string"/>
+          <cl:datacolumn comment="연락처암호화" std:sid="d-column-83711efc" name="CTTPC_ENCPT" datatype="string"/>
+          <cl:datacolumn comment="동의일자" std:sid="d-column-98b828ff" name="AGRE_YMD"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:datamap std:sid="d-map-df605537" id="dmSearch">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-e06ca1c6" name="TRPR_INFO_NO"/>
+          <cl:datacolumn std:sid="d-column-07cd1484" name="APLY_RCPT_SN"/>
+          <cl:datacolumn std:sid="d-column-4d511766" name="STS"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:submission std:sid="submission-dbc0b0ac" id="subOnload" action="/sample/loadSample.do"/>
+      <cl:submission std:sid="submission-1f51737d" id="subList" action="/isry/csems/mngrpage/aplcnttrprdtlinfomng/selectAdhrncWrtcns.do">
+        <cl:requestdata dataid="dmSearch"/>
+        <cl:responsedata dataid="dsWrtcns"/>
+      </cl:submission>
+      <cl:submission std:sid="submission-cd95c33d" id="subSave" action="/isry/csems/mngrpage/aplcnttrprdtlinfomng/saveAdhrncWrtcns.do">
+        <cl:requestdata dataid="dmSearch"/>
+        <cl:requestdata dataid="dsWrtcns"/>
+      </cl:submission>
+    </cl:model>
+    <cl:appspec dev-comment="1. 구성정보&#xD;&#xA; 1) 컨텐츠에 스크롤이 필요할 경우 적용되는 팝업 템플릿 입니다.    &#xD;&#xA; 2) 호출하는 화면에서 width : 940px, height: 760px 적용하며&#xD;&#xA;      팝업화면 구성에 따라 팝업 크기 변경은 가능하지만 UI 통일성을 위해 권장하지 않습니다.&#xD;&#xA; 3) 앱 헤더 영역은 hidden : true로 설정되어 숨김처리 되어있으며 추후 공통 동작을 위해 필수로 구성합니다.&#xD;&#xA; &#xD;&#xA;2. 영역 아이디 고정적용    &#xD;&#xA; 1) 컨텐츠 그룹(버티컬 레이아웃) : grpData &#xD;&#xA; 2) 하단 플로팅 적용할 버튼 그룹(버티컬 레이아웃) : grpFltBtns&#xD;&#xA;" title="참가자동의서팝업(드림)"/>
+  </head>
+  <body std:sid="body-a68d911f">
+    <cl:listener std:sid="listener-77270128" name="load" handler="onBodyLoad"/>
+    <cl:listener std:sid="listener-51f9a908" name="before-unload" handler="onBodyBeforeUnload"/>
+    <cl:udc comment="숨김" std:sid="ud-control-b274e03f" id="appheader" visible="false" type="udc.com.appHeader">
+      <std:metadata>
+        <std:property key="hidden" value="true"/>
+      </std:metadata>
+      <cl:verticaldata std:sid="v-data-d5d3619a" width="900px" height="30px" autosize="none"/>
+    </cl:udc>
+    <cl:group std:sid="group-9333a255" id="grpData">
+      <cl:verticaldata std:sid="v-data-b76e0e02" width="400px" height="1148px" autosize="height"/>
+      <cl:group std:sid="group-ca03e85c" id="grp3" class="form-box" fieldLabel="학생상세">
+        <std:metadata>
+          <std:property key="template-uuid" value="97b3f4c1-c156-4542-bdf9-f86e12a80897"/>
+          <std:property key="template-rev" value="4"/>
+        </std:metadata>
+        <cl:verticaldata std:sid="v-data-2756e1f8" width="1380px" height="936px" autosize="height"/>
+        <cl:output std:sid="output-9b1f3e0a" id="opt10" style="text-align:center;" class="label" value="국립청소년인터넷드림마을(한국청소년상담복지개발원, 이하 드림마을)에서는 프로그램에 참가함에 있어 아래와 같이 동의를 받고 있습니다.&#xD;&#xA;">
+          <cl:formdata std:sid="f-data-7b96b52a" row="0" col="0" rowspan="1" colspan="9"/>
+        </cl:output>
+        <cl:output std:sid="output-0470555d" id="opt11" value="1. 참가 동의 (필수)">
+          <cl:formdata std:sid="f-data-5e9a920e" row="1" col="0" rowspan="1" colspan="6"/>
+        </cl:output>
+        <cl:output std:sid="output-99eb29dd" id="opt12" value="본인은 드림마을에서 실시하는 청소년 [치유캠프]에 참가하여 건강한 인터넷 사용자가 되기 위하여 참가 기간 중 인터넷·스마트폰을 사용하지 않고 프로그램 과정에 성실하게 최선을 다할 것을 다짐합니다.&#xD;&#xA;">
+          <cl:formdata std:sid="f-data-dee919fa" row="2" col="0" rowspan="1" colspan="9"/>
+        </cl:output>
+        <cl:radiobutton std:sid="r-button-2c5b67a4" id="rdb1">
+          <cl:datasetbind property="value" datacontrolid="dsWrtcns" columnname="PTCPT_AGRE_YN" rowindex="0"/>
+          <cl:formdata std:sid="f-data-dcacd2e9" row="1" col="6" rowspan="1" colspan="3"/>
+          <cl:item std:sid="item-714d5ccd" label="동의하지 않음" value="N"/>
+          <cl:item std:sid="item-3ecfeb78" label="동의함" value="Y"/>
+        </cl:radiobutton>
+        <cl:output std:sid="output-3e734271" id="opt13" value="2. 영상물 이용허락 동의 (선택)">
+          <cl:formdata std:sid="f-data-530ee6bd" row="3" col="0" rowspan="1" colspan="6"/>
+        </cl:output>
+        <cl:output std:sid="output-20963647" id="opt14" value="본인은 드림마을에서 실시하는 청소년 [치유캠프]에 참여하는 동안 &lt;인터넷·스마트폰 과의존 치유사업의 국가정책 홍보>를 위한 영상물 촬영 및 대중적 활용에 동의합니다. (본인이 거부하는 장면과 상업적인 용도로는 사용되지 않습니다.)">
+          <cl:formdata std:sid="f-data-e737c437" row="4" col="0" rowspan="1" colspan="9"/>
+        </cl:output>
+        <cl:output std:sid="output-8cf7d48b" id="opt15" value="3. 연구참여 및 자료활용 동의 (선택)">
+          <cl:formdata std:sid="f-data-0185b56d" row="5" col="0" rowspan="1" colspan="6"/>
+        </cl:output>
+        <cl:output std:sid="output-b25323e2" id="opt16" value="본인은 드림마을에서 실시하는 청소년 [치유캠프]에 참여하는 동안 신원이 노출되지 않는 범위 내에서 기록하고 연구자료로 활용하는 것에 동의합니다. 이와 함께 사전, 사후, 추후 효과성 평가에 참여합니다.">
+          <cl:formdata std:sid="f-data-991daae4" row="6" col="0" rowspan="1" colspan="9"/>
+        </cl:output>
+        <cl:radiobutton std:sid="r-button-905555a3" id="rdb3">
+          <cl:datasetbind property="value" datacontrolid="dsWrtcns" columnname="RSRCH_PTCPTN_DATA_PRCUSE_AGRE_YN" rowindex="0"/>
+          <cl:formdata std:sid="f-data-4d4af24b" row="5" col="6" rowspan="1" colspan="3"/>
+          <cl:item std:sid="item-80e98148" label="동의하지 않음" value="N"/>
+          <cl:item std:sid="item-9d84f169" label="동의함" value="Y"/>
+        </cl:radiobutton>
+        <cl:output std:sid="output-701f25fe" id="opt17" value="4. 동반자 배정 및 사후프로그램 참여 동의 (필수)">
+          <cl:formdata std:sid="f-data-5899c3ca" row="7" col="0" rowspan="1" colspan="6"/>
+        </cl:output>
+        <cl:output std:sid="output-51f8d03b" id="opt18" value="본인은 드림마을에서 실시하는 청소년 [치유캠프] 참여 이후, 청소년 동반자 연계 또는 전문상담사의 사후관리 프로그램 참여에 동의합니다.&#xD;&#xA;※ 청소년 동반자 연계 또는 전문상담사 사후관리 프로그램은 2~3개월간 1주 1회, 총 12회기로 진행됩니다.">
+          <cl:formdata std:sid="f-data-2363b624" row="8" col="0" rowspan="1" colspan="9"/>
+        </cl:output>
+        <cl:radiobutton std:sid="r-button-0eb56d9f" id="rdb4">
+          <cl:datasetbind property="value" datacontrolid="dsWrtcns" columnname="CMPN_ALTMNT_AFTFCT_PROGRM_PTCPTN_AGRE_YN" rowindex="0"/>
+          <cl:formdata std:sid="f-data-d61d8bbc" row="7" col="6" rowspan="1" colspan="3"/>
+          <cl:item std:sid="item-f296fd0c" label="동의하지 않음" value="N"/>
+          <cl:item std:sid="item-7a01c765" label="동의함" value="Y"/>
+        </cl:radiobutton>
+        <cl:output std:sid="output-1ad80cce" id="opt19" value="5. 응급처치 동의 (필수)">
+          <cl:formdata std:sid="f-data-648ffae5" row="9" col="0" rowspan="1" colspan="6"/>
+        </cl:output>
+        <cl:radiobutton std:sid="r-button-bc9553d3" id="rdb5">
+          <cl:datasetbind property="value" datacontrolid="dsWrtcns" columnname="FRSAID_AGRE_YN" rowindex="0"/>
+          <cl:formdata std:sid="f-data-3f964629" row="9" col="6" rowspan="1" colspan="3"/>
+          <cl:item std:sid="item-f75838e7" label="동의하지 않음" value="N"/>
+          <cl:item std:sid="item-0dca7982" label="동의함" value="Y"/>
+        </cl:radiobutton>
+        <cl:output std:sid="output-a85d1804" id="opt3" value="6. 개인정보 활용 동의 · 개인정보 수집 · 이용 및 제3자 제공에 관한 동의 (필수)">
+          <cl:formdata std:sid="f-data-d8ec8b6d" row="11" col="0" rowspan="1" colspan="6"/>
+        </cl:output>
+        <cl:radiobutton std:sid="r-button-1c447af0" id="rdb6">
+          <cl:datasetbind property="value" datacontrolid="dsWrtcns" columnname="PRVC_AGRE_YN" rowindex="0"/>
+          <cl:formdata std:sid="f-data-bd34e1dc" row="11" col="6" rowspan="1" colspan="3"/>
+          <cl:item std:sid="item-fa4933aa" label="동의하지 않음" value="N"/>
+          <cl:item std:sid="item-c088283b" label="동의함" value="Y"/>
+        </cl:radiobutton>
+        <cl:output std:sid="output-3f190a9d" id="opt4" value="본인은 드림마을에서 실시하는 청소년 [치유캠프]에 참가하기 위해 제공한 정보를, 개인 정보제공자의 이익을 부당하게 침해할 우려가 있을 때를 제외하고 제3자에게 제공 및 공유하는 것에 동의합니다.&#xD;&#xA;    제1조 (수집하는 개인정보 항목)&#xD;&#xA;&#x9;가.&#x9;성명, 주민등록번호, 혈액형, 주소, 핸드폰번호, 전화번호, Email, 학력사항, 장애여부, 수급자정보, 가족관계, 사진, 영상 등 입교에 관련된 사항&#xD;&#xA;&#x9;나.&#x9;참가신청 시 확인된 정보 또는 캠프 중(개인상담 등) 확인된 정보를 효율적인 후속 상담 연계를 위해 제공할 수 있습니다.&#xD;&#xA;    제2조 (수집하는 개인정보 이용목적)&#xD;&#xA;&#x9;가.&#x9;제공하신 정보는 입소생의 심층상담 및 위기 상황에 대한 개입, 사례관리, 야외프로그램 시 여행자보험, 사례집 및 교수활동, 응급처치 등을 위해 사용 됩니다.&#xD;&#xA;    제3조 (개인정보의 제3자 제공에 관한 사항)&#xD;&#xA;&#x9;가.&#x9;청소년복지지원법 시행령 제4조 필수연계기관 및 여성가족부, 한국청소년상담복지개발원, 청소년상담복지센터, 위센터, 위클래스, 스마트쉼센터, 아이윌센터, 아동보육시설 등에 제공 됩니다.&#xD;&#xA;    제4조 (개인정보 보유 및 이용기간)&#xD;&#xA;&#x9;가.&#x9;10년, 미선정자는 입교수료 절차 종료시까지&#xD;&#xA;&#x9;나.&#x9;개인정보 동의를 거부할 권리가 있으며, 동의 거부에 따른 서비스의 제한이 발생할 수 있습니다.&#xD;&#xA;">
+          <cl:formdata std:sid="f-data-eaf9c455" row="12" col="0" rowspan="1" colspan="9"/>
+        </cl:output>
+        <cl:output std:sid="output-7babc774" id="opt5" value="※ 보호자 또는 기관의 참가 동의&#xD;&#xA;">
+          <cl:formdata std:sid="f-data-4fa19ec0" row="13" col="0" rowspan="1" colspan="6"/>
+        </cl:output>
+        <cl:radiobutton std:sid="r-button-acf86937" id="rdb7">
+          <cl:datasetbind property="value" datacontrolid="dsWrtcns" columnname="PRTCR_INST_PTCPT_AGRE_YN" rowindex="0"/>
+          <cl:formdata std:sid="f-data-75033266" row="13" col="6" rowspan="1" colspan="3"/>
+          <cl:item std:sid="item-59469a20" label="동의하지 않음" value="N"/>
+          <cl:item std:sid="item-0ae01706" label="동의함" value="Y"/>
+        </cl:radiobutton>
+        <cl:output std:sid="output-51ac852a" id="opt6" value="본인은 드림마을에서 실시하는 청소년 [치유캠프] 참가에 동의하며, 귀 기관이 진행하는 프로그램에 적극적으로 참여하겠습니다. 또한 참가자의 서약서 불이행으로 인한 무단이탈 및 타인의 인권과 신체손상 등의 위해를 끼치는 경우, 귀 기관에서 요구하는 조치에 따르겠으며, 프로그램 과정에서 발생하는 사안에 대해 드림마을의 책임이 제한됨에 동의합니다.&#xD;&#xA;">
+          <cl:formdata std:sid="f-data-cb5af9c9" row="14" col="0" rowspan="1" colspan="9"/>
+        </cl:output>
+        <cl:radiobutton std:sid="r-button-6ac31475" id="rdb2">
+          <cl:datasetbind property="value" datacontrolid="dsWrtcns" columnname="VLDT_UTZTN_PRMSN_AGRE_YN" rowindex="0"/>
+          <cl:formdata std:sid="f-data-d8a0e5e1" row="3" col="6" rowspan="1" colspan="3"/>
+          <cl:item std:sid="item-5c96d0b8" label="동의하지 않음" value="N"/>
+          <cl:item std:sid="item-f972118b" label="동의함" value="Y"/>
+        </cl:radiobutton>
+        <cl:group std:sid="group-de0fb090" id="grp2">
+          <cl:formdata std:sid="f-data-a51ee6dc" row="10" col="0" rowspan="1" colspan="9"/>
+          <cl:output std:sid="output-d0b62a01" id="opt23" value="가. 드림마을에서 실시하는 청소년 [치유캠프]에 참가하는 동안 위급한 상황이 발생한 경우 신속한 응급처치를 위해 아래의 절차에 따라 드림마을 인근 전문병원으로 후송하는데 동의합니다.&#xD;&#xA;&#x9;첫째 : 사안 발생 시 드림마을에서는 병원으로 연락 후 병원 의료진의 안내에 따릅니다.&#xD;&#xA;&#x9;둘째 : 진료실 안내(응급후송 등) 후 아래의 연락처로 부모님께 연락합니다.">
+            <cl:formdata std:sid="f-data-5b3f982b" row="0" col="0" rowspan="1" colspan="6"/>
+          </cl:output>
+          <cl:output std:sid="output-8aa6bc05" id="opt30" value="(">
+            <cl:formdata std:sid="f-data-f2d2288e" row="1" col="1"/>
+          </cl:output>
+          <cl:output std:sid="output-22c641d1" id="opt31" value=")">
+            <cl:formdata std:sid="f-data-81c80a9b" row="1" col="4"/>
+          </cl:output>
+          <cl:group std:sid="group-01502a9f" id="grp4">
+            <cl:formdata std:sid="f-data-6e5d7b37" row="1" col="2"/>
+            <cl:output std:sid="output-8a4da3ee" id="opt32" style="text-align:right;" class="label require" value="혈액형">
+              <cl:formdata std:sid="f-data-224a96fc" row="0" col="0"/>
+            </cl:output>
+            <cl:output std:sid="output-b722b10e" id="opt33" value=":">
+              <cl:formdata std:sid="f-data-e76e2ab4" row="0" col="1"/>
+            </cl:output>
+            <cl:group std:sid="group-fe7f45f7" id="grp5">
+              <cl:formdata std:sid="f-data-14b191f5" row="0" col="2"/>
+              <cl:output std:sid="output-052dec9c" id="opt34" value="형">
+                <cl:formdata std:sid="f-data-c098c703" row="0" col="1"/>
+              </cl:output>
+              <cl:inputbox std:sid="i-box-c4d25ad2" id="ipb8" style="padding-left:0px; text-align:right; padding-right:0px;" nextcontrol="#i-box-8480c55f" fieldLabel="혈액형" maxlength="66">
+                <cl:attribute name="required" value="Y"/>
+                <cl:datasetbind property="value" datacontrolid="dsWrtcns" columnname="BDP_NM" rowindex="0"/>
+                <cl:formdata std:sid="f-data-cc1d7ae8" row="0" col="0"/>
+              </cl:inputbox>
+              <cl:formlayout std:sid="f-layout-657d5acd" scrollable="false" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px">
+                <cl:rows length="1" unit="FRACTION"/>
+                <cl:columns length="1" unit="FRACTION"/>
+                <cl:columns length="20" unit="PIXEL" shadetype="NONE" shadecolor="transparent"/>
+              </cl:formlayout>
+            </cl:group>
+            <cl:formlayout std:sid="f-layout-e012f68d" scrollable="false" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px">
+              <cl:rows length="1" unit="FRACTION"/>
+              <cl:columns length="65" unit="PIXEL" autoSizing="false" shadetype="NONE" shadecolor="transparent" syncminlength="false"/>
+              <cl:columns length="10" unit="PIXEL"/>
+              <cl:columns length="1" unit="FRACTION"/>
+            </cl:formlayout>
+          </cl:group>
+          <cl:group std:sid="group-daf2e3ff" id="grp6">
+            <cl:formdata std:sid="f-data-fbfa5bb5" row="1" col="3"/>
+            <cl:output std:sid="output-249e388d" id="opt35" style="text-align:right;" class="label" value="특이질병">
+              <cl:formdata std:sid="f-data-cdeb2d4d" row="0" col="0"/>
+            </cl:output>
+            <cl:inputbox std:sid="i-box-8480c55f" id="ipb9" prevcontrol="#i-box-c4d25ad2" fieldLabel="특이질병" maxlength="66">
+              <cl:datasetbind property="value" datacontrolid="dsWrtcns" columnname="PRTCLR_DISS_NM" rowindex="0"/>
+              <cl:formdata std:sid="f-data-e67f6fab" row="0" col="2"/>
+            </cl:inputbox>
+            <cl:output std:sid="output-da4e09b4" id="opt36" value=":">
+              <cl:formdata std:sid="f-data-6d42eb0f" row="0" col="1"/>
+            </cl:output>
+            <cl:formlayout std:sid="f-layout-27d3f90e" scrollable="false" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px">
+              <cl:rows length="1" unit="FRACTION"/>
+              <cl:columns length="65" unit="PIXEL" autoSizing="false" shadetype="NONE" shadecolor="transparent" syncminlength="false"/>
+              <cl:columns length="10" unit="PIXEL"/>
+              <cl:columns length="1" unit="FRACTION"/>
+            </cl:formlayout>
+          </cl:group>
+          <cl:output std:sid="output-5600a736" id="opt37" value="나. 건강상태 확인 동의&#xD;&#xA;&#x9;본인은 드림마을에서 실시하는 청소년 [치유캠프]에 참여하는 동안 건강상의 이상이 없음을 확인하며, 사전에 알리지 않음으로서 발생하는 모든 건강상의 이상에 대하여 민·형사상의 책임을 묻지 않을 것을 동의합니다.&#xD;&#xA;">
+            <cl:formdata std:sid="f-data-d2d05451" row="2" col="0" rowspan="1" colspan="6"/>
+          </cl:output>
+          <cl:formlayout std:sid="f-layout-ca1de17a" scrollable="false" hspace="10px" vspace="0px">
+            <cl:rows length="70" unit="PIXEL" autoSizing="true" minlength="25" syncminlength="false"/>
+            <cl:rows length="25" unit="PIXEL"/>
+            <cl:rows length="55" unit="PIXEL" autoSizing="true" minlength="25" syncminlength="false"/>
+            <cl:columns length="1" unit="FRACTION"/>
+            <cl:columns length="10" unit="PIXEL"/>
+            <cl:columns length="1" unit="FRACTION"/>
+            <cl:columns length="1" unit="FRACTION"/>
+            <cl:columns length="10" unit="PIXEL"/>
+            <cl:columns length="1" unit="FRACTION"/>
+          </cl:formlayout>
+        </cl:group>
+        <cl:formlayout std:sid="f-layout-5291ab0a" hspace="10px" vspace="8px" top-margin="4px" right-margin="5px" bottom-margin="4px" left-margin="5px" hseparatorwidth="1" hseparatortype="BY_CLASS">
+          <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#d7e4f2" minlength="0"/>
+          <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+          <cl:rows length="35" unit="PIXEL" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="25" syncminlength="false"/>
+          <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+          <cl:rows length="35" unit="PIXEL" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="25" syncminlength="false"/>
+          <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+          <cl:rows length="35" unit="PIXEL" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="25" syncminlength="false"/>
+          <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+          <cl:rows length="35" unit="PIXEL" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="25" syncminlength="false"/>
+          <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+          <cl:rows length="150" unit="PIXEL" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="25" syncminlength="false"/>
+          <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+          <cl:rows length="270" unit="PIXEL" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="25" syncminlength="false"/>
+          <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+          <cl:rows length="55" unit="PIXEL" autoSizing="true" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="25" syncminlength="false"/>
+          <cl:columns length="90" unit="PIXEL" autoSizing="true" hidden="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="110"/>
+          <cl:columns length="20" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="90" unit="PIXEL" autoSizing="true" hidden="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="110"/>
+          <cl:columns length="1" unit="FRACTION" autoSizing="true" hidden="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="1" unit="FRACTION"/>
+          <cl:columns length="1" unit="FRACTION" autoSizing="true" hidden="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="1" unit="FRACTION"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:output std:sid="output-e4a86edc" id="opt2" value="※ 만 14세 미만 아동인 경우 반드시 법적대리인의 동의가 필요함&#xD;&#xA;">
+        <cl:verticaldata std:sid="v-data-23cb16b0" width="900px" height="25px" autosize="none"/>
+      </cl:output>
+      <cl:group std:sid="group-88455d77" id="grp18" class="form-box" fieldLabel="학생상세">
+        <std:metadata>
+          <std:property key="template-uuid" value="68172efc-243a-4db2-961c-15f695bac737"/>
+          <std:property key="template-rev" value="1"/>
+        </std:metadata>
+        <cl:verticaldata std:sid="v-data-8c02ca52" width="900px" height="153px" autosize="height"/>
+        <cl:group std:sid="group-2a1672f4" id="grp7">
+          <cl:formdata std:sid="f-data-577763fb" row="0" col="0"/>
+          <cl:output std:sid="output-93259cd9" id="opt20" value="「개인정보보호법」및 「청소년복지 지원법, 시행령」등 관련 법규에 의거하여 상기 본인은 위와 같이 개인정보 수집 및 활용에 동의함.&#xD;&#xA;">
+            <cl:formdata std:sid="f-data-acc8597a" row="0" col="0"/>
+          </cl:output>
+          <cl:group std:sid="group-375ecf64" id="grp9">
+            <cl:formdata std:sid="f-data-9499573c" row="2" col="0"/>
+            <cl:output std:sid="output-c0668699" id="opt21" class="label" value="입교생">
+              <cl:flowlayoutdata std:sid="f-data-13dc38ba" width="80px" height="25px"/>
+            </cl:output>
+            <cl:group std:sid="group-cef203f5" id="grp12">
+              <cl:flowlayoutdata std:sid="f-data-8601a216" width="223px" height="25px"/>
+              <cl:output std:sid="output-9374ac32" id="opt22" style="text-align:right;" class="label require" value="성    명">
+                <cl:formdata std:sid="f-data-5bad2f3e" row="0" col="0"/>
+              </cl:output>
+              <cl:output std:sid="output-32eeefd2" id="opt29" value=":">
+                <cl:formdata std:sid="f-data-9e734cf7" row="0" col="1"/>
+              </cl:output>
+              <cl:inputbox std:sid="i-box-6e150762" id="ipb2" fieldLabel="입소생 성명" maxlength="85">
+                <cl:attribute name="required" value="Y"/>
+                <cl:datasetbind property="value" datacontrolid="dsWrtcns" columnname="ETRSTD_FLNM_ENCPT" rowindex="0"/>
+                <cl:formdata std:sid="f-data-3869c22c" halign="FILL" row="0" col="2"/>
+              </cl:inputbox>
+              <cl:formlayout std:sid="f-layout-f8cffe42" scrollable="false">
+                <cl:rows length="1" unit="FRACTION"/>
+                <cl:columns length="70" unit="PIXEL"/>
+                <cl:columns length="10" unit="PIXEL"/>
+                <cl:columns length="1" unit="FRACTION"/>
+              </cl:formlayout>
+            </cl:group>
+            <cl:group std:sid="group-df70e1cd" id="grp14">
+              <cl:flowlayoutdata std:sid="f-data-ed9fc609" width="253px" height="25px"/>
+              <cl:output std:sid="output-9636cbde" id="opt38" value=":">
+                <cl:formdata std:sid="f-data-a8a29e2e" row="0" col="1"/>
+              </cl:output>
+              <cl:maskeditor std:sid="m-editor-067bd434" id="ipb10" fieldLabel="주민등록번호" mask="000000-0000000">
+                <cl:attribute name="required" value="Y"/>
+                <cl:datasetbind property="value" datacontrolid="dsWrtcns" columnname="RRNO_ENCPT" rowindex="0"/>
+                <cl:formdata std:sid="f-data-3dc26211" halign="FILL" row="0" col="2"/>
+              </cl:maskeditor>
+              <cl:output std:sid="output-50012f13" id="opt39" style="text-align:right;" class="label require" value="주민등록번호">
+                <cl:formdata std:sid="f-data-3fb643bb" row="0" col="0"/>
+              </cl:output>
+              <cl:formlayout std:sid="f-layout-f47a21db" scrollable="false">
+                <cl:rows length="1" unit="FRACTION"/>
+                <cl:columns length="100" unit="PIXEL"/>
+                <cl:columns length="10" unit="PIXEL"/>
+                <cl:columns length="1" unit="FRACTION"/>
+              </cl:formlayout>
+            </cl:group>
+            <cl:group std:sid="group-a999e0c2" id="grp17">
+              <cl:flowlayoutdata std:sid="f-data-5f2d0686" width="253px" height="25px"/>
+              <cl:xylayout std:sid="xylayout-6bb8b3cd"/>
+            </cl:group>
+            <cl:flowlayout std:sid="f-layout-a21012de" vspacing="0" halign="right"/>
+          </cl:group>
+          <cl:group std:sid="group-8e068519" id="grp10">
+            <cl:formdata std:sid="f-data-8c4d7c0b" row="1" col="0"/>
+            <cl:output std:sid="output-e7ea189e" id="opt43" style="text-align:right;" class="label">
+              <cl:expbind property="value" category="PROPERTY" expression="#dsWrtcns.getValue(0,&quot;AGRE_YMD&quot;).substr(0,4)"/>
+              <cl:flowlayoutdata std:sid="f-data-722fb439" width="50px" height="30px"/>
+            </cl:output>
+            <cl:output std:sid="output-4faec3cd" id="opt40" class="label" value="년">
+              <cl:flowlayoutdata std:sid="f-data-12ad53db" width="30px" height="30px"/>
+            </cl:output>
+            <cl:output std:sid="output-a2440c76" id="opt45" style="text-align:right;" class="label">
+              <cl:expbind property="value" category="PROPERTY" expression="#dsWrtcns.getValue(0,&quot;AGRE_YMD&quot;).substr(4,2)"/>
+              <cl:flowlayoutdata std:sid="f-data-909f0f0b" width="50px" height="30px"/>
+            </cl:output>
+            <cl:output std:sid="output-59ea0186" id="opt41" class="label" value="월">
+              <cl:flowlayoutdata std:sid="f-data-c74b32c7" width="30px" height="30px" autosize="none"/>
+            </cl:output>
+            <cl:output std:sid="output-c6b63e0a" id="opt44" style="text-align:right;" class="label">
+              <cl:expbind property="value" category="PROPERTY" expression="#dsWrtcns.getValue(0,&quot;AGRE_YMD&quot;).substr(6,2)"/>
+              <cl:flowlayoutdata std:sid="f-data-038b42d6" width="50px" height="30px"/>
+            </cl:output>
+            <cl:output std:sid="output-3eef37c9" id="opt42" class="label" value="일">
+              <cl:flowlayoutdata std:sid="f-data-4bfb7c16" width="30px" height="30px" autosize="none"/>
+            </cl:output>
+            <cl:flowlayout std:sid="f-layout-137ccc9e" vspacing="0" halign="center"/>
+          </cl:group>
+          <cl:group std:sid="group-fe0165ff" id="grp11">
+            <cl:formdata std:sid="f-data-fc90cde8" row="3" col="0"/>
+            <cl:output std:sid="output-c621cbbd" id="opt46" class="label" value="법적대리인">
+              <cl:flowlayoutdata std:sid="f-data-5fba68bc" width="80px" height="25px"/>
+            </cl:output>
+            <cl:group std:sid="group-95587b13" id="grp13">
+              <cl:flowlayoutdata std:sid="f-data-4d5d40fa" width="223px" height="25px"/>
+              <cl:output std:sid="output-f3931222" id="opt47" style="text-align:right;" class="label require" value="성    명">
+                <cl:formdata std:sid="f-data-4ac184e2" row="0" col="0"/>
+              </cl:output>
+              <cl:output std:sid="output-a8bdae2f" id="opt48" value=":">
+                <cl:formdata std:sid="f-data-d8d1462c" row="0" col="1"/>
+              </cl:output>
+              <cl:inputbox std:sid="i-box-32abed87" id="ipb11" fieldLabel="법적대리인 성명" maxlength="85">
+                <cl:attribute name="required" value="Y"/>
+                <cl:datasetbind property="value" datacontrolid="dsWrtcns" columnname="LGL_AGT_FLNM_ENCPT" rowindex="0"/>
+                <cl:formdata std:sid="f-data-8e5e1eeb" halign="FILL" row="0" col="2"/>
+              </cl:inputbox>
+              <cl:formlayout std:sid="f-layout-67c75af0" scrollable="false">
+                <cl:rows length="1" unit="FRACTION"/>
+                <cl:columns length="70" unit="PIXEL"/>
+                <cl:columns length="10" unit="PIXEL"/>
+                <cl:columns length="1" unit="FRACTION"/>
+              </cl:formlayout>
+            </cl:group>
+            <cl:group std:sid="group-de9dec8f" id="grp15">
+              <cl:flowlayoutdata std:sid="f-data-31c1eb05" width="253px" height="25px"/>
+              <cl:output std:sid="output-7842511c" id="opt49" value=":">
+                <cl:formdata std:sid="f-data-56322d1f" row="0" col="1"/>
+              </cl:output>
+              <cl:output std:sid="output-aa71989e" id="opt50" style="text-align:right;" class="label require" value="관    계">
+                <cl:formdata std:sid="f-data-1c7f9023" row="0" col="0"/>
+              </cl:output>
+              <cl:inputbox std:sid="i-box-cff3523b" id="ipb12" fieldLabel="관계" maxlength="66">
+                <cl:attribute name="required" value="Y"/>
+                <cl:datasetbind property="value" datacontrolid="dsWrtcns" columnname="REL_NM" rowindex="0"/>
+                <cl:formdata std:sid="f-data-27630c1f" halign="FILL" row="0" col="2"/>
+              </cl:inputbox>
+              <cl:formlayout std:sid="f-layout-6a861640" scrollable="false">
+                <cl:rows length="1" unit="FRACTION"/>
+                <cl:columns length="100" unit="PIXEL"/>
+                <cl:columns length="10" unit="PIXEL"/>
+                <cl:columns length="1" unit="FRACTION"/>
+              </cl:formlayout>
+            </cl:group>
+            <cl:group std:sid="group-99cf91e1" id="grp16">
+              <cl:flowlayoutdata std:sid="f-data-a83fcce9" width="253px" height="25px"/>
+              <cl:output std:sid="output-c671661a" id="opt51" value=":">
+                <cl:formdata std:sid="f-data-0d9ca8c5" row="0" col="1"/>
+              </cl:output>
+              <cl:output std:sid="output-690e2152" id="opt52" style="text-align:right;" class="label require" value="연락처">
+                <cl:formdata std:sid="f-data-1cfafa62" row="0" col="0"/>
+              </cl:output>
+              <cl:maskeditor std:sid="m-editor-f910559c" id="ipb13" fieldLabel="연락처" mask="000-0000-0000">
+                <cl:attribute name="required" value="Y"/>
+                <cl:datasetbind property="value" datacontrolid="dsWrtcns" columnname="CTTPC_ENCPT" rowindex="0"/>
+                <cl:formdata std:sid="f-data-eea8b764" halign="FILL" row="0" col="2"/>
+              </cl:maskeditor>
+              <cl:formlayout std:sid="f-layout-3169eecd" scrollable="false">
+                <cl:rows length="1" unit="FRACTION"/>
+                <cl:columns length="100" unit="PIXEL"/>
+                <cl:columns length="10" unit="PIXEL" shadetype="NONE" shadecolor="transparent"/>
+                <cl:columns length="1" unit="FRACTION"/>
+              </cl:formlayout>
+            </cl:group>
+            <cl:flowlayout std:sid="f-layout-a2ada659" vspacing="0" halign="right"/>
+          </cl:group>
+          <cl:formlayout std:sid="f-layout-27dd2bbf" scrollable="false" hspace="0px" vspace="0px">
+            <cl:rows length="25" unit="PIXEL" autoSizing="true" minlength="25" syncminlength="false"/>
+            <cl:rows length="30" unit="PIXEL" autoSizing="true" minlength="25" syncminlength="true"/>
+            <cl:rows length="25" unit="PIXEL" autoSizing="true" minlength="25" syncminlength="false"/>
+            <cl:rows length="25" unit="PIXEL" autoSizing="true" minlength="25" syncminlength="false"/>
+            <cl:columns length="1" unit="FRACTION"/>
+          </cl:formlayout>
+        </cl:group>
+        <cl:group std:sid="group-be7ae99a" id="grp8">
+          <cl:formdata std:sid="f-data-544c58f6" row="1" col="0"/>
+          <cl:output std:sid="output-28fe9557" id="opt53" style="font-size:16px; text-align:center;" class="label" value="국립청소년인터넷드림마을 원장">
+            <cl:flowlayoutdata std:sid="f-data-5b0d70e1" width="210px" height="30px" autosize="both"/>
+          </cl:output>
+          <cl:output std:sid="output-403510fc" id="opt54" style="text-align:center;" value="귀하">
+            <cl:flowlayoutdata std:sid="f-data-0234e764" width="50px" height="30px" autosize="both"/>
+          </cl:output>
+          <cl:flowlayout std:sid="f-layout-49ce614b" vspacing="0" halign="center" valign="middle"/>
+        </cl:group>
+        <cl:formlayout std:sid="f-layout-a161a4f8" hspace="10px" vspace="8px" hseparatorwidth="1" hseparatortype="BY_CLASS">
+          <cl:rows length="110" unit="PIXEL" autoSizing="true" shadetype="NONE" shadecolor="#000000" minlength="25" syncminlength="false"/>
+          <cl:rows length="30" unit="PIXEL" autoSizing="true" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="1" unit="FRACTION"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:verticallayout std:sid="v-layout-32dfedf3" spacing="10"/>
+    </cl:group>
+    <cl:group std:sid="group-80b85b3e" id="grpFltBtns" class="floating-form-box pop-innr">
+      <cl:verticaldata std:sid="v-data-74cd1f98" width="900px" height="48px" autosize="none"/>
+      <cl:group std:sid="group-d3c43467" id="grpFltBtn">
+        <cl:verticaldata std:sid="v-data-4046d70e" width="1220px" height="28px" autosize="none"/>
+        <cl:group std:sid="group-128c0d75" id="grpRightBtns">
+          <cl:formdata std:sid="f-data-46b0a8d1" row="0" col="1"/>
+          <cl:button std:sid="button-782fb939" id="btnDtlSave" class="btn-primary" value="저장">
+            <cl:listener std:sid="listener-2a6579c1" name="click" handler="onBtnDtlSaveClick"/>
+            <cl:flowlayoutdata std:sid="f-data-e924010a" width="70px" height="28px" autosize="none"/>
+          </cl:button>
+          <cl:button std:sid="button-aa8173f9" id="btnDtlRevise" class="btn-primary" visible="false" value="수정">
+            <cl:listener std:sid="listener-8e63bbf9" name="click" handler="onBtnDtlReviseClick"/>
+            <cl:flowlayoutdata std:sid="f-data-804cea7f" width="70px" height="28px" autosize="none"/>
+          </cl:button>
+          <cl:button std:sid="button-bc5fc547" id="btnDtlCancel" class="btn-gray" visible="false" value="취소">
+            <cl:listener std:sid="listener-fdb99a62" name="click" handler="onBtnDtlCancelClick"/>
+            <cl:flowlayoutdata std:sid="f-data-18e83a3b" width="70px" height="28px" autosize="none"/>
+          </cl:button>
+          <cl:button std:sid="button-380c4638" id="btnDtlClose" value="닫기">
+            <cl:listener std:sid="listener-9aae5ab6" name="click" handler="onBtnDtlCloseClick"/>
+            <cl:flowlayoutdata std:sid="f-data-229fd649" width="70px" height="28px" autosize="none"/>
+          </cl:button>
+          <cl:flowlayout std:sid="f-layout-ffa21ad4" scrollable="false" vspacing="0" halign="right" valign="middle"/>
+        </cl:group>
+        <cl:formlayout std:sid="f-layout-1ff397ae" scrollable="false">
+          <cl:rows length="1" unit="FRACTION"/>
+          <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="2" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:verticallayout std:sid="v-layout-b08bc135" scrollable="false" leftmargin="20" rightmargin="20" topmargin="10" bottommargin="10"/>
+    </cl:group>
+    <cl:verticallayout std:sid="v-layout-fa1c0ee0" spacing="20" leftmargin="20" rightmargin="20" topmargin="15" bottommargin="10"/>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

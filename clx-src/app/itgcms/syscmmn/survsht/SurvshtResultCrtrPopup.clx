@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-a40e3e63" version="1.0.3701">
+  <head std:sid="head-df47766d">
+    <screen std:sid="screen-30ca0a62" id="default" name="default" minwidth="1280px" width="1280px" height="620px" useCustomWidth="true" useCustomHeight="true" customHeight="540" customWidth="600"/>
+    <screen std:sid="screen-d1cdf9f3" id="tablet" name="tablet" minwidth="700px" maxwidth="1279px" width="700px" height="667px"/>
+    <screen std:sid="screen-6cb9a8e9" id="mobile" name="mobile" maxwidth="699px" width="350px" height="525px"/>
+    <cl:model std:sid="model-8a47ffb9">
+      <cl:dataset std:sid="d-set-2a0771a3" id="dsList" info="설문영역설정목록">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="설문지관리번호" std:sid="d-column-11977390" name="QUSTNB_MNG_NO"/>
+          <cl:datacolumn comment="설문지영역관리번호" std:sid="d-column-be84cd10" name="QUSTNB_RELM_MNG_NO"/>
+          <cl:datacolumn comment="설문지영역고유명" std:sid="d-column-e4c0288f" name="QUSTNB_RELM_ESNTAL_NM"/>
+          <cl:datacolumn comment="설문지시작문항번호" std:sid="d-column-26cf98d2" name="QUSTNB_BGNG_QESITM_NO"/>
+          <cl:datacolumn comment="설문지종료문항번호" std:sid="d-column-d18101ca" name="QUSTNB_END_QESITM_NO"/>
+          <cl:datacolumn std:sid="d-column-ce0c008e" name="QUSTNB_TMPT_MNG_NO"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:dataset std:sid="d-set-53e58c79" id="dsResultCrtrList" info="결과기준구분">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-843e2c65" name="CMMNS_CD_VALUE_NM" datatype="string" displayonly="false"/>
+          <cl:datacolumn std:sid="d-column-15cfcb88" name="CMMNS_CD_VALUE" datatype="string" displayonly="false"/>
+        </cl:datacolumnlist>
+      </cl:dataset>
+      <cl:datamap std:sid="d-map-1fa05440" id="dmSrvyDtl">
+        <cl:datacolumnlist>
+          <cl:datacolumn std:sid="d-column-9acf04b0" name="QUSTNB_MNG_NO"/>
+          <cl:datacolumn std:sid="d-column-159f1429" name="RELM_SQNCE"/>
+          <cl:datacolumn std:sid="d-column-dcf59652" name="RESULT_CRTR_SE_CD"/>
+          <cl:datacolumn std:sid="d-column-f07d5e7e" name="GRDNG_RELM_SE_NM"/>
+          <cl:datacolumn std:sid="d-column-caa5db40" name="QUSTNB_TMPT_MNG_NO"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:submission std:sid="submission-243a4ed2" id="subOnLoad" action="/isry/itgcms/syscmmn/survsht/onLoadResultCrtr.do">
+        <cl:responsedata dataid="dsResultCrtrList"/>
+      </cl:submission>
+      <cl:submission std:sid="submission-3ca29e93" id="subList" action="/isry/itgcms/syscmmn/survsht/selectResultQustnbRelm.do">
+        <cl:requestdata dataid="dmSrvyDtl"/>
+        <cl:responsedata dataid="dsList"/>
+      </cl:submission>
+    </cl:model>
+    <cl:appspec title="설문지 결과 영역 생성 팝업"/>
+  </head>
+  <body std:sid="body-377adab1" class="require">
+    <cl:listener std:sid="listener-40d63a42" name="load" handler="onBodyLoad"/>
+    <cl:udc comment="숨김" std:sid="ud-control-596c648b" id="appheader" fieldLabel="설문문항 선택" visible="false" type="udc.com.appHeader">
+      <std:metadata>
+        <std:property key="hidden" value="true"/>
+      </std:metadata>
+      <cl:formdata std:sid="f-data-8c1de61d" row="0" col="0"/>
+    </cl:udc>
+    <cl:group std:sid="group-3a01da46" id="grpSearch">
+      <cl:formdata std:sid="f-data-efcdc20b" row="1" col="0"/>
+      <cl:output std:sid="output-6811109f" id="optSrchCnd" class="label" value="결과기준구분코드">
+        <cl:formdata std:sid="f-data-0529935f" row="0" col="0"/>
+      </cl:output>
+      <cl:combobox std:sid="c-box-808c0324" id="cmbSrchCnd" preventinput="true">
+        <cl:formdata std:sid="f-data-62a9b5c4" halign="LEFT" width="170" row="0" col="1" rowspan="1" colspan="1"/>
+        <cl:itemset datasetid="dsResultCrtrList" label="CMMNS_CD_VALUE_NM" value="CMMNS_CD_VALUE"/>
+      </cl:combobox>
+      <cl:formlayout std:sid="f-layout-0571e96f" hspace="5px" vspace="5px">
+        <cl:rows length="1" unit="FRACTION"/>
+        <cl:columns length="110" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        <cl:columns length="1" unit="FRACTION" autoSizing="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+      </cl:formlayout>
+    </cl:group>
+    <cl:grid std:sid="grid-af90f66a" id="grdList" datasetid="dsList">
+      <cl:formdata std:sid="f-data-308951ae" row="2" col="0"/>
+      <cl:gridcolumn std:sid="g-column-98a21c3d" width="40px"/>
+      <cl:gridcolumn std:sid="g-column-bb9f69c7" width="233px"/>
+      <cl:gridcolumn std:sid="g-column-2ed5e28f"/>
+      <cl:gridcolumn std:sid="g-column-c2e67dab"/>
+      <cl:gridheader std:sid="gh-band-321fec1b">
+        <cl:gridrow std:sid="g-row-8878dbf9" height="26px"/>
+        <cl:gridcell std:sid="gh-cell-5f2a7ef9" rowindex="0" colindex="0" sortable="false" filterable="false" columntype="checkbox"/>
+        <cl:gridcell std:sid="gh-cell-2b20e044" rowindex="0" colindex="1" sortable="false" filterable="false" text="설정영역명"/>
+        <cl:gridcell std:sid="gh-cell-426cea56" rowindex="0" colindex="2" text="시작문항"/>
+        <cl:gridcell std:sid="gh-cell-1ee4f13f" rowindex="0" colindex="3" text="종료문항"/>
+      </cl:gridheader>
+      <cl:griddetail std:sid="gd-band-e062cf8d">
+        <cl:gridrow std:sid="g-row-e5cdbc98" height="26px"/>
+        <cl:gridcell std:sid="gd-cell-a8d37c94" rowindex="0" colindex="0" columntype="checkbox"/>
+        <cl:gridcell std:sid="gd-cell-1a470079" rowindex="0" colindex="1" style="text-align:left;" columnname="QUSTNB_RELM_ESNTAL_NM"/>
+        <cl:gridcell std:sid="gd-cell-f7ae70fe" rowindex="0" colindex="2" columnname="QUSTNB_BGNG_QESITM_NO"/>
+        <cl:gridcell std:sid="gd-cell-0edad082" rowindex="0" colindex="3" columnname="QUSTNB_END_QESITM_NO"/>
+      </cl:griddetail>
+    </cl:grid>
+    <cl:group std:sid="group-7c182a93" id="grpBtns">
+      <cl:formdata std:sid="f-data-042e0d6f" row="3" col="0"/>
+      <cl:button std:sid="button-35b1a65f" id="btn1" class="btn-primary" value="선택">
+        <cl:listener std:sid="listener-043cf91b" name="click" handler="onBtn1Click"/>
+        <cl:flowlayoutdata std:sid="f-data-2a35765e" width="70px" height="28px"/>
+      </cl:button>
+      <cl:button std:sid="button-eb674d81" id="btn2" value="닫기">
+        <cl:listener std:sid="listener-bb2e6213" name="click" handler="onBtn2Click"/>
+        <cl:flowlayoutdata std:sid="f-data-998c5052" width="70px" height="28px" autosize="none"/>
+      </cl:button>
+      <cl:flowlayout std:sid="f-layout-16997727" scrollable="false" halign="right"/>
+    </cl:group>
+    <cl:formlayout std:sid="f-layout-22525c18" scrollable="true" hspace="5px" vspace="5px" top-margin="15px" right-margin="20px" bottom-margin="10px" left-margin="20px" hseparatorwidth="0" vseparatorwidth="0">
+      <cl:rows length="30" unit="PIXEL" autoSizing="false" hidden="true" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+      <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+      <cl:rows length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+      <cl:rows length="28" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+      <cl:columns length="1" unit="FRACTION"/>
+    </cl:formlayout>
+  </body>
+  <std:studiosetting>
+    <std:hruler>
+      <std:guide position="588"/>
+    </std:hruler>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

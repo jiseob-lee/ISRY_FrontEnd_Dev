@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-57e6ed32" version="1.0.3388">
+  <head std:sid="head-cbb49031">
+    <screen std:sid="screen-31ccf842" id="default" name="default" minwidth="1280px" width="1280px" height="602px" useCustomWidth="true" useCustomHeight="true" customHeight="760" customWidth="940"/>
+    <screen std:sid="screen-1f8945b0" id="tablet" name="tablet" minwidth="700px" maxwidth="1279px" width="700px" height="667px"/>
+    <screen std:sid="screen-408fbab5" id="mobile" name="mobile" maxwidth="699px" width="350px" height="525px"/>
+    <cl:model std:sid="model-4c759e06">
+      <cl:dataset std:sid="d-set-3beefc06" id="dsList">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="시작" std:sid="d-column-41d4dc73" name="BGNG_YMD"/>
+          <cl:datacolumn comment="종료" std:sid="d-column-48097fe4" name="END_YMD"/>
+          <cl:datacolumn comment="출" std:sid="d-column-df893b6a" name="ATEND_CNT"/>
+          <cl:datacolumn comment="결" std:sid="d-column-9c40d725" name="ABSNC_CNT"/>
+          <cl:datacolumn comment="지" std:sid="d-column-ba222711" name="LATEN_CNT"/>
+          <cl:datacolumn comment="조" std:sid="d-column-f70671d8" name="LRLY_CNT"/>
+          <cl:datacolumn comment="외" std:sid="d-column-cdd34054" name="EGRS_CNT"/>
+          <cl:datacolumn comment="기타" std:sid="d-column-b53a252b" info="" name="ETC_CNT"/>
+          <cl:datacolumn comment="T" std:sid="d-column-94d7a4e1" name="ATNC_RATE_T" datatype="expression" expression="ATEND_TIMECNT+&quot;/&quot;+CLASS_TIMECNT"/>
+          <cl:datacolumn comment="D" std:sid="d-column-dd18c014" name="ATNC_RATE_D" datatype="expression" expression="ATEND_DAYCNT+&quot;/&quot;+CLASS_DAYCNT"/>
+          <cl:datacolumn comment="출석시수" std:sid="d-column-a73460c4" name="ATEND_TIMECNT"/>
+          <cl:datacolumn comment="수업시수" std:sid="d-column-e8bd0e0f" name="CLASS_TIMECNT"/>
+          <cl:datacolumn comment="출석일수" std:sid="d-column-9a0c09bf" name="ATEND_DAYCNT"/>
+          <cl:datacolumn comment="수업일수" std:sid="d-column-9a5b7aab" name="CLASS_DAYCNT"/>
+          <cl:datacolumn comment="비고" std:sid="d-column-7dfac911" name="RM_CN" datatype="string"/>
+        </cl:datacolumnlist>
+        <cl:datarowlist/>
+      </cl:dataset>
+      <cl:datamap std:sid="d-map-b4343b6b" id="dmSearch">
+        <cl:datacolumnlist>
+          <cl:datacolumn comment="서비스제공번호" std:sid="d-column-d225341b" name="SRVC_PVSN_NO"/>
+          <cl:datacolumn comment="사례관리번호" std:sid="d-column-d4fdf8e0" name="CASE_MNG_NO" datatype="string"/>
+          <cl:datacolumn comment="사례관리차수" std:sid="d-column-f85cd0bb" name="CASE_MNG_ODRNO"/>
+          <cl:datacolumn comment="자원번호" std:sid="d-column-6a97e4d3" name="RESRCE_NO"/>
+        </cl:datacolumnlist>
+      </cl:datamap>
+      <cl:submission std:sid="submission-1f51737d" id="subList" action="/isry/subms/preconmng/atendprecon/selectAtendByTrpr.do">
+        <cl:requestdata dataid="dmSearch"/>
+        <cl:responsedata dataid="dsList"/>
+      </cl:submission>
+    </cl:model>
+    <cl:appspec dev-comment="templates/팝업/기본 팝업(940x760)/기본/01_기본팝업_프레임_스크롤.clx 템플릿 사용하여 작성 함.&#xA;1. 구성정보&#xD;&#xA; 1) 컨텐츠에 스크롤이 필요할 경우 적용되는 팝업 템플릿 입니다.    &#xD;&#xA; 2) 호출하는 화면에서 width : 940px, height: 760px 적용하며&#xD;&#xA;      팝업화면 구성에 따라 팝업 크기 변경은 가능하지만 UI 통일성을 위해 권장하지 않습니다.&#xD;&#xA; 3) 앱 헤더 영역은 hidden : true로 설정되어 숨김처리 되어있으며 추후 공통 동작을 위해 필수로 구성합니다.&#xD;&#xA; &#xD;&#xA;2. 영역 아이디 고정적용    &#xD;&#xA; 1) 컨텐츠 그룹(버티컬 레이아웃) : grpData &#xD;&#xA; 2) 하단 플로팅 적용할 버튼 그룹(버티컬 레이아웃) : grpFltBtns&#xD;&#xA;" title="개인 출결 정보"/>
+  </head>
+  <body std:sid="body-a68d911f" class="aimns-attendance">
+    <cl:listener std:sid="listener-77270128" name="load" handler="onBodyLoad"/>
+    <cl:udc std:sid="ud-control-5d88f078" id="appHeader1" visible="false" type="udc.com.appHeader">
+      <cl:verticaldata std:sid="v-data-6153ea37" width="500px" height="30px"/>
+      <cl:property name="gridIds" value="grd1" type="string"/>
+      <cl:property name="isAutoSelect" value="false" type="boolean"/>
+      <cl:property name="useBtnBookMark" value="false" type="boolean"/>
+      <cl:property name="useBtnCollapseSearchBox" value="false" type="boolean"/>
+      <cl:property name="isNotColumnSortable" value="true" type="boolean"/>
+    </cl:udc>
+    <cl:udc comment="숨김" std:sid="ud-control-b274e03f" id="appheader" visible="false" type="udc.com.appHeader">
+      <std:metadata>
+        <std:property key="hidden" value="true"/>
+      </std:metadata>
+      <cl:verticaldata std:sid="v-data-d5d3619a" width="900px" height="30px" autosize="none"/>
+    </cl:udc>
+    <cl:group std:sid="group-9333a255" id="grpData">
+      <cl:datarowcontext datacontrolid="dsList"/>
+      <cl:verticaldata std:sid="v-data-b76e0e02" width="400px" height="600px" autosize="height"/>
+      <cl:udc std:sid="ud-control-27edae9f" id="comFormTitle1" type="udc.com.comFormTitle">
+        <cl:verticaldata std:sid="v-data-e310c15e" width="300px" height="25px"/>
+        <cl:property name="ctrl" value="grd1" type="control"/>
+      </cl:udc>
+      <cl:group std:sid="group-b890bfc0" id="grp1">
+        <cl:verticaldata std:sid="v-data-beda7298" width="400px" height="297px" autosize="height"/>
+        <cl:grid std:sid="grid-4a0b38f8" id="grd1" style="border-radius:0px; border-bottom-style:none;" fieldLabel="개인출결현황" readonly="true" datasetid="dsList" autorowheight="all">
+          <cl:verticaldata std:sid="v-data-3b069a58" width="900px" height="100px" autosize="height"/>
+          <cl:gheaderstyle style="padding-left:0px;"/>
+          <cl:gridcolumn std:sid="g-column-a4d05d4e"/>
+          <cl:gridcolumn std:sid="g-column-ab511309"/>
+          <cl:gridcolumn std:sid="g-column-df669d0a"/>
+          <cl:gridcolumn std:sid="g-column-1aeacbfe"/>
+          <cl:gridcolumn std:sid="g-column-4556c413"/>
+          <cl:gridcolumn std:sid="g-column-0ab2ff6e"/>
+          <cl:gridcolumn std:sid="g-column-66af1db5"/>
+          <cl:gridcolumn std:sid="g-column-d1405013"/>
+          <cl:gridcolumn std:sid="g-column-8c9c685b"/>
+          <cl:gridcolumn std:sid="g-column-13388ea2"/>
+          <cl:gridheader std:sid="gh-band-d50136e6">
+            <cl:gridrow std:sid="g-row-57f5d525" height="26px"/>
+            <cl:gridcell std:sid="gh-cell-b5a4a322" rowindex="0" colindex="0" targetcolumnname="BGNG_YMD" filterable="false" text="시작"/>
+            <cl:gridcell std:sid="gh-cell-c93d0ad8" rowindex="0" colindex="1" targetcolumnname="END_YMD" filterable="false" text="종료"/>
+            <cl:gridcell std:sid="gh-cell-5c9668c7" rowindex="0" colindex="2" class="attendance-item1" targetcolumnname="ATEND_CNT" filterable="false" text="출">
+              <cl:output std:sid="output-06079df6" id="opt4" style="padding-top:0px; padding-left:0px;" class="attendance-item1" value="Output">
+                <cl:celldata std:sid="c-data-1bd8256a" halign="CENTER" valign="CENTER" width="20" height="20"/>
+              </cl:output>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gh-cell-185b46ba" rowindex="0" colindex="3" class="attendance-item2" targetcolumnname="ABSNC_CNT" filterable="false" text="결">
+              <cl:output std:sid="output-b6d3fd68" id="opt5" style="padding-top:0px; padding-left:0px;" class="attendance-item2" value="Output">
+                <cl:celldata std:sid="c-data-2d3aab3a" halign="CENTER" valign="CENTER" width="20" height="20"/>
+              </cl:output>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gh-cell-410401b6" rowindex="0" colindex="4" class="attendance-item3" targetcolumnname="LATEN_CNT" filterable="false" text="지">
+              <cl:output std:sid="output-5867b57e" id="opt6" style="padding-top:0px; padding-left:0px;" class="attendance-item3" value="Output">
+                <cl:celldata std:sid="c-data-1032da06" halign="CENTER" valign="CENTER" width="20" height="20"/>
+              </cl:output>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gh-cell-69c1df3b" rowindex="0" colindex="5" class="attendance-item4" targetcolumnname="LRLY_CNT" filterable="false" text="조">
+              <cl:output std:sid="output-bcdac750" id="opt7" style="padding-top:0px; padding-left:0px;" class="attendance-item4" value="Output">
+                <cl:celldata std:sid="c-data-806c1149" halign="CENTER" valign="CENTER" width="20" height="20"/>
+              </cl:output>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gh-cell-8ae0de3d" rowindex="0" colindex="6" class="attendance-item5" targetcolumnname="EGRS_CNT" filterable="false" text="외">
+              <cl:output std:sid="output-53318912" id="opt8" style="padding-top:0px; padding-left:0px;" class="attendance-item5" value="Output">
+                <cl:celldata std:sid="c-data-65916f5f" halign="CENTER" valign="CENTER" width="20" height="20"/>
+              </cl:output>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gh-cell-5f0d8da9" rowindex="0" colindex="8" class="attendance-time" targetcolumnname="ATNC_RATE_T" filterable="false" text="T">
+              <cl:output std:sid="output-3173c1fe" id="opt9" style="padding-top:0px; padding-left:0px;" class="attendance-time" value="Output">
+                <cl:celldata std:sid="c-data-d20bb373" halign="CENTER" valign="CENTER" width="20" height="20"/>
+              </cl:output>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gh-cell-9ce01d7b" rowindex="0" colindex="7" text="기타">
+              <cl:output std:sid="output-287344ec" id="opt11" style="padding-top:0px; padding-left:0px;" class="attendance-item6" value="Output">
+                <cl:celldata std:sid="c-data-c122f3dd" halign="CENTER" valign="CENTER" width="30" height="20"/>
+              </cl:output>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gh-cell-51affb2f" rowindex="0" colindex="9" text="D">
+              <cl:output std:sid="output-a1ee12dd" id="opt10" style="padding-top:0px; padding-left:0px;" class="attendance-day" value="Output">
+                <cl:celldata std:sid="c-data-96a0a9e7" halign="CENTER" valign="CENTER" width="20" height="20"/>
+              </cl:output>
+            </cl:gridcell>
+          </cl:gridheader>
+          <cl:griddetail std:sid="gd-band-cfc25b9e">
+            <cl:gridrow std:sid="g-row-d7dccc57" height="26px"/>
+            <cl:gridcell std:sid="gd-cell-1004f4ab" rowindex="0" colindex="0" columnname="BGNG_YMD">
+              <cl:output std:sid="output-d14e1f0c" id="opt2" style="text-align:center;" value="Output" datatype="date" format="YYYY-MM-DD">
+                <cl:celldata std:sid="c-data-56e94549"/>
+              </cl:output>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-94c60121" rowindex="0" colindex="1" columnname="END_YMD">
+              <cl:output std:sid="output-09f4a35a" id="opt3" style="text-align:center;" value="Output" datatype="date" format="YYYY-MM-DD">
+                <cl:celldata std:sid="c-data-3e7073b4"/>
+              </cl:output>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-1d1f6a4a" rowindex="0" colindex="2" columnname="ATEND_CNT"/>
+            <cl:gridcell std:sid="gd-cell-0cb3f26a" rowindex="0" colindex="3" columnname="ABSNC_CNT"/>
+            <cl:gridcell std:sid="gd-cell-e95f8ae7" rowindex="0" colindex="4" columnname="LATEN_CNT"/>
+            <cl:gridcell std:sid="gd-cell-917fd50a" rowindex="0" colindex="5" columnname="LRLY_CNT"/>
+            <cl:gridcell std:sid="gd-cell-f10e6b1b" rowindex="0" colindex="6" columnname="EGRS_CNT"/>
+            <cl:gridcell std:sid="gd-cell-88282bc7" rowindex="0" colindex="8" columnname="ATNC_RATE_T">
+              <cl:output std:sid="output-43b22fc2" id="opt12" style="text-align:center;" value="Output" displayexp="getRate(getValue(&quot;ATNC_RATE_T&quot;))">
+                <cl:celldata std:sid="c-data-2feb176a"/>
+              </cl:output>
+            </cl:gridcell>
+            <cl:gridcell std:sid="gd-cell-75ac6f07" rowindex="0" colindex="7" columnname="ETC_CNT"/>
+            <cl:gridcell std:sid="gd-cell-d250ca63" rowindex="0" colindex="9" columnname="ATNC_RATE_D">
+              <cl:output std:sid="output-79be945d" id="opt13" style="text-align:center;" value="Output" displayexp="getRate(getValue(&quot;ATNC_RATE_D&quot;))">
+                <cl:celldata std:sid="c-data-82a008c5"/>
+              </cl:output>
+            </cl:gridcell>
+          </cl:griddetail>
+        </cl:grid>
+        <cl:group std:sid="group-fbad4a76" id="grp2" style="border-right-style:solid; border-top-width:1px; border-bottom-color:#bbbbbb; border-left-style:solid; border-right-width:1px; border-bottom-width:1px; border-left-color:#bbbbbb; border-top-color:#bbbbbb; border-bottom-style:solid; border-right-color:#bbbbbb; border-left-width:1px; border-top-style:solid;">
+          <cl:verticaldata std:sid="v-data-25d4312a" width="400px" height="148px"/>
+          <cl:output std:sid="output-e16736c6" id="opt1" style="border-bottom-color:#dddddd; border-bottom-width:1px; border-bottom-style:solid;" class="label" value="비고">
+            <cl:formdata std:sid="f-data-1a0ea5af" row="0" col="0"/>
+          </cl:output>
+          <cl:textarea std:sid="t-area-5ce2cf9d" id="txa1" style="border-top-width:0px; border-right-width:0px; border-bottom-width:0px; border-left-width:0px;" readonly="true">
+            <cl:listener std:sid="listener-8e6fc904" name="value-change" handler="onTxa1ValueChange"/>
+            <cl:relativebind property="value" columnname="RM_CN"/>
+            <cl:formdata std:sid="f-data-d3e94083" row="1" col="0"/>
+          </cl:textarea>
+          <cl:formlayout std:sid="f-layout-1da950e6" scrollable="false" hspace="0px" vspace="0px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px">
+            <cl:rows length="28" unit="PIXEL" autoSizing="false" hidden="false" shadetype="BY_CLASS" shadecolor="#000000" minlength="0"/>
+            <cl:rows length="1" unit="FRACTION"/>
+            <cl:columns length="1" unit="FRACTION"/>
+          </cl:formlayout>
+        </cl:group>
+        <cl:verticallayout std:sid="v-layout-a3a7d533" spacing="10"/>
+      </cl:group>
+      <cl:verticallayout std:sid="v-layout-32dfedf3" spacing="20"/>
+    </cl:group>
+    <cl:group std:sid="group-378a4c36" id="grpFltBtns" class="floating-form-box pop-innr">
+      <cl:verticaldata std:sid="v-data-1ad4620f" width="900px" height="48px" autosize="height"/>
+      <cl:group std:sid="group-69438e5b" id="grpBtns">
+        <cl:verticaldata std:sid="v-data-efd93eb2" width="860px" height="28px" autosize="none"/>
+        <cl:button std:sid="button-b96f38e1" id="btnAdd" removeOnBuild="true" value="추가">
+          <cl:flowlayoutdata std:sid="f-data-876cc5ee" width="70px" height="28px" autosize="none"/>
+        </cl:button>
+        <cl:button std:sid="button-62c9b06b" id="btnList" removeOnBuild="true" value="목록">
+          <cl:flowlayoutdata std:sid="f-data-65f68138" width="70px" height="28px" autosize="none"/>
+        </cl:button>
+        <cl:button std:sid="button-782fb939" id="btnSave" class="btn-primary" removeOnBuild="true" value="저장">
+          <cl:flowlayoutdata std:sid="f-data-bd0108e7" width="70px" height="100%" autosize="none"/>
+        </cl:button>
+        <cl:button std:sid="button-aa8173f9" id="btnRevise" class="btn-primary" removeOnBuild="true" value="수정">
+          <cl:flowlayoutdata std:sid="f-data-ac765c2e" width="70px" height="28px" autosize="none"/>
+        </cl:button>
+        <cl:button std:sid="button-6e948d9a" id="btnDelete" class="btn-gray" removeOnBuild="true" value="삭제" iconalign="left">
+          <cl:flowlayoutdata std:sid="f-data-f83c423d" width="70px" height="28px" autosize="none"/>
+        </cl:button>
+        <cl:button std:sid="button-c220ebb3" id="btnRestore" class="btn-gray" removeOnBuild="true" value="취소">
+          <cl:flowlayoutdata std:sid="f-data-ff7d02b3" width="70px" height="28px" autosize="none"/>
+        </cl:button>
+        <cl:button std:sid="button-380c4638" id="btnClose" value="닫기">
+          <cl:listener std:sid="listener-243e4d89" name="click" handler="onBtnCloseClick"/>
+          <cl:flowlayoutdata std:sid="f-data-bdc1049a" width="70px" height="100%" autosize="none"/>
+        </cl:button>
+        <cl:flowlayout std:sid="f-layout-294af12a" scrollable="false" vspacing="0" halign="center" valign="middle"/>
+      </cl:group>
+      <cl:verticallayout std:sid="v-layout-a3c1a75d" scrollable="false" leftmargin="20" rightmargin="20" topmargin="10" bottommargin="10"/>
+    </cl:group>
+    <cl:verticallayout std:sid="v-layout-fa1c0ee0" spacing="20" leftmargin="20" rightmargin="20" topmargin="15" bottommargin="10"/>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

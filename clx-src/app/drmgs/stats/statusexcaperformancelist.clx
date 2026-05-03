@@ -1,0 +1,539 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:cl="http://tomatosystem.co.kr/cleopatra" xmlns:std="http://tomatosystem.co.kr/cleopatra/studio" std:sid="html-36df8d65" version="1.0.3334">
+  <head std:sid="head-6f7da6ff">
+    <std:metadata>
+      <std:property key="template-file" value="templates/일반/확장/그리드/01_그리드_단순조회.clx"/>
+    </std:metadata>
+    <screen std:sid="screen-6aaced39" id="default" name="default" minwidth="1280px" width="1280px" height="622px" customHeight="600" customWidth="800"/>
+    <screen std:sid="screen-793fc499" id="tablet" name="tablet" minwidth="700px" maxwidth="1279px" width="700px" height="667px"/>
+    <screen std:sid="screen-37ef75f7" id="mobile" name="mobile" maxwidth="699px" width="350px" height="525px" customHeight="600" customWidth="800"/>
+    <cl:model std:sid="model-87e54bdf">
+      <cl:dataset std:sid="d-set-3beefc06" id="dsList"/>
+      <cl:datamap std:sid="d-map-b4343b6b" id="dmSearch"/>
+      <cl:submission std:sid="submission-dbc0b0ac" id="subOnload" action="/sample/loadSample.do"/>
+      <cl:submission std:sid="submission-1f51737d" id="subList" action="/sample/loadSample.do"/>
+    </cl:model>
+    <cl:appspec dev-comment="1. 영역 아이디 고정적용&#xD;&#xA;  1) 조회 그룹(버티컬 레이아웃) : grpSearch&#xD;&#xA;    - 조회버튼 그룹 : grpSearchBtn&#xD;&#xA;    - 초기화 버튼 : btnReset&#xD;&#xA;    - 조회버튼 : btnSearch&#xD;&#xA; &#xD;&#xA;  2) 컨텐츠 그룹(폼 레이아웃) : grpData&#xD;&#xA;" title="발굴실적 통계"/>
+  </head>
+  <body std:sid="body-0da808ad">
+    <cl:listener std:sid="listener-17fd2778" name="load" handler="onBodyLoad"/>
+    <cl:udc std:sid="ud-control-8b09f4bc" id="appheader" fieldLabel="화면 타이틀" type="udc.com.appHeader">
+      <cl:verticaldata std:sid="v-data-56107d50" width="500px" height="30px"/>
+    </cl:udc>
+    <cl:group std:sid="group-046215c8" id="grpSearch" style="border-top-width:1px; border-bottom-color:#aaaaaa; border-bottom-width:1px; border-top-color:#aaaaaa; border-bottom-style:solid; border-top-style:solid;" class="search-box">
+      <std:metadata>
+        <std:property key="template-uuid" value="89bf6fbe-8253-419b-a287-bfb26120e107"/>
+        <std:property key="template-rev" value="2"/>
+      </std:metadata>
+      <cl:verticaldata std:sid="v-data-518c50bd" width="1260px" height="221px" autosize="height"/>
+      <cl:group std:sid="group-edf63d32" id="grpInqSprtn">
+        <cl:formdata std:sid="f-data-519600e5" row="0" col="0"/>
+        <cl:group std:sid="group-842d73b9" id="grpInqSprtn2">
+          <cl:formdata std:sid="f-data-b46b9556" row="0" col="0"/>
+          <cl:output std:sid="output-57b249b4" id="optInqSprtn" style="text-align:left;" class="label require" value="기간 구분">
+            <cl:formdata std:sid="f-data-1a7f9404" row="0" col="0"/>
+          </cl:output>
+          <cl:radiobutton std:sid="r-button-b57760bd" id="rdbInqSprtn" fieldLabel="조회구분" value="value1">
+            <cl:formdata std:sid="f-data-b4b9aa32" row="0" col="1"/>
+            <cl:item std:sid="item-bb7331a4" label="일간" value="value1"/>
+            <cl:item std:sid="item-e86ff2d5" label="주간" value="value2"/>
+            <cl:item std:sid="item-af794b0b" label="월간" value="value3"/>
+            <cl:item std:sid="item-37d7142c" label="분기" value="value4"/>
+            <cl:item std:sid="item-c4ba2661" label="반기" value="value5"/>
+            <cl:item std:sid="item-f83ab1ee" label="년간" value="value6"/>
+            <cl:item std:sid="item-bdc457ca" label="기간" value="value7"/>
+          </cl:radiobutton>
+          <cl:formlayout std:sid="f-layout-6b7dbff9" scrollable="false">
+            <cl:rows length="1" unit="FRACTION"/>
+            <cl:columns length="147" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          </cl:formlayout>
+        </cl:group>
+        <cl:formlayout std:sid="f-layout-7cb60052" scrollable="false" hspace="30px">
+          <cl:rows length="1" unit="FRACTION"/>
+          <cl:columns length="600" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="1" unit="FRACTION"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:group std:sid="group-d8a7828a" id="grpInqDay">
+        <cl:formdata std:sid="f-data-71a54e26" row="1" col="0"/>
+        <cl:group std:sid="group-1994a2d1" id="grpInqDay2">
+          <cl:formdata std:sid="f-data-af84bf10" row="0" col="0"/>
+          <cl:output std:sid="output-76444e52" id="optInqDay" style="text-align:left;" class="label require" value="조회 일/기간 선택">
+            <cl:formdata std:sid="f-data-463ff4ec" row="0" col="0"/>
+          </cl:output>
+          <cl:udc std:sid="ud-control-de765642" id="cmndaterangecombo1" fieldLabel="조회 일/기간 선택" type="udc.cmn.cmnDateRangeCombo">
+            <cl:formdata std:sid="f-data-abcafcbb" row="0" col="1"/>
+            <cl:property name="dateType" value="DAY" type="enumeration"/>
+          </cl:udc>
+          <cl:formlayout std:sid="f-layout-f325cd02" scrollable="false">
+            <cl:rows length="1" unit="FRACTION"/>
+            <cl:columns length="147" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="1" unit="FRACTION"/>
+          </cl:formlayout>
+        </cl:group>
+        <cl:formlayout std:sid="f-layout-63de33ea" scrollable="false" hspace="30px">
+          <cl:rows length="1" unit="FRACTION"/>
+          <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:group std:sid="group-19203998" id="grpSearchcontent">
+        <cl:formdata std:sid="f-data-e3826e94" row="2" col="0"/>
+        <cl:group std:sid="group-9ae294a2" id="grpRgnCnterSe">
+          <cl:formdata std:sid="f-data-800b2819" row="0" col="0"/>
+          <cl:output std:sid="output-496a1d85" id="optRgnCnterSe" style="text-align:left;" class="label require" value="지역/센터 구분">
+            <cl:formdata std:sid="f-data-1f70ab02" row="0" col="0"/>
+          </cl:output>
+          <cl:radiobutton std:sid="r-button-bf27c156" id="rdbRgnCnterSe" fieldLabel="지역/센터 구분" value="value1" fixedwidth="true">
+            <cl:formdata std:sid="f-data-ab1a9c04" halign="LEFT" width="210" row="0" col="1"/>
+            <cl:item std:sid="item-228c2026" label="전체" value="value1"/>
+            <cl:item std:sid="item-9ab31e73" label="지역" value="value2"/>
+            <cl:item std:sid="item-c30bc74a" label="상담실" value="value3"/>
+          </cl:radiobutton>
+          <cl:formlayout std:sid="f-layout-bcf86c57" scrollable="false">
+            <cl:rows length="1" unit="FRACTION"/>
+            <cl:columns length="147" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="1" unit="FRACTION"/>
+          </cl:formlayout>
+        </cl:group>
+        <cl:group std:sid="group-93c4f784" id="grpYngbgsStts">
+          <cl:formdata std:sid="f-data-9d0e22e7" row="0" col="1"/>
+          <cl:output std:sid="output-48fbe6d6" id="optYngbgsStts" class="label require" value="청소년 상태1">
+            <cl:formdata std:sid="f-data-b67d5507" row="0" col="0"/>
+          </cl:output>
+          <cl:radiobutton std:sid="r-button-d55b24f6" id="rdbYngbgsStts" fieldLabel="청소년상태1" value="value1" fixedwidth="false">
+            <cl:formdata std:sid="f-data-7f79bf1a" row="0" col="1"/>
+            <cl:item std:sid="item-b24bf17f" label="전체" value="value1"/>
+            <cl:item std:sid="item-857d9fa0" label="학교밖청소년" value="value2"/>
+            <cl:item std:sid="item-c82f74f9" label="잠재적학교밖청소년" value="value3"/>
+          </cl:radiobutton>
+          <cl:formlayout std:sid="f-layout-c5e8bd15" scrollable="false" hspace="5px" vspace="0px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px">
+            <cl:rows length="1" unit="FRACTION"/>
+            <cl:columns length="87" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="400" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          </cl:formlayout>
+        </cl:group>
+        <cl:formlayout std:sid="f-layout-c7bd0eb2" scrollable="false" hspace="30px">
+          <cl:rows length="1" unit="FRACTION"/>
+          <cl:columns length="360" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" minlength="0"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:group std:sid="group-aed6bead" id="grpSxdc">
+        <cl:formdata std:sid="f-data-c2b72020" row="3" col="0"/>
+        <cl:group std:sid="group-8ef04e42" id="grpSxdc2">
+          <cl:formdata std:sid="f-data-47cb4457" row="0" col="0"/>
+          <cl:output std:sid="output-00475b32" id="optSxdc" class="label require" value="성별 구분">
+            <cl:formdata std:sid="f-data-70d1b147" row="0" col="0"/>
+          </cl:output>
+          <cl:checkboxgroup std:sid="cb-group-a208c79b" id="cbgSxdc" fieldLabel="성별구분">
+            <cl:formdata std:sid="f-data-b8e5545f" row="0" col="1"/>
+            <cl:item std:sid="item-baaeb1ea" label="남자" value="value1"/>
+            <cl:item std:sid="item-b9500929" label="여자" value="value2"/>
+            <cl:item std:sid="item-cfa72af2" label="미확인" value="value3"/>
+            <cl:value>value1</cl:value>
+          </cl:checkboxgroup>
+          <cl:output std:sid="output-ff53d9df" id="optSxdc2" fieldLabel="성별구분" value="(모두 미체크 시 남, 여 데이터 모두 출력됩니다.)">
+            <cl:formdata std:sid="f-data-aeb9afd8" row="0" col="2" rowspan="1" colspan="1"/>
+          </cl:output>
+          <cl:formlayout std:sid="f-layout-c1dbd554" scrollable="false" hspace="5px" vspace="0px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px">
+            <cl:rows length="1" unit="FRACTION"/>
+            <cl:columns length="147" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="210" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          </cl:formlayout>
+        </cl:group>
+        <cl:formlayout std:sid="f-layout-114fdd7c" scrollable="false" hspace="30px">
+          <cl:rows length="1" unit="FRACTION"/>
+          <cl:columns length="800" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" minlength="0"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:group std:sid="group-9f43b91d" id="grpSxdc3">
+        <cl:formdata std:sid="f-data-3475da7b" row="4" col="0"/>
+        <cl:group std:sid="group-a9acd0d8" id="grpSxdc4">
+          <cl:formdata std:sid="f-data-e46130e4" row="0" col="0"/>
+          <cl:output std:sid="output-984043d7" id="optSprtBizSprtn2" style="text-align:left;" class="label require" value="지원사업 구분(공통1차)">
+            <cl:formdata std:sid="f-data-d786bdea" row="0" col="0"/>
+          </cl:output>
+          <cl:checkboxgroup std:sid="cb-group-f20f8c33" id="cbgSprtBizSprtn2" fieldLabel="지원사업구분" colcount="0" fixedwidth="false">
+            <cl:attribute name="required" value="Y"/>
+            <cl:formdata std:sid="f-data-d1b82997" row="0" col="1"/>
+            <cl:item std:sid="item-7ffe497e" label="학업중단숙례집" value="value1"/>
+            <cl:item std:sid="item-558cb394" label="직업역량 강화 프로그램" value="value2"/>
+            <cl:item std:sid="item-531ea716" label="비행완화교육사업" value="value3"/>
+            <cl:item std:sid="item-bba56d90" label="미취학 학습지원사업" value="value4"/>
+          </cl:checkboxgroup>
+          <cl:formlayout std:sid="f-layout-5266aa2c" scrollable="false" hspace="5px" vspace="0px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px">
+            <cl:rows length="1" unit="FRACTION"/>
+            <cl:columns length="147" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          </cl:formlayout>
+        </cl:group>
+        <cl:formlayout std:sid="f-layout-b0b9b782" scrollable="false" hspace="30px">
+          <cl:rows length="1" unit="FRACTION"/>
+          <cl:columns length="800" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" minlength="0"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:group std:sid="group-03044cb5" id="grpStattb3">
+        <cl:formdata std:sid="f-data-64723355" row="5" col="0" rowspan="2" colspan="1"/>
+        <cl:group std:sid="group-66cc6386" id="grpChcCnd">
+          <cl:formdata std:sid="f-data-b0a2871b" row="0" col="0"/>
+          <cl:output std:sid="output-e8a1fdaa" id="optChcCnd" class="label require" value="선택조건">
+            <cl:formdata std:sid="f-data-8c45cd08" row="0" col="0" rowspan="2" colspan="1"/>
+          </cl:output>
+          <cl:radiobutton std:sid="r-button-4f436e6a" id="rdbChcCnd" fieldLabel="선택조건" value="value2" colcount="1">
+            <cl:formdata std:sid="f-data-2a5e4eb7" row="0" col="1" rowspan="2" colspan="1"/>
+            <cl:item std:sid="item-830ba0a4" label="AND" value="value1"/>
+            <cl:item std:sid="item-29bf8ec9" label="OR" value="value2"/>
+          </cl:radiobutton>
+          <cl:output std:sid="output-0268e108" id="optChcCnd2" fieldLabel="선택조건" value="AND를 선택하시면 선택한 지원사업이 모두 포함된 데이터가 출력됩니다.">
+            <cl:formdata std:sid="f-data-b52d6532" halign="LEFT" width="600" row="0" col="2"/>
+          </cl:output>
+          <cl:output std:sid="output-03989613" id="optChcCnd3" fieldLabel="선택조건" value="OR를 선택하시면 선택한 지원사업 중 하나라도 포함된 데이터가 모두 출력됩니다.">
+            <cl:formdata std:sid="f-data-46ec0216" halign="LEFT" width="600" row="1" col="2"/>
+          </cl:output>
+          <cl:formlayout std:sid="f-layout-5147e002" scrollable="false" hspace="5px" vspace="4px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px">
+            <cl:rows length="25" unit="PIXEL"/>
+            <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="147" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="55" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+            <cl:columns length="600" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          </cl:formlayout>
+        </cl:group>
+        <cl:formlayout std:sid="f-layout-fce132f8" scrollable="false" hspace="30px">
+          <cl:rows length="1" unit="FRACTION"/>
+          <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:udc std:sid="ud-control-d4491c62" id="comBtnSearch2" type="udc.com.comBtnSearch">
+        <cl:formdata std:sid="f-data-45d72138" row="6" col="1"/>
+      </cl:udc>
+      <cl:formlayout std:sid="f-layout-547749d4" hspace="30px" vspace="4px" top-margin="10px" right-margin="20px" bottom-margin="10px" left-margin="20px">
+        <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+        <cl:columns length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#ffffff" minlength="0"/>
+        <cl:columns length="90" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+      </cl:formlayout>
+    </cl:group>
+    <cl:group std:sid="group-4ba19336" id="grpData">
+      <std:metadata>
+        <std:property key="template-uuid" value="295a8104-84b3-44f7-8d2b-923dfdb2d788"/>
+        <std:property key="template-rev" value="3"/>
+      </std:metadata>
+      <cl:verticaldata std:sid="v-data-1fe60b06" width="1320px" height="500px" autosize="height"/>
+      <cl:group std:sid="group-f6492ca1" id="grpList">
+        <std:metadata>
+          <std:property key="template-uuid" value="66050a59-7409-46a9-bddf-86d6f4c88887"/>
+          <std:property key="template-rev" value="3"/>
+        </std:metadata>
+        <cl:formdata std:sid="f-data-24dc5663" row="0" col="0"/>
+        <cl:udc std:sid="ud-control-c159b035" id="comGridTitle" type="udc.com.comTitle">
+          <cl:formdata std:sid="f-data-315f1c5d" row="0" col="0"/>
+          <cl:property name="ctrl" value="grdList" type="control"/>
+        </cl:udc>
+        <cl:grid std:sid="grid-f8e6015c" id="grdList" fieldLabel="연결상태별Ⅹ의뢰구분">
+          <cl:formdata std:sid="f-data-c6edf944" row="1" col="0"/>
+          <cl:gridcolumn std:sid="g-column-539f7b48"/>
+          <cl:gridcolumn std:sid="g-column-f0858fc2"/>
+          <cl:gridcolumn std:sid="g-column-d38fe4ea" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-fa3e6e50" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-67cec674" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-c8d9177a" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-d80b3331" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-af9d437c" width="70px"/>
+          <cl:gridcolumn std:sid="g-column-58037f68" width="60px"/>
+          <cl:gridcolumn std:sid="g-column-1737909a" width="90px"/>
+          <cl:gridcolumn std:sid="g-column-f7cb7c48" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-9959577c" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-e6909ccd" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-b8297a57" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-f1852d08" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-d57552cb" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-d6c69d7f" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-b528c060" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-76b08c90" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-fa99365c" width="60px"/>
+          <cl:gridcolumn std:sid="g-column-ff154b4b" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-76b4abd0" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-bf48ea92" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-f3de8f05" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-11b8de88" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-d2ade5b2" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-1aec498f" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-3e26a5a7" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-c2dcd56b" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-f0119dc7" width="50px"/>
+          <cl:gridheader std:sid="gh-band-2151f877">
+            <cl:gridrow std:sid="g-row-c1abf220" height="26px"/>
+            <cl:gridrow std:sid="g-row-4e298ad8" height="75px"/>
+            <cl:gridcell std:sid="gh-cell-ffb5f527" rowindex="1" colindex="2" text="본인"/>
+            <cl:gridcell std:sid="gh-cell-b3111689" rowindex="1" colindex="3" text="가족"/>
+            <cl:gridcell std:sid="gh-cell-9bcfe581" rowindex="1" colindex="4" text="친구및&#xD;&#xA;선후배"/>
+            <cl:gridcell std:sid="gh-cell-c4f1faf6" rowindex="0" colindex="0" rowspan="2" colspan="2" text="구분"/>
+            <cl:gridcell std:sid="gh-cell-b015028e" rowindex="0" colindex="2" rowspan="1" colspan="4" text="개인"/>
+            <cl:gridcell std:sid="gh-cell-22d9affd" rowindex="0" colindex="6" rowspan="1" colspan="22" text="기관/시설"/>
+            <cl:gridcell std:sid="gh-cell-de6c0c73" rowindex="1" colindex="5" text="기타"/>
+            <cl:gridcell std:sid="gh-cell-f4aaf982" rowindex="1" colindex="6" text="경찰서"/>
+            <cl:gridcell std:sid="gh-cell-3cf80e39" rowindex="1" colindex="7" text="타 붓처산하&#xD;&#xA;상담센터"/>
+            <cl:gridcell std:sid="gh-cell-7c7f41bf" rowindex="1" colindex="8" text="청소년&#xD;&#xA;상담복지&#xD;&#xA;센터"/>
+            <cl:gridcell std:sid="gh-cell-b6cf7fac" rowindex="1" colindex="9" text="자활지원관 및&#xD;&#xA;지역아동센터"/>
+            <cl:gridcell std:sid="gh-cell-c95b650c" rowindex="1" colindex="10" text="쉼터 및&#xD;&#xA;그룹홈"/>
+            <cl:gridcell std:sid="gh-cell-4afab6e2" rowindex="1" colindex="11" text="직업&#xD;&#xA;전문학교"/>
+            <cl:gridcell std:sid="gh-cell-eaf4932c" rowindex="1" colindex="12" text="법조인"/>
+            <cl:gridcell std:sid="gh-cell-57907a8f" rowindex="1" colindex="13" text="법무부"/>
+            <cl:gridcell std:sid="gh-cell-2a19fee0" rowindex="1" colindex="14" text="보호&#xD;&#xA;관찰"/>
+            <cl:gridcell std:sid="gh-cell-7ad198ad" rowindex="1" colindex="15" text="아동&#xD;&#xA;복지&#xD;&#xA;시설"/>
+            <cl:gridcell std:sid="gh-cell-02255ccd" rowindex="1" colindex="16" text="대안&#xD;&#xA;학교"/>
+            <cl:gridcell std:sid="gh-cell-0de7ef62" rowindex="1" colindex="17" text="미혼모&#xD;&#xA;시설"/>
+            <cl:gridcell std:sid="gh-cell-82b03b39" rowindex="1" colindex="18" text="소년원"/>
+            <cl:gridcell std:sid="gh-cell-07065989" rowindex="1" colindex="19" text="아동&#xD;&#xA;여성보호&#xD;&#xA;지역연대"/>
+            <cl:gridcell std:sid="gh-cell-c55e1e31" rowindex="1" colindex="20" text="군부대"/>
+            <cl:gridcell std:sid="gh-cell-2709c54a" rowindex="1" colindex="21" text="교육청"/>
+            <cl:gridcell std:sid="gh-cell-8e379808" rowindex="1" colindex="22" text="검정&#xD;&#xA;고시&#xD;&#xA;학원"/>
+            <cl:gridcell std:sid="gh-cell-5999b2a4" rowindex="1" colindex="23" text="지자체"/>
+            <cl:gridcell std:sid="gh-cell-40b85c59" rowindex="1" colindex="24" text="경찰청"/>
+            <cl:gridcell std:sid="gh-cell-bf7940dc" rowindex="1" colindex="25" text="타꿈드림&#xD;&#xA;센터"/>
+            <cl:gridcell std:sid="gh-cell-346f1bf4" rowindex="1" colindex="26" text="지역사회"/>
+            <cl:gridcell std:sid="gh-cell-a9381d21" rowindex="1" colindex="27" text="기타"/>
+            <cl:gridcell std:sid="gh-cell-19a1e256" rowindex="0" colindex="28" rowspan="2" colspan="1" text="미 분류"/>
+            <cl:gridcell std:sid="gh-cell-9fe2e1f3" rowindex="0" colindex="29" rowspan="2" colspan="1" text="합계"/>
+          </cl:gridheader>
+          <cl:griddetail std:sid="gd-band-e984c3e1">
+            <cl:gridrow std:sid="g-row-6e34206d" height="26px"/>
+            <cl:gridcell std:sid="gd-cell-ed6dc02f" rowindex="0" colindex="0"/>
+            <cl:gridcell std:sid="gd-cell-90e1b5d7" rowindex="0" colindex="1"/>
+            <cl:gridcell std:sid="gd-cell-0623be52" rowindex="0" colindex="2"/>
+            <cl:gridcell std:sid="gd-cell-58227d90" rowindex="0" colindex="3"/>
+            <cl:gridcell std:sid="gd-cell-6223e615" rowindex="0" colindex="4"/>
+            <cl:gridcell std:sid="gd-cell-a73b41a2" rowindex="0" colindex="5"/>
+            <cl:gridcell std:sid="gd-cell-50c01608" rowindex="0" colindex="6"/>
+            <cl:gridcell std:sid="gd-cell-b104e831" rowindex="0" colindex="7"/>
+            <cl:gridcell std:sid="gd-cell-6d55cac3" rowindex="0" colindex="8"/>
+            <cl:gridcell std:sid="gd-cell-dc22d335" rowindex="0" colindex="9"/>
+            <cl:gridcell std:sid="gd-cell-8c542d7e" rowindex="0" colindex="10"/>
+            <cl:gridcell std:sid="gd-cell-f991440a" rowindex="0" colindex="11"/>
+            <cl:gridcell std:sid="gd-cell-2dc4042e" rowindex="0" colindex="12"/>
+            <cl:gridcell std:sid="gd-cell-09bf7a18" rowindex="0" colindex="13"/>
+            <cl:gridcell std:sid="gd-cell-84225535" rowindex="0" colindex="14"/>
+            <cl:gridcell std:sid="gd-cell-0a050983" rowindex="0" colindex="15"/>
+            <cl:gridcell std:sid="gd-cell-78523356" rowindex="0" colindex="16"/>
+            <cl:gridcell std:sid="gd-cell-934106fa" rowindex="0" colindex="17"/>
+            <cl:gridcell std:sid="gd-cell-61ad2225" rowindex="0" colindex="18"/>
+            <cl:gridcell std:sid="gd-cell-a8553b5e" rowindex="0" colindex="19"/>
+            <cl:gridcell std:sid="gd-cell-40749472" rowindex="0" colindex="20"/>
+            <cl:gridcell std:sid="gd-cell-a08eb61a" rowindex="0" colindex="21"/>
+            <cl:gridcell std:sid="gd-cell-dffaf57b" rowindex="0" colindex="22"/>
+            <cl:gridcell std:sid="gd-cell-657d7364" rowindex="0" colindex="23"/>
+            <cl:gridcell std:sid="gd-cell-bc604ee5" rowindex="0" colindex="24"/>
+            <cl:gridcell std:sid="gd-cell-e881f3c4" rowindex="0" colindex="25"/>
+            <cl:gridcell std:sid="gd-cell-d4da40d1" rowindex="0" colindex="26"/>
+            <cl:gridcell std:sid="gd-cell-5cc7a488" rowindex="0" colindex="27"/>
+            <cl:gridcell std:sid="gd-cell-8035768c" rowindex="0" colindex="28"/>
+            <cl:gridcell std:sid="gd-cell-106a651a" rowindex="0" colindex="29"/>
+          </cl:griddetail>
+          <cl:gridfooter std:sid="gf-band-f8176bdf">
+            <cl:gridrow std:sid="g-row-c7531ff7" height="26px"/>
+            <cl:gridcell std:sid="gf-cell-88a959a0" rowindex="0" colindex="0" rowspan="1" colspan="2" expr="합계"/>
+            <cl:gridcell std:sid="gf-cell-a2cb5b4c" rowindex="0" colindex="2" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-28b74e57" rowindex="0" colindex="3" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-a0c33917" rowindex="0" colindex="4" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-f6038ff2" rowindex="0" colindex="5" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-ea762064" rowindex="0" colindex="6" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-4fada01b" rowindex="0" colindex="7" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-56fe05d1" rowindex="0" colindex="8" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-d29c7c5b" rowindex="0" colindex="9" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-c764e198" rowindex="0" colindex="10" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-8a633da5" rowindex="0" colindex="11" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-7fc7b5fd" rowindex="0" colindex="12" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-59adb929" rowindex="0" colindex="13" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-46f084ee" rowindex="0" colindex="14" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-bd62ff11" rowindex="0" colindex="15" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-b8704ab8" rowindex="0" colindex="16" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-75ea7ada" rowindex="0" colindex="17" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-cace0a07" rowindex="0" colindex="18" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-90d5d25d" rowindex="0" colindex="19" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-b1667584" rowindex="0" colindex="20" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-102fbbce" rowindex="0" colindex="21" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-3344ddc9" rowindex="0" colindex="22" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-8bf9b038" rowindex="0" colindex="23" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-4b444e90" rowindex="0" colindex="24" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-d85eef3d" rowindex="0" colindex="25" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-7204443e" rowindex="0" colindex="26" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-ad528a20" rowindex="0" colindex="27" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-2bfaab3b" rowindex="0" colindex="28" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-f23c6f6a" rowindex="0" colindex="29" expr="&quot;&quot;"/>
+          </cl:gridfooter>
+        </cl:grid>
+        <cl:formlayout std:sid="f-layout-39db32fe" scrollable="false" hspace="5px" vspace="5px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px">
+          <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:rows length="1" unit="FRACTION" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="175"/>
+          <cl:columns length="1" unit="FRACTION"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:group std:sid="group-a6a4746c" id="grpList2">
+        <std:metadata>
+          <std:property key="template-uuid" value="66050a59-7409-46a9-bddf-86d6f4c88887"/>
+          <std:property key="template-rev" value="3"/>
+        </std:metadata>
+        <cl:formdata std:sid="f-data-5a39aa51" row="1" col="0"/>
+        <cl:udc std:sid="ud-control-ab6e75df" id="comGridTitle2" type="udc.com.comTitle">
+          <cl:formdata std:sid="f-data-6341f9cf" row="0" col="0"/>
+          <cl:property name="ctrl" value="grdList2" type="control"/>
+        </cl:udc>
+        <cl:grid std:sid="grid-c10ef844" id="grdList2" fieldLabel="사례연결별Ⅹ의뢰구분">
+          <cl:formdata std:sid="f-data-f8e10d91" row="1" col="0"/>
+          <cl:gridcolumn std:sid="g-column-4d446c99"/>
+          <cl:gridcolumn std:sid="g-column-164ace63" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-a7423525" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-4ba98cfd" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-49a52f63" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-c9190086" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-5cbfdcbc" width="70px"/>
+          <cl:gridcolumn std:sid="g-column-cebc42db" width="60px"/>
+          <cl:gridcolumn std:sid="g-column-f0a87254" width="90px"/>
+          <cl:gridcolumn std:sid="g-column-89c0bf60" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-4ca397c7" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-63ba1225" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-89911190" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-57341635" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-9ee1bc36" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-3735bc0d" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-c3673099" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-b837bc8b" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-f665641c" width="60px"/>
+          <cl:gridcolumn std:sid="g-column-481d49db" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-01eabb7d" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-04c9cf21" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-14e86593" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-719570ff" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-4656fb57" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-9a86a420" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-787864dc" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-fc1ea469" width="50px"/>
+          <cl:gridcolumn std:sid="g-column-1b2c6f1c" width="50px"/>
+          <cl:gridheader std:sid="gh-band-670a2e90">
+            <cl:gridrow std:sid="g-row-0d3864cb" height="26px"/>
+            <cl:gridrow std:sid="g-row-08e96718" height="75px"/>
+            <cl:gridcell std:sid="gh-cell-81b8ec93" rowindex="1" colindex="1" text="본인"/>
+            <cl:gridcell std:sid="gh-cell-403fa50d" rowindex="1" colindex="2" text="가족"/>
+            <cl:gridcell std:sid="gh-cell-1d007961" rowindex="1" colindex="3" text="친구및&#xD;&#xA;선후배"/>
+            <cl:gridcell std:sid="gh-cell-fa84b3f1" rowindex="0" colindex="0" rowspan="2" colspan="1" text="구분"/>
+            <cl:gridcell std:sid="gh-cell-c5124da5" rowindex="0" colindex="1" rowspan="1" colspan="4" text="개인"/>
+            <cl:gridcell std:sid="gh-cell-a3785fba" rowindex="0" colindex="5" rowspan="1" colspan="22" text="기관/시설"/>
+            <cl:gridcell std:sid="gh-cell-e6b82dd6" rowindex="1" colindex="4" text="기타"/>
+            <cl:gridcell std:sid="gh-cell-743e2174" rowindex="1" colindex="5" text="경찰서"/>
+            <cl:gridcell std:sid="gh-cell-fc3d0629" rowindex="1" colindex="6" text="타 붓처산하&#xD;&#xA;상담센터"/>
+            <cl:gridcell std:sid="gh-cell-2e9c12e5" rowindex="1" colindex="7" text="청소년&#xD;&#xA;상담복지&#xD;&#xA;센터"/>
+            <cl:gridcell std:sid="gh-cell-c9557c13" rowindex="1" colindex="8" text="자활지원관 및&#xD;&#xA;지역아동센터"/>
+            <cl:gridcell std:sid="gh-cell-7264404a" rowindex="1" colindex="9" text="쉼터 및&#xD;&#xA;그룹홈"/>
+            <cl:gridcell std:sid="gh-cell-9ba7b3a1" rowindex="1" colindex="10" text="직업&#xD;&#xA;전문학교"/>
+            <cl:gridcell std:sid="gh-cell-1fbf9238" rowindex="1" colindex="11" text="법조인"/>
+            <cl:gridcell std:sid="gh-cell-0662e4ad" rowindex="1" colindex="12" text="법무부"/>
+            <cl:gridcell std:sid="gh-cell-4f1e612d" rowindex="1" colindex="13" text="보호&#xD;&#xA;관찰"/>
+            <cl:gridcell std:sid="gh-cell-71def556" rowindex="1" colindex="14" text="아동&#xD;&#xA;복지&#xD;&#xA;시설"/>
+            <cl:gridcell std:sid="gh-cell-a4489a8d" rowindex="1" colindex="15" text="대안&#xD;&#xA;학교"/>
+            <cl:gridcell std:sid="gh-cell-77f757a5" rowindex="1" colindex="16" text="미혼모&#xD;&#xA;시설"/>
+            <cl:gridcell std:sid="gh-cell-721abae3" rowindex="1" colindex="17" text="소년원"/>
+            <cl:gridcell std:sid="gh-cell-d334b3a3" rowindex="1" colindex="18" text="아동&#xD;&#xA;여성보호&#xD;&#xA;지역연대"/>
+            <cl:gridcell std:sid="gh-cell-b35af36e" rowindex="1" colindex="19" text="군부대"/>
+            <cl:gridcell std:sid="gh-cell-71242f2a" rowindex="1" colindex="20" text="교육청"/>
+            <cl:gridcell std:sid="gh-cell-bd091441" rowindex="1" colindex="21" text="검정&#xD;&#xA;고시&#xD;&#xA;학원"/>
+            <cl:gridcell std:sid="gh-cell-39ee472e" rowindex="1" colindex="22" text="지자체"/>
+            <cl:gridcell std:sid="gh-cell-4b96e985" rowindex="1" colindex="23" text="경찰청"/>
+            <cl:gridcell std:sid="gh-cell-a90eba5f" rowindex="1" colindex="24" text="타꿈드림&#xD;&#xA;센터"/>
+            <cl:gridcell std:sid="gh-cell-7cd6f199" rowindex="1" colindex="25" text="지역사회"/>
+            <cl:gridcell std:sid="gh-cell-8caa0b49" rowindex="1" colindex="26" text="기타"/>
+            <cl:gridcell std:sid="gh-cell-5a0e7b29" rowindex="0" colindex="27" rowspan="2" colspan="1" text="미 분류"/>
+            <cl:gridcell std:sid="gh-cell-47d13060" rowindex="0" colindex="28" rowspan="2" colspan="1" text="합계"/>
+          </cl:gridheader>
+          <cl:griddetail std:sid="gd-band-7f7ca570">
+            <cl:gridrow std:sid="g-row-21a1329b" height="26px"/>
+            <cl:gridcell std:sid="gd-cell-81883a3b" rowindex="0" colindex="0"/>
+            <cl:gridcell std:sid="gd-cell-2abe3874" rowindex="0" colindex="1"/>
+            <cl:gridcell std:sid="gd-cell-2c1fc1ff" rowindex="0" colindex="2"/>
+            <cl:gridcell std:sid="gd-cell-842df733" rowindex="0" colindex="3"/>
+            <cl:gridcell std:sid="gd-cell-579b2cea" rowindex="0" colindex="4"/>
+            <cl:gridcell std:sid="gd-cell-defe5cac" rowindex="0" colindex="5"/>
+            <cl:gridcell std:sid="gd-cell-a2c6d5ab" rowindex="0" colindex="6"/>
+            <cl:gridcell std:sid="gd-cell-cd128975" rowindex="0" colindex="7"/>
+            <cl:gridcell std:sid="gd-cell-5292f828" rowindex="0" colindex="8"/>
+            <cl:gridcell std:sid="gd-cell-c870dff1" rowindex="0" colindex="9"/>
+            <cl:gridcell std:sid="gd-cell-bfcb9494" rowindex="0" colindex="10"/>
+            <cl:gridcell std:sid="gd-cell-b1db48e9" rowindex="0" colindex="11"/>
+            <cl:gridcell std:sid="gd-cell-b278b764" rowindex="0" colindex="12"/>
+            <cl:gridcell std:sid="gd-cell-13dd519c" rowindex="0" colindex="13"/>
+            <cl:gridcell std:sid="gd-cell-32a77611" rowindex="0" colindex="14"/>
+            <cl:gridcell std:sid="gd-cell-648f0cca" rowindex="0" colindex="15"/>
+            <cl:gridcell std:sid="gd-cell-5a953f92" rowindex="0" colindex="16"/>
+            <cl:gridcell std:sid="gd-cell-d1f9cf80" rowindex="0" colindex="17"/>
+            <cl:gridcell std:sid="gd-cell-0ad4bdbe" rowindex="0" colindex="18"/>
+            <cl:gridcell std:sid="gd-cell-2b55c3bc" rowindex="0" colindex="19"/>
+            <cl:gridcell std:sid="gd-cell-95d7ecf1" rowindex="0" colindex="20"/>
+            <cl:gridcell std:sid="gd-cell-68712e1a" rowindex="0" colindex="21"/>
+            <cl:gridcell std:sid="gd-cell-877c51a2" rowindex="0" colindex="22"/>
+            <cl:gridcell std:sid="gd-cell-9d10f924" rowindex="0" colindex="23"/>
+            <cl:gridcell std:sid="gd-cell-ad00dfd7" rowindex="0" colindex="24"/>
+            <cl:gridcell std:sid="gd-cell-7126f007" rowindex="0" colindex="25"/>
+            <cl:gridcell std:sid="gd-cell-eea84e94" rowindex="0" colindex="26"/>
+            <cl:gridcell std:sid="gd-cell-3766dbb4" rowindex="0" colindex="27"/>
+            <cl:gridcell std:sid="gd-cell-19abc1b4" rowindex="0" colindex="28"/>
+          </cl:griddetail>
+          <cl:gridfooter std:sid="gf-band-3a7ec0b5">
+            <cl:gridrow std:sid="g-row-99e0fed9" height="26px"/>
+            <cl:gridcell std:sid="gf-cell-5a5e9944" rowindex="0" colindex="0" rowspan="1" colspan="1" expr="합계"/>
+            <cl:gridcell std:sid="gf-cell-a1d35650" rowindex="0" colindex="1" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-9594665d" rowindex="0" colindex="2" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-ac501712" rowindex="0" colindex="3" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-584623e8" rowindex="0" colindex="4" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-92265d57" rowindex="0" colindex="5" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-4cac5f30" rowindex="0" colindex="6" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-b1e05d54" rowindex="0" colindex="7" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-f386b43e" rowindex="0" colindex="8" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-3c0a8817" rowindex="0" colindex="9" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-fbf49dd0" rowindex="0" colindex="10" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-658e1e98" rowindex="0" colindex="11" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-088e9d07" rowindex="0" colindex="12" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-c6b28787" rowindex="0" colindex="13" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-4c301901" rowindex="0" colindex="14" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-617f1655" rowindex="0" colindex="15" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-c54c43f8" rowindex="0" colindex="16" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-8578768a" rowindex="0" colindex="17" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-e15f22a0" rowindex="0" colindex="18" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-bbbeac6b" rowindex="0" colindex="19" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-4b1f53d2" rowindex="0" colindex="20" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-20fe2475" rowindex="0" colindex="21" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-0a21b9d3" rowindex="0" colindex="22" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-e8e5ad43" rowindex="0" colindex="23" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-d8e27bb0" rowindex="0" colindex="24" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-78a903ce" rowindex="0" colindex="25" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-2eb04c81" rowindex="0" colindex="26" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-68c2e033" rowindex="0" colindex="27" expr="&quot;&quot;"/>
+            <cl:gridcell std:sid="gf-cell-22014f9f" rowindex="0" colindex="28" expr="&quot;&quot;"/>
+          </cl:gridfooter>
+        </cl:grid>
+        <cl:formlayout std:sid="f-layout-98a8cf72" scrollable="false" hspace="5px" vspace="5px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px">
+          <cl:rows length="25" unit="PIXEL" autoSizing="false" hidden="false" shadetype="NONE" shadecolor="#000000" minlength="0"/>
+          <cl:rows length="1" unit="FRACTION"/>
+          <cl:columns length="1" unit="FRACTION"/>
+        </cl:formlayout>
+      </cl:group>
+      <cl:formlayout std:sid="f-layout-becf2dd5" scrollable="false" hspace="10px" vspace="20px" top-margin="0px" right-margin="0px" bottom-margin="0px" left-margin="0px">
+        <cl:rows length="1" unit="FRACTION"/>
+        <cl:rows length="1" unit="FRACTION"/>
+        <cl:columns length="1" unit="FRACTION"/>
+      </cl:formlayout>
+    </cl:group>
+    <cl:verticallayout std:sid="v-layout-78d3fdc0" spacing="20" leftmargin="10" rightmargin="10" topmargin="20" bottommargin="10"/>
+  </body>
+  <std:studiosetting>
+    <std:hruler/>
+    <std:vruler/>
+  </std:studiosetting>
+</html>

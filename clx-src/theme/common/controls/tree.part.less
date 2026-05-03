@@ -1,0 +1,295 @@
+@import "../custom-settings.part.less";
+
+/* 트리 */
+.cl-tree {
+	font: @font-base;
+	background-color: @list-background-color;
+	border: @list-border-base;
+	color: @list-text-color;
+	
+	/* 트리 아이템 */
+	.cl-tree-item {
+		height: @list-item-height;
+		
+		/* 트리 아이템 체크박스 아이콘 */
+		.cl-checkbox {
+			&.cl-checked {
+				border: @component-border-base;
+				border-radius: 2px;
+				background-image: none;
+				background-color: @component-background-color;
+				width: 15px;
+				height: 15px;
+				transition: @transition-base;
+			}
+			
+			&.cl-partialchecked {
+				background-image: url("../images/controls/checkbox/checkbox-partial-selected.svg");
+			}
+		}
+		
+		/* 트리 셀렉션 체크박스 아이콘 */
+		.cl-tree-checkbox {
+			border: 1px solid @component-border-gray-B;
+			border-radius: 2px;
+			background-image: none;
+			background-color: @white;
+			transition: @transition-base;
+			width: 15px;
+			height: 15px;
+		}
+		
+		/* 트리 아이템 아이콘 영역 */
+		.cl-tree-itemicon {
+			transition: @transition-base;
+		}
+		
+		/* 트리 아이템의 펼치고 접혀지는 아이콘 영역*/
+		.cl-tree-treeicon {
+			transition: @transition-base;
+		}
+		
+		/* 트리 아이템 텍스트 */
+		.cl-text {
+		}
+		
+		/*텍스트 편집 상자*/
+		.cl-texteditor {
+			font: @font-base;
+			border: @input-border-base;
+			background-color: @input-background-color;
+			color: @input-text-color;
+		}
+		
+		/*트리아이템 뱃지 스타일*/
+		.cl-badge {
+		}
+		
+		&.cl-checked {
+			/* 트리 아이템 체크박스 아이콘 - 선택됨*/
+			> .cl-tree-checkbox {
+				border: 1px solid @component-icon-background-color;				
+				background-image: url("../images/controls/checkbox/icon-checkbox-custom.png");
+				background-repeat: no-repeat;
+				background-position: center 3px;
+				background-color: @component-background-color;
+				background-size: 10px;
+			}
+		}
+		
+		&.cl-partialchecked {
+			/* 트리 아이템 체크박스 아이콘 - 부분 선택됨 */
+			> .cl-tree-checkbox {
+				background-image: url("../images/controls/checkbox/checkbox-partial-selected.svg");
+			}
+		}
+		
+		&.cl-folder {
+			/* 트리 아이템 폴더 아이콘*/
+			.cl-tree-itemicon {
+			}
+			
+			/* 트리 아이템 폴더 아이콘 - 펼쳐짐*/
+			&.cl-expanded > .cl-tree-treeicon {
+				background-image: url("../images/controls/tree/tree-expand.png");
+				background-size: 10px 6px;
+			}
+			
+			/* 트리 아이템 폴더 아이콘 - 접힘 */
+			&.cl-collapsed > .cl-tree-treeicon {
+				background-image: url("../images/controls/tree/tree-collapse.png");
+				background-size: 6px 10px;
+			}
+		}
+		
+		/* 트리 아이템 - disabled */
+		&.cl-disabled {
+			color: @list-disabled-text-color;
+			
+			/* 트리 아이템 - disabled, selected */
+			&.cl-selected {
+				color: @list-item-disabled-selected-text-color;
+				background-color: @list-item-disabled-selected-background-color;
+			}
+		}
+		
+		/* 트리 아이템 - selected */
+		&.cl-selected {
+			background-color: @list-item-selected-background-color;
+			color: @list-item-selected-text-color;
+			
+			&.cl-folder {
+				/* 트리 아이템 폴더 펼쳐짐 아이콘 - selected */
+				&.cl-expanded > .cl-tree-treeicon {
+					background-image: url("../images/controls/tree/tree-expand-on.png");
+				}
+				
+				/* 트리 아이템 폴더 점힘 아이콘 - selected */
+				&.cl-collapsed > .cl-tree-treeicon {
+					background-image: url("../images/controls/tree/tree-collapse-on.png");
+				}
+			}
+		}
+	}
+	
+	/* 트리 - focus */
+	&.cl-focus {
+		border-color: @list-focus-border-color
+	}
+	
+	/* 트리 다중 선택 */
+	&.cl-multi-select {
+		.cl-tree-item {
+			&.cl-checked {
+				&.cl-selected.cl-hover {
+					background-color: @list-item-hover-background-color;
+					color: @list-item-hover-text-color;
+				}
+			}
+		}
+	}
+	
+	/* 트리 아이템간 라인*/
+	&.cl-tree-lines {
+		.cl-tree-item {
+			// padding: 0px 10px 0px 0px;
+			&.cl-expanded > .cl-tree-treeicon {
+				background-image: url("../images/controls/tree/node-expanded-black.png");
+				background-size: 9px;
+			}
+			
+			&.cl-expanded.cl-selected > .cl-tree-treeicon {
+				background-image: url("../images/controls/tree/node-expanded-white.png");
+			}
+			
+			&.cl-collapsed > .cl-tree-treeicon {
+				background-image: url("../images/controls/tree/node-collapsed-black.png");
+				background-size: 9px;
+			}
+			
+			&.cl-collapsed.cl-selected > .cl-tree-treeicon {
+				background-image: url("../images/controls/tree/node-collapsed-white.png");
+			}
+			
+			.cl-tree-line {
+				// background-image: url('icons/tree-line.png');
+			}
+			
+			.cl-tree-iconline {
+				// background-image: url('icons/tree-line-child.png');
+			}
+			
+			&.cl-last {
+				.cl-tree-iconline {
+					// background-image: url('icons/tree-line-child-last.png');
+				}
+			}
+			
+			&.cl-first {
+				.cl-tree-iconline {
+					// background-image: url('icons/tree-line-first.png');
+				}
+			}
+			
+			&.cl-first.cl-last {
+				.cl-tree-iconline {
+					// background-image: url('icons/tree-line-first-last.png');
+				}
+			}
+			
+			.cl-text {
+				// padding: 3px 0px 3px 4px;
+			}
+			
+			.cl-tree-line,
+			.cl-tree-treeicon {
+				// padding: 3px 0px 3px 0px;
+			}
+		}
+		//.cl-tree-item
+	}
+	//&.cl-tree-lines
+}
+
+.cl-tree:not(.cl-disabled) {
+	.cl-tree-item:not(.cl-disabled) {
+		/* 트리 아이템 - hover */
+		&:not(.cl-selected).cl-hover,
+		&:not(.cl-selected):hover {
+			background-color: @list-item-hover-background-color;
+			color: @list-item-hover-text-color;
+		}
+		
+		/* 드래그 아이템 위치에 따른 표시 */
+		&.cl-dropbottom {
+			box-shadow: inset 0 -2px 0 @list-border-color;
+		}
+		
+		/* 드래그 아이템 위치에 따른 표시 */
+		&.cl-dropmiddle,
+		&:not(.cl-selected).cl-dropmiddle {
+			background-color: @list-border-color;
+		}
+		
+		/* 드래그 아이템 위치에 따른 표시 */
+		&.cl-droptop {
+			box-shadow: inset 0 2px 0 @list-border-color;
+		}
+	}
+}
+
+/* 트리 - disabled */
+.cl-tree.cl-disabled {
+	background-color: @list-disabled-background-color;
+	border-color: @list-disabled-border-color;
+	color: @list-disabled-text-color;
+	
+	.cl-tree-item {
+		.cl-tree-checkbox {
+			border: @component-border-base;
+            background-color: @component-disabled-background-color;
+            background-image: none;
+			
+			&.cl-checked {
+				border: @component-border-base;
+				background-image: url("../images/controls/checkbox/icon-checkbox-custom-disabled.png");
+				background-repeat: no-repeat;
+				background-position: center 3px;
+				background-color: @component-disabled-background-color;
+				background-size: 10px;
+			}
+			
+			&.cl-partialchecked {
+				background-image: url("../images/controls/checkbox/checkbox-partial-selected-disabled.png");
+			}
+		}
+		
+		
+		
+		&.cl-expanded > .cl-tree-treeicon {
+			background-image: url("../images/controls/tree/tree-expand-disabled.png");
+		}
+		
+		&.cl-collapsed > .cl-tree-treeicon {
+			background-image: url("../images/controls/tree/tree-collapse-disabled.png");
+		}
+		
+		/* 트리 아이템 - disabled, selected */
+		&.cl-selected {
+			background-color: @list-item-disabled-selected-background-color;
+			color: @list-item-disabled-selected-text-color
+		}
+	}
+	
+	&.cl-tree-lines {
+		.cl-tree-item {
+			&.cl-expanded > .cl-tree-treeicon {
+				background-image: url("../images/controls/tree/node-expanded-disabled.png");
+			}
+			
+			&.cl-collapsed > .cl-tree-treeicon {
+				background-image: url("../images/controls/tree/node-collapsed-disabled.png");
+			}
+		}
+	}
+}

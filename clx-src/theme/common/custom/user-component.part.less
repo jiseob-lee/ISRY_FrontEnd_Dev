@@ -1,0 +1,1027 @@
+@import "../settings.part.less";
+@import "../custom-settings.part.less";
+
+/* 로드 마스크 컴포넌트 스타일*/
+.cl-container.load-mask {
+	.cl-output {
+		&.loader {
+			background-image: url(../images/etc/loader.gif);
+			background-repeat: no-repeat;
+			background-size: 150px;
+			
+			&:not(.cl-disabled):hover,
+			&:not(.cl-disabled).cl-hover,
+			&:not(.cl-disabled):active,
+			&:not(.cl-disabled).cl-activated {
+				background-image: url(../images/etc/loader.gif);
+				background-repeat: no-repeat;
+				background-size: 150px;
+			}
+		}
+	}
+}
+
+/* 앱 헤더 컴포넌트 스타일*/
+.cl-container.app-header {
+	.cl-button {
+		/* 앱헤더 Udc menu path 버튼 */
+		&.btn-menu-path {
+			color: #666666;
+			text-shadow: none;
+			text-align: left;
+			background-color: transparent;
+			background-image: url("../images/icon/icon_menu_path_arrow.png");
+			background-position: right center;
+			background-size: 6px 9px;
+			font-weight: @font-weight-regular;
+			font-size: 14px;
+			border: none;
+			padding-right: 13px;
+			
+			&:hover {
+				background-color: transparent;
+				background-image: url("../images/icon/icon_menu_path_arrow.png");
+				color: @secondary;
+			}
+			
+			&.cl-disabled {
+			}
+			
+			&.last-menu-path {
+				background-image: none;
+				padding-right: 0px;
+				color: #000000;
+			}
+		}
+		
+		&.btn-help {
+			background-image: url("../images/icon/icon_help_2.svg");
+			background-repeat: no-repeat;
+			background-size: 22px;
+			background-position: center;
+			background-color: transparent;
+			border: 2px solid @primary;
+		}
+		
+		&.btn-book-mark-unselect {
+			background-image: url("../images/icon/icon-bookmark-normal.svg");
+			background-repeat: no-repeat;
+			background-size: 20px;
+			background-color: transparent;
+			background-position: center;
+			border: 2px solid #DDD;
+		}
+		
+		&.btn-book-mark-select {
+			background-image: url("../images/icon/icon-bookmark-selected.svg");
+			background-repeat: no-repeat;
+			background-size: 20px;
+			background-color: transparent;
+			background-position: center;
+			border: 2px solid @primary;
+		}
+	}
+}
+
+/* 앱 타이틀 컴포넌트 스타일*/
+.cl-container.com-title {
+	.cl-output {
+		&.row-count {
+			font-weight: @font-weight-bold;
+			font-size: 14px;
+			color: @input-text-color;
+		}
+	}
+}
+
+/* 기간 선택 컴포넌트 스타일 */
+.cl-container.date-range-picker {
+	// grpCal 포커스 스타일 적용
+	&.udc-focus {
+		border: 1px solid @component-focus-border-color;
+	}
+	
+	/* 데이트 인풋 + 버튼 그룹 영역*/
+	&.cl-grpDti {
+		border: @component-border-base;
+		border-radius: @component-border-radius-0;
+		background-color: @component-background-color;
+		
+		&.cl-disabled {
+			color: @component-disabled-text-color;
+			background-color: @component-disabled-background-color;
+			border-color: @disabled-border-color;
+		}
+		
+		&.cl-readonly {
+			border: none;
+		}
+		
+		&.udc-focus {
+			border-color: @component-focus-border-color;
+		}
+		
+		/* 데이트 인풋 영역*/
+		.cl-dateinput {
+			border: 0px;
+			border-radius: @component-border-radius-0;
+			background-color: transparent;
+			
+			.cl-text {
+				text-align: center;
+				padding-left: 0px;
+				padding-right: 0px;
+			}
+			
+			&.cl-readonly:not(.preventinput) {
+				.cl-text {
+					text-align: left;
+					padding-left: 5px;
+					cursor: default;
+				}
+			}
+		}
+		
+		/* 데이트 인풋 버튼 영역*/
+		.cl-button.btn-date {
+			border: 0px;
+			border-radius: 0px;
+			min-width: 0px;
+			background-image: url("../images/controls/dateinput/calendar_default.svg");
+			background-repeat: no-repeat;
+			background-size: 22px;
+			background-position: right 1px center;
+			background-color: transparent;
+			
+			/* 버튼위에 마우스를 올렸을 때의 스타일 */
+			&:not(.cl-disabled):hover {
+				background-color: transparent;
+			}
+			
+			/* 버튼을 클릭했을 때의 스타일 */
+			&:not(.cl-disabled).cl-activated,
+			&:not(.cl-disabled):active {
+				background-color: transparent;
+				background-image: url("../images/controls/dateinput/calendar_default.svg");
+			}
+			
+			&.cl-disabled {
+				opacity: 1;
+				background-image: url("../images/controls/dateinput/calendar_disabled.svg");
+			}
+			
+			&.cl-readonly {
+				cursor: default;
+				padding: 0px;
+				background-image: none;
+				width: 0px;
+			}
+		}
+	}
+	
+	/* 플로팅 캘린더 영역*/
+	.cl-calendar {
+		border-top: 0px;
+		
+		&.cal-prev {
+			border-left: 0px;
+		}
+		
+		&.cal-next {
+			border-right: 0px;
+		}
+		
+		/* 캘린더 헤더 스타일*/
+		.cl-calendar-header {
+			.cl-calendar-header-text {
+				text-align: center;
+			}
+			
+			&.next-hidden {
+				.cl-calendar-header-next {
+					background-image: none;
+					//visibility: hidden;
+				}
+			}
+			
+			&.prev-hidden {
+				.cl-calendar-header-prev {
+					background-image: none;
+					//visibility: hidden;
+				}
+			}
+			//			// 년도 변경 << 버튼
+			//			.cl-calendar-header-before {
+			//				visibility: hidden;
+			//				width: 0px;
+			//				min-width: 0px;
+			//			}
+			//
+			//			// 년도 변경 >> 버튼
+			//			.cl-calendar-header-after {
+			//				visibility: hidden;
+			//				width: 0px;
+			//				min-width: 0px;
+			//			}
+		}
+		
+		/* 캘린더 포커스 상태 */
+		&.cl-focus {
+			border-color: @component-border-color;
+			//border-color: @calendar-focus-border-color;
+		}
+	}
+}
+
+/* 기간 선택 컴포넌트 스타일 */
+.cl-container.autoheight-textarea {
+	.cl-textarea {
+		.cl-text {
+			overflow-y: hidden;
+		}
+	}
+}
+
+/* 스텝 박스 컴포넌트 스타일*/
+.cl-container.stepBox {
+	.cl-output.next-arrow {
+		background-image: url("../images/icon/icon_duble_arrow.png");
+		background-position: center center;
+		background-repeat: no-repeat;
+	}
+	
+	.cl-container.stepBody {
+		//아무런 체크가 안일어났을때
+		&.no-checked {
+			.outputBack {
+				background-color: #dfdfdf;
+				border-radius: 4px;
+				
+				.cl-output {
+					&.title {
+						.cl-text {
+							padding-bottom: 1px;
+							color: #666666;
+							font-weight: @font-weight-medium;
+						}
+					}
+					
+					&.count {
+						color: #666666;
+					}
+				}
+			}
+			
+			&.firstBox {
+				&:before {
+					content: none;
+				}
+			}
+			
+			&.lastBox {
+				border-radius: 0px 4px 4px 0px;
+				
+				&:after {
+					content: none;
+				}
+			}
+		}
+		
+		//현재 스텝인 상태
+		&.active {
+			.outputBack {
+				background-color: #FF8F47;
+				border-radius: 4px;
+				
+				.cl-output {
+					&.title {
+						.cl-text {
+							padding-bottom: 1px;
+							color: #ffffff;
+							font-weight: @font-weight-medium;
+						}
+					}
+					
+					&.count {
+						color: #ffffff;
+					}
+				}
+			}
+			
+			&.firstBox {
+				border-radius: 4px 0px 0px 4px;
+				
+				&:before {
+					content: none;
+				}
+			}
+			
+			&.lastBox {
+				border-radius: 0px 4px 4px 0px;
+				
+				&:after {
+					content: none;
+				}
+			}
+		}
+		
+		//스텝이 지난간 상태(체크된상태)
+		&.checked {
+			.outputBack {
+				background-color: #FFD895;
+				border-radius: 4px;
+				
+				.cl-output {
+					&.title {
+						.cl-text {
+							padding-bottom: 1px;
+							color: #666666;
+							font-weight: @font-weight-medium;
+						}
+					}
+					
+					&.count {
+						color: #666666;
+					}
+				}
+			}
+			
+			&.firstBox {
+				&:before {
+					content: none;
+				}
+			}
+			
+			&.lastBox {
+				&:after {
+					content: none;
+				}
+			}
+		}
+	}
+}
+
+/* 스텝 박스 컴포넌트 스타일*/
+.cl-container.iconStepBox {
+	.cl-container.stepBody {
+		//아무런 체크가 안일어났을때
+		&.no-checked {
+			.outputBack {
+				background-color: #ccc;
+				border-radius: 20px;
+				
+				.cl-output {
+					&.title {
+						background-image: url("../images/step-progress/write-before-icon.svg");
+						background-repeat: no-repeat;
+						background-position: left center;
+						background-size: 20px;
+						
+						.cl-text {
+							padding-bottom: 1px;
+							padding-left: 25px;
+							color: #ffffff;
+							font-weight: bold;
+						}
+					}
+					
+					&.count {
+						font-size: 11px;
+						color: #EEEEEE;
+					}
+				}
+			}
+			
+			&:after {
+				width: 50%;
+				height: 2px;
+				content: '';
+				position: absolute;
+				background-color: #ccc;
+				top: 17px;
+				left: 80%;
+			}
+			
+			&:before {
+				width: 50%;
+				height: 2px;
+				content: '';
+				position: absolute;
+				background-color: #ccc;
+				top: 17px;
+				left: -30%;
+			}
+			
+			&.firstBox {
+				&:before {
+					content: none;
+				}
+			}
+			
+			&.lastBox {
+				&:after {
+					content: none;
+				}
+			}
+		}
+		
+		//현재 스텝인 상태
+		&.active {
+			.outputBack {
+				background-color: #0080ff;
+				border-radius: 20px;
+				
+				.cl-output {
+					&.title {
+						background-image: url("../images/step-progress/writing-icon-white.svg");
+						background-repeat: no-repeat;
+						background-position: left center;
+						background-size: 18px;
+						font-weight: bold;
+						
+						.cl-text {
+							padding-bottom: 1px;
+							padding-left: 25px;
+							color: #ffffff;
+							font-weight: bold;
+						}
+					}
+					
+					&.count {
+						font-size: 11px;
+						color: #64B2FF;
+					}
+				}
+			}
+			
+			&:after {
+				width: 50%;
+				height: 2px;
+				content: '';
+				position: absolute;
+				background-color: #ccc;
+				top: 17px;
+				left: 80%;
+			}
+			
+			&:before {
+				width: 50%;
+				height: 2px;
+				content: '';
+				position: absolute;
+				background-color: #0080ff;
+				top: 17px;
+				left: -30%;
+			}
+			
+			&.firstBox {
+				&:before {
+					content: none;
+				}
+			}
+			
+			&.lastBox {
+				&:after {
+					content: none;
+				}
+			}
+		}
+		
+		//스텝이 지난간 상태(체크된상태)
+		&.checked {
+			.outputBack {
+				background-color: #fff;
+				border: 2px solid #0080ff;
+				border-radius: 20px;
+				
+				.cl-output {
+					&.title {
+						background-image: url("../images/step-progress/write-clear-icon-primary.svg");
+						background-repeat: no-repeat;
+						background-position: left center;
+						background-size: 20px;
+						
+						.cl-text {
+							padding-bottom: 1px;
+							padding-left: 25px;
+							color: #0080ff;
+							font-weight: bold;
+						}
+					}
+					
+					&.count {
+						font-size: 11px;
+						color: #90C8ff;
+					}
+				}
+			}
+			
+			&:after {
+				width: 50%;
+				height: 2px;
+				content: '';
+				position: absolute;
+				background-color: #0080ff;
+				top: 17px;
+				left: 80%;
+			}
+			
+			&:before {
+				width: 50%;
+				height: 2px;
+				content: '';
+				position: absolute;
+				background-color: #0080ff;
+				top: 17px;
+				left: -30%;
+			}
+			
+			&.firstBox {
+				&:before {
+					content: none;
+				}
+			}
+			
+			&.lastBox {
+				&:after {
+					content: none;
+				}
+			}
+		}
+	}
+}
+
+/* 출석부 피봇 그리드 컴포넌트 스타일 */
+.aimns-attendance {
+	.cl-grid-cell {
+		// 헤더 행
+		.cl-control.cl-output {
+			.cl-text {
+				padding: 0px;
+			}
+			
+			&.attendance-item1,
+			&.attendance-item2,
+			&.attendance-item3,
+			&.attendance-item4,
+			&.attendance-item5,
+			&.attendance-item6,
+			&.attendance-time,
+			&.attendance-day {
+				text-align: center;
+				font-size: 12px;
+				font-weight: lighter;
+				color: @white;
+			}
+			
+			&.attendance-item1 {
+				background-color: #0080FF;
+				border-radius: 50%;
+			}
+			
+			// 결석
+			&.attendance-item2 {
+				background-color: #FD3A3A;
+				border-radius: 50%;
+			}
+			
+			// 지각
+			&.attendance-item3 {
+				background-color: #FFB62C;
+				border-radius: 50%;
+			}
+			
+			//조퇴
+			&.attendance-item4 {
+				background-color: #999999;
+				border-radius: 50%;
+			}
+			
+			// 외출
+			&.attendance-item5 {
+				background-color: #A925FC;
+				border-radius: 50%;
+			}
+			
+			// 기타
+			&.attendance-item6 {
+				background-color: darkSeaGreen;
+				border-radius: 40%;
+				width: 30px !important;
+				left: calc(50%-15px) !important;
+			}
+			
+			// 종합시간
+			&.attendance-time {
+				background-color: #FD3A3A;
+				border-radius: 4px;
+			}
+			
+			// 종합일수
+			&.attendance-day {
+				background-color: #A925FC;
+				border-radius: 4px;
+			}
+		}
+		
+		// 디테일 행
+		.cl-control.cl-htmlsnippet {
+			&.attendance-item1 {
+				.attendance-cover {
+					display: flex;
+					width: 100%;
+					height: 100%;
+					flex-direction: column;
+					justify-content: center;
+					align-items: center;
+					
+					.attendance-text {
+						font-size: 12px;
+					}
+					
+					// 출석
+					.attendance-item {
+						background-color: #0080FF;
+						border-radius: 40%;
+						width: 30px;
+						height: 20px;
+						text-align: center;
+						font-size: 12px;
+						font-weight: lighter;
+						color: @white;
+						padding-right: 0px;
+						padding-top: 1px;
+					}
+				}
+			}
+			
+			&.attendance-item2 {
+				.attendance-cover {
+					display: flex;
+					width: 100%;
+					height: 100%;
+					flex-direction: column;
+					justify-content: center;
+					align-items: center;
+					
+					.attendance-text {
+						font-size: 12px;
+					}
+					
+					// 결석
+					.attendance-item {
+						background-color: #FD3A3A;
+						border-radius: 40%;
+						width: 30px;
+						height: 20px;
+						text-align: center;
+						font-size: 12px;
+						font-weight: lighter;
+						color: @white;
+						padding-right: 1px;
+						padding-top: 1px;
+					}
+				}
+			}
+			
+			&.attendance-item3 {
+				.attendance-cover {
+					display: flex;
+					width: 100%;
+					height: 100%;
+					flex-direction: column;
+					justify-content: center;
+					align-items: center;
+					
+					.attendance-text {
+						font-size: 12px;
+					}
+					
+					// 지각
+					.attendance-item {
+						background-color: #FFB62C;
+						border-radius: 40%;
+						width: 30px;
+						height: 20px;
+						text-align: center;
+						font-size: 12px;
+						font-weight: lighter;
+						color: @white;
+						padding-right: 1px;
+						padding-top: 1px;
+					}
+				}
+			}
+			
+			&.attendance-item4 {
+				.attendance-cover {
+					display: flex;
+					width: 100%;
+					height: 100%;
+					flex-direction: column;
+					justify-content: center;
+					align-items: center;
+					
+					.attendance-text {
+						font-size: 12px;
+					}
+					
+					// 조퇴
+					.attendance-item {
+						background-color: #999999;
+						border-radius: 40%;
+						width: 30px;
+						height: 20px;
+						text-align: center;
+						font-size: 12px;
+						font-weight: lighter;
+						color: @white;
+						padding-right: 0px;
+						padding-top: 1px;
+					}
+				}
+			}
+			
+			&.attendance-item5 {
+				.attendance-cover {
+					display: flex;
+					width: 100%;
+					height: 100%;
+					flex-direction: column;
+					justify-content: center;
+					align-items: center;
+					
+					.attendance-text {
+						font-size: 12px;
+					}
+					
+					// 외출
+					.attendance-item {
+						background-color: #A925FC;
+						border-radius: 40%;
+						width: 30px;
+						height: 20px;
+						text-align: center;
+						font-size: 12px;
+						font-weight: lighter;
+						color: @white;
+						padding-right: 0px;
+						padding-top: 1px;
+					}
+				}
+			}
+			
+			&.attendance-item6 {
+				.attendance-cover {
+					display: flex;
+					width: 100%;
+					height: 100%;
+					flex-direction: column;
+					justify-content: center;
+					align-items: center;
+					
+					.attendance-text {
+						font-size: 12px;
+					}
+					
+					// 휴가
+					.attendance-item {
+						background-color: darkSeaGreen;
+						border-radius: 40%;
+						width: 30px;
+						height: 20px;
+						text-align: center;
+						font-size: 12px;
+						font-weight: lighter;
+						color: @white;
+						padding-right: 0px;
+						padding-top: 1px;
+					}
+				}
+			}
+		}
+	}
+}
+
+/* 서치 인풋 컴포넌트 스타일*/
+.cl-container.searchinput {
+	border: @component-border-base;
+	border-radius: @component-border-radius-0;
+	background-color: @component-background-color;
+	
+	.cl-inputbox {
+		border: none;
+		border-radius: 0px;
+		background-color: @transparent;
+	}
+	
+	.cl-button {
+		border: none;
+		border-radius: 0px;
+		background-color: @transparent;
+		background-position:
+			center,
+			center;
+		background-repeat: no-repeat;
+		background-image: url("../images/controls/inputbox/search-input-button.svg");
+		background-size: 18px;
+	}
+	
+	// readOnly 상태
+	&.cl-readonly {
+		border: none;
+		background-color: @transparent !important;
+	}
+	
+	// disabled 상태
+	&.cl-disabled {
+		background-color: @component-disabled-background-color;
+		
+		.cl-button {
+			background-image: url("../images/controls/inputbox/search-input-button-disabled.svg");
+		}
+	}
+	
+	&.udc-focus {
+		border-color: @component-focus-border-color;
+	}
+}
+
+/**
+ * 그리드내 파일 인풋 표현용 컴포넌트
+ */
+.cl-container.grid-file-input {
+	.cl-output {
+		cursor: pointer;
+		
+		&.clear {
+			background-image: url("../images/controls/inputbox/clear-button.png");
+			background-size: 10px;
+			padding: 0px;
+			background-position: left center;
+		}
+	}
+}
+
+/**
+ * 시간선택 컴포넌트
+ */
+.cl-container.time-input {
+	.cl-dateinput {
+		.cl-text {
+			padding: 0px;
+		}
+	}
+}
+
+/* 이미지 뷰어, pdf 뷰어 컴포넌트*/
+.cl-container {
+	&.grp-overlay {
+		background-color: rgba(30, 61, 115, .25);
+	}
+	
+	&.grp-toolbar {
+		border-radius: 10px;
+		background-color: #ffffff;
+		opacity: 0.5;
+	}
+	
+	&.img-box {
+	}
+}
+
+.cl-button.img-btn {
+	border: 0px;
+	border-radius: 0px;
+	background-color: unset;
+	background-image: none;
+	background-repeat: no-repeat;
+	background-position: center center;
+	
+	&.arrow-prev {
+		&:hover {
+			background-image:
+				linear-gradient(to left, rgba(255, 255, 255, 0) 20%, rgba(255, 255, 255, 0.1) 40%, rgba(255, 255, 255, 0.3) 60%, rgba(255, 255, 255, 0.6) 100%),
+				url("../images/icon/arrow-left.svg");
+		}
+	}
+	
+	&.arrow-next {
+		&:hover {
+			background-image:
+				linear-gradient(to right, rgba(255, 255, 255, 0) 20%, rgba(255, 255, 255, 0.1) 40%, rgba(255, 255, 255, 0.3) 60%, rgba(255, 255, 255, 0.6) 100%),
+				url("../images/icon/arrow-right.svg");
+		}
+	}
+	
+	&.rotate-ccw {
+		background-image: url("../images/icon/rotate-ccw.svg");
+	}
+	
+	&.rotate-cw {
+		background-image: url("../images/icon/rotate-cw.svg");
+	}
+	
+	&.plus {
+		background-image: url("../images/icon/plus-circle.svg");
+	}
+	
+	&.minus {
+		background-image: url("../images/icon/minus-circle.svg");
+	}
+	
+	&.close {
+		background-image: url("../images/com/main/icon-tab-all-close.svg");
+	}
+}
+
+/* 20220822-청소년상담-이음 미리보기 스크롤 생성*/
+.cl-htmlsnippet.show-scroll {
+	overflow: auto !important;
+}
+
+/*info msg 컴포넌트*/
+.cl-container.info-msg {
+	&.multi-row {
+		background-color: #FFEFEF;
+		border-radius: 4px;
+		padding: 10px;
+		
+		.icon {
+			background-color: #333333;
+            border-radius: 50%;
+            
+			.cl-text {
+                color: white;
+                font-size: 11px;
+                font-weight: @font-weight-medium;
+                text-align: center;
+            }
+		}
+		
+		.info-title {
+            font-weight: @font-weight-medium;
+            font-size: 14px;
+            
+            .cl-text {
+                color: #333333;
+            }
+        }
+        
+		.title {
+			font-weight: @font-weight-regular;
+			font-size: 13px;
+			
+			.cl-text {
+				color: #333333;
+			}
+		}
+	}
+	
+	&.info {
+		.icon {
+			background-color: #748da7;
+			border-radius: 50%;
+			
+			.cl-text {
+				color: white;
+				font-size: 11px;
+				font-weight: @font-weight-medium;
+				text-align: center;
+			}
+		}
+		
+		.title {
+			font-weight: @font-weight-medium;
+			font-size: 13px;
+			
+			.cl-text {
+				color: #748da7;
+			}
+		}
+	}
+	
+	&.warning {
+		.icon {
+			background-color: @red;
+			border-radius: 50%;
+			
+			.cl-text {
+				color: white;
+				font-size: 11px;
+                font-weight: @font-weight-medium;
+				text-align: center;
+			}
+		}
+		
+		.title {
+			font-weight: @font-weight-medium;
+			font-size: 13px;
+			
+			.cl-text {
+				color: @red;
+			}
+		}
+	}
+	
+}
